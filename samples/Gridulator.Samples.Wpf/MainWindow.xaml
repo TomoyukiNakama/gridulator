@@ -1,12 +1,25 @@
-﻿<Window x:Class="Gridulator.Samples.Wpf.MainWindow"
+<Window x:Class="Gridulator.Samples.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Gridulator.Samples.Wpf"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        xmlns:g="clr-namespace:Gridulator.Wpf;assembly=Gridulator.Wpf"
+        Title="Gridulator - WPF" Height="650" Width="1100" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top" ToolBarTray.IsLocked="True">
+            <ToggleButton Content="Group by gender" Checked="OnGroup" Unchecked="OnGroup" x:Name="GroupToggle" />
+            <ToggleButton Content="Pagination" Checked="OnPaging" Unchecked="OnPaging" x:Name="PageToggle" />
+            <ToggleButton Content="Midnight theme" Checked="OnTheme" Unchecked="OnTheme" x:Name="ThemeToggle" />
+            <ToggleButton Content="日本語" Checked="OnLocale" Unchecked="OnLocale" x:Name="LocaleToggle" />
+            <Separator />
+            <Button Content="Add row" Click="OnAddRow" />
+            <Button Content="Delete selected" Click="OnDeleteSelected" />
+            <Button Content="Undo" Click="OnUndo" />
+            <Button Content="Redo" Click="OnRedo" />
+            <Button Content="Clear filters" Click="OnClearFilters" />
+            <Button Content="Export CSV..." Click="OnExport" />
+        </ToolBar>
+        <StatusBar DockPanel.Dock="Bottom">
+            <TextBlock x:Name="Status" />
+        </StatusBar>
+        <g:GridControl x:Name="Grid" />
+    </DockPanel>
 </Window>
