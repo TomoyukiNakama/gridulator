@@ -1,0 +1,124 @@
+namespace Gridulator;
+
+/// <summary>Sort direction (Tabulator "asc" / "desc" / "none").</summary>
+public enum SortDirection
+{
+    /// <summary>Not sorted.</summary>
+    None,
+
+    /// <summary>Ascending.</summary>
+    Asc,
+
+    /// <summary>Descending.</summary>
+    Desc,
+}
+
+/// <summary>Column layout mode (Tabulator <c>layout</c> option).</summary>
+public enum LayoutMode
+{
+    /// <summary>Columns sized to their data ("fitData").</summary>
+    FitData,
+
+    /// <summary>Sized to data; the last column fills remaining space ("fitDataFill").</summary>
+    FitDataFill,
+
+    /// <summary>Sized to data; the last column stretches to fill the table ("fitDataStretch").</summary>
+    FitDataStretch,
+
+    /// <summary>Sized to data; the table shrinks to fit its columns ("fitDataTable").</summary>
+    FitDataTable,
+
+    /// <summary>Columns share the table width ("fitColumns").</summary>
+    FitColumns,
+}
+
+/// <summary>Horizontal alignment of cell content (Tabulator <c>hozAlign</c>).</summary>
+public enum HorizontalAlign
+{
+    /// <summary>Left.</summary>
+    Left,
+
+    /// <summary>Center.</summary>
+    Center,
+
+    /// <summary>Right.</summary>
+    Right,
+}
+
+/// <summary>Vertical alignment of cell content (Tabulator <c>vertAlign</c>).</summary>
+public enum VerticalAlign
+{
+    /// <summary>Top.</summary>
+    Top,
+
+    /// <summary>Middle.</summary>
+    Middle,
+
+    /// <summary>Bottom.</summary>
+    Bottom,
+}
+
+/// <summary>Where new rows are inserted (Tabulator <c>addRowPos</c>).</summary>
+public enum AddRowPosition
+{
+    /// <summary>Append at the end.</summary>
+    Bottom,
+
+    /// <summary>Insert at the start.</summary>
+    Top,
+}
+
+/// <summary>What starts editing a cell (Tabulator <c>editTriggerEvent</c>).</summary>
+public enum EditTrigger
+{
+    /// <summary>Editing starts when the cell gets focus (single click).</summary>
+    Focus,
+
+    /// <summary>Editing starts on click.</summary>
+    Click,
+
+    /// <summary>Editing starts on double click.</summary>
+    DoubleClick,
+}
+
+/// <summary>Kind of item in the display row list.</summary>
+public enum DisplayRowKind
+{
+    /// <summary>A data row.</summary>
+    Data,
+
+    /// <summary>A group header.</summary>
+    Group,
+
+    /// <summary>A calculation row (group or table level).</summary>
+    Calc,
+}
+
+/// <summary>Frozen side of a column.</summary>
+public enum FrozenSide
+{
+    /// <summary>Not frozen.</summary>
+    None,
+
+    /// <summary>Frozen to the left edge.</summary>
+    Left,
+
+    /// <summary>Frozen to the right edge.</summary>
+    Right,
+}
+
+/// <summary>Where column calculations are shown (Tabulator <c>columnCalcs</c>).</summary>
+public enum ColumnCalcsMode
+{
+    /// <summary>Table and group level ("true"/"both").</summary>
+    Both,
+
+    /// <summary>Only at table level.</summary>
+    Table,
+
+    /// <summary>Only in groups.</summary>
+    Group,
+
+    /// <summary>Disabled.</summary>
+    None,
+}

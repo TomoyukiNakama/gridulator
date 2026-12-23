@@ -1,0 +1,192 @@
+// Ported from Tabulator (MIT) src/js/core/row/Row.js and modules/GroupRows/Group.js
+namespace Gridulator;
+
+/// <summary>An item in the display row list: a data row, group header or calc row.</summary>
+public abstract class DisplayRow
+{
+    /// <summary>The kind of row.</summary>
+    public abstract DisplayRowKind Kind { get; }
+
+    /// <summary>Explicit height in DIPs, or null for the table default.</summary>
+    public double? Height { get; set; }
+}
+
+/// <summary>A data row.</summary>
+public sealed class Row : DisplayRow
+{
+    private Dictionary<Column, Cell>? _cells;
+
+    internal Row(GridTable table, object data)
+    {
+        Table = table;
+        Data = data;
+    }
+
+    /// <inheritdoc />
+    public override DisplayRowKind Kind => DisplayRowKind.Data;
+
+    /// <summary>The owning table.</summary>
+    public GridTable Table { get; }
+
+    /// <summary>The row's data object (dictionary or plain object).</summary>
+    public object Data { get; internal set; }
+
+    /// <summary>1-based position among the displayed data rows, 0 if not displayed.</summary>
+    public int Position { get; internal set; }
+
+    /// <summary>True if selected.</summary>
+    public bool IsSelected { get; internal set; }
+
+    /// <summary>The innermost group containing the row, if grouping is on.</summary>
+    public GroupRow? Group { get; internal set; }
+
+    /// <summary>True once deleted from the table.</summary>
+    public bool IsDeleted { get; internal set; }
+
+    /// <summary>The value of the table's index field.</summary>
+    public object? Index => Table.IndexAccessor.GetValue(Data);
+
+    /// <summary>Gets (creating if needed) the cell for a column.</summary>
+    public Cell GetCell(Column column)
+    {
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        _cells ??= new Dictionary<Column, Cell>();
+        if (!_cells.TryGetValue(column, out var cell))
+        {
+            cell = new Cell(this, column);
+            _cells[column] = cell;
+        }
+
+        return cell;
+    }
+
+    /// <summary>Gets the cell for a field, or null if there is no such column.</summary>
+    public Cell? GetCell(string field)
+    {
+        var c = Table.Columns.FindColumn(field);
+        return c is null ? null : GetCell(c);
+    }
+
+    /// <summary>Existing cells (only those that have been created).</summary>
+    internal IEnumerable<Cell> ExistingCells => _cells?.Values ?? Enumerable.Empty<Cell>();
+
+    internal void ForgetCell(Column column) => _cells?.Remove(column);
+
+    /// <summary>Reads a field value from the row data.</summary>
+    public object? GetValue(string field)
+    {
+        var c = Table.Columns.FindColumn(field);
+        if (c is not null) return c.GetFieldValue(Data);
+        return new Data.FieldAccessor(field, Table.Options.NestedFieldSeparator).GetValue(Data);
+    }
+
+    /// <summary>Updates fields of the row (Tabulator <c>row.update</c>).</summary>
+    public void Update(IDictionary<string, object?> changes) => Table.UpdateRow(this, changes);
+
+    /// <summary>Deletes the row.</summary>
+    public void Delete() => Table.DeleteRow(this);
+
+    /// <summary>Selects the row.</summary>
+    public void Select() => Table.Selection.Select(this);
+
+    /// <summary>Deselects the row.</summary>
+    public void Deselect() => Table.Selection.Deselect(this);
+
+    /// <summary>Toggles selection.</summary>
+    public void ToggleSelect() => Table.Selection.Toggle(this);
+
+    /// <summary>Data as seen from outside, with accessors applied (Tabulator <c>row.getData()</c>).</summary>
+    public object GetData() => Data;
+
+    /// <inheritdoc />
+    public override string ToString() => $"Row({Index})";
+}
+
+/// <summary>A group header row.</summary>
+public sealed class GroupRow : DisplayRow
+{
+    internal GroupRow(GridTable table, GroupRow? parent, object? key, int level, string? field)
+    {
+        Table = table;
+        Parent = parent;
+        Key = key;
+        Level = level;
+        Field = field;
+    }
+
+    /// <inheritdoc />
+    public override DisplayRowKind Kind => DisplayRowKind.Group;
+
+    /// <summary>The owning table.</summary>
+    public GridTable Table { get; }
+
+    /// <summary>The parent group, if nested.</summary>
+    public GroupRow? Parent { get; }
+
+    /// <summary>The group's key value.</summary>
+    public object? Key { get; }
+
+    /// <summary>Nesting level, 0 = outermost.</summary>
+    public int Level { get; }
+
+    /// <summary>The grouped field, if grouping by field.</summary>
+    public string? Field { get; }
+
+    /// <summary>Header text (computed by the GroupRows module).</summary>
+    public string HeaderText { get; internal set; } = string.Empty;
+
+    /// <summary>True if expanded.</summary>
+    public bool IsVisible { get; internal set; } = true;
+
+    /// <summary>Sub-groups.</summary>
+    public List<GroupRow> SubGroups { get; } = new();
+
+    /// <summary>Direct rows (empty when the group has sub-groups).</summary>
+    public List<Row> Rows { get; } = new();
+
+    /// <summary>All data rows in this group and its sub-groups.</summary>
+    public IEnumerable<Row> AllRows => SubGroups.Count > 0 ? SubGroups.SelectMany(g => g.AllRows) : Rows;
+
+    /// <summary>Calculation row shown above the group's rows, if any.</summary>
+    public CalcRow? TopCalc { get; internal set; }
+
+    /// <summary>Calculation row shown below the group's rows, if any.</summary>
+    public CalcRow? BottomCalc { get; internal set; }
+
+    /// <summary>Expands the group.</summary>
+    public void Show() => Table.Groups.SetGroupVisible(this, true);
+
+    /// <summary>Collapses the group.</summary>
+    public void Hide() => Table.Groups.SetGroupVisible(this, false);
+
+    /// <summary>Toggles the group.</summary>
+    public void Toggle() => Table.Groups.SetGroupVisible(this, !IsVisible);
+
+    /// <inheritdoc />
+    public override string ToString() => $"Group({Key})";
+}
+
+/// <summary>A row of column calculation results.</summary>
+public sealed class CalcRow : DisplayRow
+{
+    internal CalcRow(bool isTop, GroupRow? group)
+    {
+        IsTop = isTop;
+        Group = group;
+    }
+
+    /// <inheritdoc />
+    public override DisplayRowKind Kind => DisplayRowKind.Calc;
+
+    /// <summary>True for a top calc row.</summary>
+    public bool IsTop { get; }
+
+    /// <summary>The group, or null for table-level calcs.</summary>
+    public GroupRow? Group { get; }
+
+    /// <summary>Calculated values by column.</summary>
+    public Dictionary<Column, object?> Values { get; } = new();
+
+    /// <summary>Gets the value for a column (null if not calculated).</summary>
+    public object? GetValue(Column column) => Values.TryGetValue(column, out var v) ? v : null;
+}

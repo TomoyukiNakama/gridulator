@@ -387,3 +387,30 @@ dotnet_naming_style.s_camelcase.required_suffix =
 dotnet_naming_style.s_camelcase.word_separator = 
 dotnet_naming_style.s_camelcase.capitalization = camel_case
 
+
+# --- Gridulator: rules that recommend APIs missing on netstandard2.0 / net472 ---
+# (multi-targeting means the same source must compile for .NET Framework 4.7.2)
+[*.cs]
+dotnet_diagnostic.CA1510.severity = none  # ArgumentNullException.ThrowIfNull
+dotnet_diagnostic.CA1511.severity = none  # ArgumentException.ThrowIfNullOrEmpty
+dotnet_diagnostic.CA1512.severity = none  # ArgumentOutOfRangeException.ThrowIf*
+dotnet_diagnostic.CA1513.severity = none  # ObjectDisposedException.ThrowIf
+dotnet_diagnostic.CA1845.severity = none  # span-based string.Concat
+dotnet_diagnostic.CA1846.severity = none  # AsSpan instead of Substring
+dotnet_diagnostic.CA1847.severity = none  # string.Contains(char)
+dotnet_diagnostic.CA1865.severity = none  # char overloads of StartsWith/EndsWith/IndexOf
+dotnet_diagnostic.CA1866.severity = none
+dotnet_diagnostic.CA1867.severity = none
+dotnet_diagnostic.CA1862.severity = none  # StringComparison overloads of Contains/Replace
+dotnet_diagnostic.CA2249.severity = none  # string.Contains instead of IndexOf
+
+# --- Gridulator: style/perf suggestions that conflict with the module API design ---
+[*.cs]
+dotnet_diagnostic.CA1822.severity = suggestion  # module APIs stay instance members (Tabulator table functions)
+dotnet_diagnostic.CA1859.severity = suggestion  # formatter delegates must return the base CellContent
+dotnet_diagnostic.CA1854.severity = suggestion
+dotnet_diagnostic.CA1861.severity = suggestion
+dotnet_diagnostic.CA1870.severity = none        # SearchValues is .NET 8+ only
+dotnet_diagnostic.CA1720.severity = suggestion  # sorter names mirror upstream ("string", "number")
+dotnet_diagnostic.CA1309.severity = suggestion  # culture-aware compare is intentional (JS localeCompare)
+dotnet_diagnostic.IDE0062.severity = suggestion

@@ -1,0 +1,247 @@
+// Ported from Tabulator (MIT) src/js/modules/Filter/Filter.js
+using Gridulator.Data;
+
+namespace Gridulator.Modules;
+
+/// <summary>Filtering (Tabulator "filter" module). Data pipeline priority 10.</summary>
+public sealed class FilterModule : GridModule
+{
+    private readonly List<FilterSpec> _filters = new();
+    private readonly Dictionary<Column, Func<object, bool>> _headerFilters = new();
+
+    internal FilterModule(GridTable table)
+        : base(table)
+    {
+        Table.RowManager.RegisterDataPipelineHandler(FilterRows, 10);
+    }
+
+    /// <inheritdoc />
+    public override string Name => "filter";
+
+    /// <summary>Registry of named filters; add entries to make them available to all tables.</summary>
+    public static Dictionary<string, FilterFunc> Filters { get; } = BuiltInFilters.Create();
+
+    /// <inheritdoc />
+    internal protected override void Initialize()
+    {
+        if (Table.Options.InitialFilter is { } initial) _filters.AddRange(initial);
+        if (Table.Options.InitialHeaderFilter is { } headers)
+        {
+            foreach (var kv in headers)
+            {
+                var col = Table.Columns.FindColumn(kv.Key);
+                if (col is not null) ApplyHeaderFilter(col, kv.Value);
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    internal protected override void OnColumnsChanged()
+    {
+        foreach (var c in _headerFilters.Keys.Where(c => !Table.Columns.Leaves.Contains(c)).ToList()) _headerFilters.Remove(c);
+    }
+
+    /// <summary>Replaces all filters with one (Tabulator <c>setFilter(field, type, value, params)</c>).</summary>
+    public void SetFilter(string field, string type, object? value, ParamBag? parameters = null) =>
+        SetFilter(new[] { new FilterSpec(field, type, value, parameters) });
+
+    /// <summary>Replaces all filters (Tabulator <c>setFilter(array)</c>). Entries are ANDed.</summary>
+    public void SetFilter(IEnumerable<FilterSpec> filters)
+    {
+        if (filters is null) throw new ArgumentNullException(nameof(filters));
+        _filters.Clear();
+        AddRange(filters);
+        Refresh();
+    }
+
+    /// <summary>Replaces all filters with a custom function.</summary>
+    public void SetFilter(RowFilterFunc function, ParamBag? parameters = null) =>
+        SetFilter(new[] { FilterSpec.FromFunction(function, parameters) });
+
+    /// <summary>Adds a filter (Tabulator <c>addFilter</c>).</summary>
+    public void AddFilter(string field, string type, object? value, ParamBag? parameters = null) =>
+        AddFilter(new FilterSpec(field, type, value, parameters));
+
+    /// <summary>Adds a filter.</summary>
+    public void AddFilter(FilterSpec filter)
+    {
+        if (filter is null) throw new ArgumentNullException(nameof(filter));
+        AddRange(new[] { filter });
+        Refresh();
+    }
+
+    private void AddRange(IEnumerable<FilterSpec> filters)
+    {
+        foreach (var f in filters)
+        {
+            Validate(f);
+            _filters.Add(f);
+        }
+    }
+
+    private static void Validate(FilterSpec f)
+    {
+        if (f.AnyOf is not null)
+        {
+            foreach (var c in f.AnyOf) Validate(c);
+            return;
+        }
+
+        if (f.Function is null && (f.Type is null || !Filters.ContainsKey(f.Type)))
+            throw new ArgumentException($"No such filter type: '{f.Type}'.", nameof(f));
+    }
+
+    /// <summary>Removes matching field filters (Tabulator <c>removeFilter</c>).</summary>
+    public void RemoveFilter(string field, string type, object? value)
+    {
+        _filters.RemoveAll(f => f.Field == field && f.Type == type && JsValue.LooseEquals(f.Value, value));
+        Refresh();
+    }
+
+    /// <summary>Removes all filters (Tabulator <c>clearFilter</c>), optionally including header filters.</summary>
+    public void ClearFilter(bool includeHeaderFilters = false)
+    {
+        _filters.Clear();
+        if (includeHeaderFilters) ClearHeaderFiltersInternal();
+        Refresh();
+    }
+
+    /// <summary>Clears all header filters (Tabulator <c>clearHeaderFilter</c>).</summary>
+    public void ClearHeaderFilter()
+    {
+        ClearHeaderFiltersInternal();
+        Refresh();
+    }
+
+    private void ClearHeaderFiltersInternal()
+    {
+        _headerFilters.Clear();
+        foreach (var c in Table.Columns.Leaves) c.HeaderFilterValue = null;
+    }
+
+    /// <summary>Current filters (Tabulator <c>getFilters</c>).</summary>
+    public IReadOnlyList<FilterSpec> GetFilters(bool includeHeaderFilters = false)
+    {
+        var list = new List<FilterSpec>(_filters);
+        if (includeHeaderFilters) list.AddRange(GetHeaderFilters());
+        return list;
+    }
+
+    /// <summary>Active header filters as field filters (Tabulator <c>getHeaderFilters</c>).</summary>
+    public IReadOnlyList<FilterSpec> GetHeaderFilters() =>
+        _headerFilters.Keys.Where(c => c.Field is not null)
+            .Select(c => new FilterSpec(c.Field!, HeaderFilterType(c), c.HeaderFilterValue))
+            .ToList();
+
+    /// <summary>Reapplies filters (Tabulator <c>refreshFilter</c>).</summary>
+    public void Refresh() => Table.RowManager.RefreshActiveData(FilterRows);
+
+    /// <summary>Sets a header filter value (Tabulator <c>setHeaderFilterValue</c>).</summary>
+    public void SetHeaderFilterValue(Column column, object? value)
+    {
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        ApplyHeaderFilter(column, value);
+        Refresh();
+    }
+
+    /// <summary>Gets a header filter value (Tabulator <c>getHeaderFilterValue</c>).</summary>
+    public object? GetHeaderFilterValue(Column column) => column?.HeaderFilterValue;
+
+    /// <summary>True if the column has a header filter editor.</summary>
+    public static bool HasHeaderFilter(Column column) => column?.Definition.HeaderFilter is not null && column.Field is not null;
+
+    private string HeaderFilterType(Column column)
+    {
+        var def = column.Definition;
+        if (def.HeaderFilterFunc is { } name) return name;
+        // Text inputs filter partially ("like"), every other editor matches exactly ("=").
+        return def.HeaderFilter is "input" or "textarea" ? "like" : "=";
+    }
+
+    private void ApplyHeaderFilter(Column column, object? value)
+    {
+        var def = column.Definition;
+        var isTick = def.HeaderFilter == "tickCross" || (def.Formatter == "tickCross" && def.HeaderFilter is not null);
+        Func<object?, bool> empty = def.HeaderFilterEmptyCheck
+            ?? (isTick
+                ? v => v is not bool
+                : v => !JsValue.IsTruthy(v) && !(JsValue.IsNumber(v) && JsValue.ToNumber(v) == 0));
+
+        column.HeaderFilterValue = value;
+        if (empty(value))
+        {
+            _headerFilters.Remove(column);
+            return;
+        }
+
+        FilterFunc func;
+        if (def.HeaderFilterFunction is { } custom) func = custom;
+        else
+        {
+            var type = HeaderFilterType(column);
+            if (!Filters.TryGetValue(type, out func!)) throw new InvalidOperationException($"No such filter type: '{type}'.");
+        }
+
+        var p = def.HeaderFilterFuncParams ?? new ParamBag();
+        _headerFilters[column] = data => func(value, column.GetFieldValue(data), data, p);
+    }
+
+    /// <summary>Rows matching a filter without applying it (Tabulator <c>searchRows</c>).</summary>
+    public IReadOnlyList<Row> SearchRows(string field, string type, object? value) =>
+        SearchRows(new[] { new FilterSpec(field, type, value) });
+
+    /// <summary>Rows matching all given filters without applying them.</summary>
+    public IReadOnlyList<Row> SearchRows(IEnumerable<FilterSpec> filters)
+    {
+        var list = filters.ToList();
+        foreach (var f in list) Validate(f);
+        return Table.RowManager.Rows.Where(r => list.All(f => Matches(f, r.Data))).ToList();
+    }
+
+    /// <summary>Data of rows matching a filter (Tabulator <c>searchData</c>).</summary>
+    public IReadOnlyList<object> SearchData(string field, string type, object? value) =>
+        SearchRows(field, type, value).Select(r => r.Data).ToList();
+
+    private List<Row>? FilterRows(List<Row> rows)
+    {
+        List<Row> active;
+        if (_filters.Count > 0 || _headerFilters.Count > 0)
+        {
+            active = rows.Where(FilterRow).ToList();
+        }
+        else
+        {
+            active = rows;
+        }
+
+        if (Table.HasDataFilteredSubscribers) Table.RaiseDataFiltered(new DataFilteredEventArgs(GetFilters(true), active));
+        return active;
+    }
+
+    private bool FilterRow(Row row)
+    {
+        var data = row.Data;
+        foreach (var f in _filters)
+        {
+            if (!Matches(f, data)) return false;
+        }
+
+        foreach (var hf in _headerFilters.Values)
+        {
+            if (!hf(data)) return false;
+        }
+
+        return true;
+    }
+
+    private bool Matches(FilterSpec filter, object data)
+    {
+        if (filter.AnyOf is not null) return filter.AnyOf.Any(f => Matches(f, data));
+        if (filter.Function is not null) return filter.Function(data, filter.Params);
+        var column = Table.Columns.FindColumn(filter.Field!);
+        var rowValue = column is not null
+            ? column.GetFieldValue(data)
+            : new FieldAccessor(filter.Field!, Table.Options.NestedFieldSeparator).GetValue(data);
+        return Filters[filter.Type!](filter.Value, rowValue, data, filter.Params);
+    }
+}
