@@ -315,6 +315,8 @@ public class GridControl : FrameworkElement, IGridHost
         if (IsOnChild(e) && !IsMouseCaptured) return;
         var p = e.GetPosition(this);
         _controller.PointerMove(p.X, p.Y, e.LeftButton == MouseButtonState.Pressed, Mods());
+        var tip = e.LeftButton == MouseButtonState.Released ? _view?.GetTooltip(p.X, p.Y) : null;
+        if (!Equals(ToolTip as string, tip)) ToolTip = tip;
     }
 
     /// <inheritdoc />

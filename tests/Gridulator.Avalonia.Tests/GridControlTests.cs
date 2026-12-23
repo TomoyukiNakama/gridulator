@@ -129,6 +129,20 @@ public class GridControlTests
     });
 
     [Fact]
+    public void Hovering_a_cell_sets_the_tooltip() => Ui(() =>
+    {
+        var (window, grid) = Create();
+        var view = grid.View!;
+        var name = grid.Table!.GetColumn("name")!;
+        window.MouseMove(new Point(view.GetColumnViewX(name) + 10, view.BodyRect.Y + 5));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(view.Rows.OfType<Row>().First().GetValue("name"), ToolTip.GetTip(grid));
+        window.MouseMove(new Point(view.GetColumnViewX(grid.Table.GetColumn("rating")!) + 10, 8));
+        Assert.Equal("Rating out of 5", ToolTip.GetTip(grid));
+        window.Close();
+    });
+
+    [Fact]
     public void Scrollbars_follow_view() => Ui(() =>
     {
         var (window, grid) = Create();

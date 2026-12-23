@@ -30,7 +30,7 @@ public class DataTreeTests
         return new GridTable(o);
     }
 
-    private static int[] Shown(GridTable t) => t.RowManager.DisplayRows.OfType<Row>().Select(r => Convert.ToInt32(r.Index)).ToArray();
+    private static int[] Shown(GridTable t) => t.RowManager.DisplayRows.OfType<Row>().Select(r => Convert.ToInt32(r.Index, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
 
     [Fact]
     public void Children_start_collapsed_and_expand_in_data_order()

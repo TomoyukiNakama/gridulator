@@ -67,7 +67,7 @@ public static class DemoData
                 new() { Formatter = "rowSelection", Width = 40, HozAlign = HorizontalAlign.Center, HeaderSort = false, Frozen = true, Resizable = false },
                 new("Name", "name")
                 {
-                    Width = 180, Frozen = true, Editor = "input", HeaderFilter = "input",
+                    Width = 180, Frozen = true, Editor = "input", HeaderFilter = "input", Tooltip = ColumnDefinition.ValueTooltip,
                     Validators = new List<string> { "required" },
                 },
                 new("Progress", "progress")
@@ -84,7 +84,7 @@ public static class DemoData
                 },
                 new("Rating", "rating")
                 {
-                    Formatter = "star", HozAlign = HorizontalAlign.Center, Editor = "number", Width = 110,
+                    Formatter = "star", HozAlign = HorizontalAlign.Center, Editor = "number", Width = 110, HeaderTooltip = "Rating out of 5",
                     Validators = new List<string> { "min:0", "max:5", "integer" },
                 },
                 new("Favourite Color", "col") { Editor = "input", HeaderFilter = "input" },

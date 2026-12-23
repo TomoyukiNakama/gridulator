@@ -68,8 +68,14 @@ public class ColumnDefinition
     /// <summary>Exclude from clipboard/download when false (<c>download</c> / <c>clipboard</c>).</summary>
     public bool Download { get; set; } = true;
 
-    /// <summary>Tooltip text; when null the cell value is not shown as tooltip (<c>tooltip</c>).</summary>
+    /// <summary>
+    /// Cell tooltip (<c>tooltip</c> function form). Use <see cref="ValueTooltip"/> for upstream's <c>tooltip: true</c>
+    /// (show the formatted value). Null = no tooltip.
+    /// </summary>
     public Func<Cell, string?>? Tooltip { get; set; }
+
+    /// <summary>Tooltip that shows the cell's formatted text, like upstream <c>tooltip: true</c>.</summary>
+    public static Func<Cell, string?> ValueTooltip { get; } = cell => cell.Table.Format.FormatText(cell);
 
     /// <summary>Header tooltip (<c>headerTooltip</c>).</summary>
     public string? HeaderTooltip { get; set; }

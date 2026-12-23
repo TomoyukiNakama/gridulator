@@ -642,6 +642,23 @@ public sealed class GridView
         };
     }
 
+    /// <summary>
+    /// Tooltip text for a point (Tabulator Tooltip module): the column's <see cref="ColumnDefinition.Tooltip"/> for cells,
+    /// <see cref="ColumnDefinition.HeaderTooltip"/> for headers, the button title in the footer. Null when none.
+    /// </summary>
+    public string? GetTooltip(double x, double y)
+    {
+        var hit = HitTest(x, y);
+        string? text = hit.Area switch
+        {
+            HitArea.Cell when hit.Cell is { } cell && cell.Column.Definition.Tooltip is { } f => f(cell),
+            HitArea.Header when hit.Column is { } c => c.Definition.HeaderTooltip,
+            HitArea.FooterButton => hit.Button?.Tooltip,
+            _ => null,
+        };
+        return string.IsNullOrEmpty(text) ? null : text;
+    }
+
     /// <summary>The visible leaf column at a view x, or null.</summary>
     public Column? ColumnAt(double x)
     {

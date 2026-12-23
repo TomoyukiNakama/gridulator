@@ -67,7 +67,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | SelectRow | `selectRow` | 0 | ✅ | SelectRowModule | click/drag モード、rowSelection 列 |
 | Sort | `sort` | 0 | ✅ | SortModule | 9 種、複数列、tristate |
 | Spreadsheet | `spreadsheet` | 0 | ⬜ |  |  |
-| Tooltip | `tooltip` | 0 | ⬜ |  | ColumnDefinition.Tooltip はあるが表示未実装 |
+| Tooltip | `tooltip` | 0 | ✅ | GridView.GetTooltip + 各プラットフォームの標準ツールチップ | セル（関数 / `ColumnDefinition.ValueTooltip`=true 相当）、ヘッダ、ページボタン |
 | Validate | `validate` | 0 | ✅ | ValidateModule | blocking/highlight/manual |
 | SelectRange | `selectRange` | 1 | ⬜ |  | 未着手 |
 

@@ -294,6 +294,8 @@ public class GridControl : Control, IGridHost
         if (IsOnChild(e) && !captured) return;
         var point = e.GetCurrentPoint(this);
         _controller.PointerMove(point.Position.X, point.Position.Y, point.Properties.IsLeftButtonPressed, Mods(e.KeyModifiers));
+        var tip = point.Properties.IsLeftButtonPressed ? null : _view?.GetTooltip(point.Position.X, point.Position.Y);
+        if (!Equals(ToolTip.GetTip(this) as string, tip)) ToolTip.SetTip(this, tip);
     }
 
     /// <inheritdoc />

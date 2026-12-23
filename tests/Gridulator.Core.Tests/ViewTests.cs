@@ -240,6 +240,25 @@ public class GridViewTests
     }
 
     [Fact]
+    public void Tooltips_for_cells_headers_and_footer_buttons()
+    {
+        var t = TestData.PeopleTable(o =>
+        {
+            foreach (var c in o.Columns) c.Width = 100;
+            o.Columns[0].Tooltip = ColumnDefinition.ValueTooltip; // upstream tooltip: true
+            o.Columns[1].HeaderTooltip = "Age in years";
+            o.Pagination = true;
+        });
+        var v = new GridView(t);
+        v.SetViewport(800, 400);
+        Assert.Equal("Oli Bob", v.GetTooltip(50, v.BodyRect.Y + 3));
+        Assert.Null(v.GetTooltip(150, v.BodyRect.Y + 3)); // no tooltip on age cells
+        Assert.Equal("Age in years", v.GetTooltip(150, 5));
+        var next = v.FooterButtons.First(b => b.Text == "Next");
+        Assert.Equal("Next Page", v.GetTooltip(next.Bounds.X + 2, next.Bounds.Y + 2));
+    }
+
+    [Fact]
     public void Group_rows_use_group_height()
     {
         var t = TestData.PeopleTable(o => o.GroupBy = new[] { "rating" });

@@ -22,6 +22,8 @@ public class GridControl : Control, IGridHost
     private readonly Control _corner = new() { Visible = false, TabStop = false, BackColor = SystemColors.Control };
     private readonly GdiResources _resources = new();
     private readonly System.Windows.Forms.Timer _filterTimer = new();
+    private readonly ToolTip _toolTip = new();
+    private string? _tooltipText;
     private GridTable? _table;
     private GridView? _view;
     private GridController? _controller;
@@ -324,6 +326,14 @@ public class GridControl : Control, IGridHost
         base.OnMouseMove(e);
         if (e is null || _controller is null) return;
         _controller.PointerMove(e.X / DpiScale, e.Y / DpiScale, (e.Button & MouseButtons.Left) != 0, Mods());
+        UpdateTooltip(e.Button == MouseButtons.None ? _view?.GetTooltip(e.X / DpiScale, e.Y / DpiScale) : null);
+    }
+
+    private void UpdateTooltip(string? text)
+    {
+        if (text == _tooltipText) return;
+        _tooltipText = text;
+        _toolTip.SetToolTip(this, text);
     }
 
     /// <inheritdoc />
@@ -339,6 +349,7 @@ public class GridControl : Control, IGridHost
     {
         base.OnMouseLeave(e);
         _controller?.PointerLeave();
+        UpdateTooltip(null);
     }
 
     /// <inheritdoc />
@@ -756,6 +767,7 @@ public class GridControl : Control, IGridHost
         {
             Attach(null);
             _filterTimer.Dispose();
+            _toolTip.Dispose();
             _resources.Dispose();
         }
 
