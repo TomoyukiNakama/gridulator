@@ -1,0 +1,27 @@
+# Gridulator
+
+A data grid control for WinForms, WPF and Avalonia, modelled on the JavaScript grid library [Tabulator](https://github.com/tabulator-tables/tabulator) (MIT).
+
+All the logic lives in a shared, UI-independent Core: sorting, filtering, grouping, paging, editing and validation, history, selection, clipboard, column calculations, tree data, persistence and virtual scrolling. Each platform only draws the grid and passes input through.
+
+| Package | Targets |
+|---|---|
+| `Gridulator.Core` | netstandard2.0, net8.0, net10.0 |
+| `Gridulator.WinForms` | net472, net8.0-windows, net10.0-windows |
+| `Gridulator.Wpf` | net472, net8.0-windows, net10.0-windows |
+| `Gridulator.Avalonia` | net8.0, net10.0 (Avalonia 12) |
+
+## Build and run
+
+```powershell
+dotnet build Gridulator.slnx
+dotnet test Gridulator.slnx
+dotnet run --project samples/Gridulator.Samples.WinForms -f net10.0-windows
+dotnet run --project samples/Gridulator.Samples.Wpf -f net10.0-windows
+dotnet run --project samples/Gridulator.Samples.Avalonia
+```
+
+Porting status per Tabulator module: [docs/PORTING.md](docs/PORTING.md).
+Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Status: early development, not published to NuGet.

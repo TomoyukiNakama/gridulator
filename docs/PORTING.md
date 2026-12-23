@@ -18,7 +18,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | `core/tools/ExternalEventBus.js` | ✅ | GridTable の .NET event |  |
 | `core/tools/OptionsList.js` | ✅ | TableOptions / ColumnDefinition | 型付きプロパティ |
 | `core/tools/DataLoader.js` | 🟨 | GridTable.SetData | ローカルデータのみ（Ajax なし） |
-| `core/row/Row.js` | ✅ | Row / GroupRow / CalcRow | Component ラッパーは作らず直接公開（DECISIONS #6） |
+| `core/row/Row.js` | ✅ | Row / GroupRow / CalcRow | Component ラッパーは作らず直接公開 |
 | `core/cell/Cell.js` | ✅ | Cell |  |
 | `core/column/Column.js` | ✅ | Column |  |
 | `core/rendering/renderers/BasicVertical.js` | ✅ | GridView | 描画ベースのため常に仮想化 |
@@ -30,7 +30,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 
 | モジュール | moduleName | initOrder | 状態 | Gridulator | メモ |
 |---|---|---|---|---|---|
-| Persistence | `persistence` | -10 | ✅ | PersistenceModule | sort/filter/headerFilter/group/page/columns。保存先は reader/writer デリゲート（DECISIONS #31） |
+| Persistence | `persistence` | -10 | ✅ | PersistenceModule | sort/filter/headerFilter/group/page/columns。保存先は reader/writer デリゲート |
 | Accessor | `accessor` | 0 | ✅ | MutatorModule.GetAccessedData |  |
 | Ajax | `ajax` | 0 | ➖ |  | 移植しない（HttpClient で別設計） |
 | Clipboard | `clipboard` | 0 | ✅ | ClipboardModule | コピー/貼り付け（insert/update/replace/range）。Ctrl+C/V |
@@ -49,7 +49,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | HtmlTableImport | `htmlTableImport` | 0 | ➖ |  | 移植しない |
 | Import | `import` | 0 | ⬜ |  | 未着手（ClipboardModule.ParseTable で一部代替） |
 | Interaction | `interaction` | 0 | 🟨 | GridController | cellClick/cellDblClick/headerClick イベント |
-| Keybindings | `keybindings` | 0 | ✅ | GridController.KeyDown | デスクトップ向けに拡張（DECISIONS #15） |
+| Keybindings | `keybindings` | 0 | ✅ | GridController.KeyDown | デスクトップ向けに拡張 |
 | Layout | `layout` | 0 | ✅ | ColumnLayout | fitData 系 / fitColumns |
 | Localize | `localize` | 0 | 🟨 | LocalizeModule | default / ja のみ |
 | Menu | `menu` | 0 | ⬜ |  | 未着手 |
@@ -75,4 +75,4 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 
 - `HtmlTableImport`, `Print`: HTML 前提。必要なら .NET 向けに別設計。
 - `Ajax`: `HttpClient` ベースのデータローダとして再設計。
-- HTML 文字列を返す formatter: `CellContent`（描画用の記述）に置き換え（DECISIONS #9）。
+- HTML 文字列を返す formatter: `CellContent`（描画用の記述）に置き換え。

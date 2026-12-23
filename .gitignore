@@ -488,3 +488,10 @@ $RECYCLE.BIN/
 
 # Upstream reference source (cloned separately, not committed)
 reference/
+
+# Local working notes and Claude Code configuration (kept out of the public repo)
+CLAUDE.md
+.claude/
+TODO.md
+DECISIONS.md
+REPORT.md
