@@ -53,6 +53,16 @@ public sealed class PageModule : GridModule
         return true;
     }
 
+    /// <summary>Turns pagination on or off at run time (sets <see cref="TableOptions.Pagination"/>).</summary>
+    public void SetEnabled(bool enabled)
+    {
+        if (Table.Options.Pagination == enabled) return;
+        Table.Options.Pagination = enabled;
+        if (enabled) Page = 1;
+        Refresh();
+        Table.Invalidate(InvalidationKind.Layout);
+    }
+
     /// <summary>Next page; false if already on the last.</summary>
     public bool NextPage() => Page < MaxPage && SetPage(Page + 1);
 

@@ -1,0 +1,102 @@
+using System.Drawing;
+using System.Windows.Forms;
+using Gridulator.Input;
+using Gridulator.Samples;
+using Gridulator.WinForms;
+
+namespace Gridulator.WinForms.Tests;
+
+public class GridControlTests
+{
+    private static GridControl Create()
+    {
+        var control = new GridControl { Size = new Size(900, 500) };
+        control.Load(DemoData.CreateOptions(200));
+        return control;
+    }
+
+    private static Color PixelAt(Bitmap bitmap, GridControl control, double x, double y)
+    {
+        var scale = control.DeviceDpi / 96.0;
+        return bitmap.GetPixel((int)(x * scale), (int)(y * scale));
+    }
+
+    [Fact]
+    public void Renders_header_and_striped_rows_with_tabulator_colors()
+    {
+        using var control = Create();
+        var view = control.View!;
+        using var bitmap = control.RenderToBitmap();
+        var dob = control.Table!.GetColumn("dob")!;
+        var x = view.GetColumnViewX(dob) + 3;
+        Assert.Equal(Color.FromArgb(0xe6, 0xe6, 0xe6).ToArgb(), PixelAt(bitmap, control, x, view.HeaderHeight - 8).ToArgb());
+        Assert.Equal(Color.White.ToArgb(), PixelAt(bitmap, control, x, view.BodyRect.Y + 2).ToArgb());
+        Assert.Equal(Color.FromArgb(0xef, 0xef, 0xef).ToArgb(), PixelAt(bitmap, control, x, view.BodyRect.Y + view.RowHeight + 2).ToArgb());
+    }
+
+    [Fact]
+    public void Hosts_text_editor_and_commits_value()
+    {
+        using var control = Create();
+        var table = control.Table!;
+        var cell = table.RowManager.DisplayRows.OfType<Row>().First().GetCell("name")!;
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        var box = control.Controls.OfType<TextBox>().Single();
+        Assert.Equal(cell.Value, box.Text);
+        box.Text = "Changed Name";
+        Assert.True(((IGridHost)control).CommitActiveEditor());
+        Assert.Equal("Changed Name", cell.Value);
+        Assert.Empty(control.Controls.OfType<TextBox>());
+    }
+
+    [Fact]
+    public void Blocking_validation_keeps_editor_open()
+    {
+        using var control = Create();
+        var cell = control.Table!.RowManager.DisplayRows.OfType<Row>().First().GetCell("name")!;
+        var original = cell.Value;
+        control.Controller!.BeginEdit(cell, null);
+        control.Controls.OfType<TextBox>().Single().Text = string.Empty; // "required"
+        Assert.False(((IGridHost)control).CommitActiveEditor());
+        Assert.Single(control.Controls.OfType<TextBox>());
+        Assert.Equal(original, cell.Value);
+        control.Controller.CancelEditor();
+        Assert.Empty(control.Controls.OfType<TextBox>());
+    }
+
+    [Fact]
+    public void List_editor_uses_combo_box_values()
+    {
+        using var control = Create();
+        var cell = control.Table!.RowManager.DisplayRows.OfType<Row>().First().GetCell("gender")!;
+        control.Controller!.BeginEdit(cell, null);
+        var combo = control.Controls.OfType<ComboBox>().Single();
+        Assert.Equal(2, combo.Items.Count);
+        combo.SelectedIndex = cell.Value as string == "male" ? 1 : 0;
+        var expected = cell.Value as string == "male" ? "female" : "male";
+        ((IGridHost)control).CommitActiveEditor();
+        Assert.Equal(expected, cell.Value);
+    }
+
+    [Fact]
+    public void Typing_starts_edit_with_typed_text()
+    {
+        using var control = Create();
+        var view = control.View!;
+        control.Controller!.KeyDown(GridKey.Down, KeyModifiers.None);
+        control.Controller.KeyDown(GridKey.Right, KeyModifiers.None); // name column
+        Assert.Equal("name", view.FocusedCell!.Field);
+        Assert.True(control.Controller.TextInput("Z"));
+        Assert.Equal("Z", control.Controls.OfType<TextBox>().Single().Text);
+    }
+
+    [Fact]
+    public void Scrollbars_follow_view()
+    {
+        using var control = Create();
+        var v = control.Controls.OfType<VScrollBar>().Single();
+        Assert.True(v.Visible);
+        control.View!.SetScroll(0, 300);
+        Assert.Equal(300, v.Value);
+    }
+}

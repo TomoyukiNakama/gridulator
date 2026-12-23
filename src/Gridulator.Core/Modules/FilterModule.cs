@@ -150,6 +150,29 @@ public sealed class FilterModule : GridModule
     /// <summary>True if the column has a header filter editor.</summary>
     public static bool HasHeaderFilter(Column column) => column?.Definition.HeaderFilter is not null && column.Field is not null;
 
+    /// <summary>Kind of platform control for a column's header filter.</summary>
+    public static EditorKind HeaderFilterKind(Column column) =>
+        column is null ? EditorKind.Text : EditorRequest.KindOf(column.Definition.HeaderFilter);
+
+    /// <summary>
+    /// Choices for list / tickCross header filters. Lists use <c>headerFilterParams.values</c>, else the column's distinct values.
+    /// The first entry is always "no filter" (null).
+    /// </summary>
+    public static IReadOnlyList<KeyValuePair<object?, string>> HeaderFilterListValues(Column column)
+    {
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        var list = new List<KeyValuePair<object?, string>> { new(null, string.Empty) };
+        if (HeaderFilterKind(column) == EditorKind.Toggle)
+        {
+            list.Add(new KeyValuePair<object?, string>(true, "\u2714"));
+            list.Add(new KeyValuePair<object?, string>(false, "\u2718"));
+            return list;
+        }
+
+        list.AddRange(EditorRequest.GetListValues(column.Definition.HeaderFilterParams, column, lookupByDefault: true));
+        return list;
+    }
+
     private string HeaderFilterType(Column column)
     {
         var def = column.Definition;

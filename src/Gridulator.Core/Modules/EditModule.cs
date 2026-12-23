@@ -4,6 +4,25 @@ using Gridulator.Data;
 
 namespace Gridulator.Modules;
 
+/// <summary>Kind of platform control used for an editor.</summary>
+public enum EditorKind
+{
+    /// <summary>Single-line text box.</summary>
+    Text,
+
+    /// <summary>Multi-line text box.</summary>
+    MultilineText,
+
+    /// <summary>Text box that expects a number.</summary>
+    Number,
+
+    /// <summary>Drop-down list.</summary>
+    List,
+
+    /// <summary>Boolean toggle (no control: toggled in place).</summary>
+    Toggle,
+}
+
 /// <summary>Describes the editor a platform should show for a cell.</summary>
 public sealed class EditorRequest
 {
@@ -31,15 +50,40 @@ public sealed class EditorRequest
     public string? TypedText { get; internal set; }
 
     /// <summary>Choices for the "list" editor (from <c>values</c>: list, or dictionary value→label).</summary>
-    public IReadOnlyList<KeyValuePair<object?, string>> ListValues()
+    public IReadOnlyList<KeyValuePair<object?, string>> ListValues() => GetListValues(Params, Cell.Column);
+
+    /// <summary>What kind of platform editor to show.</summary>
+    public EditorKind Kind => KindOf(Editor);
+
+    /// <summary>True when a list editor also accepts typed values (<c>autocomplete</c> / <c>freetext</c>).</summary>
+    public bool AllowsFreeText => Editor == "autocomplete" || Params.GetBool("freetext") || Params.GetBool("autocomplete");
+
+    /// <summary>Text to put in a text editor initially.</summary>
+    public string InitialText => TypedText ?? (InitialValue is null ? string.Empty : JsValue.ToDisplayString(InitialValue));
+
+    /// <summary>Maps a Tabulator editor name to the kind of platform control that edits it.</summary>
+    public static EditorKind KindOf(string? editor) => editor switch
     {
-        if (!Params.TryGetValue("values", out var values) || values is null)
+        "textarea" => EditorKind.MultilineText,
+        "number" or "range" or "progress" or "star" => EditorKind.Number,
+        "list" or "select" or "autocomplete" => EditorKind.List,
+        "tickCross" => EditorKind.Toggle,
+        _ => EditorKind.Text,
+    };
+
+    /// <summary>Options for list editors and list header filters: <c>values</c> (array or map) or <c>valuesLookup</c>.</summary>
+    public static IReadOnlyList<KeyValuePair<object?, string>> GetListValues(ParamBag? parameters, Column column, bool lookupByDefault = false)
+    {
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        object? values = null;
+        if (parameters is null || !parameters.TryGetValue("values", out values) || values is null)
         {
             // valuesLookup: true -> distinct values of the column.
-            if (Params.GetBool("valuesLookup"))
+            if (parameters?.GetBool("valuesLookup") == true || (lookupByDefault && parameters?.ContainsKey("valuesLookup") != true))
             {
-                return Cell.Table.RowManager.Rows.Select(r => Cell.Column.GetFieldValue(r.Data))
-                    .Where(v => v is not null).Distinct()
+                return column.Table.RowManager.Rows.Select(r => column.GetFieldValue(r.Data))
+                    .Where(v => v is not null && !(v is string str && str.Length == 0)).Distinct()
+                    .OrderBy(v => JsValue.ToDisplayString(v), StringComparer.CurrentCultureIgnoreCase)
                     .Select(v => new KeyValuePair<object?, string>(v, JsValue.ToDisplayString(v))).ToList();
             }
 

@@ -5,5 +5,7 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IsPackable>false</IsPackable>
+    <!-- Test names use Method_condition_result underscores; CA1826 nits are not worth churn in tests. -->
+    <NoWarn>$(NoWarn);CA1707;CA1826</NoWarn>
   </PropertyGroup>
 </Project>

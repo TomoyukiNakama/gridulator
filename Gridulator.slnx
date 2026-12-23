@@ -12,5 +12,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Gridulator.Core.Tests/Gridulator.Core.Tests.csproj" />
+    <Project Path="tests/Gridulator.WinForms.Tests/Gridulator.WinForms.Tests.csproj" />
   </Folder>
 </Solution>

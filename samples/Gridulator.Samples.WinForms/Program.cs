@@ -1,18 +1,60 @@
+using System.Drawing.Imaging;
+using System.Windows.Forms;
+
 namespace Gridulator.Samples.WinForms;
 
-static class Program
+internal static class Program
 {
     /// <summary>
-    ///  The main entry point for the application.
+    /// Starts the demo. <c>--snapshot &lt;file.png&gt; [scenario]</c> renders the grid to a PNG and exits
+    /// (used to check rendering without a person looking at the screen).
     /// </summary>
     [STAThread]
-    static void Main()
+    private static int Main(string[] args)
     {
 #if NET
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 #endif
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        Application.Run(new Form1());
-    }    
+
+        if (args.Length >= 2 && args[0] == "--snapshot")
+        {
+            using var form = new MainForm();
+            form.Show();
+            Snapshot.Apply(form, args.Length >= 3 ? args[2] : "default");
+            Application.DoEvents();
+            using var bitmap = form.GridControl.RenderToBitmap();
+            bitmap.Save(args[1], ImageFormat.Png);
+            form.Close();
+            return 0;
+        }
+
+        Application.Run(new MainForm());
+        return 0;
+    }
+}
+
+internal static class Snapshot
+{
+    public static void Apply(MainForm form, string scenario)
+    {
+        var grid = form.Grid;
+        switch (scenario)
+        {
+            case "group":
+                grid.Groups.SetGroupBy("gender");
+                break;
+            case "page":
+                grid.Pages.SetEnabled(true);
+                break;
+            case "midnight":
+                grid.Theme = Rendering.GridTheme.Midnight;
+                break;
+            case "select":
+                grid.Selection.SelectRows(grid.RowManager.DisplayRows.OfType<Row>().Take(3));
+                grid.Filter.SetHeaderFilterValue(grid.GetColumn("name")!, "a");
+                break;
+        }
+    }
 }
