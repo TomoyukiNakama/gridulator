@@ -389,6 +389,18 @@ public class GridControl : FrameworkElement, IGridHost
     {
         base.OnTextInput(e);
         if (e is null || e.Handled || _controller is null || e.OriginalSource != this) return;
+
+        // Text typed (or committed by an IME) before focus reached the new editor belongs to it.
+        if (_editor is TextBox open && !string.IsNullOrEmpty(e.Text))
+        {
+            open.SelectedText = e.Text;
+            open.CaretIndex = open.SelectionStart + open.SelectionLength;
+            open.SelectionLength = 0;
+            open.Focus();
+            e.Handled = true;
+            return;
+        }
+
         if (_controller.TextInput(e.Text)) e.Handled = true;
     }
 

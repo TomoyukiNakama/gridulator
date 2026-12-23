@@ -90,6 +90,24 @@ public class GridControlTests
         Assert.Equal("Z", control.Controls.OfType<TextBox>().Single().Text);
     }
 
+    private sealed class TypingGrid : GridControl
+    {
+        public void Type(char c) => OnKeyPress(new KeyPressEventArgs(c));
+    }
+
+    [Fact]
+    public void Characters_queued_for_the_grid_go_to_the_new_editor()
+    {
+        // Fast typing / IME commit: the 2nd character reaches the grid before focus moves to the TextBox.
+        using var control = new TypingGrid { Size = new Size(900, 500) };
+        control.Load(DemoData.CreateOptions(20));
+        control.Controller!.KeyDown(GridKey.Down, KeyModifiers.None);
+        control.Controller.KeyDown(GridKey.Right, KeyModifiers.None);
+        control.Type('あ');
+        control.Type('い');
+        Assert.Equal("あい", control.Controls.OfType<TextBox>().Single().Text);
+    }
+
     [Fact]
     public void Scrollbars_follow_view()
     {

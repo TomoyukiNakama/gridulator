@@ -431,6 +431,16 @@ public class GridControl : Control, IGridHost
         base.OnKeyPress(e);
         if (e is null || e.Handled || _controller is null || char.IsControl(e.KeyChar)) return;
         if ((ModifierKeys & (Keys.Control | Keys.Alt)) == Keys.Control) return;
+
+        // Characters typed (or committed by an IME) before focus reached the new editor belong to it.
+        if (_editor is TextBox open)
+        {
+            open.SelectedText = e.KeyChar.ToString();
+            open.Focus();
+            e.Handled = true;
+            return;
+        }
+
         if (_controller.TextInput(e.KeyChar.ToString())) e.Handled = true;
     }
 
