@@ -161,30 +161,42 @@ public sealed class SortModule : GridModule
 
         if (actual.Count == 0) return rows;
 
-        // JavaScript Array.prototype.sort is stable; keep that by falling back to the original index.
-        var indexed = rows.Select((r, i) => (Row: r, Index: i)).ToList();
-        indexed.Sort((x, y) =>
+        // Read every row's sort values once instead of on every comparison (n log n accessor calls otherwise).
+        var values = new object?[actual.Count][];
+        for (var k = 0; k < actual.Count; k++)
         {
-            var result = 0;
-            for (var i = actual.Count - 1; i >= 0; i--)
+            var column = actual[k].Column;
+            var columnValues = new object?[rows.Count];
+            for (var i = 0; i < rows.Count; i++)
             {
-                var s = actual[i];
-                result = CompareRows(x.Row, y.Row, s.Column, s.Dir, s.Sorter, s.Params);
-                if (result != 0) break;
+                var data = rows[i].Data;
+                columnValues[i] = column.Accessor!.HasValue(data) ? column.GetFieldValue(data) : string.Empty;
             }
 
-            return result != 0 ? result : x.Index.CompareTo(y.Index);
-        });
-        return indexed.Select(t => t.Row).ToList();
-    }
+            values[k] = columnValues;
+        }
 
-    private static int CompareRows(Row a, Row b, Column column, SortDirection dir, SorterFunc sorter, ParamBag p)
-    {
-        var el1 = dir == SortDirection.Asc ? a : b;
-        var el2 = dir == SortDirection.Asc ? b : a;
-        var va = column.Accessor!.HasValue(el1.Data) ? column.GetFieldValue(el1.Data) : string.Empty;
-        var vb = column.Accessor!.HasValue(el2.Data) ? column.GetFieldValue(el2.Data) : string.Empty;
-        return sorter(va, vb, el1, el2, column, dir, p);
+        // JavaScript Array.prototype.sort is stable; keep that by falling back to the original index.
+        var order = new int[rows.Count];
+        for (var i = 0; i < order.Length; i++) order[i] = i;
+        Array.Sort(order, (x, y) =>
+        {
+            if (x == y) return 0;
+            for (var k = actual.Count - 1; k >= 0; k--)
+            {
+                var s = actual[k];
+                var asc = s.Dir == SortDirection.Asc;
+                var i1 = asc ? x : y;
+                var i2 = asc ? y : x;
+                var result = s.Sorter(values[k][i1], values[k][i2], rows[i1], rows[i2], s.Column, s.Dir, s.Params);
+                if (result != 0) return result;
+            }
+
+            return x.CompareTo(y);
+        });
+        var sorted = new List<Row>(rows.Count);
+        foreach (var i in order) sorted.Add(rows[i]);
+        return sorted;
     }
 
     private SorterFunc ResolveSorter(Column column, List<Row> rows)
