@@ -90,6 +90,37 @@ public class GridControlTests
         Assert.Equal("Z", control.Controls.OfType<TextBox>().Single().Text);
     }
 
+    [Theory]
+    [InlineData(1.25)]
+    [InlineData(1.5)]
+    [InlineData(2.0)]
+    public void Renders_crisply_at_high_dpi_scales(double scale)
+    {
+        // Same path as GridControl.OnPaint on a high-DPI monitor: DIP drawing under ScaleTransform.
+        var table = new GridTable(DemoData.CreateOptions(50));
+        using var resources = new GdiResources();
+        var view = new Gridulator.Rendering.GridView(table) { Measurer = resources };
+        view.SetViewport(900, 400);
+        using var bitmap = new Bitmap((int)(900 * scale), (int)(400 * scale));
+        using (var g = Graphics.FromImage(bitmap))
+        {
+            g.ScaleTransform((float)scale, (float)scale);
+            Gridulator.Rendering.GridPainter.Paint(new GdiCanvas(g, resources), view);
+        }
+
+        if (Environment.GetEnvironmentVariable("GRIDULATOR_SNAPSHOT_DIR") is { Length: > 0 } dir)
+            bitmap.Save(Path.Combine(dir, $"wf_dpi_{scale * 100:0}.png"), System.Drawing.Imaging.ImageFormat.Png);
+
+        var x = view.GetColumnViewX(table.GetColumn("dob")!) + 3;
+        Assert.Equal(Color.FromArgb(0xe6, 0xe6, 0xe6).ToArgb(), bitmap.GetPixel((int)(x * scale), (int)((view.HeaderHeight - 8) * scale)).ToArgb());
+        Assert.Equal(Color.FromArgb(0xef, 0xef, 0xef).ToArgb(), bitmap.GetPixel((int)(x * scale), (int)((view.BodyRect.Y + view.RowHeight + 2) * scale)).ToArgb());
+
+        // The 1-DIP row border between two cells must be fully opaque grey, not a blurred blend (crisp lines).
+        var borderX = view.GetColumnViewX(table.GetColumn("dob")!) - 0.5;
+        var border = bitmap.GetPixel((int)(borderX * scale), (int)((view.BodyRect.Y + 3) * scale));
+        Assert.Equal(Color.FromArgb(0xaa, 0xaa, 0xaa).ToArgb(), border.ToArgb());
+    }
+
     private sealed class TypingGrid : GridControl
     {
         public void Type(char c) => OnKeyPress(new KeyPressEventArgs(c));
