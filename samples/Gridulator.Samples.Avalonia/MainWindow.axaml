@@ -1,9 +1,22 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:g="clr-namespace:Gridulator.Avalonia;assembly=Gridulator.Avalonia"
         x:Class="Gridulator.Samples.Avalonia.MainWindow"
-        Title="Gridulator.Samples.Avalonia">
-    Welcome to Avalonia!
+        Title="Gridulator - Avalonia" Width="1100" Height="650" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="4">
+            <ToggleButton Content="Group by gender" IsCheckedChanged="OnGroup" />
+            <ToggleButton Content="Pagination" IsCheckedChanged="OnPaging" />
+            <ToggleButton Content="Midnight theme" IsCheckedChanged="OnTheme" />
+            <ToggleButton Content="日本語" IsCheckedChanged="OnLocale" />
+            <Button Content="Add row" Click="OnAddRow" />
+            <Button Content="Delete selected" Click="OnDeleteSelected" />
+            <Button Content="Undo" Click="OnUndo" />
+            <Button Content="Redo" Click="OnRedo" />
+            <Button Content="Clear filters" Click="OnClearFilters" />
+            <Button Content="Export CSV..." Click="OnExport" />
+        </StackPanel>
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="6,3" />
+        <g:GridControl x:Name="Grid" />
+    </DockPanel>
 </Window>

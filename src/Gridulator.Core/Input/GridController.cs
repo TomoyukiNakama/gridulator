@@ -464,10 +464,15 @@ public sealed class GridController
     }
 
     /// <summary>Pastes from the clipboard.</summary>
-    public void Paste()
+    public void Paste() => PasteText(_host.GetClipboardText());
+
+    /// <summary>
+    /// Pastes text the platform read from the clipboard itself (for platforms whose clipboard is asynchronous,
+    /// such as Avalonia). Respects the <c>clipboard</c> / <c>clipboardPaste</c> options.
+    /// </summary>
+    public void PasteText(string? text)
     {
-        var text = _host.GetClipboardText();
-        if (string.IsNullOrEmpty(text)) return;
+        if (string.IsNullOrEmpty(text) || !Table.Options.Clipboard || !Table.Options.ClipboardPaste) return;
         Table.Clipboard.Paste(text!, View.FocusedCell);
     }
 

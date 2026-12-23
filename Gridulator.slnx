@@ -14,5 +14,6 @@
     <Project Path="tests/Gridulator.Core.Tests/Gridulator.Core.Tests.csproj" />
     <Project Path="tests/Gridulator.WinForms.Tests/Gridulator.WinForms.Tests.csproj" />
     <Project Path="tests/Gridulator.Wpf.Tests/Gridulator.Wpf.Tests.csproj" />
+    <Project Path="tests/Gridulator.Avalonia.Tests/Gridulator.Avalonia.Tests.csproj" />
   </Folder>
 </Solution>

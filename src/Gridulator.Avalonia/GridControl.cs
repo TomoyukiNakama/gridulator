@@ -1,0 +1,689 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Gridulator.Data;
+using Gridulator.Input;
+using Gridulator.Modules;
+using Gridulator.Rendering;
+using AvKeyModifiers = Avalonia.Input.KeyModifiers;
+using GridKeyModifiers = Gridulator.Input.KeyModifiers;
+
+namespace Gridulator.Avalonia;
+
+/// <summary>
+/// Avalonia data grid. Owner-drawn via <see cref="Render"/>: layout, painting and interaction logic live in
+/// Gridulator.Core; this control converts input, and hosts scrollbars and editors as children.
+/// </summary>
+public class GridControl : Control, IGridHost
+{
+    /// <summary>Identifies the <see cref="Table"/> property.</summary>
+    public static readonly StyledProperty<GridTable?> TableProperty =
+        AvaloniaProperty.Register<GridControl, GridTable?>(nameof(Table));
+
+    private static readonly Cursor HandCursor = new(StandardCursorType.Hand);
+    private static readonly Cursor ResizeCursor = new(StandardCursorType.SizeWestEast);
+    private static readonly Cursor MoveCursor = new(StandardCursorType.SizeAll);
+
+    private readonly ScrollBar _vScroll = new() { Orientation = Orientation.Vertical, IsVisible = false, AllowAutoHide = false };
+    private readonly ScrollBar _hScroll = new() { Orientation = Orientation.Horizontal, IsVisible = false, AllowAutoHide = false };
+    private readonly AvaloniaResources _resources = new();
+    private readonly DispatcherTimer _filterTimer = new();
+    private GridTable? _table;
+    private GridView? _view;
+    private GridController? _controller;
+    private Control? _editor;
+    private EditorRequest? _editorRequest;
+    private Control? _filterEditor;
+    private Column? _filterColumn;
+    private bool _updatingScroll;
+    private bool _committing;
+
+    static GridControl()
+    {
+        FocusableProperty.OverrideDefaultValue<GridControl>(true);
+        ClipToBoundsProperty.OverrideDefaultValue<GridControl>(true);
+        TableProperty.Changed.AddClassHandler<GridControl>((c, e) => c.Attach(e.NewValue as GridTable));
+    }
+
+    /// <summary>Creates the control.</summary>
+    public GridControl()
+    {
+        AddChild(_vScroll);
+        AddChild(_hScroll);
+        _vScroll.ValueChanged += (_, _) => OnScrollBar();
+        _hScroll.ValueChanged += (_, _) => OnScrollBar();
+        _filterTimer.Tick += (_, _) => ApplyHeaderFilter();
+    }
+
+    /// <summary>The table shown by this control.</summary>
+    public GridTable? Table
+    {
+        get => GetValue(TableProperty);
+        set => SetValue(TableProperty, value);
+    }
+
+    /// <summary>The view (scroll position, focus, hit testing).</summary>
+    public GridView? View => _view;
+
+    /// <summary>The input controller.</summary>
+    public GridController? Controller => _controller;
+
+    /// <summary>A link cell was clicked. The URL is not opened automatically.</summary>
+    public event EventHandler<string>? LinkClicked;
+
+    /// <summary>Creates a table from options and shows it.</summary>
+    public GridTable Load(TableOptions options)
+    {
+        var table = new GridTable(options);
+        Table = table;
+        return table;
+    }
+
+    private double RenderScaling => TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+
+    // ---------------- children ----------------
+
+    private void AddChild(Control child)
+    {
+        LogicalChildren.Add(child);
+        VisualChildren.Add(child);
+        InvalidateMeasure();
+    }
+
+    private void RemoveChild(Control child)
+    {
+        VisualChildren.Remove(child);
+        LogicalChildren.Remove(child);
+    }
+
+    // ---------------- table ----------------
+
+    private void Attach(GridTable? table)
+    {
+        if (ReferenceEquals(table, _table)) return;
+        CloseEditor();
+        CloseHeaderFilter(apply: false);
+        if (_table is not null)
+        {
+            _table.Edit.EditStarted -= OnEditStarted;
+            _table.Edit.EditEnded -= OnEditFinished;
+            _table.Edit.EditCancelled -= OnEditFinished;
+        }
+
+        if (_view is not null)
+        {
+            _view.RenderRequested -= OnRenderRequested;
+            _view.ScrollChanged -= OnViewScrollChanged;
+        }
+
+        if (_controller is not null) _controller.LinkClicked -= OnLinkClicked;
+
+        _table = table;
+        _view = null;
+        _controller = null;
+        if (table is not null)
+        {
+            _view = new GridView(table) { Measurer = _resources, HasFocus = IsKeyboardFocusWithin };
+            _controller = new GridController(_view, this);
+            _view.RenderRequested += OnRenderRequested;
+            _view.ScrollChanged += OnViewScrollChanged;
+            _controller.LinkClicked += OnLinkClicked;
+            table.Edit.EditStarted += OnEditStarted;
+            table.Edit.EditEnded += OnEditFinished;
+            table.Edit.EditCancelled += OnEditFinished;
+        }
+
+        InvalidateMeasure();
+        InvalidateArrange();
+        InvalidateVisual();
+    }
+
+    private void OnLinkClicked(object? sender, string url) => LinkClicked?.Invoke(this, url);
+
+    private void OnRenderRequested(object? sender, EventArgs e)
+    {
+        InvalidateVisual();
+        if (_editor is not null || _filterEditor is not null) InvalidateArrange();
+    }
+
+    private void OnViewScrollChanged(object? sender, EventArgs e)
+    {
+        if (_view is not null && (_vScroll.IsVisible != _view.MaxScrollY > 0 || _hScroll.IsVisible != _view.MaxScrollX > 0))
+            InvalidateArrange();
+        UpdateScrollBars();
+        if (_editor is not null || _filterEditor is not null) InvalidateArrange();
+    }
+
+    // ---------------- layout ----------------
+
+    /// <inheritdoc />
+    protected override Size MeasureOverride(Size availableSize)
+    {
+        foreach (var child in VisualChildren.OfType<Layoutable>()) child.Measure(availableSize);
+        var w = double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width;
+        var h = double.IsInfinity(availableSize.Height) ? 300 : availableSize.Height;
+        return new Size(w, h);
+    }
+
+    /// <inheritdoc />
+    protected override Size ArrangeOverride(Size finalSize)
+    {
+        var vw = Math.Max(8, _vScroll.DesiredSize.Width);
+        var hh = Math.Max(8, _hScroll.DesiredSize.Height);
+        bool needV = false, needH = false;
+        if (_view is not null)
+        {
+            for (var pass = 0; pass < 3; pass++)
+            {
+                _view.SetViewport(Math.Max(0, finalSize.Width - (needV ? vw : 0)), Math.Max(0, finalSize.Height - (needH ? hh : 0)));
+                var v = _view.MaxScrollY > 0;
+                var hz = _view.MaxScrollX > 0;
+                if (v == needV && hz == needH) break;
+                needV = v;
+                needH = hz;
+            }
+        }
+
+        _vScroll.IsVisible = needV;
+        _hScroll.IsVisible = needH;
+        _vScroll.Arrange(new Rect(finalSize.Width - vw, 0, vw, Math.Max(0, finalSize.Height - (needH ? hh : 0))));
+        _hScroll.Arrange(new Rect(0, finalSize.Height - hh, Math.Max(0, finalSize.Width - (needV ? vw : 0)), hh));
+        UpdateScrollBars();
+        ArrangeEditors();
+        return finalSize;
+    }
+
+    private void UpdateScrollBars()
+    {
+        if (_view is null) return;
+        _updatingScroll = true;
+        try
+        {
+            Configure(_vScroll, _view.MaxScrollY, _view.BodyRect.Height, _view.RowHeight, _view.ScrollY);
+            Configure(_hScroll, _view.MaxScrollX, Math.Max(1, _view.ViewportWidth - _view.FrozenLeftWidth - _view.FrozenRightWidth), 40, _view.ScrollX);
+        }
+        finally
+        {
+            _updatingScroll = false;
+        }
+    }
+
+    private static void Configure(ScrollBar bar, double max, double page, double small, double value)
+    {
+        bar.Minimum = 0;
+        bar.Maximum = Math.Max(0, max);
+        bar.ViewportSize = Math.Max(1, page);
+        bar.LargeChange = Math.Max(1, page);
+        bar.SmallChange = Math.Max(1, small);
+        bar.Value = Math.Max(0, Math.Min(value, bar.Maximum));
+    }
+
+    private void OnScrollBar()
+    {
+        if (_updatingScroll || _view is null) return;
+        _view.SetScroll(_hScroll.IsVisible ? _hScroll.Value : 0, _vScroll.IsVisible ? _vScroll.Value : 0);
+    }
+
+    // ---------------- rendering ----------------
+
+    /// <inheritdoc />
+    public override void Render(DrawingContext context)
+    {
+        if (context is null) throw new ArgumentNullException(nameof(context));
+        if (_view is null) return;
+        GridPainter.Paint(new AvaloniaCanvas(context, _resources, RenderScaling), _view);
+    }
+
+    // ---------------- focus ----------------
+
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change?.Property == IsKeyboardFocusWithinProperty && _view is not null)
+        {
+            _view.HasFocus = IsKeyboardFocusWithin;
+            InvalidateVisual();
+        }
+    }
+
+    // ---------------- pointer ----------------
+
+    private static GridKeyModifiers Mods(AvKeyModifiers k)
+    {
+        var m = GridKeyModifiers.None;
+        if ((k & AvKeyModifiers.Shift) != 0) m |= GridKeyModifiers.Shift;
+        if ((k & (AvKeyModifiers.Control | AvKeyModifiers.Meta)) != 0) m |= GridKeyModifiers.Control;
+        if ((k & AvKeyModifiers.Alt) != 0) m |= GridKeyModifiers.Alt;
+        return m;
+    }
+
+    private bool IsOnChild(RoutedEventArgs e) => e.Source is Visual v && v != this && VisualChildren.Any(c => c == v || c.IsVisualAncestorOf(v));
+
+    /// <inheritdoc />
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        base.OnPointerPressed(e);
+        if (e is null || _controller is null || IsOnChild(e)) return;
+        if (_filterEditor is not null) CloseHeaderFilter(apply: true);
+        var point = e.GetCurrentPoint(this);
+        var button = point.Properties.PointerUpdateKind switch
+        {
+            PointerUpdateKind.RightButtonPressed => PointerButton.Right,
+            PointerUpdateKind.MiddleButtonPressed => PointerButton.Middle,
+            _ => PointerButton.Left,
+        };
+        if (button == PointerButton.Left) e.Pointer.Capture(this);
+        _controller.PointerDown(point.Position.X, point.Position.Y, button, Mods(e.KeyModifiers), e.ClickCount);
+        e.Handled = true;
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        if (e is null || _controller is null) return;
+        var captured = e.Pointer.Captured == this;
+        if (IsOnChild(e) && !captured) return;
+        var point = e.GetCurrentPoint(this);
+        _controller.PointerMove(point.Position.X, point.Position.Y, point.Properties.IsLeftButtonPressed, Mods(e.KeyModifiers));
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);
+        if (e is null || _controller is null) return;
+        var captured = e.Pointer.Captured == this;
+        if (IsOnChild(e) && !captured) return;
+        var point = e.GetCurrentPoint(this);
+        var button = e.InitialPressMouseButton switch
+        {
+            MouseButton.Right => PointerButton.Right,
+            MouseButton.Middle => PointerButton.Middle,
+            _ => PointerButton.Left,
+        };
+        if (captured) e.Pointer.Capture(null);
+        _controller.PointerUp(point.Position.X, point.Position.Y, button, Mods(e.KeyModifiers));
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        _controller?.PointerLeave();
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+    {
+        base.OnPointerWheelChanged(e);
+        if (e is null || _controller is null || e.Handled) return;
+        _controller.Wheel(-e.Delta.X, -e.Delta.Y, Mods(e.KeyModifiers));
+        e.Handled = true;
+    }
+
+    // ---------------- keyboard ----------------
+
+    /// <summary>Maps an Avalonia key to a grid key.</summary>
+    public static GridKey MapKey(Key key) => key switch
+    {
+        Key.Up => GridKey.Up,
+        Key.Down => GridKey.Down,
+        Key.Left => GridKey.Left,
+        Key.Right => GridKey.Right,
+        Key.PageUp => GridKey.PageUp,
+        Key.PageDown => GridKey.PageDown,
+        Key.Home => GridKey.Home,
+        Key.End => GridKey.End,
+        Key.Tab => GridKey.Tab,
+        Key.Enter => GridKey.Enter,
+        Key.Escape => GridKey.Escape,
+        Key.Space => GridKey.Space,
+        Key.F2 => GridKey.F2,
+        Key.Delete => GridKey.Delete,
+        Key.A => GridKey.A,
+        Key.C => GridKey.C,
+        Key.V => GridKey.V,
+        Key.Y => GridKey.Y,
+        Key.Z => GridKey.Z,
+        _ => GridKey.None,
+    };
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (e is null || e.Handled || _controller is null || e.Source != this) return;
+        var key = MapKey(e.Key);
+        if (key == GridKey.None) return;
+        var mods = Mods(e.KeyModifiers);
+        if (key == GridKey.Tab && (mods & GridKeyModifiers.Control) != 0) return;
+        if (key == GridKey.V && (mods & GridKeyModifiers.Control) != 0 && _table?.Options.Clipboard == true)
+        {
+            // Avalonia's clipboard is asynchronous: read it here, then paste.
+            e.Handled = true;
+            _ = PasteAsync();
+            return;
+        }
+
+        if (_controller.KeyDown(key, mods)) e.Handled = true;
+    }
+
+    private async Task PasteAsync()
+    {
+        var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+        if (clipboard is null || _controller is null) return;
+        var text = await clipboard.TryGetTextAsync().ConfigureAwait(true);
+        _controller.PasteText(text);
+    }
+
+    /// <inheritdoc />
+    protected override void OnTextInput(TextInputEventArgs e)
+    {
+        base.OnTextInput(e);
+        if (e is null || e.Handled || _controller is null || e.Source != this || string.IsNullOrEmpty(e.Text)) return;
+        if (_controller.TextInput(e.Text!)) e.Handled = true;
+    }
+
+    // ---------------- cell editors ----------------
+
+    private T StyleEditor<T>(T editor)
+        where T : TemplatedControl
+    {
+        var theme = _table!.Theme;
+        editor.FontFamily = new FontFamily(theme.CellFont.Family);
+        editor.FontSize = theme.CellFont.Size;
+        editor.MinHeight = 0;
+        editor.Padding = new Thickness(3, 0, 3, 0);
+        if (editor is ContentControl content) content.VerticalContentAlignment = VerticalAlignment.Center;
+        if (editor is TextBox box) box.VerticalContentAlignment = VerticalAlignment.Center;
+        if (editor is SelectingItemsControl) editor.VerticalAlignment = VerticalAlignment.Stretch;
+        return editor;
+    }
+
+    private void OnEditStarted(object? sender, EditorRequest request)
+    {
+        CloseEditor();
+        if (request.Kind == EditorKind.Toggle) return;
+        _editorRequest = request;
+        var editor = CreateEditor(request);
+        _editor = editor;
+        editor.AddHandler(KeyDownEvent, OnEditorKeyDown, RoutingStrategies.Tunnel);
+        editor.LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
+        {
+            if (_editorRequest != request || _committing) return;
+            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true }) return;
+            CommitEditor(EditorExit.Commit);
+        });
+        AddChild(editor);
+        InvalidateArrange();
+        editor.Focus();
+        if (editor is TextBox box)
+        {
+            if (request.TypedText is not null) box.CaretIndex = box.Text?.Length ?? 0;
+            else box.SelectAll();
+        }
+        else if (editor is ComboBox combo && request.TypedText is null && TopLevel.GetTopLevel(this) is not null)
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_editor == combo) combo.IsDropDownOpen = true;
+            });
+        }
+    }
+
+    private Control CreateEditor(EditorRequest request)
+    {
+        if (request.Kind == EditorKind.List && !request.AllowsFreeText)
+        {
+            var combo = StyleEditor(new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch });
+            var values = request.ListValues();
+            foreach (var kv in values) combo.Items.Add(new ComboBoxItem { Content = kv.Value, Tag = kv.Key });
+            for (var i = 0; i < values.Count; i++)
+            {
+                if (JsValue.LooseEquals(values[i].Key, request.InitialValue)) combo.SelectedIndex = i;
+            }
+
+            return combo;
+        }
+
+        var multiline = request.Kind == EditorKind.MultilineText;
+        return StyleEditor(new TextBox
+        {
+            Text = request.InitialText,
+            AcceptsReturn = multiline,
+            TextWrapping = multiline ? TextWrapping.Wrap : TextWrapping.NoWrap,
+            BorderThickness = new Thickness(0),
+            CornerRadius = new CornerRadius(0),
+            TextAlignment = request.Cell.Column.HozAlign switch
+            {
+                HorizontalAlign.Right => TextAlignment.Right,
+                HorizontalAlign.Center => TextAlignment.Center,
+                _ => TextAlignment.Left,
+            },
+        });
+    }
+
+    private object? EditorValue() => _editor switch
+    {
+        ComboBox { SelectedItem: ComboBoxItem item } => item.Tag,
+        ComboBox => _editorRequest?.InitialValue,
+        TextBox box => box.Text ?? string.Empty,
+        _ => _editorRequest?.InitialValue,
+    };
+
+    private void OnEditorKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (_editorRequest is null) return;
+        var multiline = _editorRequest.Kind == EditorKind.MultilineText;
+        var isList = _editorRequest.Kind == EditorKind.List;
+        var dropDownOpen = _editor is ComboBox { IsDropDownOpen: true };
+        var ctrl = (e.KeyModifiers & AvKeyModifiers.Control) != 0;
+        var shift = (e.KeyModifiers & AvKeyModifiers.Shift) != 0;
+
+        if (e.Key == Key.Escape)
+        {
+            e.Handled = true;
+            _controller?.CancelEditor();
+            return;
+        }
+
+        EditorExit? exit = e.Key switch
+        {
+            Key.Enter when (!multiline || ctrl) && !dropDownOpen => EditorExit.Commit,
+            Key.Tab => shift ? EditorExit.Previous : EditorExit.Next,
+            Key.Up when !multiline && !isList => EditorExit.Up,
+            Key.Down when !multiline && !isList => EditorExit.Down,
+            _ => null,
+        };
+        if (exit is { } x)
+        {
+            e.Handled = true;
+            CommitEditor(x);
+        }
+    }
+
+    private bool CommitEditor(EditorExit exit)
+    {
+        if (_controller is null || _editorRequest is null) return true;
+        _committing = true;
+        try
+        {
+            var ok = _controller.CommitEditor(EditorValue(), exit);
+            if (!ok && _editor is { } editor)
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    if (_editor == editor) editor.Focus();
+                });
+            }
+
+            return ok;
+        }
+        finally
+        {
+            _committing = false;
+        }
+    }
+
+    private void OnEditFinished(object? sender, EditorRequest request)
+    {
+        if (request == _editorRequest) CloseEditor();
+    }
+
+    private void CloseEditor()
+    {
+        if (_editor is null) return;
+        var editor = _editor;
+        var hadFocus = editor.IsKeyboardFocusWithin;
+        _editor = null;
+        _editorRequest = null;
+        RemoveChild(editor);
+        if (hadFocus) Focus();
+        InvalidateVisual();
+    }
+
+    private void ArrangeEditors()
+    {
+        if (_view is null) return;
+        if (_editor is not null && _editorRequest is not null)
+        {
+            var r = _view.GetCellRect(_editorRequest.Cell);
+            var visible = r.Intersect(_view.GetColumnClip(_editorRequest.Cell.Column, _view.BodyRect));
+            _editor.IsVisible = !visible.IsEmpty;
+            var inner = r.Deflate(1, 1);
+            _editor.Arrange(new Rect(inner.X, inner.Y, Math.Max(0, inner.Width - 1), Math.Max(0, inner.Height)));
+        }
+
+        if (_filterEditor is not null && _filterColumn is not null)
+        {
+            var r = _view.GetHeaderFilterRect(_filterColumn);
+            _filterEditor.Arrange(new Rect(r.X, r.Y, r.Width, r.Height));
+        }
+    }
+
+    // ---------------- header filters ----------------
+
+    void IGridHost.ShowHeaderFilterEditor(Column column, GridRect bounds)
+    {
+        CloseHeaderFilter(apply: true);
+        _filterColumn = column;
+        Control editor;
+        var kind = FilterModule.HeaderFilterKind(column);
+        if (kind is EditorKind.List or EditorKind.Toggle)
+        {
+            var combo = StyleEditor(new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch });
+            var values = FilterModule.HeaderFilterListValues(column);
+            foreach (var kv in values) combo.Items.Add(new ComboBoxItem { Content = kv.Value, Tag = kv.Key });
+            for (var i = 0; i < values.Count; i++)
+            {
+                if (JsValue.LooseEquals(values[i].Key, column.HeaderFilterValue) && (values[i].Key is not null || column.HeaderFilterValue is null)) combo.SelectedIndex = i;
+            }
+
+            combo.SelectionChanged += (_, _) => ApplyHeaderFilter();
+            combo.DropDownClosed += (_, _) => Dispatcher.UIThread.Post(() => CloseHeaderFilter(apply: true));
+            editor = combo;
+        }
+        else
+        {
+            var box = StyleEditor(new TextBox
+            {
+                Text = column.HeaderFilterValue is null ? string.Empty : JsValue.ToDisplayString(column.HeaderFilterValue),
+                CornerRadius = new CornerRadius(0),
+            });
+            box.TextChanged += (_, _) =>
+            {
+                _filterTimer.Stop();
+                _filterTimer.Interval = TimeSpan.FromMilliseconds(Math.Max(1, _table?.Options.HeaderFilterLiveFilterDelay ?? 300));
+                _filterTimer.Start();
+            };
+            box.AddHandler(KeyDownEvent, (object? _, KeyEventArgs e) =>
+            {
+                if (e.Key is Key.Enter or Key.Escape)
+                {
+                    e.Handled = true;
+                    CloseHeaderFilter(apply: true);
+                    Focus();
+                }
+            }, RoutingStrategies.Tunnel);
+            editor = box;
+        }
+
+        editor.LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
+        {
+            if (_filterEditor == editor && !editor.IsKeyboardFocusWithin && editor is not ComboBox { IsDropDownOpen: true }) CloseHeaderFilter(apply: true);
+        });
+        _filterEditor = editor;
+        AddChild(editor);
+        InvalidateArrange();
+        editor.Focus();
+        if (editor is TextBox tb) tb.SelectAll();
+        if (editor is ComboBox c && TopLevel.GetTopLevel(this) is not null) Dispatcher.UIThread.Post(() => c.IsDropDownOpen = true);
+    }
+
+    private void ApplyHeaderFilter()
+    {
+        _filterTimer.Stop();
+        if (_controller is null || _filterColumn is null || _filterEditor is null) return;
+        object? value = _filterEditor switch
+        {
+            ComboBox { SelectedItem: ComboBoxItem item } => item.Tag,
+            TextBox box => box.Text,
+            _ => null,
+        };
+        if (value is string s && s.Length == 0) value = null;
+        if (!JsValue.LooseEquals(value, _filterColumn.HeaderFilterValue) || (value is null) != (_filterColumn.HeaderFilterValue is null))
+            _controller.SetHeaderFilterValue(_filterColumn, value);
+    }
+
+    private void CloseHeaderFilter(bool apply)
+    {
+        if (_filterEditor is null) return;
+        if (apply) ApplyHeaderFilter();
+        _filterTimer.Stop();
+        var editor = _filterEditor;
+        _filterEditor = null;
+        _filterColumn = null;
+        RemoveChild(editor);
+        InvalidateVisual();
+    }
+
+    // ---------------- IGridHost ----------------
+
+    void IGridHost.SetCursor(GridCursor cursor)
+    {
+        var c = cursor switch
+        {
+            GridCursor.Hand => HandCursor,
+            GridCursor.ResizeHorizontal => ResizeCursor,
+            GridCursor.Move => MoveCursor,
+            _ => null,
+        };
+        if (Cursor != c) Cursor = c;
+    }
+
+    /// <summary>Avalonia's clipboard is asynchronous; Ctrl+V is handled in <see cref="OnKeyDown"/> instead.</summary>
+    string? IGridHost.GetClipboardText() => null;
+
+    void IGridHost.SetClipboardText(string text)
+    {
+        var clipboard = TopLevel.GetTopLevel(this)?.Clipboard;
+        if (clipboard is null) return;
+        _ = string.IsNullOrEmpty(text) ? clipboard.ClearAsync() : clipboard.SetTextAsync(text);
+    }
+
+    bool IGridHost.CommitActiveEditor() => _editorRequest is null || CommitEditor(EditorExit.Commit);
+
+    void IGridHost.FocusGrid()
+    {
+        if (!IsFocused && (_editor is null || !_editor.IsKeyboardFocusWithin)) Focus();
+    }
+}

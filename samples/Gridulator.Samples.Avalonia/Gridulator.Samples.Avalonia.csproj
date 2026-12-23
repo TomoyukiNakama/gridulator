@@ -15,6 +15,9 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\Shared\DemoData.cs" Link="Shared\DemoData.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Gridulator.Avalonia\Gridulator.Avalonia.csproj" />
   </ItemGroup>
 </Project>
