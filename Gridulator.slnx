@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Gridulator.Samples.Avalonia/Gridulator.Samples.Avalonia.csproj" />
+    <Project Path="samples/Gridulator.Samples.WinForms/Gridulator.Samples.WinForms.csproj" />
+    <Project Path="samples/Gridulator.Samples.Wpf/Gridulator.Samples.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Gridulator.Avalonia/Gridulator.Avalonia.csproj" />
+    <Project Path="src/Gridulator.Core/Gridulator.Core.csproj" />
+    <Project Path="src/Gridulator.WinForms/Gridulator.WinForms.csproj" />
+    <Project Path="src/Gridulator.Wpf/Gridulator.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gridulator.Core.Tests/Gridulator.Core.Tests.csproj" />
+  </Folder>
+</Solution>
