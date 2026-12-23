@@ -1,0 +1,176 @@
+using Gridulator.Input;
+using Gridulator.Rendering;
+
+namespace Gridulator.Core.Tests;
+
+// Behaviour of Tabulator src/js/modules/DataTree/DataTree.js
+public class DataTreeTests
+{
+    private static Dictionary<string, object?> Node(int id, string name, params Dictionary<string, object?>[] children)
+    {
+        var d = TestData.Row(("id", id), ("name", name));
+        if (children.Length > 0) d["_children"] = children.ToList();
+        return d;
+    }
+
+    private static GridTable Tree(Action<TableOptions>? configure = null)
+    {
+        var o = new TableOptions
+        {
+            DataTree = true,
+            Columns = new List<ColumnDefinition> { new("Name", "name") { Width = 200 }, new("Id", "id") { Width = 60 } },
+            Data = new[]
+            {
+                Node(1, "Oli", Node(11, "Zed"), Node(12, "Amy", Node(121, "Kid"))),
+                Node(2, "Mary"),
+                Node(3, "Bob", Node(31, "Cal")),
+            },
+        };
+        configure?.Invoke(o);
+        return new GridTable(o);
+    }
+
+    private static int[] Shown(GridTable t) => t.RowManager.DisplayRows.OfType<Row>().Select(r => Convert.ToInt32(r.Index)).ToArray();
+
+    [Fact]
+    public void Children_start_collapsed_and_expand_in_data_order()
+    {
+        var t = Tree();
+        Assert.Equal(new[] { 1, 2, 3 }, Shown(t));
+        Assert.Equal(3, t.GetDataCount()); // children are not top-level rows (upstream)
+        var oli = t.GetRow(1)!;
+        Assert.True(oli.HasTreeChildren);
+        Assert.False(t.GetRow(2)!.HasTreeChildren);
+        oli.TreeExpand();
+        Assert.Equal(new[] { 1, 11, 12, 2, 3 }, Shown(t));
+        oli.TreeChildren[1].TreeExpand();
+        Assert.Equal(new[] { 1, 11, 12, 121, 2, 3 }, Shown(t));
+        var kid = t.RowManager.DisplayRows.OfType<Row>().Single(r => Equals(r.Index, 121));
+        Assert.Equal(2, kid.TreeLevel);
+        Assert.Equal(12, kid.TreeParent!.Index);
+        oli.TreeCollapse();
+        Assert.Equal(new[] { 1, 2, 3 }, Shown(t));
+    }
+
+    [Fact]
+    public void Start_expanded_option_and_function()
+    {
+        Assert.Equal(new[] { 1, 11, 12, 121, 2, 3, 31 }, Shown(Tree(o => o.DataTreeStartExpanded = true)));
+        var onlyTop = Tree(o => o.DataTreeStartExpandedFunction = (_, level) => level == 0);
+        Assert.Equal(new[] { 1, 11, 12, 2, 3, 31 }, Shown(onlyTop));
+    }
+
+    [Fact]
+    public void Expand_and_collapse_raise_events()
+    {
+        var t = Tree();
+        var log = new List<string>();
+        t.DataTree.RowExpanded += (_, e) => log.Add("+" + e.Row.Index);
+        t.DataTree.RowCollapsed += (_, e) => log.Add("-" + e.Row.Index);
+        t.GetRow(3)!.TreeToggle();
+        t.GetRow(3)!.TreeToggle();
+        t.GetRow(2)!.TreeToggle(); // no children: nothing happens
+        Assert.Equal(new[] { "+3", "-3" }, log);
+    }
+
+    [Fact]
+    public void Sort_applies_to_children_when_dataTreeSort()
+    {
+        var t = Tree(o => o.DataTreeStartExpanded = true);
+        t.Sort.SetSort("name", SortDirection.Asc);
+        Assert.Equal(new[] { 3, 31, 2, 1, 12, 121, 11 }, Shown(t));
+        var unsorted = Tree(o =>
+        {
+            o.DataTreeStartExpanded = true;
+            o.DataTreeSort = false;
+        });
+        unsorted.Sort.SetSort("name", SortDirection.Asc);
+        Assert.Equal(new[] { 3, 31, 2, 1, 11, 12, 121 }, Shown(unsorted));
+    }
+
+    [Fact]
+    public void Filter_applies_to_children_and_parent_must_match()
+    {
+        var t = Tree(o => o.DataTreeStartExpanded = true);
+        t.Filter.SetFilter("id", "<", 20);
+        Assert.Equal(new[] { 1, 11, 12, 2, 3 }, Shown(t)); // 121 and 31 are filtered out; parents are judged on their own data
+        t.Filter.SetFilter("name", "like", "o");
+        Assert.Equal(new[] { 1, 3 }, Shown(t)); // a matching child (none here) cannot pull in a non-matching parent
+    }
+
+    [Fact]
+    public void Deleting_child_updates_parent_data()
+    {
+        var t = Tree(o => o.DataTreeStartExpanded = true);
+        var bob = t.GetRow(3)!;
+        var cal = bob.TreeChildren.Single();
+        t.DeleteRow(cal);
+        Assert.False(bob.HasTreeChildren);
+        Assert.False(((IDictionary<string, object?>)bob.Data).ContainsKey("_children")); // upstream deletes the field
+        Assert.Equal(new[] { 1, 11, 12, 121, 2, 3 }, Shown(t));
+        t.DeleteRow(t.GetRow(1)!.TreeChildren[0]);
+        Assert.Single((System.Collections.IList)((IDictionary<string, object?>)t.GetRow(1)!.Data)["_children"]!);
+    }
+
+    [Fact]
+    public void AddChild_creates_child_field()
+    {
+        var t = Tree();
+        var mary = t.GetRow(2)!;
+        var child = t.DataTree.AddChild(mary, TestData.Row(("id", 21), ("name", "New")));
+        Assert.True(mary.HasTreeChildren);
+        Assert.Equal(1, child.TreeLevel);
+        mary.TreeExpand();
+        Assert.Equal(new[] { 1, 2, 21, 3 }, Shown(t));
+    }
+
+    [Fact]
+    public void Clicking_tree_control_toggles_without_selecting()
+    {
+        var t = Tree(o => o.SelectableRows = true);
+        var view = new GridView(t);
+        view.SetViewport(400, 300);
+        var host = new FakeHost();
+        var controller = new GridController(view, host);
+        var oli = t.GetRow(1)!;
+        var control = view.GetTreeControlRect(oli.GetCell("name")!);
+        Assert.False(control.IsEmpty);
+        controller.PointerDown(control.X + 5, control.Y + 5, PointerButton.Left, KeyModifiers.None, 1);
+        controller.PointerUp(control.X + 5, control.Y + 5, PointerButton.Left, KeyModifiers.None);
+        Assert.True(oli.IsTreeExpanded);
+        Assert.False(oli.IsSelected);
+        Assert.Equal(5, view.Rows.Count);
+
+        // Leaf rows have no control.
+        Assert.True(view.GetTreeControlRect(t.GetRow(2)!.GetCell("name")!).IsEmpty);
+        var canvas = new RecordingCanvas();
+        GridPainter.Paint(canvas, view);
+        Assert.Contains("Zed", canvas.Texts);
+        Assert.Equal(0, canvas.ClipDepth);
+    }
+
+    [Fact]
+    public void Child_content_is_indented_by_level()
+    {
+        var t = Tree(o => o.DataTreeStartExpanded = true);
+        var kid = t.RowManager.DisplayRows.OfType<Row>().Single(r => Equals(r.Index, 121));
+        var oli = t.GetRow(1)!;
+        var mary = t.GetRow(2)!;
+        Assert.Equal(0, t.DataTree.ContentOffset(mary));
+        Assert.Equal(16, t.DataTree.ContentOffset(oli)); // control 11 + margin 5
+        Assert.Equal((2 * 9) + 12, t.DataTree.ContentOffset(kid)); // indent + branch 7 + margin 5
+    }
+
+    [Fact]
+    public void Pagination_counts_child_rows()
+    {
+        var t = Tree(o =>
+        {
+            o.DataTreeStartExpanded = true;
+            o.Pagination = true;
+            o.PaginationSize = 3;
+        });
+        Assert.Equal(new[] { 1, 11, 12 }, Shown(t));
+        Assert.Equal(3, t.Pages.MaxPage);
+    }
+}

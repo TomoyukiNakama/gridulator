@@ -109,6 +109,13 @@ public sealed class GridController
 
             case HitArea.Cell:
                 var cell = hit.Cell!;
+                if (View.GetTreeControlRect(cell) is { IsEmpty: false } control && control.Deflate(-2, -2).Contains(x, y))
+                {
+                    // Upstream stops propagation on the tree control: it toggles without selecting or editing.
+                    cell.Row.TreeToggle();
+                    return;
+                }
+
                 if (Table.Edit.EditingCell is not null && Table.Edit.EditingCell != cell && !_host.CommitActiveEditor()) return;
                 SetFocusedCell(cell, scroll: true);
                 if (clickCount >= 2)

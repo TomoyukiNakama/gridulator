@@ -108,4 +108,36 @@ public static class DemoData
             },
         };
     }
+
+    /// <summary>A small organisation chart for the data tree demo (<c>dataTree</c>).</summary>
+    public static TableOptions CreateTreeOptions()
+    {
+        Dictionary<string, object?> Node(string name, string role, int reports, params Dictionary<string, object?>[] children)
+        {
+            var d = new Dictionary<string, object?> { ["name"] = name, ["role"] = role, ["reports"] = reports };
+            if (children.Length > 0) d["_children"] = children.ToList();
+            return d;
+        }
+
+        return new TableOptions
+        {
+            DataTree = true,
+            DataTreeStartExpanded = true,
+            Layout = LayoutMode.FitColumns,
+            Columns = new List<ColumnDefinition>
+            {
+                new("Name", "name") { Width = 260, Editor = "input" },
+                new("Role", "role"),
+                new("Reports", "reports") { HozAlign = HorizontalAlign.Right, Sorter = "number" },
+            },
+            Data = new[]
+            {
+                Node("Sakura Tanaka", "CEO", 3,
+                    Node("Oli Bob", "CTO", 2, Node("Mia White", "Engineer", 0), Node("Ren Ito", "Engineer", 0)),
+                    Node("Mary May", "CFO", 1, Node("Liam Smith", "Accountant", 0)),
+                    Node("Ava Jones", "COO", 0)),
+                Node("Brendon Philips", "Advisor", 0),
+            },
+        };
+    }
 }

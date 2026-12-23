@@ -30,6 +30,7 @@ public sealed class GridTable
         Filter = Add(new FilterModule(this));
         Sort = Add(new SortModule(this));
         Groups = Add(new GroupRowsModule(this));
+        DataTree = Add(new DataTreeModule(this));
         Pages = Add(new PageModule(this));
         Format = Add(new FormatModule(this));
         Selection = Add(new SelectRowModule(this));
@@ -114,6 +115,9 @@ public sealed class GridTable
 
     /// <summary>Row grouping.</summary>
     public GroupRowsModule Groups { get; }
+
+    /// <summary>Nested child rows.</summary>
+    public DataTreeModule DataTree { get; }
 
     /// <summary>Pagination.</summary>
     public PageModule Pages { get; }
@@ -227,7 +231,7 @@ public sealed class GridTable
     /// <summary>Removes all rows (Tabulator <c>clearData</c>).</summary>
     public void ClearData() => SetData(null);
 
-    private Row CreateRow(object data)
+    internal Row CreateRow(object data)
     {
         var row = new Row(this, data);
         Mutator.MutateRow(row, "data");
@@ -348,9 +352,12 @@ public sealed class GridTable
         if (row is null) throw new ArgumentNullException(nameof(row));
         if (row.IsDeleted) return;
         if (Edit.EditingCell?.Row == row) Edit.Cancel();
-        if (recordHistory) RowDeletingInternal?.Invoke(row);
+        // Child rows of a data tree are removed from their parent's data; history only tracks top-level rows.
+        var isTreeChild = row.TreeParent is not null;
+        if (recordHistory && !isTreeChild) RowDeletingInternal?.Invoke(row);
         Selection.OnRowDeleted(row);
-        RowManager.Rows.Remove(row);
+        if (isTreeChild) DataTree.RemoveChild(row);
+        else RowManager.Rows.Remove(row);
         row.IsDeleted = true;
         RowManager.RefreshActiveData();
         RowDeleted?.Invoke(this, new RowEventArgs(row));
@@ -511,6 +518,8 @@ public sealed class GridTable
     internal void RaiseGroupVisibilityChanged(GroupRow g) => GroupVisibilityChanged?.Invoke(this, new GroupEventArgs(g));
 
     internal void RaisePageLoaded() => PageLoaded?.Invoke(this, EventArgs.Empty);
+
+    internal void RaiseDataChanged() => DataChanged?.Invoke(this, EventArgs.Empty);
 
     internal bool HasDataSortedSubscribers => DataSorted is not null;
 

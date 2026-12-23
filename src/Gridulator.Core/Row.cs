@@ -46,6 +46,36 @@ public sealed class Row : DisplayRow
     /// <summary>The value of the table's index field.</summary>
     public object? Index => Table.IndexAccessor.GetValue(Data);
 
+    /// <summary>Depth in the data tree (0 for top-level rows).</summary>
+    public int TreeLevel { get; internal set; }
+
+    /// <summary>Parent row in the data tree, or null for top-level rows.</summary>
+    public Row? TreeParent { get; internal set; }
+
+    /// <summary>True if the row's children are shown (data tree).</summary>
+    public bool IsTreeExpanded { get; internal set; }
+
+    /// <summary>True if the row has a child field (data tree), even an empty one.</summary>
+    public bool HasTreeChildren => Table.DataTree.HasChildren(this);
+
+    /// <summary>Child rows (data tree), unfiltered and unsorted.</summary>
+    public IReadOnlyList<Row> TreeChildren => Table.DataTree.GetChildren(this);
+
+    /// <summary>Expands the row's children (Tabulator <c>treeExpand</c>).</summary>
+    public void TreeExpand() => Table.DataTree.Expand(this);
+
+    /// <summary>Collapses the row's children (Tabulator <c>treeCollapse</c>).</summary>
+    public void TreeCollapse() => Table.DataTree.Collapse(this);
+
+    /// <summary>Toggles the row's children (Tabulator <c>treeToggle</c>).</summary>
+    public void TreeToggle() => Table.DataTree.Toggle(this);
+
+    internal List<Row>? TreeChildRows { get; set; }
+
+    internal object? TreeChildSource { get; set; }
+
+    internal bool TreeInitialized { get; set; }
+
     /// <summary>Gets (creating if needed) the cell for a column.</summary>
     public Cell GetCell(Column column)
     {

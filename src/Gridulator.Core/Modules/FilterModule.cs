@@ -241,6 +241,10 @@ public sealed class FilterModule : GridModule
         return active;
     }
 
+    /// <summary>Applies the current filters to rows outside the pipeline (data tree children). No events.</summary>
+    internal List<Row> FilterList(IEnumerable<Row> rows) =>
+        _filters.Count > 0 || _headerFilters.Count > 0 ? rows.Where(FilterRow).ToList() : rows.ToList();
+
     private bool FilterRow(Row row)
     {
         var data = row.Data;

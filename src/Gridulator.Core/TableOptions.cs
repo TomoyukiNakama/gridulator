@@ -127,6 +127,33 @@ public class TableOptions
     /// <summary>Clicking a group header toggles it (<c>groupToggleElement: "header"</c>).</summary>
     public bool GroupToggleOnHeaderClick { get; set; } = true;
 
+    /// <summary>Show nested child rows (<c>dataTree</c>).</summary>
+    public bool DataTree { get; set; }
+
+    /// <summary>Field holding a row's children (<c>dataTreeChildField</c>).</summary>
+    public string DataTreeChildField { get; set; } = "_children";
+
+    /// <summary>Indent per tree level in DIPs (<c>dataTreeChildIndent</c>).</summary>
+    public double DataTreeChildIndent { get; set; } = 9;
+
+    /// <summary>Field of the column that shows the tree controls; null = first visible column (<c>dataTreeElementColumn</c>).</summary>
+    public string? DataTreeElementColumn { get; set; }
+
+    /// <summary>Draw the branch line before child rows (<c>dataTreeBranchElement</c>).</summary>
+    public bool DataTreeBranchElement { get; set; } = true;
+
+    /// <summary>Expand rows with children initially (<c>dataTreeStartExpanded</c> boolean form).</summary>
+    public bool DataTreeStartExpanded { get; set; }
+
+    /// <summary>Per-row initial expansion (<c>dataTreeStartExpanded</c> function form): (row, level) → expanded. Overrides <see cref="DataTreeStartExpanded"/>.</summary>
+    public Func<Row, int, bool>? DataTreeStartExpandedFunction { get; set; }
+
+    /// <summary>Apply filters to child rows (<c>dataTreeFilter</c>).</summary>
+    public bool DataTreeFilter { get; set; } = true;
+
+    /// <summary>Apply sorting to child rows (<c>dataTreeSort</c>).</summary>
+    public bool DataTreeSort { get; set; } = true;
+
     // ---- calcs ----
 
     /// <summary>Where column calculations are shown (<c>columnCalcs</c>).</summary>

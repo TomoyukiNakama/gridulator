@@ -36,7 +36,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Clipboard | `clipboard` | 0 | ✅ | ClipboardModule | コピー/貼り付け（insert/update/replace/range）。Ctrl+C/V |
 | ColumnCalcs | `columnCalcs` | 0 | ✅ | ColumnCalcsModule | 表・グループの top/bottom |
 | Comms | `comms` | 0 | ➖ |  | 内部用。不要 |
-| DataTree | `dataTree` | 0 | ⬜ |  | 未着手（後回し候補） |
+| DataTree | `dataTree` | 0 | ✅ | DataTreeModule | display priority 30。展開/折りたたみ、子の sort/filter、addTreeChild、子の削除。未: dataTreeSelectPropagate, dataTreeChildColumnCalcs, 独自の展開アイコン |
 | Download | `download` | 0 | 🟨 | ExportModule | CSV / JSON 文字列のみ。xlsx/pdf なし |
 | Edit | `edit` | 0 | ✅ | EditModule | input/number/textarea/list/tickCross 等。各プラットフォームでエディタ表示 |
 | Export | `export` | 0 | 🟨 | ExportModule |  |

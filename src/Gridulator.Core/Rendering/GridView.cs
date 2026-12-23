@@ -533,6 +533,19 @@ public sealed class GridView
         return new GridRect(GetColumnViewX(cell.Column), GetRowViewTop(i), cell.Column.Width, GetRowHeight(cell.Row));
     }
 
+    /// <summary>A cell's content area: the cell minus padding and its right border (what formatters draw into).</summary>
+    public GridRect GetContentRect(GridRect cellRect) =>
+        new(cellRect.X + Theme.CellPaddingX, cellRect.Y + Theme.CellPaddingY,
+            cellRect.Width - (2 * Theme.CellPaddingX) - 1, cellRect.Height - (2 * Theme.CellPaddingY));
+
+    /// <summary>Bounds of a data tree expand/collapse control in view coordinates (empty if the cell has none).</summary>
+    public GridRect GetTreeControlRect(Cell cell)
+    {
+        if (cell is null || !Table.DataTree.IsEnabled || cell.Column != Table.DataTree.ElementColumn) return default;
+        var rect = GetCellRect(cell);
+        return rect.IsEmpty ? default : Table.DataTree.ControlRect(cell.Row, GetContentRect(rect));
+    }
+
     /// <summary>The visible clip for a column's cells in the body (frozen columns are not clipped by scrolling).</summary>
     public GridRect GetColumnClip(Column column, GridRect area) => column.Frozen switch
     {

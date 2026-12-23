@@ -51,6 +51,10 @@ internal static class Snapshot
             case "midnight":
                 grid.Theme = Rendering.GridTheme.Midnight;
                 break;
+            case "tree":
+                var tree = form.GridControl.Load(DemoData.CreateTreeOptions());
+                tree.GetRows()[0].TreeChildren[1].TreeCollapse();
+                break;
             case "select":
                 grid.Selection.SelectRows(grid.RowManager.DisplayRows.OfType<Row>().Take(3));
                 grid.Filter.SetHeaderFilterValue(grid.GetColumn("name")!, "a");

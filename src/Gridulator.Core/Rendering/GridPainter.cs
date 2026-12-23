@@ -124,7 +124,16 @@ public static class GridPainter
         canvas.PushClip(clip);
         var content = view.Table.Format.Format(cell);
         if (content.Background is { } bg) canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), bg);
-        PaintContent(canvas, view, content, rect, cell.Column, theme.RowText);
+        var contentRect = rect;
+        var tree = view.Table.DataTree;
+        if (tree.IsEnabled && cell.Column == tree.ElementColumn)
+        {
+            PaintTreeElements(canvas, view, cell.Row, rect);
+            var offset = tree.ContentOffset(cell.Row);
+            contentRect = new GridRect(rect.X + offset, rect.Y, Math.Max(0, rect.Width - offset), rect.Height);
+        }
+
+        PaintContent(canvas, view, content, contentRect, cell.Column, theme.RowText);
 
         // right border
         canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), theme.RowBorder);
@@ -140,6 +149,29 @@ public static class GridPainter
         }
 
         canvas.PopClip();
+    }
+
+    // Upstream .tabulator-data-tree-branch (└ in the row border colour) and .tabulator-data-tree-control (boxed +/−).
+    private static void PaintTreeElements(IGridCanvas canvas, GridView view, Row row, GridRect cellRect)
+    {
+        var theme = view.Theme;
+        var tree = view.Table.DataTree;
+        var area = view.GetContentRect(cellRect);
+        var branch = tree.BranchRect(row, area);
+        if (!branch.IsEmpty)
+        {
+            canvas.FillRectangle(new GridRect(branch.X, branch.Y, 2, branch.Height), theme.RowBorder);
+            canvas.FillRectangle(new GridRect(branch.X, branch.Bottom - 2, branch.Width, 2), theme.RowBorder);
+        }
+
+        var control = tree.ControlRect(row, area);
+        if (control.IsEmpty) return;
+        canvas.FillRoundedRectangle(control, 2, new GridColor(26, 0, 0, 0));
+        canvas.DrawRectangle(control, theme.RowText, 1);
+        var cx = control.X + Math.Floor(control.Width / 2);
+        var cy = control.Y + Math.Floor(control.Height / 2);
+        canvas.FillRectangle(new GridRect(cx - 3, cy, 7, 1), theme.RowText);
+        if (!row.IsTreeExpanded) canvas.FillRectangle(new GridRect(cx, cy - 3, 1, 7), theme.RowText);
     }
 
     private static void PaintGroupRow(IGridCanvas canvas, GridView view, GroupRow group, GridRect rect)
@@ -196,9 +228,7 @@ public static class GridPainter
         canvas.PopClip();
     }
 
-    private static GridRect Inner(GridView view, GridRect cell) =>
-        new(cell.X + view.Theme.CellPaddingX, cell.Y + view.Theme.CellPaddingY,
-            cell.Width - (2 * view.Theme.CellPaddingX) - 1, cell.Height - (2 * view.Theme.CellPaddingY));
+    private static GridRect Inner(GridView view, GridRect cell) => view.GetContentRect(cell);
 
     // ---------------- content ----------------
 

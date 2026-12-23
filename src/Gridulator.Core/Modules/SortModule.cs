@@ -141,36 +141,41 @@ public sealed class SortModule : GridModule
     private List<Row>? SortRows(List<Row> rows)
     {
         foreach (var c in Table.Columns.Leaves) c.SortDirection = SortDirection.None;
+        foreach (var (column, dir) in CurrentList()) column.SortDirection = dir;
+        rows = SortList(rows);
+        if (Table.HasDataSortedSubscribers) Table.RaiseDataSorted(new DataSortedEventArgs(GetSorters(), rows));
+        return rows;
+    }
 
-        var list = Table.Options.SortOrderReverse ? Enumerable.Reverse(_sortList).ToList() : _sortList;
+    private List<(Column Column, SortDirection Dir)> CurrentList() =>
+        Table.Options.SortOrderReverse ? Enumerable.Reverse(_sortList).ToList() : _sortList;
+
+    /// <summary>Sorts rows with the current sorters (also used for data tree children). Stable; no events.</summary>
+    internal List<Row> SortList(List<Row> rows)
+    {
         var actual = new List<(Column Column, SortDirection Dir, SorterFunc Sorter, ParamBag Params)>();
-        foreach (var (column, dir) in list)
+        foreach (var (column, dir) in CurrentList())
         {
-            column.SortDirection = dir;
             actual.Add((column, dir, ResolveSorter(column, rows), column.Definition.SorterParams ?? new ParamBag()));
         }
 
-        if (actual.Count > 0)
+        if (actual.Count == 0) return rows;
+
+        // JavaScript Array.prototype.sort is stable; keep that by falling back to the original index.
+        var indexed = rows.Select((r, i) => (Row: r, Index: i)).ToList();
+        indexed.Sort((x, y) =>
         {
-            // JavaScript Array.prototype.sort is stable; keep that by falling back to the original index.
-            var indexed = rows.Select((r, i) => (Row: r, Index: i)).ToList();
-            indexed.Sort((x, y) =>
+            var result = 0;
+            for (var i = actual.Count - 1; i >= 0; i--)
             {
-                var result = 0;
-                for (var i = actual.Count - 1; i >= 0; i--)
-                {
-                    var s = actual[i];
-                    result = CompareRows(x.Row, y.Row, s.Column, s.Dir, s.Sorter, s.Params);
-                    if (result != 0) break;
-                }
+                var s = actual[i];
+                result = CompareRows(x.Row, y.Row, s.Column, s.Dir, s.Sorter, s.Params);
+                if (result != 0) break;
+            }
 
-                return result != 0 ? result : x.Index.CompareTo(y.Index);
-            });
-            rows = indexed.Select(t => t.Row).ToList();
-        }
-
-        if (Table.HasDataSortedSubscribers) Table.RaiseDataSorted(new DataSortedEventArgs(GetSorters(), rows));
-        return rows;
+            return result != 0 ? result : x.Index.CompareTo(y.Index);
+        });
+        return indexed.Select(t => t.Row).ToList();
     }
 
     private static int CompareRows(Row a, Row b, Column column, SortDirection dir, SorterFunc sorter, ParamBag p)
