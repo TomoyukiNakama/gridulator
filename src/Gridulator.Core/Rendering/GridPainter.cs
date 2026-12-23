@@ -1,0 +1,474 @@
+// Visual rules follow Tabulator's base theme (MIT) src/scss/tabulator.scss.
+using Gridulator.Data;
+using Gridulator.Modules;
+
+namespace Gridulator.Rendering;
+
+/// <summary>Paints a <see cref="GridView"/> onto an <see cref="IGridCanvas"/>. Shared by all platforms.</summary>
+public static class GridPainter
+{
+    private static readonly GridColor HoverOverlay = new(26, 0, 0, 0);
+    private static readonly GridColor GroupBorder = GridColor.Parse("#999");
+    private static readonly GridColor White = GridColor.Parse("#fff");
+    private static readonly GridColor CheckboxBorder = GridColor.Parse("#767676");
+    private static readonly GridColor CheckboxChecked = GridColor.Parse("#0075ff");
+    private static readonly GridColor StarStroke = GridColor.Parse("#C1AB60");
+    private static readonly GridColor StarInactive = GridColor.Parse("#D2D2D2");
+    private static readonly GridColor StarInactiveStroke = GridColor.Parse("#686868");
+    private static readonly GridColor ResizeGuide = GridColor.Parse("#999");
+
+    /// <summary>Paints the whole grid.</summary>
+    public static void Paint(IGridCanvas canvas, GridView view)
+    {
+        if (canvas is null) throw new ArgumentNullException(nameof(canvas));
+        if (view is null) throw new ArgumentNullException(nameof(view));
+        view.Update();
+        var theme = view.Theme;
+        var full = new GridRect(0, 0, view.ViewportWidth, view.ViewportHeight);
+        if (full.IsEmpty) return;
+
+        canvas.PushClip(full);
+        canvas.FillRectangle(full, theme.Background);
+        PaintBody(canvas, view);
+        if (view.TopCalcHeight > 0 && view.Table.Calcs.TopRow is { } top) PaintCalcBand(canvas, view, top, view.TopCalcRect);
+        if (view.BottomCalcHeight > 0 && view.Table.Calcs.BottomRow is { } bottom) PaintCalcBand(canvas, view, bottom, view.BottomCalcRect);
+        if (view.HeaderHeight > 0) PaintHeader(canvas, view);
+        if (view.FooterHeight > 0) PaintFooter(canvas, view);
+        PaintColumnDrag(canvas, view);
+        canvas.DrawRectangle(full, theme.Border, 1);
+        canvas.PopClip();
+    }
+
+    private static bool RowsFillWidth(GridView view) =>
+        view.Table.Options.Layout is LayoutMode.FitDataFill or LayoutMode.FitDataStretch or LayoutMode.FitColumns;
+
+    private static double RowWidth(GridView view) =>
+        RowsFillWidth(view) ? view.ViewportWidth : Math.Min(view.ViewportWidth, view.RightFrozenStart + view.FrozenRightWidth);
+
+    // ---------------- body ----------------
+
+    private static void PaintBody(IGridCanvas canvas, GridView view)
+    {
+        var body = view.BodyRect;
+        if (body.IsEmpty) return;
+        var theme = view.Theme;
+        canvas.PushClip(body);
+        var (first, last) = view.VisibleRowRange();
+        for (var i = first; i <= last; i++)
+        {
+            var row = view.Rows[i];
+            var rect = new GridRect(0, view.GetRowViewTop(i), RowWidth(view), view.GetRowHeight(row));
+            switch (row)
+            {
+                case Row data:
+                    PaintDataRow(canvas, view, data, i, rect);
+                    break;
+                case GroupRow group:
+                    PaintGroupRow(canvas, view, group, new GridRect(0, rect.Y, view.ViewportWidth, rect.Height));
+                    break;
+                case CalcRow calc:
+                    PaintCalcRow(canvas, view, calc, rect);
+                    break;
+            }
+        }
+
+        if (view.Rows.Count == 0 && !string.IsNullOrEmpty(view.Table.Options.Placeholder))
+        {
+            canvas.DrawText(view.Table.Options.Placeholder!, theme.CellFont.With(bold: true), theme.PlaceholderText, body.Deflate(10, 10), HorizontalAlign.Center, VerticalAlign.Middle);
+        }
+
+        canvas.PopClip();
+    }
+
+    private static GridColor RowBackground(GridView view, Row row, int index)
+    {
+        var theme = view.Theme;
+        var hover = view.HoverRow == row && theme.HoverHighlight && view.Table.Selection.IsSelectable(row);
+        if (row.IsSelected) return hover ? theme.RowSelectedBackgroundHover : theme.RowSelectedBackground;
+        if (hover) return theme.RowHoverBackground;
+        return theme.StripedRows && index % 2 == 1 ? theme.RowAltBackground : theme.RowBackground;
+    }
+
+    private static void PaintDataRow(IGridCanvas canvas, GridView view, Row row, int index, GridRect rect)
+    {
+        var background = RowBackground(view, row, index);
+        canvas.FillRectangle(rect, background);
+        ForEachColumn(view, rect, (column, cellRect, clip) =>
+        {
+            if (column.Frozen != FrozenSide.None) canvas.FillRectangle(cellRect, background);
+            PaintCell(canvas, view, row.GetCell(column), cellRect, clip);
+        });
+    }
+
+    /// <summary>Calls <paramref name="paint"/> for each visible leaf column: scrolling columns first, frozen ones on top.</summary>
+    private static void ForEachColumn(GridView view, GridRect band, Action<Column, GridRect, GridRect> paint)
+    {
+        var scrollClip = view.ScrollingClip(band.Y, band.Height);
+        foreach (var pass in new[] { false, true })
+        {
+            foreach (var column in view.Table.Columns.VisibleLeaves)
+            {
+                if ((column.Frozen != FrozenSide.None) != pass) continue;
+                var x = view.GetColumnViewX(column);
+                var cellRect = new GridRect(x, band.Y, column.Width, band.Height);
+                var clip = pass ? cellRect : cellRect.Intersect(scrollClip);
+                if (clip.IsEmpty) continue;
+                paint(column, cellRect, clip);
+            }
+        }
+    }
+
+    private static void PaintCell(IGridCanvas canvas, GridView view, Cell cell, GridRect rect, GridRect clip)
+    {
+        var theme = view.Theme;
+        canvas.PushClip(clip);
+        var content = view.Table.Format.Format(cell);
+        if (content.Background is { } bg) canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), bg);
+        PaintContent(canvas, view, content, rect, cell.Column, theme.RowText);
+
+        // right border
+        canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), theme.RowBorder);
+
+        if (!cell.IsValid) canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.Error, 1);
+        if (view.Table.Edit.EditingCell == cell)
+        {
+            canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.EditBox, 2);
+        }
+        else if (view.HasFocus && view.FocusedCell == cell)
+        {
+            canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.FocusBorder, 2);
+        }
+
+        canvas.PopClip();
+    }
+
+    private static void PaintGroupRow(IGridCanvas canvas, GridView view, GroupRow group, GridRect rect)
+    {
+        var theme = view.Theme;
+        canvas.FillRectangle(rect, theme.GroupBackground);
+        if (view.HoverRow == group) canvas.FillRectangle(rect, HoverOverlay);
+        canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width, 1), GroupBorder);
+        canvas.FillRectangle(new GridRect(rect.X, rect.Bottom - 1, rect.Width, 1), GroupBorder);
+
+        var x = rect.X + 10 + (group.Level * theme.GroupIndent);
+        var cy = rect.Y + (rect.Height / 2);
+        if (group.IsVisible)
+        {
+            canvas.FillPolygon(new[] { new GridPoint(x, cy - 3), new GridPoint(x + 12, cy - 3), new GridPoint(x + 6, cy + 3) }, theme.SortArrowActive);
+        }
+        else
+        {
+            canvas.FillPolygon(new[] { new GridPoint(x + 3, cy - 6), new GridPoint(x + 9, cy), new GridPoint(x + 3, cy + 6) }, theme.SortArrowActive);
+        }
+
+        var textRect = new GridRect(x + 22, rect.Y, rect.Width - x - 22, rect.Height);
+        canvas.DrawText(group.HeaderText, theme.CellFont.With(bold: true), theme.GroupText, textRect, HorizontalAlign.Left, VerticalAlign.Middle);
+    }
+
+    private static void PaintCalcRow(IGridCanvas canvas, GridView view, CalcRow calc, GridRect rect)
+    {
+        var theme = view.Theme;
+        canvas.FillRectangle(rect, theme.CalcBackground);
+        ForEachColumn(view, rect, (column, cellRect, clip) =>
+        {
+            canvas.PushClip(clip);
+            if (column.Frozen != FrozenSide.None) canvas.FillRectangle(cellRect, theme.CalcBackground);
+            var value = calc.GetValue(column);
+            if (value is not null)
+            {
+                canvas.DrawText(JsValue.ToDisplayString(value), theme.CellFont.With(bold: true), theme.RowText,
+                    Inner(view, cellRect), column.HozAlign, VerticalAlign.Middle);
+            }
+
+            canvas.FillRectangle(new GridRect(cellRect.Right - 1, cellRect.Y, 1, cellRect.Height), theme.RowBorder);
+            canvas.PopClip();
+        });
+    }
+
+    private static void PaintCalcBand(IGridCanvas canvas, GridView view, CalcRow calc, GridRect rect)
+    {
+        var theme = view.Theme;
+        canvas.PushClip(rect);
+        canvas.FillRectangle(rect, theme.Background);
+        PaintCalcRow(canvas, view, calc, new GridRect(0, rect.Y, RowWidth(view), rect.Height));
+        var lineY = calc.IsTop ? rect.Bottom - 1 : rect.Y;
+        canvas.FillRectangle(new GridRect(0, lineY, view.ViewportWidth, 1), theme.HeaderSeparator);
+        canvas.PopClip();
+    }
+
+    private static GridRect Inner(GridView view, GridRect cell) =>
+        new(cell.X + view.Theme.CellPaddingX, cell.Y + view.Theme.CellPaddingY,
+            cell.Width - (2 * view.Theme.CellPaddingX) - 1, cell.Height - (2 * view.Theme.CellPaddingY));
+
+    // ---------------- content ----------------
+
+    /// <summary>Draws formatted content inside a cell rectangle (padding applied here).</summary>
+    public static void PaintContent(IGridCanvas canvas, GridView view, CellContent content, GridRect cellRect, Column column, GridColor textColor)
+    {
+        if (canvas is null) throw new ArgumentNullException(nameof(canvas));
+        if (view is null) throw new ArgumentNullException(nameof(view));
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        var theme = view.Theme;
+        var inner = Inner(view, cellRect);
+        var align = column.HozAlign;
+        var vAlign = column.Definition.VertAlign;
+        switch (content)
+        {
+            case TextContent t:
+                if (t.Text.Length == 0) return;
+                var font = theme.CellFont.With(bold: t.Bold ? true : null, italic: t.Italic ? true : null);
+                canvas.DrawText(t.Text, font, t.Foreground ?? textColor, inner, align, vAlign, t.Wrap, t.Underline);
+                break;
+            case TickCrossContent tc:
+                if (tc.Value is null || (tc.Value == false && !tc.ShowCross)) return;
+                var box = Place(inner, 14, 14, align);
+                if (tc.Value == true) DrawTick(canvas, box, theme.Tick);
+                else DrawCross(canvas, box, theme.Cross);
+                break;
+            case ProgressContent p:
+                var bar = new GridRect(inner.X, inner.Y, inner.Width * Math.Max(0, Math.Min(1, p.Fraction)), inner.Height);
+                canvas.FillRectangle(bar, p.Color);
+                if (!string.IsNullOrEmpty(p.Legend))
+                    canvas.DrawText(p.Legend!, theme.CellFont, p.LegendColor ?? textColor, inner, p.LegendAlign, VerticalAlign.Middle);
+                break;
+            case StarContent s:
+                var total = s.Stars * 16;
+                var start = Place(inner, total, 14, align);
+                for (var i = 0; i < s.Stars; i++)
+                {
+                    var star = StarPoints(new GridRect(start.X + (i * 16), start.Y, 14, 14));
+                    var on = i < s.Value;
+                    canvas.FillPolygon(star, on ? theme.Star : StarInactive);
+                    canvas.DrawPolygon(star, on ? StarStroke : StarInactiveStroke, 1);
+                }
+
+                break;
+            case TrafficLightContent tl:
+                canvas.FillEllipse(Place(inner, 14, 14, align), tl.Color);
+                break;
+            case ToggleContent tg:
+                var pill = Place(inner, 30, 15, align);
+                canvas.FillRoundedRectangle(pill, 7.5, tg.On ? tg.OnColor : tg.OffColor);
+                var knob = new GridRect(tg.On ? pill.Right - 14 : pill.X + 1, pill.Y + 1, 13, 13);
+                canvas.FillEllipse(knob, White);
+                break;
+            case GlyphContent g:
+                var gbox = Place(inner, 14, 14, align == HorizontalAlign.Left ? HorizontalAlign.Center : align);
+                switch (g.Kind)
+                {
+                    case GlyphKind.Tick:
+                        DrawTick(canvas, gbox, theme.Tick);
+                        break;
+                    case GlyphKind.Cross:
+                        DrawCross(canvas, gbox, theme.Cross);
+                        break;
+                    case GlyphKind.Handle:
+                        for (var i = 0; i < 3; i++) canvas.FillRectangle(new GridRect(gbox.X + 1, gbox.Y + 3 + (i * 4), 12, 2), theme.RowText);
+                        break;
+                }
+
+                break;
+            case CheckboxContent cb:
+                DrawCheckbox(canvas, Place(inner, 13, 13, HorizontalAlign.Center), cb.IsChecked);
+                break;
+            case ImageContent img:
+                var w = img.Width ?? inner.Width;
+                var h = img.Height ?? inner.Height;
+                if (!canvas.DrawImage(img.Source, Place(inner, Math.Min(w, inner.Width), Math.Min(h, inner.Height), align)))
+                    canvas.DrawText(img.Source, theme.CellFont, theme.PlaceholderText, inner, align, vAlign);
+                break;
+        }
+    }
+
+    private static GridRect Place(GridRect inner, double w, double h, HorizontalAlign align)
+    {
+        var x = align switch
+        {
+            HorizontalAlign.Center => inner.X + ((inner.Width - w) / 2),
+            HorizontalAlign.Right => inner.Right - w,
+            _ => inner.X,
+        };
+        return new GridRect(Math.Round(x), Math.Round(inner.Y + ((inner.Height - h) / 2)), w, h);
+    }
+
+    private static void DrawTick(IGridCanvas c, GridRect r, GridColor color)
+    {
+        var a = new GridPoint(r.X + (r.Width * 0.1), r.Y + (r.Height * 0.55));
+        var b = new GridPoint(r.X + (r.Width * 0.4), r.Y + (r.Height * 0.85));
+        var d = new GridPoint(r.X + (r.Width * 0.95), r.Y + (r.Height * 0.15));
+        c.DrawLine(a, b, color, 2.5);
+        c.DrawLine(b, d, color, 2.5);
+    }
+
+    private static void DrawCross(IGridCanvas c, GridRect r, GridColor color)
+    {
+        c.DrawLine(new GridPoint(r.X + 2, r.Y + 2), new GridPoint(r.Right - 2, r.Bottom - 2), color, 2.5);
+        c.DrawLine(new GridPoint(r.Right - 2, r.Y + 2), new GridPoint(r.X + 2, r.Bottom - 2), color, 2.5);
+    }
+
+    private static void DrawCheckbox(IGridCanvas c, GridRect r, bool? isChecked)
+    {
+        if (isChecked == false)
+        {
+            c.FillRectangle(r, White);
+            c.DrawRectangle(r, CheckboxBorder, 1);
+            return;
+        }
+
+        c.FillRoundedRectangle(r, 2, CheckboxChecked);
+        if (isChecked == true) DrawTick(c, r.Deflate(2, 2), White);
+        else c.FillRectangle(new GridRect(r.X + 3, r.Y + 5.5, r.Width - 6, 2), White);
+    }
+
+    private static GridPoint[] StarPoints(GridRect r)
+    {
+        var cx = r.X + (r.Width / 2);
+        var cy = r.Y + (r.Height / 2) + 0.5;
+        var outer = r.Width / 2;
+        var inner = outer * 0.45;
+        var pts = new GridPoint[10];
+        for (var i = 0; i < 10; i++)
+        {
+            var angle = (-Math.PI / 2) + (i * Math.PI / 5);
+            var radius = i % 2 == 0 ? outer : inner;
+            pts[i] = new GridPoint(cx + (radius * Math.Cos(angle)), cy + (radius * Math.Sin(angle)));
+        }
+
+        return pts;
+    }
+
+    // ---------------- header ----------------
+
+    private static IEnumerable<Column> HeaderColumns(Column c)
+    {
+        if (!c.Visible) yield break;
+        yield return c;
+        foreach (var child in c.Children)
+        {
+            foreach (var x in HeaderColumns(child)) yield return x;
+        }
+    }
+
+    private static void PaintHeader(IGridCanvas canvas, GridView view)
+    {
+        var theme = view.Theme;
+        var header = view.HeaderRect;
+        canvas.PushClip(header);
+        canvas.FillRectangle(header, theme.HeaderBackground);
+        var all = view.Table.Columns.Roots.SelectMany(HeaderColumns).ToList();
+        var scrollClip = view.ScrollingClip(0, view.HeaderHeight);
+        foreach (var pass in new[] { false, true })
+        {
+            foreach (var column in all)
+            {
+                if ((column.Frozen != FrozenSide.None) != pass) continue;
+                var rect = view.GetHeaderRect(column);
+                var clip = pass ? rect : rect.Intersect(scrollClip);
+                if (clip.IsEmpty) continue;
+                canvas.PushClip(clip);
+                PaintHeaderCell(canvas, view, column, rect);
+                canvas.PopClip();
+            }
+        }
+
+        canvas.FillRectangle(new GridRect(0, header.Bottom - 1, Math.Min(header.Width, view.RightFrozenStart + view.FrozenRightWidth), 1), theme.HeaderSeparator);
+        canvas.PopClip();
+    }
+
+    private static void PaintHeaderCell(IGridCanvas canvas, GridView view, Column column, GridRect rect)
+    {
+        var theme = view.Theme;
+        canvas.FillRectangle(rect, theme.HeaderBackground);
+        if (view.HoverHeader == column && column.IsSortable) canvas.FillRectangle(rect, HoverOverlay);
+        var titleRect = new GridRect(rect.X, rect.Y, rect.Width, column.IsGroup ? rect.Height : view.HeaderRowHeight);
+        var pad = theme.HeaderPadding;
+
+        if (column.Definition.Formatter == "rowSelection")
+        {
+            DrawCheckbox(canvas, Place(titleRect.Deflate(pad, pad), 13, 13, HorizontalAlign.Center), view.Table.Selection.HeaderCheckState());
+        }
+        else
+        {
+            var textWidth = titleRect.Width - (2 * pad) - (column.IsSortable ? theme.SortArrowWidth : 0) - 1;
+            var align = column.IsGroup ? HorizontalAlign.Center : column.Definition.HeaderHozAlign;
+            canvas.DrawText(column.Title, theme.HeaderFont, theme.HeaderText, new GridRect(titleRect.X + pad, titleRect.Y, textWidth, titleRect.Height), align, VerticalAlign.Middle);
+        }
+
+        if (column.IsSortable)
+        {
+            var ax = titleRect.Right - pad - 12;
+            var cy = titleRect.Y + (titleRect.Height / 2);
+            switch (column.SortDirection)
+            {
+                case SortDirection.Desc:
+                    canvas.FillPolygon(new[] { new GridPoint(ax, cy - 3), new GridPoint(ax + 12, cy - 3), new GridPoint(ax + 6, cy + 3) }, theme.SortArrowActive);
+                    break;
+                default:
+                    canvas.FillPolygon(new[] { new GridPoint(ax + 6, cy - 3), new GridPoint(ax + 12, cy + 3), new GridPoint(ax, cy + 3) },
+                        column.SortDirection == SortDirection.Asc ? theme.SortArrowActive : theme.SortArrowInactive);
+                    break;
+            }
+        }
+
+        if (!column.IsGroup && FilterModule.HasHeaderFilter(column))
+        {
+            var box = view.GetHeaderFilterRect(column);
+            canvas.FillRectangle(box, White);
+            canvas.DrawRectangle(box, theme.HeaderBorder, 1);
+            var value = column.HeaderFilterValue;
+            if (value is not null && JsValue.ToDisplayString(value).Length > 0)
+            {
+                canvas.DrawText(JsValue.ToDisplayString(value), theme.CellFont, theme.RowText, box.Deflate(4, 0), HorizontalAlign.Left, VerticalAlign.Middle);
+            }
+            else
+            {
+                var placeholder = column.Definition.HeaderFilterPlaceholder ?? view.Table.Localize.Text("headerFilters|default");
+                canvas.DrawText(placeholder, theme.CellFont, theme.PlaceholderText, box.Deflate(4, 0), HorizontalAlign.Left, VerticalAlign.Middle);
+            }
+        }
+
+        canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), theme.HeaderBorder);
+        if (column.IsGroup) canvas.FillRectangle(new GridRect(rect.X, rect.Bottom - 1, rect.Width, 1), theme.HeaderBorder);
+    }
+
+    private static void PaintColumnDrag(IGridCanvas canvas, GridView view)
+    {
+        if (view.ColumnDrag is not { } drag) return;
+        var height = view.ViewportHeight - view.FooterHeight;
+        if (drag.IsResize)
+        {
+            canvas.FillRectangle(new GridRect(drag.IndicatorX - 1, 0, 2, height), ResizeGuide);
+            return;
+        }
+
+        var rect = view.GetHeaderRect(drag.Column);
+        var ghost = new GridRect(drag.PointerX - (rect.Width / 2), rect.Y, rect.Width, rect.Height);
+        canvas.FillRectangle(ghost, view.Theme.HeaderBackground.WithAlpha(200));
+        canvas.DrawRectangle(ghost, GridColor.Parse("#000"), 1);
+        canvas.DrawText(drag.Column.Title, view.Theme.HeaderFont, view.Theme.HeaderText, ghost.Deflate(view.Theme.HeaderPadding, 0), HorizontalAlign.Left, VerticalAlign.Middle);
+        canvas.FillRectangle(new GridRect(drag.IndicatorX - 1, 0, 3, height), view.Theme.FocusBorder);
+    }
+
+    // ---------------- footer ----------------
+
+    private static void PaintFooter(IGridCanvas canvas, GridView view)
+    {
+        var theme = view.Theme;
+        var rect = view.FooterRect;
+        canvas.FillRectangle(rect, theme.FooterBackground);
+        canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width, 1), theme.HeaderSeparator);
+        var bold = theme.CellFont.With(bold: true);
+        if (view.FooterCounterText is { } counter)
+            canvas.DrawText(counter, bold, theme.FooterText, new GridRect(rect.X + 10, rect.Y, rect.Width / 2, rect.Height), HorizontalAlign.Left, VerticalAlign.Middle);
+
+        foreach (var b in view.FooterButtons)
+        {
+            var hover = view.HoverButton == b && b.Enabled;
+            canvas.FillRoundedRectangle(b.Bounds, 3, hover ? new GridColor(51, 0, 0, 0) : new GridColor(51, 255, 255, 255));
+            canvas.DrawRectangle(b.Bounds, theme.FooterBorder, 1);
+            var color = hover ? White : b.Active ? theme.FooterActive : theme.FooterText;
+            if (!b.Enabled) color = color.WithAlpha(128);
+            canvas.DrawText(b.Text, bold, color, b.Bounds, HorizontalAlign.Center, VerticalAlign.Middle);
+        }
+    }
+}

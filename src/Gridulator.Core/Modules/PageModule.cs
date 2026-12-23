@@ -28,6 +28,15 @@ public sealed class PageModule : GridModule
     /// <summary>Number of rows on all pages (display rows before paging).</summary>
     public int TotalRows { get; private set; }
 
+    /// <summary>Data rows (excluding group/calc rows) on all pages; used by the page counter.</summary>
+    public int CounterTotalRows { get; private set; }
+
+    /// <summary>Data rows on the current page; used by the page counter.</summary>
+    public int CounterPageRows { get; private set; }
+
+    /// <summary>1-based position of the first data row of the current page among all data rows (0 if none).</summary>
+    public int CounterStartRow { get; private set; }
+
     /// <inheritdoc />
     internal protected override void Initialize()
     {
@@ -84,18 +93,28 @@ public sealed class PageModule : GridModule
     {
         _input = rows;
         TotalRows = rows.Count;
+        var dataRows = rows.OfType<Row>().ToList();
+        CounterTotalRows = dataRows.Count;
         if (!IsEnabled) return null;
         if (Size <= 0)
         {
             MaxPage = 1;
             Page = 1;
+            CounterPageRows = CounterTotalRows;
+            CounterStartRow = CounterTotalRows > 0 ? 1 : 0;
             return null;
         }
 
         MaxPage = Math.Max(1, (int)Math.Ceiling(rows.Count / (double)Size));
         if (Page > MaxPage) Page = MaxPage;
         var start = (Page - 1) * Size;
-        return rows.Skip(start).Take(Size).ToList();
+        var output = rows.Skip(start).Take(Size).ToList();
+
+        // Upstream Page.js counts only "row" type rows for the counter (actualRows / actualRowPageSize).
+        var pageRows = output.OfType<Row>().ToList();
+        CounterPageRows = pageRows.Count;
+        CounterStartRow = pageRows.Count > 0 ? dataRows.IndexOf(pageRows[0]) + 1 : 0;
+        return output;
     }
 
     /// <summary>Page numbers to show as buttons (centered on the current page).</summary>

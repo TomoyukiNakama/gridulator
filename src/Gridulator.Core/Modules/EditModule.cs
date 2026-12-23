@@ -27,6 +27,9 @@ public sealed class EditorRequest
     /// <summary>The value to start with.</summary>
     public object? InitialValue { get; }
 
+    /// <summary>Text typed to start the edit (replaces the value in text editors), or null.</summary>
+    public string? TypedText { get; internal set; }
+
     /// <summary>Choices for the "list" editor (from <c>values</c>: list, or dictionary value→label).</summary>
     public IReadOnlyList<KeyValuePair<object?, string>> ListValues()
     {
@@ -88,7 +91,10 @@ public sealed class EditModule : GridModule
     }
 
     /// <summary>Starts editing (Tabulator <c>cell.edit</c>). Returns false if the cell is not editable.</summary>
-    public bool BeginEdit(Cell cell)
+    public bool BeginEdit(Cell cell) => BeginEdit(cell, null);
+
+    /// <summary>Starts editing with typed text that should replace the current value.</summary>
+    public bool BeginEdit(Cell cell, string? typedText)
     {
         if (cell is null) throw new ArgumentNullException(nameof(cell));
         if (EditingCell == cell) return true;
@@ -96,7 +102,7 @@ public sealed class EditModule : GridModule
         if (Current is not null) Cancel();
         if (!IsEditable(cell)) return false;
         var def = cell.Column.Definition;
-        Current = new EditorRequest(cell, def.Editor!, def.EditorParams ?? new ParamBag(), cell.Value);
+        Current = new EditorRequest(cell, def.Editor!, def.EditorParams ?? new ParamBag(), cell.Value) { TypedText = typedText };
         EditStarted?.Invoke(this, Current);
         Table.Invalidate(InvalidationKind.Render);
         return true;

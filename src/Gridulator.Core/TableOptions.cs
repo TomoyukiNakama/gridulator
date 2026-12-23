@@ -146,6 +146,9 @@ public class TableOptions
     /// <summary>Number of page buttons shown (<c>paginationButtonCount</c>).</summary>
     public int PaginationButtonCount { get; set; } = 5;
 
+    /// <summary>Footer counter: null (none), "rows" ("Showing 1-10 of 50 rows") or "pages" (<c>paginationCounter</c>).</summary>
+    public string? PaginationCounter { get; set; }
+
     /// <summary>Page size choices (<c>paginationSizeSelector</c>).</summary>
     public IList<int>? PaginationSizeSelector { get; set; }
 
