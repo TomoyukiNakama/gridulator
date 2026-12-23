@@ -50,6 +50,29 @@ public class GridControlTests
     }
 
     [Fact]
+    public void Wheel_scrolling_the_edited_cell_out_of_view_commits_instead_of_crashing()
+    {
+        // Regression: hiding the focused TextBox raised Leave synchronously, which committed and closed the editor
+        // in the middle of PositionEditor (NullReferenceException on the next line).
+        using var form = new Form { ClientSize = new Size(900, 500), ShowInTaskbar = false, StartPosition = FormStartPosition.Manual, Location = new Point(-2000, -2000) };
+        var control = Create();
+        control.Dock = DockStyle.Fill;
+        form.Controls.Add(control);
+        form.Show();
+        var cell = control.Table!.RowManager.DisplayRows.OfType<Row>().First().GetCell("name")!;
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        var box = control.Controls.OfType<TextBox>().Single();
+        Assert.True(box.Focused);
+        box.Text = "Scrolled Away";
+
+        control.Controller.Wheel(0, 20, KeyModifiers.None); // 20 notches down
+
+        Assert.Equal("Scrolled Away", cell.Value);
+        Assert.Empty(control.Controls.OfType<TextBox>());
+        form.Close();
+    }
+
+    [Fact]
     public void Blocking_validation_keeps_editor_open()
     {
         using var control = Create();

@@ -613,13 +613,21 @@ public class GridControl : Control, IGridHost
     private void PositionEditor()
     {
         if (_view is null) return;
-        if (_editor is not null && _editorRequest is not null)
+        if (_editor is { } editor && _editorRequest is { } request)
         {
-            var r = _view.GetCellRect(_editorRequest.Cell);
-            var clip = _view.GetColumnClip(_editorRequest.Cell.Column, _view.BodyRect);
-            var visible = r.Intersect(clip);
-            _editor.Visible = !visible.IsEmpty;
-            if (_editor.Visible) _editor.Bounds = ToDevice(_editor is TextBox { Multiline: false } ? Center(r.Deflate(3, 0), _editor.PreferredSize.Height / DpiScale) : r.Deflate(2, 2));
+            var r = _view.GetCellRect(request.Cell);
+            var clip = _view.GetColumnClip(request.Cell.Column, _view.BodyRect);
+            if (r.Intersect(clip).IsEmpty)
+            {
+                // Hiding the focused editor raises Leave synchronously, which commits and closes it right here
+                // (the same outcome as WPF/Avalonia, where losing focus commits). Don't touch it afterwards.
+                editor.Visible = false;
+            }
+            else
+            {
+                editor.Visible = true;
+                editor.Bounds = ToDevice(editor is TextBox { Multiline: false } ? Center(r.Deflate(3, 0), editor.PreferredSize.Height / DpiScale) : r.Deflate(2, 2));
+            }
         }
 
         if (_filterEditor is not null && _filterColumn is not null)
