@@ -30,7 +30,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 
 | モジュール | moduleName | initOrder | 状態 | Gridulator | メモ |
 |---|---|---|---|---|---|
-| Persistence | `persistence` | -10 | ⬜ |  | 未着手 |
+| Persistence | `persistence` | -10 | ✅ | PersistenceModule | sort/filter/headerFilter/group/page/columns。保存先は reader/writer デリゲート（DECISIONS #31） |
 | Accessor | `accessor` | 0 | ✅ | MutatorModule.GetAccessedData |  |
 | Ajax | `ajax` | 0 | ➖ |  | 移植しない（HttpClient で別設計） |
 | Clipboard | `clipboard` | 0 | ✅ | ClipboardModule | コピー/貼り付け（insert/update/replace/range）。Ctrl+C/V |

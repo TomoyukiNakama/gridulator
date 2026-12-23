@@ -26,6 +26,7 @@ public sealed class GridTable
 
         // Modules (order of construction = pipeline registration; priorities decide run order).
         Localize = Add(new LocalizeModule(this));
+        Persistence = Add(new PersistenceModule(this));
         Mutator = Add(new MutatorModule(this));
         Filter = Add(new FilterModule(this));
         Sort = Add(new SortModule(this));
@@ -44,7 +45,8 @@ public sealed class GridTable
         _invalidateBlock++;
         try
         {
-            Columns.SetColumns(Options.Columns);
+            // Persistence (upstream initOrder -10) rewrites the column definitions before they are built.
+            Columns.SetColumns(Persistence.MergeColumns(Options.Columns));
             foreach (var m in _modules.OrderBy(m => m.InitOrder)) m.Initialize();
             SetData(Options.Data);
         }
@@ -115,6 +117,9 @@ public sealed class GridTable
 
     /// <summary>Row grouping.</summary>
     public GroupRowsModule Groups { get; }
+
+    /// <summary>Saving and restoring the table layout.</summary>
+    public PersistenceModule Persistence { get; }
 
     /// <summary>Nested child rows.</summary>
     public DataTreeModule DataTree { get; }

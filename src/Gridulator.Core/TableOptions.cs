@@ -127,6 +127,22 @@ public class TableOptions
     /// <summary>Clicking a group header toggles it (<c>groupToggleElement: "header"</c>).</summary>
     public bool GroupToggleOnHeaderClick { get; set; } = true;
 
+    /// <summary>
+    /// Which parts of the table layout to persist (<c>persistence</c>); null = off. Storage is done by
+    /// <see cref="PersistenceReader"/> / <see cref="PersistenceWriter"/>, or by calling
+    /// <see cref="Modules.PersistenceModule.GetState"/> / <see cref="Modules.PersistenceModule.ApplyState(PersistedState, PersistenceOptions?)"/> yourself.
+    /// </summary>
+    public PersistenceOptions? Persistence { get; set; }
+
+    /// <summary>Key passed to the reader/writer (<c>persistenceID</c>).</summary>
+    public string PersistenceId { get; set; } = string.Empty;
+
+    /// <summary>Loads saved state by id (<c>persistenceReaderFunc</c>); return null when nothing is saved.</summary>
+    public Func<string, PersistedState?>? PersistenceReader { get; set; }
+
+    /// <summary>Saves state by id (<c>persistenceWriterFunc</c>). Called after every persisted change.</summary>
+    public Action<string, PersistedState>? PersistenceWriter { get; set; }
+
     /// <summary>Show nested child rows (<c>dataTree</c>).</summary>
     public bool DataTree { get; set; }
 
