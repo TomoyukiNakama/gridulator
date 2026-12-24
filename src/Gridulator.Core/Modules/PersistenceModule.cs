@@ -2,15 +2,13 @@
 namespace Gridulator.Modules;
 
 /// <summary>
-/// Saves and restores sort, filters, grouping, paging and column layout (Tabulator <c>persistence</c>).
-/// Upstream stores each part under its own key in localStorage/cookies; here the whole <see cref="PersistedState"/>
-/// goes through <see cref="TableOptions.PersistenceReader"/> / <see cref="TableOptions.PersistenceWriter"/>.
+/// Saves and restores sort, filters, grouping, paging and column layout (Tabulator <c>persistence</c>) as a string.
+/// Upstream writes to localStorage/cookies; here <see cref="Save"/> returns a string and <see cref="Restore"/> applies one.
+/// Where the string is kept (settings file, registry, database) is up to the application.
 /// </summary>
 public sealed class PersistenceModule : GridModule
 {
-    private PersistedState? _loaded;
-    private bool _loadedRead;
-    private bool _restoring;
+    private PersistedState? _initial;
 
     internal PersistenceModule(GridTable table) : base(table) { }
 
@@ -20,68 +18,42 @@ public sealed class PersistenceModule : GridModule
     /// <inheritdoc />
     public override int InitOrder => -10;
 
-    private PersistenceOptions? Config => Table.Options.Persistence;
-
-    private PersistedState? Loaded
-    {
-        get
-        {
-            if (!_loadedRead)
-            {
-                _loadedRead = true;
-                if (Config is not null) _loaded = Table.Options.PersistenceReader?.Invoke(Table.Options.PersistenceId);
-            }
-
-            return _loaded;
-        }
-    }
+    /// <summary>The parsed <see cref="TableOptions.InitialState"/>, read once before the columns are built.</summary>
+    private PersistedState? Initial =>
+        _initial ??= Table.Options.InitialState is { Length: > 0 } text ? PersistedStateJson.Read(text) : null;
 
     /// <inheritdoc />
     internal protected override void Initialize()
     {
-        if (Config is not { } config) return;
-        if (Loaded is { } state) ApplyToOptions(state, config);
-
-        Table.DataSorted += (_, _) => Save();
-        Table.DataFiltered += (_, _) => Save();
-        Table.ColumnResized += (_, _) => Save();
-        Table.ColumnMoved += (_, _) => Save();
-        Table.ColumnVisibilityChanged += (_, _) => Save();
-        Table.PageLoaded += (_, _) => Save();
+        if (Initial is { } state) ApplyToOptions(state);
     }
 
     /// <summary>Upstream reads persisted settings into the initial options, so the modules start from them.</summary>
-    private void ApplyToOptions(PersistedState state, PersistenceOptions config)
+    private void ApplyToOptions(PersistedState state)
     {
         var o = Table.Options;
-        if (config.Sort && state.Sort is { } sort)
+        if (state.Sort is { } sort)
             o.InitialSort = sort.Where(s => s.Dir != SortDirection.None).Select(s => new SortSpec(s.Field, s.Dir)).ToList();
-        if (config.Filter && state.Filter is { } filter)
+        if (state.Filter is { } filter)
             o.InitialFilter = filter.Select(f => new FilterSpec(f.Field, f.Type ?? "=", f.Value)).ToList();
-        if (config.HeaderFilter && state.HeaderFilter is { } headers)
+        if (state.HeaderFilter is { } headers)
             o.InitialHeaderFilter = headers.ToDictionary(h => h.Field, h => h.Value, StringComparer.Ordinal);
-        if (config.Group && state.GroupBy is { } group)
+        if (state.GroupBy is { } group)
         {
             o.GroupBy = group;
             o.GroupByFunctions = null;
         }
 
-        if (config.Page)
-        {
-            if (state.PageSize is { } size) o.PaginationSize = size;
-            if (state.Page is { } page) o.PaginationInitialPage = page;
-        }
+        if (state.PageSize is { } size) o.PaginationSize = size;
+        if (state.Page is { } page) o.PaginationInitialPage = page;
     }
 
     /// <summary>
     /// Applies persisted column order, widths and visibility to definitions (upstream <c>mergeDefinition</c>).
     /// Columns not in the saved state keep their place after the saved ones; saved columns that no longer exist are ignored.
     /// </summary>
-    internal IList<ColumnDefinition> MergeColumns(IList<ColumnDefinition> definitions)
-    {
-        if (Config is not { Columns: true } || Loaded?.Columns is not { } saved) return definitions;
-        return Merge(definitions, saved);
-    }
+    internal IList<ColumnDefinition> MergeColumns(IList<ColumnDefinition> definitions) =>
+        Initial?.Columns is { } saved ? Merge(definitions, saved) : definitions;
 
     private static List<ColumnDefinition> Merge(IList<ColumnDefinition> definitions, List<PersistedColumn> saved)
     {
@@ -106,49 +78,80 @@ public sealed class PersistenceModule : GridModule
     private static bool Matches(ColumnDefinition d, PersistedColumn s) =>
         d.Field is not null ? d.Field == s.Field : s.Field is null && d.Title == s.Title;
 
-    /// <summary>Current state of the persisted parts (all parts, regardless of <see cref="TableOptions.Persistence"/>).</summary>
-    public PersistedState GetState()
+    /// <summary>
+    /// Returns the current layout as a string (JSON) containing the requested <paramref name="parts"/>.
+    /// Keep it wherever suits the application and pass it to <see cref="Restore"/> or <see cref="TableOptions.InitialState"/>.
+    /// </summary>
+    public string Save(PersistenceParts parts = PersistenceParts.All) => PersistedStateJson.Write(GetState(parts));
+
+    internal PersistedState GetState(PersistenceParts parts)
     {
-        var state = new PersistedState
+        bool Has(PersistenceParts p) => (parts & p) != 0;
+        return new PersistedState
         {
-            Sort = Table.Sort.GetSorters().Select(s => new PersistedSort { Field = s.Field, Dir = s.Dir }).ToList(),
-            Filter = Table.Filter.GetFilters().Where(f => f.Field is not null && f.Function is null && f.AnyOf is null)
-                .Select(f => new PersistedFilter { Field = f.Field!, Type = f.Type, Value = f.Value }).ToList(),
-            HeaderFilter = Table.Columns.Leaves.Where(c => c.Field is not null && c.HeaderFilterValue is not null)
-                .Select(c => new PersistedFilter { Field = c.Field!, Value = c.HeaderFilterValue }).ToList(),
-            GroupBy = Table.Options.GroupByFunctions is { Count: > 0 } ? null : Table.Options.GroupBy?.ToList() ?? new List<string>(),
-            PageSize = Table.Pages.Size,
-            Page = Table.Pages.Page,
-            Columns = Table.Columns.Roots.Select(Save).ToList(),
+            Sort = Has(PersistenceParts.Sort) ? Table.Sort.GetSorters().Select(s => new PersistedSort { Field = s.Field, Dir = s.Dir }).ToList() : null,
+            Filter = Has(PersistenceParts.Filter)
+                ? Table.Filter.GetFilters().Where(f => f.Field is not null && f.Function is null && f.AnyOf is null)
+                    .Select(f => new PersistedFilter { Field = f.Field!, Type = f.Type, Value = f.Value }).ToList()
+                : null,
+            HeaderFilter = Has(PersistenceParts.HeaderFilter)
+                ? Table.Columns.Leaves.Where(c => c.Field is not null && c.HeaderFilterValue is not null)
+                    .Select(c => new PersistedFilter { Field = c.Field!, Value = c.HeaderFilterValue }).ToList()
+                : null,
+            GroupBy = Has(PersistenceParts.Group) && Table.Options.GroupByFunctions is not { Count: > 0 }
+                ? Table.Options.GroupBy?.ToList() ?? new List<string>()
+                : null,
+            PageSize = Has(PersistenceParts.Page) ? Table.Pages.Size : null,
+            Page = Has(PersistenceParts.Page) ? Table.Pages.Page : null,
+            Columns = Has(PersistenceParts.Columns) ? Table.Columns.Roots.Select(SaveColumn).ToList() : null,
         };
-        return state;
     }
 
-    private static PersistedColumn Save(Column c) => new()
+    private static PersistedColumn SaveColumn(Column c) => new()
     {
         Field = c.Field,
         Title = c.Title,
         Width = c.IsGroup ? null : c.Width,
         Visible = c.Definition.Visible && (c.IsGroup || c.Visible),
-        Columns = c.IsGroup ? c.Children.Select(Save).ToList() : null,
+        Columns = c.IsGroup ? c.Children.Select(SaveColumn).ToList() : null,
     };
 
-    /// <summary>Applies a saved state to the live table (only the parts enabled in <paramref name="options"/>).</summary>
-    public void ApplyState(PersistedState state, PersistenceOptions? options = null)
+    /// <summary>
+    /// Applies a string from <see cref="Save"/> to the live table. Only <paramref name="parts"/> that the string contains are
+    /// changed. Columns that no longer exist are ignored; new columns keep their place after the saved ones.
+    /// </summary>
+    /// <exception cref="FormatException">The string is not a saved table state.</exception>
+    public void Restore(string state, PersistenceParts parts = PersistenceParts.All)
     {
         if (state is null) throw new ArgumentNullException(nameof(state));
-        var config = options ?? PersistenceOptions.All;
-        _restoring = true;
+        var s = PersistedStateJson.Read(state);
+        bool Has(PersistenceParts p) => (parts & p) != 0;
         Table.BlockRedraw();
         try
         {
-            if (config.Columns && state.Columns is { } columns)
+            if (Has(PersistenceParts.Columns) && s.Columns is { } columns)
+            {
+                // Rebuilding the columns resets sorters and header filters; keep the ones not being restored.
+                var sorters = Table.Sort.GetSorters().ToList();
+                var headerValues = Table.Columns.Leaves.Where(c => c.Field is not null && c.HeaderFilterValue is not null)
+                    .Select(c => (Field: c.Field!, Value: c.HeaderFilterValue)).ToList();
                 Table.Columns.SetColumns(Merge(Table.Columns.Roots.Select(c => c.Definition).ToList(), columns));
-            if (config.Sort && state.Sort is { } sort)
-                Table.Sort.SetSort(sort.Select(s => new SortSpec(s.Field, s.Dir)).ToList());
-            if (config.Filter && state.Filter is { } filter)
+                if (!(Has(PersistenceParts.Sort) && s.Sort is not null))
+                    Table.Sort.SetSort(sorters.Where(x => Table.Columns.FindColumn(x.Field) is not null).ToList());
+                if (!(Has(PersistenceParts.HeaderFilter) && s.HeaderFilter is not null))
+                {
+                    foreach (var h in headerValues)
+                    {
+                        if (Table.Columns.FindColumn(h.Field) is { } c) Table.Filter.SetHeaderFilterValue(c, h.Value);
+                    }
+                }
+            }
+
+            if (Has(PersistenceParts.Sort) && s.Sort is { } sort)
+                Table.Sort.SetSort(sort.Select(x => new SortSpec(x.Field, x.Dir)).ToList());
+            if (Has(PersistenceParts.Filter) && s.Filter is { } filter)
                 Table.Filter.SetFilter(filter.Select(f => new FilterSpec(f.Field, f.Type ?? "=", f.Value)).ToList());
-            if (config.HeaderFilter && state.HeaderFilter is { } headers)
+            if (Has(PersistenceParts.HeaderFilter) && s.HeaderFilter is { } headers)
             {
                 Table.Filter.ClearHeaderFilter();
                 foreach (var h in headers)
@@ -157,39 +160,16 @@ public sealed class PersistenceModule : GridModule
                 }
             }
 
-            if (config.Group && state.GroupBy is { } group) Table.Groups.SetGroupBy(group.ToArray());
-            if (config.Page)
+            if (Has(PersistenceParts.Group) && s.GroupBy is { } group) Table.Groups.SetGroupBy(group.ToArray());
+            if (Has(PersistenceParts.Page))
             {
-                if (state.PageSize is { } size) Table.Pages.SetPageSize(size);
-                if (state.Page is { } page) Table.Pages.SetPage(page);
+                if (s.PageSize is { } size) Table.Pages.SetPageSize(size);
+                if (s.Page is { } page) Table.Pages.SetPage(page);
             }
         }
         finally
         {
             Table.RestoreRedraw();
-            _restoring = false;
         }
-
-        Save();
-    }
-
-    /// <summary>Writes the current state through <see cref="TableOptions.PersistenceWriter"/> (no-op when persistence is off).</summary>
-    public void Save()
-    {
-        if (_restoring || !Table.IsBuilt || Config is null || Table.Options.PersistenceWriter is not { } writer) return;
-        var state = GetState();
-        var config = Config;
-        if (!config.Sort) state.Sort = null;
-        if (!config.Filter) state.Filter = null;
-        if (!config.HeaderFilter) state.HeaderFilter = null;
-        if (!config.Group) state.GroupBy = null;
-        if (!config.Page)
-        {
-            state.PageSize = null;
-            state.Page = null;
-        }
-
-        if (!config.Columns) state.Columns = null;
-        writer(Table.Options.PersistenceId, state);
     }
 }

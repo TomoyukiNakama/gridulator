@@ -58,7 +58,6 @@ public sealed class GroupRowsModule : GridModule
         Table.Options.GroupByFunctions = null;
         Configure(null, fields);
         Table.RowManager.RefreshActiveData(DisplayHandler);
-        Table.Persistence.Save();
     }
 
     /// <summary>Changes the grouping functions.</summary>
@@ -67,7 +66,6 @@ public sealed class GroupRowsModule : GridModule
         Table.Options.GroupByFunctions = functions;
         Configure(functions, null);
         Table.RowManager.RefreshActiveData(DisplayHandler);
-        Table.Persistence.Save();
     }
 
     /// <summary>Expands or collapses a group.</summary>
