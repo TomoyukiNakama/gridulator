@@ -1,156 +1,156 @@
-# 列の幅とレイアウト
+# Column width and layout
 
-## できること
+## What you can do
 
-- 列の幅の決め方（レイアウト）を、表全体で選べます。値の幅に合わせる、表の幅にちょうど収める、などです。
-- 列ごとに、幅をピクセルか表の幅に対する割合で決められます。
-- 利用者は、見出しの右端をドラッグして列の幅を変えられます。ダブルクリックすると、値に合わせた幅に戻ります。
-- 設定すると、利用者は見出しをドラッグして列の順を変えられます。
-- コードから、列の追加、削除、移動、幅の変更、表示の切り替えができます。
+- Choose how column widths are decided (the layout) for the whole table. For example, fit the values, or fit the table width exactly.
+- Set the width of each column in pixels or as a percentage of the table width.
+- The user can change a column width by dragging the right edge of the header. Double-clicking returns it to a width that fits the values.
+- If you turn it on, the user can change the column order by dragging the headers.
+- From code, you can add, delete and move columns, change their widths, and show or hide them.
 
-## 最小のコード
+## Minimal code
 
-レイアウトは、`TableOptions.Layout` で選びます。
-次の例は、列の幅を合わせて、表の幅にちょうど収めます（`LayoutMode.FitColumns`）。
+Choose the layout with `TableOptions.Layout`.
+The next example adjusts the column widths to fit the table width exactly (`LayoutMode.FitColumns`).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#fitcolumns)]
 
-## 結果の画像
+## Result
 
-![コード、商品名、価格の 3 列が表の幅いっぱいに広がった表。商品名の列が一番広い](../images/features/layout-fitcolumns.png)
+![A table whose 3 columns, Code, Name and Price, fill the table width. The Name column is the widest](../images/features/layout-fitcolumns.png)
 
-`WidthGrow = 2` の商品名の列は、ほかの列より広くなります。
-表（ウィンドウ）の幅を変えると、列の幅も合わせて変わります。
+The Name column has `WidthGrow = 2`, so it is wider than the other columns.
+When you change the width of the table (the window), the column widths change with it.
 
-## よく使う設定
+## Common settings
 
-### レイアウトの種類
+### Layout modes
 
-`Layout` に使える値です。既定値は `LayoutMode.FitData` です。
-画像は、どれも同じ 3 列の表を、同じ幅で表示したものです。
+These are the values you can use for `Layout`. The default is `LayoutMode.FitData`.
+Each image shows the same 3-column table at the same width.
 
-| `LayoutMode` | 列の幅の決め方 |
+| `LayoutMode` | How column widths are decided |
 |---|---|
-| `FitData` | 見出しと値の幅に合わせます。表の右に余った所には何も描きません |
-| `FitDataFill` | `FitData` と同じ幅です。行の背景と線は、表の右端まで描きます |
-| `FitDataStretch` | `FitData` と同じ幅で、最後の列だけを広げて、表の幅に合わせます |
-| `FitColumns` | すべての列の幅を合わせて、表の幅にちょうど収めます |
-| `FitDataTable` | **未対応**です。今の版では `FitData` と同じ動きをします（表の幅は列に合わせて縮みません） |
+| `FitData` | Fit the width of the header and values. Nothing is drawn in the space left on the right of the table |
+| `FitDataFill` | Same widths as `FitData`. The row backgrounds and lines are drawn to the right edge of the table |
+| `FitDataStretch` | Same widths as `FitData`, but only the last column is widened to fit the table width |
+| `FitColumns` | Adjust all column widths to fit the table width exactly |
+| `FitDataTable` | **Not supported.** In the current version it behaves the same as `FitData` (the table width does not shrink to fit the columns) |
 
 `FitData`:
 
-![FitData の表。3 列は値の幅で、右に灰色の余白がある](../images/features/layout-fitdata.png)
+![A FitData table. The 3 columns fit their values, and there is gray space on the right](../images/features/layout-fitdata.png)
 
 `FitDataFill`:
 
-![FitDataFill の表。3 列は値の幅で、行の背景が右端まで続く](../images/features/layout-fitdatafill.png)
+![A FitDataFill table. The 3 columns fit their values, and the row backgrounds continue to the right edge](../images/features/layout-fitdatafill.png)
 
 `FitDataStretch`:
 
-![FitDataStretch の表。最後の価格の列が右端まで広がる](../images/features/layout-fitdatastretch.png)
+![A FitDataStretch table. The last column, Price, extends to the right edge](../images/features/layout-fitdatastretch.png)
 
-`FitDataTable`（`FitData` と同じ表になります）:
+`FitDataTable` (the same table as `FitData`):
 
-![FitDataTable の表。FitData と同じ](../images/features/layout-fitdatatable.png)
+![A FitDataTable table. Same as FitData](../images/features/layout-fitdatatable.png)
 
-`FitColumns` の画像は、上の「結果の画像」です。
+The image for `FitColumns` is the one under "Result" above.
 
-`FitData`、`FitDataFill`、`FitDataStretch` で、見出しと値の幅に合わせるときは、表示の順で先頭から 200 行の値を測ります。
-値は、[表示の書式](formatters.md) を通した後の文字で測ります。
+With `FitData`, `FitDataFill` and `FitDataStretch`, when the width fits the header and values, the values of the first 200 rows in display order are measured.
+Values are measured as the text after [formatters](formatters.md) are applied.
 
-### 列ごとの幅の設定
+### Width settings for each column
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#width)]
 
-上のコードを、幅 440 の表で動かしたときの列の幅です。
+These are the column widths when the code above runs in a table that is 440 wide.
 
 [!code-text[](output/layout-width.txt)]
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Width` | 列の幅。数値は DIP（画面の拡大率が 100% のときの 1 ピクセルを 1 とする長さ）、`"20%"` のような文字は表の幅に対する割合です | なし（レイアウトで決める） |
-| `MinWidth` | 幅の最小値。ドラッグでもこれより狭くなりません | `40` |
-| `MaxWidth` | 幅の最大値。ドラッグでもこれより広くなりません | なし |
-| `MaxInitialWidth` | 見出しと値に合わせて幅を決めるときの最大値。利用者は、これより広げられます | なし |
-| `WidthGrow` | `FitColumns` で、余った幅を分けるときの割合 | `1` |
-| `WidthShrink` | `FitColumns` で、幅が足りないときに `Width` を書いた列を縮める割合。0 は縮めません | `0` |
+| `Width` | The column width. A number is in DIPs (a length where 1 is one pixel at 100% screen scaling). A string like `"20%"` is a percentage of the table width | None (decided by the layout) |
+| `MinWidth` | The minimum width. Dragging cannot make it narrower | `40` |
+| `MaxWidth` | The maximum width. Dragging cannot make it wider | None |
+| `MaxInitialWidth` | The maximum width when the width is fitted to the header and values. The user can make it wider than this | None |
+| `WidthGrow` | With `FitColumns`, the share of the remaining width this column gets | `1` |
+| `WidthShrink` | With `FitColumns`, how much a column with `Width` is shrunk when there is not enough width. 0 means it is not shrunk | `0` |
 
-`FitColumns` では、`Width` を書いた列はその幅のままです。残りの幅を、`Width` を書いていない列で `WidthGrow` の割合に分けます。
+With `FitColumns`, columns with `Width` keep that width. The remaining width is shared among the columns without `Width`, by their `WidthGrow`.
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `Layout` | レイアウトの種類（上の表） | `LayoutMode.FitData` |
-| `LayoutColumnsOnNewData` | `SetData` で新しいデータを読んだときに、列の幅を決め直すか | `false` |
-| `ResizableColumns` | 利用者が、ドラッグで列の幅を変えられるか。表のすべての列に効きます | `true` |
-| `MovableColumns` | 利用者が、見出しをドラッグして列を動かせるか | `false` |
+| `Layout` | The layout mode (see the table above) | `LayoutMode.FitData` |
+| `LayoutColumnsOnNewData` | Whether to decide the column widths again when new data is loaded with `SetData` | `false` |
+| `ResizableColumns` | Whether the user can change column widths by dragging. It applies to all columns of the table | `true` |
+| `MovableColumns` | Whether the user can move columns by dragging the headers | `false` |
 
-### 利用者が幅を変える
+### Changing the width as a user
 
-見出しの右端にマウスを置くと、カーソルが左右の矢印に変わります。そこをドラッグすると、列の幅が変わります。
-同じ所をダブルクリックすると、見出しと値に合わせた幅に戻ります。`Width` を書いた列では、`Width` の幅に戻ります。
+When you put the mouse on the right edge of a header, the cursor changes to a left-right arrow. Drag there to change the column width.
+Double-click the same place to return to a width that fits the header and values. For a column with `Width`, it returns to the `Width` width.
 
-幅を変えさせない列には、`ColumnDefinition.Resizable = false` を書きます。
-表のすべての列で変えさせないときは、`TableOptions.ResizableColumns = false` にします。
+For a column whose width should not change, write `ColumnDefinition.Resizable = false`.
+To prevent it for all columns of the table, set `TableOptions.ResizableColumns = false`.
 
-利用者が幅を変えた列は、その後に表の幅が変わっても、その幅のままです。
-ただし、`FitDataStretch` の最後の列は、表の幅に合わせて広がります。
+A column whose width the user changed keeps that width, even if the table width changes later.
+However, the last column with `FitDataStretch` still widens to fit the table width.
 
-### 利用者が列を動かす
+### Moving columns as a user
 
-`MovableColumns = true` にすると、見出しを左右にドラッグして、列の順を変えられます。
-ドラッグ中は、列を置く位置に線が出ます。
+With `MovableColumns = true`, the user can drag a header left or right to change the column order.
+While dragging, a line shows where the column will be placed.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#movable)]
 
-`Movable = false` の列は、ドラッグしても動きません。ほかの列をその前後に置くことはできます。
-列グループの見出しをドラッグすると、グループごと動きます。
+A column with `Movable = false` does not move when dragged. Other columns can still be placed before or after it.
+Dragging a column group header moves the whole group.
 
-### コードから列を操作する
+### Working with columns from code
 
-列は、`GridTable` の `GetColumn`（項目名で探す）と `GetColumns`（すべての列）で取り出します。
-取り出した `Column` と `GridTable` のメソッドで、列を操作します。
+Get columns with `GetColumn` (find by field name) and `GetColumns` (all columns) of `GridTable`.
+Use the methods of the `Column` you got and of `GridTable` to work with columns.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#code)]
 
-![価格、商品名、在庫、発売日の列の表。商品名の列は幅 120](../images/features/layout-code.png)
+![A table with the columns Price, Name, Stock and Release date. The Name column is 120 wide](../images/features/layout-code.png)
 
-| メソッド | 意味 |
+| Method | Meaning |
 |---|---|
-| `GridTable.GetColumn(項目名)` | 項目名で列を探します。見つからないときは null です |
-| `GridTable.GetColumns()` | すべての列を、表示の順に返します。隠した列も入ります |
-| `GridTable.GetColumns(structured: true)` | 一番上の段の列と列グループを返します。子の列は `Column.Children` にあります |
-| `GridTable.AddColumn(定義, relativeTo, before)` | 列を足します。`relativeTo` を省くと最後に、書くとその列の後ろ（`before: true` で前）に足します |
-| `GridTable.DeleteColumn(列)` | 列を消します |
-| `GridTable.MoveColumn(動かす列, 基準の列, after)` | 列を、基準の列の後ろ（`after: false` で前）に動かします |
-| `GridTable.SetColumns(定義の並び)` | すべての列を、新しい定義で作り直します |
-| `Column.SetWidth(幅)` | 列の幅を変えます。`MinWidth` と `MaxWidth` の間に収めます |
-| `Column.Hide()` / `Column.Show()` | 列を隠します / 表示します |
+| `GridTable.GetColumn(field)` | Finds a column by field name. Returns null when not found |
+| `GridTable.GetColumns()` | Returns all columns in display order. Hidden columns are included |
+| `GridTable.GetColumns(structured: true)` | Returns the columns and column groups of the top header row. Child columns are in `Column.Children` |
+| `GridTable.AddColumn(definition, relativeTo, before)` | Adds a column. Without `relativeTo` it is added at the end. With it, the column is added after that column (before it with `before: true`) |
+| `GridTable.DeleteColumn(column)` | Deletes a column |
+| `GridTable.MoveColumn(column, target, after)` | Moves a column after the target column (before it with `after: false`) |
+| `GridTable.SetColumns(definitions)` | Recreates all columns from new definitions |
+| `Column.SetWidth(width)` | Changes the column width. It is kept between `MinWidth` and `MaxWidth` |
+| `Column.Hide()` / `Column.Show()` | Hides / shows the column |
 
-`Column` の `Width` で今の幅を、`Visible` で表示しているかを読めます。
+Read the current width with `Width` of `Column`, and whether it is shown with `Visible`.
 
-### 列の変化を知る
+### Knowing when columns change
 
-列が変わると、`GridTable` のイベントが起きます。利用者の操作でも、コードからの操作でも起きます。
+When columns change, `GridTable` raises events. They are raised both for user actions and for operations from code.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#events)]
 
-上の 2 つのコードを動かしたときの出力です。
+This is the output when the two pieces of code above run.
 
 [!code-text[](output/layout-code.txt)]
 
-| イベント | 起きるとき |
+| Event | Raised when |
 |---|---|
-| `ColumnMoved` | 列を動かしたとき |
-| `ColumnResized` | 列の幅を変えたとき。ドラッグ中は、マウスを動かすたびに起きます |
-| `ColumnVisibilityChanged` | 列を隠したとき、表示したとき |
+| `ColumnMoved` | A column is moved |
+| `ColumnResized` | A column width is changed. While dragging, it is raised each time the mouse moves |
+| `ColumnVisibilityChanged` | A column is hidden or shown |
 
-## 注意点
+## Notes
 
-- `AddColumn` と `DeleteColumn` では、イベントは起きません。
-- `MoveColumn` で動かせるのは、同じ親を持つ列どうしです（同じ列グループの中の列どうし、または一番上の段の列どうし）。親が違うと `InvalidOperationException` が起きます。
-- 利用者のドラッグでは、[固定した列](frozen.md) と固定していない列の間を越えて動かせません。
-- 列グループの幅は、子の列の幅の合計です。列グループの幅は、直接は変えられません。
-- `"20%"` のような割合の幅は、最初に列の幅を決めたときの表の幅で計算します。`FitColumns` 以外では、その後に表の幅が変わっても、列の幅は変わりません。
-- `FitDataTable` は未対応です。指定しても、エラーにはならず `FitData` と同じ動きになります。
+- `AddColumn` and `DeleteColumn` do not raise events.
+- `MoveColumn` can only move columns that have the same parent (columns in the same column group, or columns in the top header row). If the parents are different, an `InvalidOperationException` is thrown.
+- A user's drag cannot move a column across the border between [frozen columns](frozen.md) and columns that are not frozen.
+- The width of a column group is the sum of its child column widths. It cannot be changed directly.
+- A percentage width like `"20%"` is calculated from the table width when the column widths are first decided. Except with `FitColumns`, the column width does not change when the table width changes later.
+- `FitDataTable` is not supported. Setting it does not cause an error; it behaves the same as `FitData`.

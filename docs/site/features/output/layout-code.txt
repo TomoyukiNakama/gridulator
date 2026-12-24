@@ -1,4 +1,4 @@
-移動: 価格
-幅の変更: 商品名 = 120
-表示の切り替え: コード = False
-コード, 価格, 商品名, 在庫, 発売日
+Moved: Price
+Resized: Name = 120
+Visibility changed: Code = False
+Code, Price, Name, Stock, Release date

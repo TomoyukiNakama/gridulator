@@ -1,68 +1,68 @@
-# 機能ガイド
+# Feature guide
 
-機能ガイドでは、Gridulator の機能を 1 ページに 1 つずつ説明します。
-初めて使うときは、先に UI ごとのチュートリアル（[WinForms](../tutorials/winforms.md)、[WPF](../tutorials/wpf.md)、[Avalonia](../tutorials/avalonia.md)）を読んでください。
+The feature guide explains the features of Gridulator, one feature per page.
+If you are new to Gridulator, read the tutorial for your UI first ([WinForms](../tutorials/winforms.md), [WPF](../tutorials/wpf.md), [Avalonia](../tutorials/avalonia.md)).
 
-## ページの一覧
+## Pages
 
-### 列と表示
+### Columns and display
 
-- [列の定義](columns.md)
-- [列の幅とレイアウト](layout.md)
-- [列の固定](frozen.md)
-- [表示の書式](formatters.md)
-- [ツールチップ](tooltips.md)
+- [Column definitions](columns.md)
+- [Column width and layout](layout.md)
+- [Frozen columns](frozen.md)
+- [Formatters](formatters.md)
+- [Tooltips](tooltips.md)
 
-### 並べ替え・絞り込み・編集
+### Sorting, filtering and editing
 
-- [並べ替え](sorting.md)
-- [絞り込み（フィルタ）](filtering.md)
-- [編集](editing.md)
-- [入力チェック](validation.md)
-- [元に戻す・やり直し](history.md)
+- [Sorting](sorting.md)
+- [Filtering](filtering.md)
+- [Editing](editing.md)
+- [Validation](validation.md)
+- [Undo and redo](history.md)
 
-### 行のまとめ方
+### Working with rows
 
-- [行の選択](selection.md)
-- [グループ化](grouping.md)
-- [集計行](calculations.md)
-- [ページ分け](pagination.md)
-- [ツリー表示](data-tree.md)
+- [Row selection](selection.md)
+- [Grouping](grouping.md)
+- [Calculation rows](calculations.md)
+- [Pagination](pagination.md)
+- [Data tree](data-tree.md)
 
-### データ
+### Data
 
-- [データ連動](binding.md)
-- [行の追加・削除・更新](rows.md)
-- [クリップボード](clipboard.md)
-- [書き出し](export.md)
-- [状態の保存と復元](persistence.md)
+- [Data binding](binding.md)
+- [Adding, deleting and updating rows](rows.md)
+- [Clipboard](clipboard.md)
+- [Export](export.md)
+- [Saving and restoring state](persistence.md)
 
-### 見た目とそのほか
+### Appearance and more
 
-- [見た目（テーマ）](theme.md)
-- [表示言語](localization.md)
-- [クリック等のイベント](events.md)
+- [Theme](theme.md)
+- [Localization](localization.md)
+- [Events (clicks and more)](events.md)
 
-## 例の読み方
+## How to read the examples
 
-ほとんどの例は、表の設定（`TableOptions`）を作るだけのコードです。
-作った設定は、コントロールの `Load` に渡して表を作ります。
-`Load` は、表の本体（`GridTable`）を返します。並べ替えや絞り込みなどの操作は、この `GridTable` に対して行います。
+Most examples only create the table settings (`TableOptions`).
+You pass the settings to the control's `Load` to create the table.
+`Load` returns the table itself (`GridTable`). You sort, filter and do other operations on this `GridTable`.
 
 ```csharp
-// WinForms / WPF / Avalonia で共通
+// Same for WinForms / WPF / Avalonia
 GridTable table = grid.Load(options);
 ```
 
-`TableOptions.Data` には、表示するデータを入れます。
-WPF と Avalonia の `ItemsSource`、WinForms の `DataSource` を使う場合は、`Data` は空のままでかまいません。
+Put the data to show in `TableOptions.Data`.
+If you use `ItemsSource` in WPF and Avalonia, or `DataSource` in WinForms, you can leave `Data` empty.
 
-例のデータは、チュートリアルと同じ商品の一覧です（`Product` クラス）。
-例のコードは `samples/Docs/Shared/Features` にあり、3 つの UI のプロジェクトでコンパイルしています。
-画像は WPF 版で撮っています。WinForms 版と Avalonia 版も、同じ表になります。
+The example data is the same product list as in the tutorials (the `Product` class).
+The example code is in `samples/Docs/En/Shared/Features`, and it is compiled in the projects for all three UIs.
+The images are taken with the WPF version. The WinForms and Avalonia versions show the same table.
 
-## 列の共通の定義
+## Common column definitions
 
-多くの例では、次の列を使います。
+Many examples use the following columns.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DocExample.cs#columns)]

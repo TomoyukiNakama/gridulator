@@ -1,3 +1,3 @@
-並べ替え: Stock Asc / 先頭は もも
+Sorted: Stock Asc / first is Peach
 Stock Asc
-並べ替え:  / 先頭は りんご
+Sorted:  / first is Apple

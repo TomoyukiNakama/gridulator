@@ -2,7 +2,7 @@ using Gridulator.Data;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>列の定義: 主な設定。</summary>
+/// <summary>Column definitions: the main settings.</summary>
 public sealed class ColumnsBasic : DocExample
 {
     public override string Name => "columns-basic";
@@ -15,24 +15,24 @@ public sealed class ColumnsBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // 見出しの文字と、値を取り出すプロパティの名前
-                new ColumnDefinition("コード", "Code") { Width = 80 },
+                // The header text, and the name of the property to read the value from
+                new ColumnDefinition("Code", "Code") { Width = 80 },
 
-                // 幅は 120 から 200 の間に収める
-                new ColumnDefinition("商品名", "Name") { MinWidth = 120, MaxWidth = 200 },
+                // Keep the width between 120 and 200
+                new ColumnDefinition("Name", "Name") { MinWidth = 120, MaxWidth = 200 },
 
-                // 見出しも値も中央にそろえる
-                new ColumnDefinition("分類", "Category")
+                // Center both the header and the values
+                new ColumnDefinition("Category", "Category")
                 {
                     HozAlign = HorizontalAlign.Center,
                     HeaderHozAlign = HorizontalAlign.Center,
                 },
 
-                // 値を右にそろえ、利用者には幅を変えさせない
-                new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right, Resizable = false },
+                // Align the values to the right, and do not let the user change the width
+                new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right, Resizable = false },
 
-                // 表には出さない（コードから表示できる）
-                new ColumnDefinition("在庫", "Stock") { Visible = false },
+                // Do not show it in the table (it can be shown from code)
+                new ColumnDefinition("Stock", "Stock") { Visible = false },
             },
         };
         // </basic>
@@ -40,7 +40,7 @@ public sealed class ColumnsBasic : DocExample
     }
 }
 
-/// <summary>列の定義: 隠した列をコードから表示する。</summary>
+/// <summary>Column definitions: showing a hidden column from code.</summary>
 public sealed class ColumnsShow : DocExample
 {
     public override string Name => "columns-show";
@@ -52,13 +52,13 @@ public sealed class ColumnsShow : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <show>
-        // 在庫の列を表示する
+        // Show the Stock column
         table.GetColumn("Stock")!.Show();
         // </show>
     }
 }
 
-/// <summary>列の定義: 入れ子の項目。</summary>
+/// <summary>Column definitions: nested fields.</summary>
 public sealed class ColumnsNested : DocExample
 {
     public override string Name => "columns-nested";
@@ -75,7 +75,7 @@ public sealed class ColumnsNested : DocExample
 
     public sealed class Address
     {
-        public string Prefecture { get; set; } = string.Empty;
+        public string State { get; set; } = string.Empty;
 
         public string City { get; set; } = string.Empty;
     }
@@ -88,17 +88,17 @@ public sealed class ColumnsNested : DocExample
         {
             Data = new List<Customer>
             {
-                new() { Name = "青木商店", Address = new() { Prefecture = "東京都", City = "千代田区" } },
-                new() { Name = "井上食品", Address = new() { Prefecture = "大阪府", City = "大阪市" } },
-                new() { Name = "上田青果", Address = new() { Prefecture = "愛知県", City = "名古屋市" } },
+                new() { Name = "Aoki Store", Address = new() { State = "Washington", City = "Seattle" } },
+                new() { Name = "Baker Foods", Address = new() { State = "Oregon", City = "Portland" } },
+                new() { Name = "Carter Produce", Address = new() { State = "California", City = "San Diego" } },
             },
             Columns =
             {
-                new ColumnDefinition("取引先", "Name"),
+                new ColumnDefinition("Customer", "Name"),
 
-                // Address プロパティの中の Prefecture と City
-                new ColumnDefinition("都道府県", "Address.Prefecture"),
-                new ColumnDefinition("市区町村", "Address.City"),
+                // State and City inside the Address property
+                new ColumnDefinition("State", "Address.State"),
+                new ColumnDefinition("City", "Address.City"),
             },
         };
         // </nested>
@@ -106,10 +106,12 @@ public sealed class ColumnsNested : DocExample
     }
 }
 
-/// <summary>列の定義: 列グループ。</summary>
+/// <summary>Column definitions: column groups.</summary>
 public sealed class ColumnsGroups : DocExample
 {
     public override string Name => "columns-groups";
+
+    public override int Width => 480;
 
     public override TableOptions CreateOptions()
     {
@@ -119,22 +121,22 @@ public sealed class ColumnsGroups : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // Field を書かずに Columns を書くと、列グループになる
-                new ColumnDefinition("商品")
+                // A column with Columns and no Field is a column group
+                new ColumnDefinition("Product")
                 {
                     Columns = new List<ColumnDefinition>
                     {
-                        new("コード", "Code") { Width = 80 },
-                        new("商品名", "Name") { Width = 150 },
+                        new("Code", "Code") { Width = 80 },
+                        new("Name", "Name") { Width = 150 },
                     },
                 },
-                new ColumnDefinition("分類", "Category"),
-                new ColumnDefinition("販売")
+                new ColumnDefinition("Category", "Category"),
+                new ColumnDefinition("Sales")
                 {
                     Columns = new List<ColumnDefinition>
                     {
-                        new("価格", "Price") { HozAlign = HorizontalAlign.Right },
-                        new("在庫", "Stock") { HozAlign = HorizontalAlign.Right },
+                        new("Price", "Price") { HozAlign = HorizontalAlign.Right },
+                        new("Stock", "Stock") { HozAlign = HorizontalAlign.Right },
                     },
                 },
             },
@@ -144,7 +146,7 @@ public sealed class ColumnsGroups : DocExample
     }
 }
 
-/// <summary>列の定義: データから列を作る。</summary>
+/// <summary>Column definitions: creating columns from the data.</summary>
 public sealed class ColumnsAuto : DocExample
 {
     public override string Name => "columns-auto";
@@ -158,7 +160,7 @@ public sealed class ColumnsAuto : DocExample
         {
             Data = ProductCatalog.Create(),
 
-            // Columns を書かずに、最初の行のプロパティから列を作る
+            // No Columns: create the columns from the properties of the first row
             AutoColumns = true,
         };
         // </auto>

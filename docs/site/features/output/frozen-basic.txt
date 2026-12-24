@@ -1,6 +1,6 @@
-コード: Left
-商品名: None
-分類: None
-価格: None
-発売日: None
-在庫: Right
+Code: Left
+Name: None
+Category: None
+Price: None
+Release date: None
+Stock: Right

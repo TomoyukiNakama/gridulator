@@ -1,138 +1,138 @@
-# 表示の書式
+# Formatters
 
-## できること
+## What you can do
 
-- セルの値を、そのままではなく、見やすい形にして表示できます。この仕組みを書式（formatter）と呼びます。
-- 金額を `¥1,200` の形にする、日時の形を決める、true と false を印で出す、などの書式が組み込まれています。
-- 数値を棒グラフや星の数で表すなど、図形で表示する書式もあります。
-- 関数を書いて、セルごとに文字や色を決められます。
+- Show cell values in an easier-to-read form instead of as they are. This is called a formatter.
+- Built-in formatters can, for example, show money as `$1,200`, set the date and time format, or show true and false as marks.
+- Some formatters show values as shapes, such as a number as a bar or as a number of stars.
+- Write a function to decide the text and color for each cell.
 
-書式が変えるのは表示だけです。行のデータの値は変わりません。並べ替えや絞り込みは、元の値で行います。
+A formatter changes only the display. The values in the row data do not change. Sorting and filtering use the original values.
 
-## 最小のコード
+## Minimal code
 
-列の `Formatter` に書式の名前を書きます。書式の設定は `FormatterParams` に書きます。
+Write the formatter name in the column's `Formatter`. Write the formatter settings in `FormatterParams`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#basic)]
 
-`FormatterParams` は `ParamBag` です。`ParamBag` は、名前と値の組を入れる辞書です。
-`With(名前, 値)` で組を足し、続けて書けます。
+`FormatterParams` is a `ParamBag`. A `ParamBag` is a dictionary of name and value pairs.
+`With(name, value)` adds a pair, and you can chain the calls.
 
-## 結果の画像
+## Result
 
-![価格は ¥360 の形、発売日は 2020/02/17 の形、販売中止は緑のチェックか赤いバツで出た表](../images/features/formatters-basic.png)
+![A table where Price is shown like $360, Release date like 2020/02/17, and Discontinued as a green check mark or a red cross](../images/features/formatters-basic.png)
 
-## よく使う設定
+## Common settings
 
-### 列ごとの設定
+### Column settings
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Formatter` | 書式の名前（下の表） | なし（`"plaintext"` と同じ） |
-| `FormatterParams` | 書式に渡す設定 | なし |
-| `FormatterFunction` | 自分で書いた書式。`Formatter` より優先されます | なし |
+| `Formatter` | The formatter name (see the tables below) | None (same as `"plaintext"`) |
+| `FormatterParams` | Settings passed to the formatter | None |
+| `FormatterFunction` | A formatter you write yourself. It takes priority over `Formatter` | None |
 
-### 文字で表す書式
+### Text formatters
 
-| 名前 | 表示 | 主な `FormatterParams` |
+| Name | Display | Main `FormatterParams` |
 |---|---|---|
-| `"plaintext"` | 値を文字にして出します。`Formatter` を書かないときもこれです | |
-| `"money"` | 金額の形にします。数値でない値は、そのまま出します | `symbol`（通貨の記号）、`symbolAfter`（true で記号を後ろに）、`precision`（小数のけた数。既定は 2）、`thousand`（3 けたの区切り。既定は `","`。false で区切らない）、`decimal`（小数点。既定は `"."`）、`negativeSign`（負の数の印。既定は `"-"`。true でかっこで囲む） |
-| `"datetime"` | 日時の形を決めて出します | `outputFormat`（出す形。既定は `dd/MM/yyyy HH:mm:ss`）、`inputFormat`（値が文字のときの形。既定は `yyyy-MM-dd HH:mm:ss`。`"iso"` も使えます）、`invalidPlaceholder`（日時として読めない値のときに出す文字） |
-| `"datetimediff"` | 基準の日時との差を出します（値 − 基準。小数は切り捨て） | `date`（基準の日時。既定は今）、`unit`（`"days"`、`"hours"` など。既定は `"days"`）、`suffix`（true で単位の名前を後ろに付ける）、`inputFormat` |
-| `"lookup"` | 値を、`FormatterParams` に書いた文字に置き換えます。ない値は空になります | 値（文字にしたもの）と、出す文字の組 |
-| `"link"` | 下線付きのリンクの形で出します | `urlPrefix`（値の前に付けて URL にする）、`url`（決まった URL）、`urlField`（URL を取り出す項目名）、`label`（決まった文字）、`labelField`（出す文字を取り出す項目名） |
-| `"textarea"` | 文字を、セルの幅で折り返して出します | |
-| `"html"` | HTML のタグを取り除き、文字だけを出します。`&amp;` などは文字に戻します | |
-| `"array"` | 配列やリストの要素をつないで出します | `delimiter`（区切り。既定は `","`）、`valueMap`（要素の中の、出す項目名） |
-| `"json"` | 値を JSON の形で出します | `multiline`（既定は true で、複数行にする）、`indent`（字下げ。既定はタブ） |
-| `"rownum"` | 行の番号を出します。値は使いません。表示している順に 1 から数えます | |
-| `"adaptable"` | 今の版では `"plaintext"` と同じです | |
+| `"plaintext"` | Shows the value as text. This is also used when `Formatter` is not set | |
+| `"money"` | Shows the value as money. Values that are not numbers are shown as they are | `symbol` (the currency symbol), `symbolAfter` (true puts the symbol after the number), `precision` (the number of decimal places; the default is 2), `thousand` (the thousands separator; the default is `","`; false means no separator), `decimal` (the decimal point; the default is `"."`), `negativeSign` (the sign for negative numbers; the default is `"-"`; true puts the number in parentheses) |
+| `"datetime"` | Shows a date and time in the format you choose | `outputFormat` (the format to show; the default is `dd/MM/yyyy HH:mm:ss`), `inputFormat` (the format when the value is a string; the default is `yyyy-MM-dd HH:mm:ss`; `"iso"` can also be used), `invalidPlaceholder` (the text to show when the value cannot be read as a date and time) |
+| `"datetimediff"` | Shows the difference from a base date and time (value − base, with decimals cut off) | `date` (the base date and time; the default is now), `unit` (`"days"`, `"hours"` and so on; the default is `"days"`), `suffix` (true adds the unit name after the number), `inputFormat` |
+| `"lookup"` | Replaces the value with text written in `FormatterParams`. Values not listed become empty | Pairs of a value (as text) and the text to show |
+| `"link"` | Shows the value as an underlined link | `urlPrefix` (added before the value to make the URL), `url` (a fixed URL), `urlField` (the field name to read the URL from), `label` (fixed text), `labelField` (the field name to read the text to show from) |
+| `"textarea"` | Wraps the text at the cell width | |
+| `"html"` | Removes HTML tags and shows only the text. Entities such as `&amp;` are turned back into characters | |
+| `"array"` | Joins the elements of an array or list | `delimiter` (the separator; the default is `","`), `valueMap` (the field name inside each element to show) |
+| `"json"` | Shows the value as JSON | `multiline` (the default is true, which uses several lines), `indent` (the indent; the default is a tab) |
+| `"rownum"` | Shows the row number. The value is not used. It counts from 1 in display order | |
+| `"adaptable"` | In the current version, the same as `"plaintext"` | |
 
-`outputFormat` と `inputFormat` は、.NET の日時の書式（`yyyy/MM/dd` など）と同じ書き方です。
-値が `DateTime` や `DateTimeOffset` のときは、`inputFormat` は要りません。
+`outputFormat` and `inputFormat` use the same notation as .NET date and time formats (such as `yyyy/MM/dd`).
+When the value is a `DateTime` or `DateTimeOffset`, `inputFormat` is not needed.
 
-次の例は、`link`、`lookup`、`array`、`rownum` を使います。
+The next example uses `link`, `lookup`, `array` and `rownum`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#text)]
 
-![No. の列に 1 から 3、サイトの列に青い下線のリンク、状態の列に受付・対応中・完了、タグの列に「新規 / 急ぎ」などが出た表](../images/features/formatters-text.png)
+![A table with 1 to 3 in the No. column, blue underlined links in the Site column, Received, In progress and Done in the Status column, and values like "New / Urgent" in the Tags column](../images/features/formatters-text.png)
 
-リンクをクリックしても、Gridulator はブラウザーを開きません。
-代わりに、コントロール（WinForms / WPF / Avalonia の `GridControl`）の `LinkClicked` イベントが起きます。
-イベントの 2 つ目の引数が URL の文字です。開くかどうかは、アプリで決めます。
+When a link is clicked, Gridulator does not open a browser.
+Instead, the `LinkClicked` event of the control (`GridControl` in WinForms / WPF / Avalonia) is raised.
+The second argument of the event is the URL text. Your app decides whether to open it.
 
-### 図形で表す書式
+### Shape formatters
 
-| 名前 | 表示 | 主な `FormatterParams` |
+| Name | Display | Main `FormatterParams` |
 |---|---|---|
-| `"tickCross"` | true は緑のチェック、それ以外は赤いバツで出します。`"true"`、`"1"`、`1` も true とみなします | `allowEmpty`（true で、null と空の文字は何も出さない）、`allowTruthy`（true で、0 や空でない値をすべて true とみなす）、`trueValue`（この値だけを true とみなす）、`crossElement`（false でバツを出さない） |
-| `"star"` | 数値を星の数で出します | `stars`（星の数。既定は 5） |
-| `"progress"` | 数値を横棒の長さで出します | `min`（既定は 0）、`max`（既定は 100）、`color`（棒の色）、`legend`（true で値を棒の上に書く。文字ならその文字）、`legendColor`、`legendAlign`（`"left"`、`"center"`、`"right"`） |
-| `"traffic"` | 数値を色の丸で出します。null は何も出しません | `min`（既定は 0）、`max`（既定は 100）、`color`（既定は小さい値から `"red"`、`"orange"`、`"green"`） |
-| `"toggle"` | スイッチの形で出します。表示だけで、クリックしても値は変わりません | `onValue`（オンとみなす値。既定は true）、`onTruthy`（true で、0 や空でない値をオンとみなす）、`onColor`、`offColor` |
-| `"color"` | 値を色として、セルを塗ります | |
-| `"image"` | 値をファイルのパスとして、画像を出します | `urlPrefix`、`urlSuffix`（値の前後に付ける文字）、`width`、`height` |
-| `"buttonTick"` | いつもチェックを出します。値は使いません | |
-| `"buttonCross"` | いつもバツを出します。値は使いません | |
-| `"handle"` | 3 本線の印を出します。値は使いません | |
-| `"rowSelection"` | 行を選ぶチェックボックスを出します。`TableOptions.SelectableRows = true` のとき、クリックで行を選べます | |
+| `"tickCross"` | Shows true as a green check mark, and anything else as a red cross. `"true"`, `"1"` and `1` are also treated as true | `allowEmpty` (true shows nothing for null and empty strings), `allowTruthy` (true treats every value that is not 0 or empty as true), `trueValue` (treat only this value as true), `crossElement` (false shows no cross) |
+| `"star"` | Shows a number as a number of stars | `stars` (the number of stars; the default is 5) |
+| `"progress"` | Shows a number as the length of a horizontal bar | `min` (the default is 0), `max` (the default is 100), `color` (the bar color), `legend` (true writes the value on the bar; a string writes that string), `legendColor`, `legendAlign` (`"left"`, `"center"`, `"right"`) |
+| `"traffic"` | Shows a number as a colored circle. Null shows nothing | `min` (the default is 0), `max` (the default is 100), `color` (the default is `"red"`, `"orange"`, `"green"` from small to large values) |
+| `"toggle"` | Shows the value as a switch. It is display only; clicking does not change the value | `onValue` (the value treated as on; the default is true), `onTruthy` (true treats every value that is not 0 or empty as on), `onColor`, `offColor` |
+| `"color"` | Fills the cell with the value as a color | |
+| `"image"` | Shows an image, using the value as a file path | `urlPrefix`, `urlSuffix` (text added before and after the value), `width`, `height` |
+| `"buttonTick"` | Always shows a check mark. The value is not used | |
+| `"buttonCross"` | Always shows a cross. The value is not used | |
+| `"handle"` | Shows a three-line mark. The value is not used | |
+| `"rowSelection"` | Shows a check box to select the row. When `TableOptions.SelectableRows = true`, clicking it selects the row | |
 
-色は、`"red"` のような名前、`"#rrggbb"`、`"rgb(r, g, b)"` で書きます。
-`progress` と `traffic` の `color` に色の配列を書くと、`min` から `max` までを配列の数で等分し、値の位置の色を使います。
+Write colors as a name like `"red"`, as `"#rrggbb"`, or as `"rgb(r, g, b)"`.
+If you write an array of colors in `color` of `progress` and `traffic`, the range from `min` to `max` is split equally by the number of colors, and the color at the value's position is used.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#shapes)]
 
-![進み具合の棒、評価の星、危険度の色の丸、稼働のスイッチ、色で塗ったセルが並んだ表](../images/features/formatters-shapes.png)
+![A table with progress bars, rating stars, colored risk circles, active switches, and cells filled with colors](../images/features/formatters-shapes.png)
 
-### 自分で書式を書く
+### Writing your own formatter
 
-`FormatterFunction` に、セルを受け取って表示の内容を返す関数を書きます。
-関数の引数は、セル（`Cell`）と、`FormatterParams` の設定（`ParamBag`）です。
-セルの値は `cell.Value`、同じ行のほかの値は `cell.Row.GetValue(項目名)` で読めます。
+In `FormatterFunction`, write a function that takes a cell and returns what to show.
+The function's arguments are the cell (`Cell`) and the `FormatterParams` settings (`ParamBag`).
+Read the cell value with `cell.Value`, and other values of the same row with `cell.Row.GetValue(field)`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#function)]
 
-![在庫が 0 の行に、赤い太字で「品切れ」と出た表](../images/features/formatters-function.png)
+![A table where rows with 0 stock show "Sold out" in red bold text](../images/features/formatters-function.png)
 
-関数は、HTML の文字ではなく、表示の内容を表す `CellContent` を返します。
-文字を出すときは、`CellContent.FromText(文字)` か `TextContent` を使います。
+The function returns a `CellContent` that describes what to show, not an HTML string.
+To show text, use `CellContent.FromText(text)` or `TextContent`.
 
-| `TextContent` の設定 | 意味 |
+| `TextContent` setting | Meaning |
 |---|---|
-| `Foreground` | 文字の色（`GridColor`） |
-| `Bold` / `Italic` / `Underline` | 太字 / 斜体 / 下線 |
-| `Wrap` | セルの幅で折り返す |
-| `Url` | リンクにする。クリックで `LinkClicked` が起きます |
-| `Background` | セルの背景の色。`CellContent` のどの種類にもあります |
+| `Foreground` | The text color (`GridColor`) |
+| `Bold` / `Italic` / `Underline` | Bold / italic / underline |
+| `Wrap` | Wrap at the cell width |
+| `Url` | Make it a link. Clicking raises `LinkClicked` |
+| `Background` | The cell background color. Every kind of `CellContent` has it |
 
-色は `GridColor.Parse("#d32f2f")` や `GridColor.FromRgb(211, 47, 47)` で作ります。
-図形を出したいときは、上の表の書式が返すものと同じ `CellContent` を返せます（`TickCrossContent`、`StarContent`、`ProgressContent` など。名前空間は `Gridulator.Rendering`）。
+Create colors with `GridColor.Parse("#d32f2f")` or `GridColor.FromRgb(211, 47, 47)`.
+To show shapes, you can return the same `CellContent` that the formatters in the table above return (`TickCrossContent`, `StarContent`, `ProgressContent` and so on, in the `Gridulator.Rendering` namespace).
 
-### 書式を名前で登録する
+### Registering a formatter by name
 
-`FormatModule.Formatters` に関数を足すと、組み込みの書式と同じように、名前で使えます。
-いくつもの列や表で同じ書式を使うときに便利です。
+If you add a function to `FormatModule.Formatters`, you can use it by name, like a built-in formatter.
+This is useful when many columns or tables use the same formatter.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#register)]
 
-値が `0.1234` の行と null の行を、この書式で出したときの文字です。
+This is the text shown with this formatter for a row with the value `0.1234` and a row with null.
 
 [!code-text[](output/formatters-register.txt)]
 
-同じ名前で登録すると、組み込みの書式を置き換えます。
+If you register a formatter with the same name as a built-in one, it replaces the built-in one.
 
-## 注意点
+## Notes
 
-- HTML は使えません。HTML を返す書式（Tabulator の書式など）は、そのままでは動きません。`CellContent` を返すように書き直してください。
-- 存在しない `Formatter` の名前を書いても、エラーにはなりません。`"plaintext"` と同じ表示になります。
-- `"textarea"` などで折り返しても、行の高さは自動では変わりません。今の行の高さに入る分だけが見えます。行を高くするときは、`TableOptions.RowHeight` を設定してください。
-- `"image"` は、PC の中のファイルのパスだけに対応しています。`http://` などの URL は未対応です。画像が読めないときは、パスの文字を灰色で出します。
-- `"datetime"` の `outputFormat` の中の `a` は、午前・午後（.NET の `tt`）に置き換わります。文字として出したいときは、`'` で囲んでも置き換わるので、`a` を含めないでください。
-- `"datetime"` で、日時として読めない値は空になります（`invalidPlaceholder` を書かないとき）。
-- `"rownum"` の番号は表示している順なので、並べ替えや絞り込みで変わります。
-- 編集できるセルでは、クリックで編集が始まるため、リンクをクリックしても `LinkClicked` は起きません。
-- `"handle"` は印を出すだけです。行をドラッグして動かす機能は未対応です。
-- 列の幅を値に合わせて決めるときは、書式を通した後の文字の幅で測ります。図形の書式は、決まった幅（星 1 つで 16 など）で測ります。
-- 書式の関数は、描くたびに呼ばれます。重い処理は書かないでください。
-- `FormatModule.Formatters` は、アプリ全体で 1 つです。表を作る前に登録してください。
+- HTML cannot be used. Formatters that return HTML (such as Tabulator formatters) do not work as they are. Rewrite them to return `CellContent`.
+- Writing a `Formatter` name that does not exist does not cause an error. The display is the same as `"plaintext"`.
+- Wrapping with `"textarea"` and others does not change the row height automatically. Only the part that fits in the current row height is visible. To make rows taller, set `TableOptions.RowHeight`.
+- `"image"` supports only paths to files on the PC. URLs such as `http://` are not supported. When the image cannot be read, the path text is shown in gray.
+- In `outputFormat` of `"datetime"`, `a` is replaced with AM/PM (`tt` in .NET). It is replaced even inside `'` quotes, so do not include `a` if you want it shown as a letter.
+- With `"datetime"`, values that cannot be read as a date and time become empty (when `invalidPlaceholder` is not set).
+- The `"rownum"` number follows display order, so it changes when you sort or filter.
+- In editable cells, a click starts editing, so clicking a link does not raise `LinkClicked`.
+- `"handle"` only shows a mark. Moving rows by dragging is not supported.
+- When the column width is fitted to the values, the width of the text after the formatter is measured. Shape formatters are measured with a fixed width (16 per star, and so on).
+- Formatter functions are called every time the table is drawn. Do not do heavy work in them.
+- `FormatModule.Formatters` is shared by the whole app. Register formatters before you create tables.

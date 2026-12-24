@@ -1,5 +1,5 @@
-コード: （なし） | 商品名: りんご | 在庫: （なし） | 価格: （なし）
-コード: （なし） | 商品名: みかん | 在庫: （なし） | 価格: （なし）
-コード: （なし） | 商品名: バナナ | 在庫: （なし） | 価格: （なし）
-コード: （なし） | 商品名: ぶどう | 在庫: （なし） | 価格: （なし）
-コード: （なし） | 商品名: もも | 在庫: 入荷待ちです | 価格: （なし）
+Code: (none) | Name: Apple | Stock: (none) | Price: (none)
+Code: (none) | Name: Mandarin | Stock: (none) | Price: (none)
+Code: (none) | Name: Banana | Stock: (none) | Price: (none)
+Code: (none) | Name: Grapes | Stock: (none) | Price: (none)
+Code: (none) | Name: Peach | Stock: Waiting for new stock | Price: (none)

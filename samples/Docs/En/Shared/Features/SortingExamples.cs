@@ -2,10 +2,12 @@ using Gridulator.Data;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>並べ替え: 最初の並び順を決める。</summary>
+/// <summary>Sorting: setting the initial order.</summary>
 public sealed class SortingInitial : DocExample
 {
     public override string Name => "sorting-initial";
+
+    public override int Width => 480;
 
     public override TableOptions CreateOptions()
     {
@@ -15,8 +17,8 @@ public sealed class SortingInitial : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 分類の昇順に並べ、同じ分類の中は価格の高い順に並べる。
-            // 後に書いたものほど優先される
+            // Sort by category in ascending order, and within the same category by price from high to low.
+            // Later entries take priority
             InitialSort = new List<SortSpec>
             {
                 new("Price", SortDirection.Desc),
@@ -28,7 +30,7 @@ public sealed class SortingInitial : DocExample
     }
 }
 
-/// <summary>並べ替え: コードから並べ替える。DataSorted で結果を受け取る。</summary>
+/// <summary>Sorting: sorting from code. Get the result with DataSorted.</summary>
 public sealed class SortingCode : DocExample
 {
     public override string Name => "sorting-code";
@@ -44,23 +46,23 @@ public sealed class SortingCode : DocExample
         // <event>
         table.DataSorted += (_, e) =>
         {
-            // e.Sorters は今の並べ替え、e.Rows は並べ替えた後の行
+            // e.Sorters is the current sort, e.Rows is the rows after sorting
             var first = (Product)e.Rows[0].Data;
-            Log($"並べ替え: {string.Join(", ", e.Sorters)} / 先頭は {first.Name}");
+            Log($"Sorted: {string.Join(", ", e.Sorters)} / first is {first.Name}");
         };
         // </event>
 
         // <code>
-        // 在庫の少ない順に並べる
+        // Sort by stock, from low to high
         table.Sort.SetSort("Stock", SortDirection.Asc);
 
-        // 今の並べ替えを取り出す
+        // Get the current sort
         foreach (var sorter in table.Sort.GetSorters())
         {
             Log($"{sorter.Field} {sorter.Dir}");
         }
 
-        // 並べ替えをやめて、元の順に戻す
+        // Stop sorting and return to the original order
         table.Sort.ClearSort();
         // </code>
     }
@@ -70,10 +72,12 @@ public sealed class SortingCode : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>並べ替え: 列ごとの並べ替え方を決める。</summary>
+/// <summary>Sorting: setting how each column sorts.</summary>
 public sealed class SortingColumns : DocExample
 {
     public override string Name => "sorting-columns";
+
+    public override int Width => 480;
 
     public override TableOptions CreateOptions()
     {
@@ -83,22 +87,22 @@ public sealed class SortingColumns : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // 見出しをクリックしても並べ替えない
-                new ColumnDefinition("コード", "Code") { Width = 80, HeaderSort = false },
+                // Clicking the header does not sort
+                new ColumnDefinition("Code", "Code") { Width = 80, HeaderSort = false },
 
-                // 3 回目のクリックで並べ替えをやめる
-                new ColumnDefinition("商品名", "Name") { Width = 150, HeaderSortTristate = true },
-                new ColumnDefinition("分類", "Category"),
+                // The third click stops sorting
+                new ColumnDefinition("Name", "Name") { Width = 150, HeaderSortTristate = true },
+                new ColumnDefinition("Category", "Category"),
 
-                // 最初のクリックで高い順に並べる
-                new ColumnDefinition("価格", "Price")
+                // The first click sorts from high to low
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     HeaderSortStartingDir = SortDirection.Desc,
                 },
 
-                // 数値として並べ、値のない行は常に下に置く
-                new ColumnDefinition("在庫", "Stock")
+                // Sort as numbers, and always put rows without a value at the bottom
+                new ColumnDefinition("Stock", "Stock")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Sorter = "number",
@@ -111,17 +115,19 @@ public sealed class SortingColumns : DocExample
     }
 }
 
-/// <summary>並べ替え: 独自の並べ替え方を関数で書く。</summary>
+/// <summary>Sorting: writing your own sort with a function.</summary>
 public sealed class SortingFunction : DocExample
 {
     public override string Name => "sorting-function";
 
+    public override int Width => 480;
+
     public override TableOptions CreateOptions()
     {
         // <function>
-        // 分類を、五十音順ではなく決めた順に並べる
-        var order = new[] { "野菜", "果物", "飲料", "菓子" };
-        var category = new ColumnDefinition("分類", "Category")
+        // Sort categories in a fixed order, not in alphabetical order
+        var order = new[] { "Vegetables", "Fruit", "Drinks", "Snacks" };
+        var category = new ColumnDefinition("Category", "Category")
         {
             SorterFunction = (a, b, aRow, bRow, column, dir, parameters) =>
                 Array.IndexOf(order, a as string).CompareTo(Array.IndexOf(order, b as string)),
@@ -138,7 +144,7 @@ public sealed class SortingFunction : DocExample
     }
 }
 
-/// <summary>並べ替え: 値のない行の位置を確かめる（文書の説明の裏付け）。</summary>
+/// <summary>Sorting: checking where rows without a value go (backs up the explanation in the docs).</summary>
 public sealed class SortingEmpty : DocExample
 {
     public override string Name => "sorting-empty";
@@ -153,7 +159,7 @@ public sealed class SortingEmpty : DocExample
             new() { ["Name"] = "B", ["Price"] = null },
             new() { ["Name"] = "C", ["Price"] = 100 },
         },
-        Columns = { new ColumnDefinition("名前", "Name"), new ColumnDefinition("価格", "Price") { Sorter = "number" } },
+        Columns = { new ColumnDefinition("Name", "Name"), new ColumnDefinition("Price", "Price") { Sorter = "number" } },
     };
 
     public override string? Output(GridTable table)
@@ -162,6 +168,6 @@ public sealed class SortingEmpty : DocExample
         table.Sort.SetSort("Price", SortDirection.Asc);
         var asc = Names();
         table.Sort.SetSort("Price", SortDirection.Desc);
-        return $"昇順: {asc}\n降順: {Names()}\n";
+        return $"Ascending: {asc}\nDescending: {Names()}\n";
     }
 }

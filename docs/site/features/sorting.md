@@ -1,126 +1,126 @@
-# 並べ替え
+# Sorting
 
-## できること
+## What you can do
 
-- 見出しをクリックして、その列で並べ替えます。もう一度クリックすると、逆の順になります。
-- Shift キーか Ctrl キーを押しながら別の見出しをクリックすると、複数の列で並べ替えます。
-- 表を作ったときの並び順を決められます。
-- コードから並べ替えたり、並べ替えをやめたりできます。
-- 列ごとに、並べ替え方（数値、文字、日付など）や、自分で書いた比べ方を使えます。
+- Click a header to sort by that column. Click it again to reverse the order.
+- Hold the Shift or Ctrl key and click another header to sort by several columns.
+- Set the order when the table is created.
+- Sort from code, and stop sorting from code.
+- For each column, choose how to sort (as numbers, text, dates and so on), or use a comparison you write yourself.
 
-並べ替えは、何も設定しなくても使えます。
+Sorting works without any settings.
 
-## 最小のコード
+## Minimal code
 
-表を作ったときの並び順は、`InitialSort` で決めます。
+Set the order when the table is created with `InitialSort`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#initial)]
 
-`SortSpec` の 1 つ目は列の項目名（`ColumnDefinition` の 2 つ目の引数）、2 つ目は向きです。
-`SortDirection.Asc` は小さい順（昇順）、`SortDirection.Desc` は大きい順（降順）です。
+The first argument of `SortSpec` is the column's field name (the second argument of `ColumnDefinition`). The second is the direction.
+`SortDirection.Asc` is from small to large (ascending), and `SortDirection.Desc` is from large to small (descending).
 
-複数の列を書くときは、**後に書いた列ほど優先されます**。
-この例では、まず分類で並べ、分類が同じ行を価格で並べます。
+When you write several columns, **later columns take priority**.
+In this example, rows are sorted by category first, and rows with the same category are sorted by price.
 
-## 結果の画像
+## Result
 
-![分類の昇順、同じ分類の中は価格の高い順に並べた表](../images/features/sorting-initial.png)
+![A table sorted by category in ascending order, and by price from high to low within each category](../images/features/sorting-initial.png)
 
-並べ替えている列の見出しには、向きを表す三角が出ます。
+The header of a sorted column shows a triangle for the direction.
 
-## よく使う設定
+## Common settings
 
-### コードから並べ替える
+### Sorting from code
 
-並べ替えの操作は、`GridTable` の `Sort` にあります。
+Sorting operations are in `Sort` of `GridTable`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#code)]
 
-| メソッド | 意味 |
+| Method | Meaning |
 |---|---|
-| `SetSort(項目名, 向き)` | 1 つの列で並べ替えます。それまでの並べ替えは消えます |
-| `SetSort(SortSpec の並び)` | 複数の列で並べ替えます。後のものほど優先されます |
-| `GetSorters()` | 今の並べ替えを返します。後のものほど優先されます |
-| `ClearSort()` | 並べ替えをやめて、データの元の順に戻します |
+| `SetSort(field, direction)` | Sorts by one column. Any previous sort is removed |
+| `SetSort(list of SortSpec)` | Sorts by several columns. Later entries take priority |
+| `GetSorters()` | Returns the current sort. Later entries take priority |
+| `ClearSort()` | Stops sorting and returns to the original order of the data |
 
-### 並べ替えたことを知る
+### Knowing when the table is sorted
 
-並べ替えるたびに、`DataSorted` イベントが起きます。
+Each time the table is sorted, the `DataSorted` event is raised.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#event)]
 
-上の 2 つのコードを動かしたときの出力です。
-`ClearSort()` の後も、並べ替えなしの状態でイベントが起きます。
+This is the output when the two pieces of code above run.
+After `ClearSort()`, the event is also raised, with no sort.
 
 [!code-text[](output/sorting-code.txt)]
 
-### 列ごとの設定
+### Column settings
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#columns)]
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `HeaderSort` | 見出しのクリックで並べ替えるか | `true` |
-| `HeaderSortStartingDir` | 最初のクリックの向き | `SortDirection.Asc` |
-| `HeaderSortTristate` | 3 回目のクリックで並べ替えをやめるか | `false` |
-| `Sorter` | 並べ替え方の名前（下の表） | なし（最初の行の値から決める） |
-| `SorterParams` | 並べ替え方に渡す設定 | なし |
-| `SorterFunction` | 自分で書いた比べ方。`Sorter` より優先されます | なし |
+| `HeaderSort` | Whether clicking the header sorts | `true` |
+| `HeaderSortStartingDir` | The direction of the first click | `SortDirection.Asc` |
+| `HeaderSortTristate` | Whether the third click stops sorting | `false` |
+| `Sorter` | The name of the sort method (see the table below) | None (decided from the value in the first row) |
+| `SorterParams` | Settings passed to the sort method | None |
+| `SorterFunction` | A comparison you write yourself. It takes priority over `Sorter` | None |
 
-![列ごとの並べ替えを設定した表。コードの列には三角が出ない](../images/features/sorting-columns.png)
+![A table with sort settings for each column. The Code column shows no triangle](../images/features/sorting-columns.png)
 
-`HeaderSort = false` にしても、コードからは並べ替えられます。
+Even with `HeaderSort = false`, you can sort from code.
 
-`Sorter` に使える名前です。
+These are the names you can use for `Sorter`.
 
-| 名前 | 並べ方 | 主な `SorterParams` |
+| Name | How it sorts | Main `SorterParams` |
 |---|---|---|
-| `"number"` | 数値として | `thousandSeparator`、`decimalSeparator`（文字の数値の区切り） |
-| `"string"` | 文字として。大文字と小文字は区別しません | `locale`（並べ方の言語） |
-| `"alphanum"` | 文字と数字の混ざった値を、数字の部分は数値として（`A2` が `A10` より前） | |
-| `"boolean"` | true と false | |
-| `"exists"` | 値があるかないか | |
-| `"date"` | 日付 | `format`（文字の日付の形。既定は `dd/MM/yyyy`） |
-| `"time"` | 時刻 | `format`（既定は `HH:mm`） |
-| `"datetime"` | 日時 | `format`（既定は `dd/MM/yyyy HH:mm:ss`。`"iso"` も使えます） |
-| `"array"` | 配列 | |
+| `"number"` | As numbers | `thousandSeparator`, `decimalSeparator` (separators for numbers in strings) |
+| `"string"` | As text. Upper and lower case are not distinguished | `locale` (the language for sorting) |
+| `"alphanum"` | Values that mix letters and digits, with the digit parts as numbers (`A2` comes before `A10`) | |
+| `"boolean"` | true and false | |
+| `"exists"` | Whether there is a value | |
+| `"date"` | Dates | `format` (the format of dates in strings; the default is `dd/MM/yyyy`) |
+| `"time"` | Times | `format` (the default is `HH:mm`) |
+| `"datetime"` | Dates and times | `format` (the default is `dd/MM/yyyy HH:mm:ss`; `"iso"` can also be used) |
+| `"array"` | Arrays | |
 
-`Sorter` を書かないときは、最初の行の値から並べ替え方を決めます。
-数値なら `"number"`、true や false なら `"boolean"`、それ以外は `"string"` か `"alphanum"` です。
-**日時（`DateTime`）の列には、必ず `Sorter = "datetime"`（または `"date"`）を書いてください。**
-書かないと、今の版では年だけで比べてしまい、同じ年の中の順が正しくなりません（不具合です）。
-値が `DateTime` のときは、`format` を書かなくても正しく並べ替えられます。
+When `Sorter` is not set, the sort method is decided from the value in the first row.
+It is `"number"` for numbers, `"boolean"` for true or false, and `"string"` or `"alphanum"` for anything else.
+**Always write `Sorter = "datetime"` (or `"date"`) for date and time (`DateTime`) columns.**
+Without it, the current version compares only the year, so the order within the same year is wrong (this is a bug).
+When the value is a `DateTime`, it sorts correctly without `format`.
 
-### 値のない行の位置
+### Where rows without a value go
 
-値のない行（null や空の文字）は、昇順では先頭に、降順では末尾に来ます。
-`SorterParams` の `alignEmptyValues` で変えられます。
+Rows without a value (null or an empty string) come first in ascending order and last in descending order.
+You can change this with `alignEmptyValues` in `SorterParams`.
 
-- `"top"`: 向きにかかわらず先頭に置きます。
-- `"bottom"`: 向きにかかわらず末尾に置きます。
+- `"top"`: always put them first, whatever the direction.
+- `"bottom"`: always put them last, whatever the direction.
 
-### 自分で比べ方を書く
+### Writing your own comparison
 
-`SorterFunction` には、2 つの値を比べる関数を書きます。
-`a` が前なら負の数、`b` が前なら正の数、同じなら 0 を返します。
-昇順として書きます。降順のときは、Gridulator が逆にします。
+In `SorterFunction`, write a function that compares two values.
+Return a negative number if `a` comes first, a positive number if `b` comes first, and 0 if they are equal.
+Write it for ascending order. For descending order, Gridulator reverses it.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#function)]
 
-![分類を決めた順に並べた表](../images/features/sorting-function.png)
+![A table with the categories sorted in a fixed order](../images/features/sorting-function.png)
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `InitialSort` | 表を作ったときの並べ替え | なし |
-| `ColumnHeaderSortMulti` | Shift キーか Ctrl キーを押しながらのクリックで、複数の列で並べ替えるか | `true` |
-| `SortOrderReverse` | 複数の列の優先順を逆にする（先に書いたものほど優先） | `false` |
+| `InitialSort` | The sort when the table is created | None |
+| `ColumnHeaderSortMulti` | Whether a click while holding the Shift or Ctrl key sorts by several columns | `true` |
+| `SortOrderReverse` | Reverses the priority of several columns (earlier entries take priority) | `false` |
 
-## 注意点
+## Notes
 
-- 複数の列で並べ替えるとき、`InitialSort`、`SetSort`、`GetSorters` はどれも**後のものほど優先**です。
-- 存在しない `Sorter` の名前を書くと、並べ替えのときに `InvalidOperationException` が起きます。
-- 並べ替えた後に行の値が変わっても、並べ替えはやり直しません。行は今の位置のまま描き直されます。
-- 並べ替えは、表の中の行の順を変えるだけです。`ItemsSource` や `DataSource` のコレクションの順は変わりません。
-- 見出しのクリックで並べ替えるのは、列の幅を変える所（見出しの右端）以外をクリックしたときです。
+- When sorting by several columns, `InitialSort`, `SetSort` and `GetSorters` all give **priority to later entries**.
+- If you write a `Sorter` name that does not exist, an `InvalidOperationException` is thrown when sorting.
+- If a row value changes after sorting, the table is not sorted again. The row is redrawn where it is.
+- Sorting only changes the order of rows in the table. The order of the `ItemsSource` or `DataSource` collection does not change.
+- Clicking a header sorts only when you click outside the area for changing the column width (the right edge of the header).
