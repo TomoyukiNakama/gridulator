@@ -15,11 +15,12 @@ public partial class SortFilterWindow : Window
             Layout = LayoutMode.FitColumns,
 
             // <initialsort>
-            // 最初は分類の昇順、同じ分類の中は価格の高い順に並べる
+            // 最初は分類の昇順、同じ分類の中は価格の高い順に並べる。
+            // 後に書いたものほど優先されるので、分類を最後に書く
             InitialSort = new List<SortSpec>
             {
-                new("Category", SortDirection.Asc),
                 new("Price", SortDirection.Desc),
+                new("Category", SortDirection.Asc),
             },
             // </initialsort>
             Columns =

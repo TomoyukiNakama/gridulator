@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
+    <Compile Include="..\Shared\Features\*.cs" Link="Shared\Features\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- <reference> -->

@@ -8,3 +8,9 @@
       href: tutorials/wpf.md
     - name: Avalonia
       href: tutorials/avalonia.md
+- name: 機能ガイド
+  items:
+    - name: 機能ガイドについて
+      href: features/index.md
+    - name: 並べ替え
+      href: features/sorting.md

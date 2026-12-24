@@ -115,6 +115,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 - Shift キーを押しながら別の見出しをクリックすると、複数の列で並べ替えます。
 
 最初から並べておくには、`InitialSort` を使います。
+複数の列を書くときは、**後に書いた列ほど優先されます**。
 
 [!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/SortFilterForm.cs#initialsort)]
 
