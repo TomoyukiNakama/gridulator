@@ -22,6 +22,6 @@ dotnet run --project samples/Gridulator.Samples.Avalonia
 ```
 
 Porting status per Tabulator module: [docs/PORTING.md](docs/PORTING.md).
-Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+License: [MIT](LICENSE). Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Status: early development, not published to NuGet.
