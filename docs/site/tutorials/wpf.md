@@ -247,4 +247,6 @@ XAML では、コードから呼べるようにコントロールに名前を付
 
 ## 次に読むもの
 
-- 機能ごとの説明、逆引き、WinForms と Avalonia のチュートリアルは作成中です。
+- [WinForms のチュートリアル](winforms.md)
+- [Avalonia のチュートリアル](avalonia.md)
+- 機能ごとの説明と逆引きは作成中です。

@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:g="using:Gridulator.Avalonia"
+        xmlns:t="using:Gridulator.Docs.Avalonia.Tutorial"
+        x:Class="Gridulator.Docs.Avalonia.Tutorial.ColumnsWindow"
+        x:DataType="t:ProductsViewModel"
+        Title="商品一覧" Width="900" Height="450">
+    <!-- <grid> -->
+    <g:GridControl x:Name="Grid" ItemsSource="{Binding Products}" />
+    <!-- </grid> -->
+</Window>

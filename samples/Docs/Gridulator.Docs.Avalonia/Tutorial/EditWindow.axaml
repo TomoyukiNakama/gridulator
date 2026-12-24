@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:g="using:Gridulator.Avalonia"
+        xmlns:t="using:Gridulator.Docs.Avalonia.Tutorial"
+        x:Class="Gridulator.Docs.Avalonia.Tutorial.EditWindow"
+        x:DataType="t:ProductsViewModel"
+        Title="商品一覧" Width="900" Height="480">
+    <!-- <layout> -->
+    <DockPanel>
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="6,4" Text="セルをクリックすると編集できます" />
+        <g:GridControl x:Name="Grid" ItemsSource="{Binding Products}" />
+    </DockPanel>
+    <!-- </layout> -->
+</Window>

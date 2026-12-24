@@ -1,5 +1,7 @@
 <Solution>
   <Folder Name="/samples/Docs/">
+    <Project Path="samples/Docs/Gridulator.Docs.Avalonia/Gridulator.Docs.Avalonia.csproj" />
+    <Project Path="samples/Docs/Gridulator.Docs.WinForms/Gridulator.Docs.WinForms.csproj" />
     <Project Path="samples/Docs/Gridulator.Docs.Wpf/Gridulator.Docs.Wpf.csproj" />
   </Folder>
   <Folder Name="/samples/">

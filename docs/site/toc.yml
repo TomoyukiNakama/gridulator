@@ -2,5 +2,9 @@
   href: index.md
 - name: チュートリアル
   items:
+    - name: WinForms
+      href: tutorials/winforms.md
     - name: WPF
       href: tutorials/wpf.md
+    - name: Avalonia
+      href: tutorials/avalonia.md
