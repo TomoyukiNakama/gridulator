@@ -1,0 +1,6 @@
+RowAdded: 新商品
+DataChanged
+RowUpdated: 新商品
+DataChanged
+RowDeleted: 新商品
+DataChanged
