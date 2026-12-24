@@ -1,6 +1,6 @@
 namespace Gridulator.Docs.Features;
 
-/// <summary>ツールチップ: セルと見出しのツールチップ。</summary>
+/// <summary>Tooltips: cell and header tooltips.</summary>
 public sealed class TooltipsBasic : DocExample
 {
     public override string Name => "tooltips-basic";
@@ -15,27 +15,27 @@ public sealed class TooltipsBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
+                new ColumnDefinition("Code", "Code") { Width = 80 },
 
-                // セルに表示している文字を、そのままツールチップに出す（幅が狭くて切れた文字を読める）
-                new ColumnDefinition("商品名", "Name")
+                // Show the text shown in the cell as the tooltip (so text cut off by a narrow column can be read)
+                new ColumnDefinition("Name", "Name")
                 {
                     Width = 60,
                     Tooltip = ColumnDefinition.ValueTooltip,
                 },
 
-                // セルごとに文字を作る。null を返したセルには出さない
-                new ColumnDefinition("在庫", "Stock")
+                // Make the text for each cell. No tooltip for cells that return null
+                new ColumnDefinition("Stock", "Stock")
                 {
                     HozAlign = HorizontalAlign.Right,
-                    Tooltip = cell => (int)cell.Value! == 0 ? "入荷待ちです" : null,
+                    Tooltip = cell => (int)cell.Value! == 0 ? "Waiting for new stock" : null,
                 },
 
-                // 見出しのツールチップ
-                new ColumnDefinition("価格", "Price")
+                // Header tooltip
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
-                    HeaderTooltip = "税込みの価格（円）",
+                    HeaderTooltip = "Price including tax",
                 },
             },
         };
@@ -45,12 +45,12 @@ public sealed class TooltipsBasic : DocExample
 
     public override string? Output(GridTable table)
     {
-        // 各セルのツールチップの文字（ColumnDefinition.Tooltip の結果）
+        // Tooltip text of each cell (the result of ColumnDefinition.Tooltip)
         var lines = new List<string>();
         foreach (var row in table.GetRows(RowRange.Display).Take(5))
         {
             lines.Add(string.Join(" | ", table.GetColumns().Select(c =>
-                $"{c.Title}: {(c.Definition.Tooltip is { } f ? f(row.GetCell(c)) ?? "（なし）" : "（なし）")}")));
+                $"{c.Title}: {(c.Definition.Tooltip is { } f ? f(row.GetCell(c)) ?? "(none)" : "(none)")}")));
         }
 
         return string.Join("\n", lines) + "\n";

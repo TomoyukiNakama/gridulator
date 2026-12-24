@@ -1,55 +1,55 @@
-# 列の固定
+# Frozen columns
 
-## できること
+## What you can do
 
-- 列を表の左端か右端に固定できます。固定した列は、表を横にスクロールしても、同じ位置に残ります。
-- 列が多くて横にスクロールする表で、コードや名前など、行を見分ける列をいつも見せておけます。
+- Freeze columns to the left or right edge of the table. A frozen column stays in the same place when the table scrolls horizontally.
+- In a table with many columns that scrolls horizontally, you can always show the columns that identify a row, such as a code or a name.
 
-## 最小のコード
+## Minimal code
 
-固定する列に、`ColumnDefinition.Frozen = true` を書きます。
+Write `ColumnDefinition.Frozen = true` on the columns to freeze.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FrozenExamples.cs#frozen)]
 
-左右どちらに固定するかは、列の位置で決まります。
+The position of the column decides whether it is frozen on the left or the right.
 
-- 先頭から続けて並んだ固定の列は、左に固定されます。
-- 末尾から続けて並んだ固定の列は、右に固定されます。
+- Frozen columns in a row from the start are frozen on the left.
+- Frozen columns in a row from the end are frozen on the right.
 
-## 結果の画像
+## Result
 
-![コードの列が左端、在庫の列が右端に固定された表。下に横スクロールバーがある](../images/features/frozen-basic.png)
+![A table with the Code column frozen on the left edge and the Stock column frozen on the right edge. There is a horizontal scroll bar at the bottom](../images/features/frozen-basic.png)
 
-列の幅の合計が表より広いので、下に横スクロールバーが出ています。
-在庫の列は右端に固定され、間の列（この画像では価格の列）の上に重なって表示されます。
-横にスクロールすると、コードと在庫の列は動かず、その間の列だけが動きます。
+The total column width is wider than the table, so a horizontal scroll bar is shown at the bottom.
+The Stock column is frozen on the right edge, and it is drawn on top of the columns in between (the Price column in this image).
+When you scroll horizontally, the Code and Stock columns do not move. Only the columns between them move.
 
-## よく使う設定
+## Common settings
 
-### どちらに固定されたかを調べる
+### Finding which side a column is frozen on
 
-列が実際にどちらに固定されたかは、`Column.Frozen` で調べられます。
+You can check which side a column was actually frozen on with `Column.Frozen`.
 
-| `Column.Frozen` の値 | 意味 |
+| `Column.Frozen` value | Meaning |
 |---|---|
-| `FrozenSide.None` | 固定していません |
-| `FrozenSide.Left` | 左に固定しています |
-| `FrozenSide.Right` | 右に固定しています |
+| `FrozenSide.None` | Not frozen |
+| `FrozenSide.Left` | Frozen on the left |
+| `FrozenSide.Right` | Frozen on the right |
 
-上の例の各列の `Frozen` です。
+This is `Frozen` of each column in the example above.
 
 [!code-text[](output/frozen-basic.txt)]
 
-### 列グループを固定する
+### Freezing a column group
 
-列グループ（[列の定義](columns.md) を見てください）を固定するときは、グループの `ColumnDefinition` に `Frozen = true` を書きます。
-グループの中の列もすべて同じ側に固定されます。
+To freeze a column group (see [Column definitions](columns.md)), write `Frozen = true` on the `ColumnDefinition` of the group.
+All columns in the group are frozen on the same side.
 
-## 注意点
+## Notes
 
-- 途中の列（前にも後ろにも固定していない列がある列）に `Frozen = true` を書いても、固定されません。
-  左に固定したい列は先頭に、右に固定したい列は末尾に並べてください。
-- 列グループの中の列に書いた `Frozen` は使われません。固定するかどうかは、一番上の段の列（グループ）の `Frozen` で決まります。
-- 隠した列（`Visible = false`）は、左右の判定に数えません。
-- 利用者のドラッグでは、固定した列と固定していない列の間を越えて列を動かせません。
-- 行の固定（上の行をいつも見せておく機能）は未対応です。
+- Writing `Frozen = true` on a column in the middle (a column with non-frozen columns both before and after it) does not freeze it.
+  Put columns to freeze on the left at the start, and columns to freeze on the right at the end.
+- `Frozen` written on a column inside a column group is not used. Whether it is frozen is decided by `Frozen` of the top-level column (the group).
+- Hidden columns (`Visible = false`) are not counted when deciding left or right.
+- A user's drag cannot move a column across the border between frozen and non-frozen columns.
+- Frozen rows (always showing the top rows) are not supported.

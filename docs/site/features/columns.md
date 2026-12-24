@@ -1,110 +1,110 @@
-# 列の定義
+# Column definitions
 
-## できること
+## What you can do
 
-- 表に出す列を、`ColumnDefinition` で 1 つずつ決めます。
-- 列ごとに、見出しの文字、値を取り出す項目、幅、文字のそろえ方、表示するかどうかなどを決められます。
-- 入れ子になったデータ（プロパティの中のプロパティ）の値を、列に出せます。
-- 見出しを 2 段以上に組んで、関係のある列をまとめられます（列グループ）。
-- 列を書かずに、データから列を作らせることもできます。
+- Define each column of the table with a `ColumnDefinition`.
+- For each column, you can set the header text, the field to read the value from, the width, the text alignment, whether it is visible, and more.
+- You can show values from nested data (a property inside a property) in a column.
+- You can build headers with two or more rows to group related columns (column groups).
+- You can also let the table create the columns from the data, without writing them.
 
-## 最小のコード
+## Minimal code
 
-`TableOptions.Columns` に、`ColumnDefinition` を表示する順に並べます。
+Put `ColumnDefinition` objects in `TableOptions.Columns`, in the order you want to show them.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#basic)]
 
-`ColumnDefinition` の 1 つ目の引数は見出しの文字（`Title`）です。
-2 つ目の引数は項目名（`Field`）です。項目名は、行のデータから値を取り出すときの名前です。
+The first argument of `ColumnDefinition` is the header text (`Title`).
+The second argument is the field name (`Field`). The field name is the name used to read the value from the row data.
 
-- データがクラスのときは、プロパティの名前を書きます。大文字と小文字が違っても見つかります。
-- データが `Dictionary<string, object?>` のときは、キーを書きます。
+- When the data is a class, write the property name. It is found even if the upper and lower case are different.
+- When the data is a `Dictionary<string, object?>`, write the key.
 
-## 結果の画像
+## Result
 
-![コード、商品名、分類、価格の 4 列の表。分類は中央にそろい、在庫の列は出ていない](../images/features/columns-basic.png)
+![A table with 4 columns: Code, Name, Category and Price. Category is centered and the Stock column is not shown](../images/features/columns-basic.png)
 
-`Visible = false` の在庫の列は出ていません。
+The Stock column has `Visible = false`, so it is not shown.
 
-## よく使う設定
+## Common settings
 
-### 列ごとの設定
+### Column settings
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Title` | 見出しの文字。null のときは `Field` を出します | なし |
-| `Field` | 値を取り出す項目名 | なし |
-| `Visible` | 列を表示するか | `true` |
-| `Width` | 列の幅。数値は DIP（画面の拡大率が 100% のときの 1 ピクセルを 1 とする長さ）、`"20%"` のような文字は表の幅に対する割合です | なし（見出しと値に合わせる） |
-| `MinWidth` | 列の幅の最小値 | `40` |
-| `MaxWidth` | 列の幅の最大値 | なし |
-| `HozAlign` | 値の横のそろえ方（`Left`、`Center`、`Right`） | `HorizontalAlign.Left` |
-| `VertAlign` | 値の縦のそろえ方（`Top`、`Middle`、`Bottom`）。行が文字より高いときに効きます | `VerticalAlign.Middle` |
-| `HeaderHozAlign` | 見出しの文字の横のそろえ方 | `HorizontalAlign.Left` |
-| `Resizable` | 利用者が、見出しの右端をドラッグして幅を変えられるか | `true` |
-| `Tag` | アプリが自由に使える値。表は使いません | なし |
+| `Title` | The header text. When null, `Field` is shown | None |
+| `Field` | The field name to read the value from | None |
+| `Visible` | Whether to show the column | `true` |
+| `Width` | The column width. A number is in DIPs (a length where 1 is one pixel at 100% screen scaling). A string like `"20%"` is a percentage of the table width | None (fits the header and values) |
+| `MinWidth` | The minimum column width | `40` |
+| `MaxWidth` | The maximum column width | None |
+| `HozAlign` | Horizontal alignment of the values (`Left`, `Center`, `Right`) | `HorizontalAlign.Left` |
+| `VertAlign` | Vertical alignment of the values (`Top`, `Middle`, `Bottom`). It has an effect when the row is taller than the text | `VerticalAlign.Middle` |
+| `HeaderHozAlign` | Horizontal alignment of the header text | `HorizontalAlign.Left` |
+| `Resizable` | Whether the user can change the width by dragging the right edge of the header | `true` |
+| `Tag` | A value the app can use freely. The table does not use it | None |
 
-幅の決まり方とドラッグでの幅の変更は、[列の幅とレイアウト](layout.md) で説明します。
-並べ替え、書式、ツールチップなどの設定は、それぞれのページで説明します。
+How the width is decided, and changing the width by dragging, are explained in [Column width and layout](layout.md).
+Settings for sorting, formatting, tooltips and so on are explained on their own pages.
 
-隠した列は、コードから表示できます。`GridTable` の `GetColumn` で列を探し、`Show` を呼びます。
+You can show a hidden column from code. Find the column with `GetColumn` of `GridTable`, and call `Show`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#show)]
 
-### 入れ子の項目
+### Nested fields
 
-項目名を `.` で区切ると、プロパティの中のプロパティの値を出せます。
-次の例では、`Customer` クラスの `Address` プロパティの中にある値を出します。
+If you separate the field name with `.`, you can show the value of a property inside a property.
+The next example shows values inside the `Address` property of the `Customer` class.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#nested-data)]
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#nested)]
 
-![取引先、都道府県、市区町村の 3 列の表](../images/features/columns-nested.png)
+![A table with 3 columns: Customer, State and City](../images/features/columns-nested.png)
 
-辞書のデータでも同じように書けます。値が辞書の中の辞書にあるときも、`.` で区切ります。
-途中の値が null のときは、セルは空になります。
+You can write it the same way for dictionary data. When the value is in a dictionary inside a dictionary, also separate with `.`.
+When a value on the way is null, the cell is empty.
 
-区切りの文字は、`TableOptions.NestedFieldSeparator` で変えられます（既定値は `"."`）。
-`null` にすると、項目名を区切りません。キーに `.` を含む辞書のデータを使うときは、`null` にしてください。
+You can change the separator with `TableOptions.NestedFieldSeparator` (the default is `"."`).
+When it is `null`, field names are not split. Set it to `null` when you use dictionary data with keys that contain `.`.
 
-### 列グループ
+### Column groups
 
-`Field` を書かずに `Columns` に子の列を並べると、列グループになります。
-列グループは、子の列の上に見出しを 1 段足して、子の列をまとめます。
+If you put child columns in `Columns` without writing `Field`, the column becomes a column group.
+A column group adds one header row above its child columns and groups them.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#groups)]
 
-![商品（コード、商品名）、分類、販売（価格、在庫）の 2 段の見出しの表](../images/features/columns-groups.png)
+![A table with two header rows: Product (Code, Name), Category, and Sales (Price, Stock)](../images/features/columns-groups.png)
 
-列グループの中に、さらに列グループを入れることもできます。見出しの段の数は、一番深い列に合わせて決まります。
-グループに入っていない列（この例の分類）の見出しは、すべての段にまたがります。
-列グループの見出しの文字は、いつも中央にそろいます（`HeaderHozAlign` は効きません）。
+You can also put a column group inside a column group. The number of header rows is decided by the deepest column.
+The header of a column that is not in a group (Category in this example) spans all header rows.
+The header text of a column group is always centered (`HeaderHozAlign` has no effect).
 
-### データから列を作る
+### Creating columns from the data
 
-`TableOptions.AutoColumns` を `true` にして `Columns` を空にすると、最初の行のデータから列を作ります。
+If you set `TableOptions.AutoColumns` to `true` and leave `Columns` empty, the columns are created from the data of the first row.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#auto)]
 
-![Code、Name、Category、Price、Stock、Discontinued、ReleaseDate の列が並んだ表](../images/features/columns-auto.png)
+![A table with the columns Code, Name, Category, Price, Stock, Discontinued and ReleaseDate](../images/features/columns-auto.png)
 
-作られる列は次のとおりです。
+The columns are created as follows.
 
-- クラスのときは、読み取れる public なプロパティが 1 つずつ列になります。辞書のときは、キーが 1 つずつ列になります。
-- 見出しの文字と項目名は、どちらもプロパティの名前（またはキー）です。
-- 数値の列は右にそろえ、数値として並べ替えます。
-- `bool` の列は中央にそろえ、チェックとバツの印（[表示の書式](formatters.md) の `tickCross`）で出します。
-- それ以外の列には、特別な設定をしません。
+- For a class, each readable public property becomes a column. For a dictionary, each key becomes a column.
+- Both the header text and the field name are the property name (or the key).
+- Number columns are aligned to the right and sorted as numbers.
+- `bool` columns are centered and shown with a check mark or a cross (`tickCross` in [Formatters](formatters.md)).
+- Other columns get no special settings.
 
-WPF と Avalonia の `ItemsSource`、WinForms の `DataSource` に表（`GridTable`）を作らずにデータを渡したときも、同じ方法で列を作ります。
+When you pass data to `ItemsSource` in WPF and Avalonia, or to `DataSource` in WinForms, without creating a table (`GridTable`), the columns are created in the same way.
 
-## 注意点
+## Notes
 
-- `AutoColumns` が働くのは、`Columns` が空のときだけです。`Columns` に 1 つでも列を書くと、列は作られません。
-- `AutoColumns` で作った列は、見出しが英語のプロパティ名のままです。見出しや幅を決めたいときは、`Columns` を書いてください。
-- `AutoColumns` で作った `DateTime` の列は、`2020-02-17T00:00:00` のような形で表示されます。
-  また、並べ替え方が決まらないため、正しく並べ替えられません（[並べ替え](sorting.md) の注意を見てください）。
-  `DateTime` の列は `Columns` に書き、`Formatter = "datetime"` と `Sorter = "datetime"` を付けてください。
-- 列グループの見出しは、クリックしても並べ替えません。幅も、子の列の幅の合計で決まり、直接は変えられません。
-- `Field` が同じ列を 2 つ書くと、`GetColumn` などで項目名から列を探すときは、前の列が見つかります。
+- `AutoColumns` works only when `Columns` is empty. If you write even one column in `Columns`, no columns are created.
+- Columns created by `AutoColumns` use the property names as headers. To set the headers and widths, write `Columns`.
+- `DateTime` columns created by `AutoColumns` are shown like `2020-02-17T00:00:00`.
+  Also, no sort method is chosen for them, so they are not sorted correctly (see the notes in [Sorting](sorting.md)).
+  Write `DateTime` columns in `Columns`, and add `Formatter = "datetime"` and `Sorter = "datetime"`.
+- Clicking a column group header does not sort. Its width is the sum of its child column widths and cannot be changed directly.
+- If you write two columns with the same `Field`, finding a column by field name (with `GetColumn` and so on) finds the first one.

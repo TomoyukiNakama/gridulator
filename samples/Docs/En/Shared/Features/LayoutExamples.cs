@@ -2,7 +2,7 @@ using Gridulator.Data;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>列の幅とレイアウト: レイアウトの種類ごとの画像（共通部分）。</summary>
+/// <summary>Column width and layout: images for each layout mode (shared part).</summary>
 public abstract class LayoutModeExample : DocExample
 {
     public override int Height => 150;
@@ -15,9 +15,9 @@ public abstract class LayoutModeExample : DocExample
         Layout = Mode,
         Columns =
         {
-            new ColumnDefinition("コード", "Code"),
-            new ColumnDefinition("商品名", "Name"),
-            new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right },
+            new ColumnDefinition("Code", "Code"),
+            new ColumnDefinition("Name", "Name"),
+            new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right },
         },
     };
 }
@@ -50,7 +50,7 @@ public sealed class LayoutFitDataTable : LayoutModeExample
     protected override LayoutMode Mode => LayoutMode.FitDataTable;
 }
 
-/// <summary>列の幅とレイアウト: FitColumns（最小のコード）。</summary>
+/// <summary>Column width and layout: FitColumns (minimal code).</summary>
 public sealed class LayoutFitColumns : DocExample
 {
     public override string Name => "layout-fitcolumns";
@@ -64,15 +64,15 @@ public sealed class LayoutFitColumns : DocExample
         {
             Data = ProductCatalog.Create(),
 
-            // 列の幅を合わせて、表の幅にちょうど収める
+            // Adjust the column widths to fit the table width exactly
             Layout = LayoutMode.FitColumns,
             Columns =
             {
-                new ColumnDefinition("コード", "Code"),
+                new ColumnDefinition("Code", "Code"),
 
-                // 残りの幅を、ほかの列の 2 倍もらう
-                new ColumnDefinition("商品名", "Name") { WidthGrow = 2 },
-                new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right },
+                // Gets twice as much of the remaining width as the other columns
+                new ColumnDefinition("Name", "Name") { WidthGrow = 2 },
+                new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right },
             },
         };
         // </fitcolumns>
@@ -80,7 +80,7 @@ public sealed class LayoutFitColumns : DocExample
     }
 }
 
-/// <summary>列の幅とレイアウト: 幅の指定（ピクセルと割合）。</summary>
+/// <summary>Column width and layout: setting the width (pixels and percentages).</summary>
 public sealed class LayoutWidth : DocExample
 {
     public override string Name => "layout-width";
@@ -95,14 +95,14 @@ public sealed class LayoutWidth : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // ピクセルで指定する
-                new ColumnDefinition("コード", "Code") { Width = 80 },
+                // Set in pixels
+                new ColumnDefinition("Code", "Code") { Width = 80 },
 
-                // 指定しない列は、見出しと値の幅に合わせる。ただし最初は 60 まで
-                new ColumnDefinition("商品名", "Name") { MaxInitialWidth = 60 },
+                // A column without a width fits the header and values, but starts at 60 at most
+                new ColumnDefinition("Name", "Name") { MaxInitialWidth = 60 },
 
-                // 表の幅に対する割合で指定する
-                new ColumnDefinition("分類", "Category") { Width = "20%" },
+                // Set as a percentage of the table width
+                new ColumnDefinition("Category", "Category") { Width = "20%" },
             },
         };
         // </width>
@@ -113,7 +113,7 @@ public sealed class LayoutWidth : DocExample
         string.Join(", ", table.GetColumns().Select(c => $"{c.Title}={c.Width}")) + "\n";
 }
 
-/// <summary>列の幅とレイアウト: コードから列を操作する。</summary>
+/// <summary>Column width and layout: working with columns from code.</summary>
 public sealed class LayoutCode : DocExample
 {
     public override string Name => "layout-code";
@@ -125,40 +125,40 @@ public sealed class LayoutCode : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <events>
-        table.ColumnMoved += (_, e) => Log($"移動: {e.Column.Title}");
-        table.ColumnResized += (_, e) => Log($"幅の変更: {e.Column.Title} = {e.Column.Width}");
-        table.ColumnVisibilityChanged += (_, e) => Log($"表示の切り替え: {e.Column.Title} = {e.Column.Visible}");
+        table.ColumnMoved += (_, e) => Log($"Moved: {e.Column.Title}");
+        table.ColumnResized += (_, e) => Log($"Resized: {e.Column.Title} = {e.Column.Width}");
+        table.ColumnVisibilityChanged += (_, e) => Log($"Visibility changed: {e.Column.Title} = {e.Column.Visible}");
         // </events>
 
         // <code>
-        // 項目名で列を探す
+        // Find columns by field name
         var code = table.GetColumn("Code")!;
         var name = table.GetColumn("Name")!;
         var price = table.GetColumn("Price")!;
 
-        // 価格の列を、商品名の列の前に動かす
+        // Move the Price column before the Name column
         table.MoveColumn(price, name, after: false);
 
-        // 商品名の列の幅を 120 にする
+        // Set the width of the Name column to 120
         name.SetWidth(120);
 
-        // コードの列を隠す（Show で戻る）
+        // Hide the Code column (Show brings it back)
         code.Hide();
 
-        // 発売日の列を、在庫の列の後ろに足す
+        // Add a Release date column after the Stock column
         var stock = table.GetColumn("Stock")!;
         table.AddColumn(
-            new ColumnDefinition("発売日", "ReleaseDate")
+            new ColumnDefinition("Release date", "ReleaseDate")
             {
                 Formatter = "datetime",
                 FormatterParams = new ParamBag().With("outputFormat", "yyyy/MM/dd"),
             },
             relativeTo: stock);
 
-        // 分類の列を消す
+        // Delete the Category column
         table.DeleteColumn(table.GetColumn("Category")!);
 
-        // 今の列を、表示の順に並べる
+        // List the current columns in display order
         Log(string.Join(", ", table.GetColumns().Select(c => c.Title)));
         // </code>
     }
@@ -168,7 +168,7 @@ public sealed class LayoutCode : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>列の幅とレイアウト: 列の移動を許す。</summary>
+/// <summary>Column width and layout: allowing columns to be moved.</summary>
 public sealed class LayoutMovable : DocExample
 {
     public override string Name => "layout-movable";
@@ -182,14 +182,14 @@ public sealed class LayoutMovable : DocExample
         {
             Data = ProductCatalog.Create(),
 
-            // 見出しをドラッグして列を動かせるようにする
+            // Let the user move columns by dragging the header
             MovableColumns = true,
             Columns =
             {
-                // この列だけは動かせない
-                new ColumnDefinition("コード", "Code") { Movable = false },
-                new ColumnDefinition("商品名", "Name"),
-                new ColumnDefinition("分類", "Category"),
+                // Only this column cannot be moved
+                new ColumnDefinition("Code", "Code") { Movable = false },
+                new ColumnDefinition("Name", "Name"),
+                new ColumnDefinition("Category", "Category"),
             },
         };
         // </movable>

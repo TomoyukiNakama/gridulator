@@ -5,7 +5,7 @@ using Gridulator.Rendering;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>表示の書式: 組み込みの書式を使う（最小のコード）。</summary>
+/// <summary>Formatters: using built-in formatters (minimal code).</summary>
 public sealed class FormattersBasic : DocExample
 {
     public override string Name => "formatters-basic";
@@ -20,25 +20,25 @@ public sealed class FormattersBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                new ColumnDefinition("商品名", "Name") { Width = 150 },
+                new ColumnDefinition("Name", "Name") { Width = 150 },
 
-                // 金額: 先頭に「¥」を付け、3 けたごとに区切り、小数は出さない
-                new ColumnDefinition("価格", "Price")
+                // Money: add "$" at the start, separate every 3 digits, and show no decimals
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Formatter = "money",
-                    FormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0),
+                    FormatterParams = new ParamBag().With("symbol", "$").With("precision", 0),
                 },
 
-                // 日時: 年/月/日 の形で出す
-                new ColumnDefinition("発売日", "ReleaseDate")
+                // Date: show as year/month/day
+                new ColumnDefinition("Release date", "ReleaseDate")
                 {
                     Formatter = "datetime",
                     FormatterParams = new ParamBag().With("outputFormat", "yyyy/MM/dd"),
                 },
 
-                // true / false: チェックとバツの印で出す
-                new ColumnDefinition("販売中止", "Discontinued")
+                // true / false: show a check mark or a cross
+                new ColumnDefinition("Discontinued", "Discontinued")
                 {
                     HozAlign = HorizontalAlign.Center,
                     Formatter = "tickCross",
@@ -50,7 +50,7 @@ public sealed class FormattersBasic : DocExample
     }
 }
 
-/// <summary>表示の書式: 図形で表す書式。</summary>
+/// <summary>Formatters: formatters that draw shapes.</summary>
 public sealed class FormattersShapes : DocExample
 {
     public override string Name => "formatters-shapes";
@@ -66,38 +66,38 @@ public sealed class FormattersShapes : DocExample
         {
             Data = new List<Dictionary<string, object?>>
             {
-                new() { ["Task"] = "設計", ["Progress"] = 100, ["Rating"] = 5, ["Risk"] = 10, ["Active"] = false, ["Color"] = "#4caf50" },
-                new() { ["Task"] = "実装", ["Progress"] = 60, ["Rating"] = 3, ["Risk"] = 50, ["Active"] = true, ["Color"] = "#ff9800" },
-                new() { ["Task"] = "試験", ["Progress"] = 20, ["Rating"] = 1, ["Risk"] = 90, ["Active"] = true, ["Color"] = "red" },
+                new() { ["Task"] = "Design", ["Progress"] = 100, ["Rating"] = 5, ["Risk"] = 10, ["Active"] = false, ["Color"] = "#4caf50" },
+                new() { ["Task"] = "Build", ["Progress"] = 60, ["Rating"] = 3, ["Risk"] = 50, ["Active"] = true, ["Color"] = "#ff9800" },
+                new() { ["Task"] = "Test", ["Progress"] = 20, ["Rating"] = 1, ["Risk"] = 90, ["Active"] = true, ["Color"] = "red" },
             },
             Columns =
             {
-                new ColumnDefinition("作業", "Task"),
+                new ColumnDefinition("Task", "Task"),
 
-                // 0 から 100 の値を棒で表す。棒の上に値も書く
-                new ColumnDefinition("進み具合", "Progress")
+                // Show a value from 0 to 100 as a bar. Also write the value on the bar
+                new ColumnDefinition("Progress", "Progress")
                 {
                     Width = 110,
                     Formatter = "progress",
                     FormatterParams = new ParamBag().With("legend", true),
                 },
 
-                // 0 から 5 の値を星の数で表す
-                new ColumnDefinition("評価", "Rating") { Formatter = "star" },
+                // Show a value from 0 to 5 as a number of stars
+                new ColumnDefinition("Rating", "Rating") { Formatter = "star" },
 
-                // 0 から 100 の値を色の丸で表す。小さい値から順に、緑・だいだい・赤にする
-                new ColumnDefinition("危険度", "Risk")
+                // Show a value from 0 to 100 as a colored circle: green, orange, red from small to large values
+                new ColumnDefinition("Risk", "Risk")
                 {
                     HozAlign = HorizontalAlign.Center,
                     Formatter = "traffic",
                     FormatterParams = new ParamBag().With("color", new[] { "green", "orange", "red" }),
                 },
 
-                // true / false をスイッチの形で表す
-                new ColumnDefinition("稼働", "Active") { Formatter = "toggle" },
+                // Show true / false as a switch
+                new ColumnDefinition("Active", "Active") { Formatter = "toggle" },
 
-                // 色の名前や "#rrggbb" で、セルを塗る
-                new ColumnDefinition("色", "Color") { Formatter = "color", Width = 50 },
+                // Fill the cell with a color name or "#rrggbb"
+                new ColumnDefinition("Color", "Color") { Formatter = "color", Width = 70 },
             },
         };
         // </shapes>
@@ -105,7 +105,7 @@ public sealed class FormattersShapes : DocExample
     }
 }
 
-/// <summary>表示の書式: 文字で表す書式（link / lookup / rownum / textarea）。</summary>
+/// <summary>Formatters: text formatters (link / lookup / rownum / textarea).</summary>
 public sealed class FormattersText : DocExample
 {
     public override string Name => "formatters-text";
@@ -121,31 +121,31 @@ public sealed class FormattersText : DocExample
         {
             Data = new List<Dictionary<string, object?>>
             {
-                new() { ["Site"] = "example.com", ["Status"] = 1, ["Tags"] = new[] { "新規", "急ぎ" } },
-                new() { ["Site"] = "example.org", ["Status"] = 2, ["Tags"] = new[] { "保留" } },
+                new() { ["Site"] = "example.com", ["Status"] = 1, ["Tags"] = new[] { "New", "Urgent" } },
+                new() { ["Site"] = "example.org", ["Status"] = 2, ["Tags"] = new[] { "On hold" } },
                 new() { ["Site"] = "example.net", ["Status"] = 3, ["Tags"] = Array.Empty<string>() },
             },
             Columns =
             {
-                // 行の番号（表示している順の 1, 2, 3, ...）
+                // Row number (1, 2, 3, ... in display order)
                 new ColumnDefinition("No.", "RowNum") { Formatter = "rownum", HozAlign = HorizontalAlign.Right, HeaderSort = false },
 
-                // リンク。値の前に urlPrefix を付けたものが、クリックしたときの URL になる
-                new ColumnDefinition("サイト", "Site")
+                // Link. The URL for a click is urlPrefix followed by the value
+                new ColumnDefinition("Site", "Site")
                 {
                     Formatter = "link",
                     FormatterParams = new ParamBag().With("urlPrefix", "https://"),
                 },
 
-                // 値を、決めた表の文字に置き換える
-                new ColumnDefinition("状態", "Status")
+                // Replace the value with text from a fixed table
+                new ColumnDefinition("Status", "Status")
                 {
                     Formatter = "lookup",
-                    FormatterParams = new ParamBag().With("1", "受付").With("2", "対応中").With("3", "完了"),
+                    FormatterParams = new ParamBag().With("1", "Received").With("2", "In progress").With("3", "Done"),
                 },
 
-                // 配列の要素を区切り文字でつなぐ
-                new ColumnDefinition("タグ", "Tags")
+                // Join the array elements with a delimiter
+                new ColumnDefinition("Tags", "Tags")
                 {
                     Formatter = "array",
                     FormatterParams = new ParamBag().With("delimiter", " / "),
@@ -157,25 +157,27 @@ public sealed class FormattersText : DocExample
     }
 }
 
-/// <summary>表示の書式: 関数で独自の表示を作る。</summary>
+/// <summary>Formatters: making your own display with a function.</summary>
 public sealed class FormattersFunction : DocExample
 {
     public override string Name => "formatters-function";
 
+    public override int Width => 520;
+
     public override TableOptions CreateOptions()
     {
         // <function>
-        var stock = new ColumnDefinition("在庫", "Stock")
+        var stock = new ColumnDefinition("Stock", "Stock")
         {
             HozAlign = HorizontalAlign.Right,
 
-            // 在庫が 0 の行は赤い太字で「品切れ」と出す
+            // For rows with 0 stock, show "Sold out" in red bold text
             FormatterFunction = (cell, parameters) =>
             {
                 var value = (int)cell.Value!;
                 if (value == 0)
                 {
-                    return new TextContent("品切れ") { Foreground = GridColor.Parse("#d32f2f"), Bold = true };
+                    return new TextContent("Sold out") { Foreground = GridColor.Parse("#d32f2f"), Bold = true };
                 }
 
                 return CellContent.FromText(value.ToString("N0", CultureInfo.CurrentCulture));
@@ -188,7 +190,7 @@ public sealed class FormattersFunction : DocExample
     }
 }
 
-/// <summary>表示の書式: 名前で書式を登録する。</summary>
+/// <summary>Formatters: registering a formatter by name.</summary>
 public sealed class FormattersRegister : DocExample
 {
     public override string Name => "formatters-register";
@@ -198,7 +200,7 @@ public sealed class FormattersRegister : DocExample
     public override TableOptions CreateOptions()
     {
         // <register>
-        // アプリの起動時に 1 回だけ登録する。登録した名前は、すべての表で使える
+        // Register once when the app starts. The registered name can be used in all tables
         FormatModule.Formatters["percent"] = (cell, parameters) =>
         {
             var digits = parameters.GetIntOrNull("digits") ?? 0;
@@ -207,8 +209,8 @@ public sealed class FormattersRegister : DocExample
                 : CellContent.FromText((Convert.ToDouble(cell.Value, CultureInfo.InvariantCulture) * 100).ToString("F" + digits, CultureInfo.CurrentCulture) + "%");
         };
 
-        // 使う側は、名前と設定を書く
-        var column = new ColumnDefinition("割合", "Rate")
+        // Where it is used, write the name and the settings
+        var column = new ColumnDefinition("Rate", "Rate")
         {
             Formatter = "percent",
             FormatterParams = new ParamBag().With("digits", 1),

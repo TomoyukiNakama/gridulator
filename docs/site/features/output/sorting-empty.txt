@@ -1,2 +1,2 @@
-昇順: B, C, A
-降順: A, C, B
+Ascending: B, C, A
+Descending: A, C, B

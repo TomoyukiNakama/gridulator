@@ -1,47 +1,47 @@
-# ツールチップ
+# Tooltips
 
-## できること
+## What you can do
 
-- セルにマウスを置いたときに、ツールチップ（小さな説明の窓）を出せます。
-- セルに表示している文字をそのまま出せます。列の幅が狭くて切れた文字を、全部読めるようになります。
-- 関数を書いて、セルごとに違う文字を出したり、出さなかったりできます。
-- 見出しにマウスを置いたときのツールチップも決められます。
+- Show a tooltip (a small window with an explanation) when the mouse is over a cell.
+- Show the text shown in the cell as it is. This lets the user read all of a text that is cut off because the column is narrow.
+- Write a function to show different text for each cell, or no tooltip.
+- Set a tooltip for when the mouse is over a header.
 
-ツールチップは、何も設定しなければ出ません。
+Tooltips are not shown unless you set them.
 
-## 最小のコード
+## Minimal code
 
-セルのツールチップは `ColumnDefinition.Tooltip`、見出しのツールチップは `ColumnDefinition.HeaderTooltip` に書きます。
+Write the cell tooltip in `ColumnDefinition.Tooltip`, and the header tooltip in `ColumnDefinition.HeaderTooltip`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/TooltipsExamples.cs#basic)]
 
-`Tooltip` には、セル（`Cell`）を受け取って文字を返す関数を書きます。
-null か空の文字を返したセルには、ツールチップを出しません。
+For `Tooltip`, write a function that takes the cell (`Cell`) and returns text.
+No tooltip is shown for a cell where it returns null or an empty string.
 
-`ColumnDefinition.ValueTooltip` は、セルに表示している文字（[表示の書式](formatters.md) を通した後の文字）を返す、用意された関数です。
+`ColumnDefinition.ValueTooltip` is a ready-made function that returns the text shown in the cell (the text after [formatters](formatters.md) are applied).
 
-## 結果の画像
+## Result
 
-ツールチップは、マウスを置いている間だけ出るため、画像はありません。
-代わりに、上のコードで、先頭の 5 行の各セルに出るツールチップの文字を示します。「（なし）」のセルには出ません。
+A tooltip is shown only while the mouse is over the cell, so there is no image.
+Instead, here is the tooltip text shown for each cell of the first 5 rows with the code above. No tooltip is shown for cells marked "(none)".
 
 [!code-text[](output/tooltips-basic.txt)]
 
-価格の列の見出しにマウスを置くと、「税込みの価格（円）」と出ます。
+When you put the mouse on the header of the Price column, "Price including tax" is shown.
 
-## よく使う設定
+## Common settings
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Tooltip` | セルのツールチップの文字を返す関数。`ColumnDefinition.ValueTooltip` を使うと、表示している文字を出します | なし（出さない） |
-| `HeaderTooltip` | 見出しのツールチップの文字 | なし（出さない） |
+| `Tooltip` | A function that returns the tooltip text of a cell. Use `ColumnDefinition.ValueTooltip` to show the text shown in the cell | None (not shown) |
+| `HeaderTooltip` | The tooltip text of the header | None (not shown) |
 
-列グループの見出しにも、グループの `ColumnDefinition` の `HeaderTooltip` で、ツールチップを出せます。
+You can also show a tooltip on a column group header, with `HeaderTooltip` of the group's `ColumnDefinition`.
 
-## 注意点
+## Notes
 
-- ツールチップは、WinForms / WPF / Avalonia それぞれの標準のツールチップで出します。出るまでの時間や見た目は、UI ごとの標準のとおりです。
-- マウスのボタンを押している間（ドラッグ中など）は、ツールチップを出しません。
-- `ValueTooltip` で、図形を出す書式（星、棒、チェックなど）の列は、図形ではなく値の文字が出ます。例えば `"star"` は星の数、`"tickCross"` は `true` か `false` です。
-- `Tooltip` の関数は、マウスを動かすたびに呼ばれます。重い処理は書かないでください。
-- 見出しのツールチップは、決まった文字だけです。関数で決めることはできません。
+- Tooltips use the standard tooltip of WinForms / WPF / Avalonia. The delay before they appear and their look follow the standard of each UI.
+- No tooltip is shown while a mouse button is pressed (for example, while dragging).
+- With `ValueTooltip`, columns with formatters that draw shapes (stars, bars, checks and so on) show the value text, not the shape. For example, `"star"` shows the number of stars, and `"tickCross"` shows `true` or `false`.
+- The `Tooltip` function is called each time the mouse moves. Do not do heavy work in it.
+- A header tooltip can only be fixed text. It cannot be decided by a function.
