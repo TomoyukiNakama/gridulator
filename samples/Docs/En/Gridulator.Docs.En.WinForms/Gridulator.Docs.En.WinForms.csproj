@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- 文書（docs/site）のコード例。チュートリアルの各手順を 1 つのフォームにしている。 -->
+  <!-- Code examples for the documentation (docs/site). Each tutorial step is one form. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFrameworks>net472;net10.0-windows</TargetFrameworks>
@@ -9,7 +9,7 @@
     <UseWindowsForms>true</UseWindowsForms>
   </PropertyGroup>
 
-  <!-- .NET Framework では高 DPI の設定を app.manifest と App.config で行う -->
+  <!-- On .NET Framework, high DPI is set in app.manifest and App.config -->
   <PropertyGroup Condition="'$(TargetFrameworkIdentifier)' == '.NETFramework'">
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>

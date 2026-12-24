@@ -5,7 +5,7 @@
         xmlns:t="using:Gridulator.Docs.Avalonia.Tutorial"
         x:Class="Gridulator.Docs.Avalonia.Tutorial.DisplayWindow"
         x:DataType="t:ProductsViewModel"
-        Title="商品一覧" Width="900" Height="450">
+        Title="Products" Width="900" Height="450">
     <g:GridControl ItemsSource="{Binding Products}" />
 </Window>
 <!-- </window> -->

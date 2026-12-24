@@ -9,9 +9,9 @@ using Gridulator.WinForms;
 namespace Gridulator.Docs.WinForms;
 
 /// <summary>
-/// 起動: <c>Gridulator.Docs.WinForms [手順名] [--snapshot 画像.png]</c>。
-/// 手順名は display / columns / sortfilter / edit / binding / datatable。
-/// --snapshot は文書の画像を撮るためのもので、画面の外にフォーカスを取らずにフォームを出して PNG に保存し、終了する。
+/// Usage: <c>Gridulator.Docs.En.WinForms [step] [--snapshot image.png]</c>.
+/// Steps: display / columns / sortfilter / edit / binding / datatable.
+/// --snapshot takes an image for the documentation: it shows the form off-screen without taking focus, saves it as PNG and exits.
 /// </summary>
 internal static class Program
 {
@@ -46,12 +46,12 @@ internal static class Program
         form.StartPosition = FormStartPosition.Manual;
         form.Location = new Point(-32000, -32000);
         form.ShowInTaskbar = false;
-        ShowWindow(form.Handle, 4); // SW_SHOWNOACTIVATE: 表示するがフォーカスは取らない
+        ShowWindow(form.Handle, 4); // SW_SHOWNOACTIVATE: show without taking focus
         form.Visible = true;
         Application.DoEvents();
         Prepare(step, form);
         for (var n = 0; n < 5; n++) Application.DoEvents();
-        // Form.DrawToBitmap は枠も含めて描くので、クライアント領域の子コントロールを 1 つずつ描く
+        // Form.DrawToBitmap also draws the window frame, so draw the child controls of the client area one by one
         using (var client = new Bitmap(form.ClientSize.Width, form.ClientSize.Height))
         {
             using (var g = Graphics.FromImage(client))
@@ -72,7 +72,7 @@ internal static class Program
         form.Close();
     }
 
-    /// <summary>画像のために、操作した後の状態を作る（チュートリアルのコードではない）。</summary>
+    /// <summary>Sets up the state after user actions, for the images (not tutorial code).</summary>
     private static void Prepare(string step, Form form)
     {
         var grid = form.Controls.OfType<GridControl>().First();
@@ -80,7 +80,7 @@ internal static class Program
         switch (step)
         {
             case "sortfilter":
-                table.Filter.SetHeaderFilterValue(table.GetColumn("Category")!, "果物");
+                table.Filter.SetHeaderFilterValue(table.GetColumn("Category")!, "Fruit");
                 break;
             case "edit":
                 table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("Price")!);

@@ -12,8 +12,8 @@ using Gridulator.Docs.Avalonia.Tutorial;
 namespace Gridulator.Docs.Avalonia;
 
 /// <summary>
-/// 起動: <c>Gridulator.Docs.Avalonia [手順名] [--snapshot 画像.png]</c>。手順名は display / columns / sortfilter / edit / binding。
-/// --snapshot は文書の画像を撮るためのもので、画面の外にフォーカスを取らずにウィンドウを出して PNG に保存し、終了する。
+/// Usage: <c>Gridulator.Docs.En.Avalonia [step] [--snapshot image.png]</c>. Steps: display / columns / sortfilter / edit / binding.
+/// --snapshot takes an image for the documentation: it shows the window off-screen without taking focus, saves it as PNG and exits.
 /// </summary>
 public partial class App : Application
 {
@@ -60,7 +60,7 @@ public partial class App : Application
         base.OnFrameworkInitializationCompleted();
     }
 
-    /// <summary>画像のために、操作した後の状態を作る（チュートリアルのコードではない）。</summary>
+    /// <summary>Sets up the state after user actions, for the images (not tutorial code).</summary>
     private static void Prepare(string step, Window window)
     {
         var grid = window.GetVisualDescendants().OfType<GridControl>().First();
@@ -68,7 +68,7 @@ public partial class App : Application
         switch (step)
         {
             case "sortfilter":
-                table.Filter.SetHeaderFilterValue(table.GetColumn("Category")!, "果物");
+                table.Filter.SetHeaderFilterValue(table.GetColumn("Category")!, "Fruit");
                 break;
             case "edit":
                 table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("Price")!);

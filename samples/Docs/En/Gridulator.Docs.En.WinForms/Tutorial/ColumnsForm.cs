@@ -10,7 +10,7 @@ public class ColumnsForm : Form
 {
     public ColumnsForm()
     {
-        Text = "商品一覧";
+        Text = "Products";
         ClientSize = new Size(900, 450);
         var grid = new GridControl { Dock = DockStyle.Fill };
         Controls.Add(grid);
@@ -21,23 +21,23 @@ public class ColumnsForm : Form
             Layout = LayoutMode.FitColumns,
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
-                new ColumnDefinition("商品名", "Name") { Width = 160 },
-                new ColumnDefinition("分類", "Category"),
-                new ColumnDefinition("価格", "Price")
+                new ColumnDefinition("Code", "Code") { Width = 80 },
+                new ColumnDefinition("Name", "Name") { Width = 160 },
+                new ColumnDefinition("Category", "Category"),
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Formatter = "money",
-                    FormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0),
+                    FormatterParams = new ParamBag().With("symbol", "$").With("precision", 0),
                 },
-                new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right },
-                new ColumnDefinition("販売終了", "Discontinued")
+                new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right },
+                new ColumnDefinition("Discontinued", "Discontinued")
                 {
                     HozAlign = HorizontalAlign.Center,
                     Formatter = "tickCross",
                     FormatterParams = new ParamBag().With("crossElement", false),
                 },
-                new ColumnDefinition("発売日", "ReleaseDate")
+                new ColumnDefinition("Release date", "ReleaseDate")
                 {
                     Formatter = "datetime",
                     FormatterParams = new ParamBag().With("outputFormat", "yyyy/MM/dd"),

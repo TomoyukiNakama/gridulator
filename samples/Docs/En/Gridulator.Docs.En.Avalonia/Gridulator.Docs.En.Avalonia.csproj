@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- 文書（docs/site）のコード例。チュートリアルの各手順を 1 つのウィンドウにしている。 -->
+  <!-- Code examples for the documentation (docs/site). Each tutorial step is one window. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>

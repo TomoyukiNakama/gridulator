@@ -18,26 +18,26 @@ public partial class BindingWindow : Window
             SelectableRows = true,
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
-                new ColumnDefinition("商品名", "Name") { Width = 160, Editor = "input" },
-                new ColumnDefinition("分類", "Category"),
-                new ColumnDefinition("価格", "Price")
+                new ColumnDefinition("Code", "Code") { Width = 80 },
+                new ColumnDefinition("Name", "Name") { Width = 160, Editor = "input" },
+                new ColumnDefinition("Category", "Category"),
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Formatter = "money",
-                    FormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0),
+                    FormatterParams = new ParamBag().With("symbol", "$").With("precision", 0),
                     Editor = "number",
                 },
-                new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right, Editor = "number" },
+                new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right, Editor = "number" },
             },
         });
 
         // <writeback>
-        // グリッドで編集した値は、コレクションの Product にそのまま入っている
+        // A value edited in the grid is stored directly in the Product in the collection
         table.CellEdited += (_, e) =>
         {
             var product = (Product)e.Cell.Row.Data;
-            Status.Text = $"コレクションの値: {product.Name} の価格 {product.Price:#,0} 円、在庫 {product.Stock}";
+            Status.Text = $"In the collection: {product.Name}, price ${product.Price:#,0}, stock {product.Stock}";
         };
         // </writeback>
 
@@ -47,12 +47,12 @@ public partial class BindingWindow : Window
     // <changes>
     private void OnAdd(object? sender, RoutedEventArgs e)
     {
-        // コレクションに足すと、グリッドに行が増える
+        // Adding to the collection adds a row to the grid
         _viewModel.Products.Add(new Product
         {
             Code = $"P-{_viewModel.Products.Count + 1:000}",
-            Name = "新しい商品",
-            Category = "果物",
+            Name = "New product",
+            Category = "Fruit",
             Price = 100,
             ReleaseDate = DateTime.Today,
         });
@@ -60,7 +60,7 @@ public partial class BindingWindow : Window
 
     private void OnDeleteSelected(object? sender, RoutedEventArgs e)
     {
-        // コレクションから消すと、グリッドの行も消える
+        // Removing from the collection removes the row from the grid
         foreach (var row in Grid.Table!.Selection.SelectedRows.ToList())
         {
             _viewModel.Products.Remove((Product)row.Data);
@@ -69,7 +69,7 @@ public partial class BindingWindow : Window
 
     private void OnRaisePrices(object? sender, RoutedEventArgs e)
     {
-        // 項目のプロパティを変えると、そのセルが描き直される
+        // Changing an item's property redraws that cell
         foreach (var product in _viewModel.Products)
         {
             product.Price = Math.Round(product.Price * 1.1m);
@@ -78,7 +78,7 @@ public partial class BindingWindow : Window
 
     private async void OnRestockInBackground(object? sender, RoutedEventArgs e)
     {
-        // プロパティの変更は別スレッドからでもよい（追加・削除は UI スレッドで行う）
+        // Property changes may come from any thread (add and remove items on the UI thread)
         await Task.Run(() =>
         {
             foreach (var product in _viewModel.Products) product.Stock++;

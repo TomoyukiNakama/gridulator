@@ -3,7 +3,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:g="clr-namespace:Gridulator.Wpf;assembly=Gridulator.Wpf"
-        Title="商品一覧" Width="900" Height="450">
+        Title="Products" Width="900" Height="450">
     <g:GridControl ItemsSource="{Binding Products}" />
 </Window>
 <!-- </window> -->

@@ -4,10 +4,10 @@
         xmlns:t="using:Gridulator.Docs.Avalonia.Tutorial"
         x:Class="Gridulator.Docs.Avalonia.Tutorial.EditWindow"
         x:DataType="t:ProductsViewModel"
-        Title="商品一覧" Width="900" Height="480">
+        Title="Products" Width="900" Height="480">
     <!-- <layout> -->
     <DockPanel>
-        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="6,4" Text="セルをクリックすると編集できます" />
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="6,4" Text="Click a cell to edit it" />
         <g:GridControl x:Name="Grid" ItemsSource="{Binding Products}" />
     </DockPanel>
     <!-- </layout> -->

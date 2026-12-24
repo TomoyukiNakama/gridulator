@@ -10,13 +10,13 @@ public class DisplayForm : Form
 {
     public DisplayForm()
     {
-        Text = "商品一覧";
+        Text = "Products";
         ClientSize = new Size(900, 450);
 
         var grid = new GridControl { Dock = DockStyle.Fill };
         Controls.Add(grid);
 
-        // BindingList は、追加や削除を知らせてくれるリスト
+        // BindingList is a list that reports when items are added or removed
         grid.DataSource = new BindingList<Product>(ProductCatalog.Create().ToList());
     }
 }

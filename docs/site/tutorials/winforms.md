@@ -1,250 +1,250 @@
-# WinForms チュートリアル: 商品一覧を表示する
+# WinForms tutorial: show a product list
 
-このページでは、WinForms アプリに Gridulator の表を置いて、商品の一覧を表示します。
-そのあと、列の設定、並べ替えと絞り込み、編集、データとの連動を順に加えます。
-最初の表示までは 15 分ほどで終わります。
+On this page, you put a Gridulator grid in a WinForms app and show a list of products.
+Then you add column settings, sorting and filtering, editing, and data binding, one step at a time.
+Getting to the first screen takes about 15 minutes.
 
-## できること
+## What you can do
 
-このチュートリアルを終えると、次のことができるようになります。
+When you finish this tutorial, you will be able to:
 
-- 自分のクラスのリストや `DataTable` を、表として表示する
-- 列の見出し、幅、文字の寄せ方、表示の書式を決める
-- 見出しのクリックで並べ替え、見出しの下の入力欄で絞り込む
-- セルを編集し、入力した値をチェックする
-- リストへの追加・削除や値の変更を、そのまま表に反映させる
+- Show a list of your own class, or a `DataTable`, as a grid
+- Set the column titles, widths, text alignment and display format
+- Sort by clicking a column header, and filter with an input box under the header
+- Edit cells and check the values that are entered
+- Show additions, removals and value changes in the list in the grid right away
 
-できあがりは次の画面です。
+This is the finished screen.
 
-![編集と連動を加えた商品一覧](../images/winforms/tutorial-binding.png)
+![Product list with editing and data binding](../images/winforms/tutorial-binding.png)
 
-## 最小のコード
+## Minimal code
 
-### 1. 準備する
+### 1. Get ready
 
-必要なものは次のとおりです。
+You need:
 
 - .NET 10 SDK
-- WinForms のアプリのプロジェクト（`net10.0-windows`。.NET Framework 4.7.2 以上の `net472` でも動きます）
+- A WinForms app project (`net10.0-windows`. `net472`, for .NET Framework 4.7.2 or later, also works)
 
-Gridulator の NuGet パッケージは、まだ公開していません。
-ソースを取得して、自分のプロジェクトから**プロジェクト参照**します。
+The Gridulator NuGet package is not published yet.
+Get the source and add a **project reference** to it from your project.
 
 ```powershell
 git clone https://github.com/TomoyukiNakama/gridulator.git
 ```
 
-自分のアプリの `.csproj` に、次の参照を足します。
-パスは、ソースを置いた場所に合わせて書き換えてください。
+Add the following reference to your app's `.csproj`.
+Change the path to match where you put the source.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Gridulator.Docs.En.WinForms.csproj#reference)]
 
-参照するのは `Gridulator.WinForms` だけで足ります。
-表の計算を受け持つ `Gridulator.Core` は、一緒に参照されます。
+You only need to reference `Gridulator.WinForms`.
+`Gridulator.Core`, which does the grid's calculations, is referenced with it.
 
-### 2. 表示するデータを用意する
+### 2. Prepare the data to show
 
-商品を表すクラスを作ります。
-値が変わったことを表に知らせるため、`INotifyPropertyChanged` を実装します。
-これは手順 7 の「データと連動させる」で使います。表示するだけなら、普通のプロパティでもかまいません。
+Create a class that represents a product.
+It implements `INotifyPropertyChanged` so that it can tell the grid when a value changes.
+This is used in step 7, "Bind to your data". If you only want to show the data, plain properties are fine.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Product.cs#product)]
 
-### 3. 表を置く
+### 3. Add the grid
 
-フォームに `GridControl` を置き、`DataSource` に商品のリストを入れます。
-`GridControl` は、Gridulator の WinForms 用のコントロールです。
+Put a `GridControl` on the form and set its `DataSource` to the product list.
+`GridControl` is Gridulator's control for WinForms.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/DisplayForm.cs#code)]
 
-`BindingList` は、追加や削除を知らせてくれるリストです。
-`ProductCatalog.Create()` は例のデータを作るメソッドです。自分のデータに置き換えてください。
+`BindingList` is a list that reports when items are added or removed.
+`ProductCatalog.Create()` is a method that creates the example data. Replace it with your own data.
 
-## 結果の画像
+## Result
 
-アプリを起動すると、商品が表で表示されます。
+When you start the app, the products are shown in a grid.
 
-![列を自動で作った商品一覧](../images/winforms/tutorial-display.png)
+![Product list with columns created automatically](../images/winforms/tutorial-display.png)
 
-列は指定していません。
-このときは `Product` の公開プロパティから、列が自動で作られます。
-見出しはプロパティ名のままで、発売日は日時の内部の書き方（ISO 8601）で表示されます。
-次の「列を設定する」で直します。
+No columns are specified.
+In this case, columns are created automatically from the public properties of `Product`.
+The headers are the property names, and the release date is shown in the raw date-time format (ISO 8601).
+You fix this in the next step, "Set up the columns".
 
-行がたくさんあっても、画面に見えている行だけを描くので、表示は重くなりません。
+Even with many rows, the grid stays fast, because it only draws the rows you can see on the screen.
 
-## よく使う設定
+## Common settings
 
-### 4. 列を設定する
+### 4. Set up the columns
 
-列を自分で決めるには、`Load` を呼びます。
-`Load` は、表の本体（`GridTable`）を作ってコントロールに表示させるメソッドです。
-`GridTable` は、列の定義、データ、並べ替えや絞り込みの状態をまとめて持ちます。
+To choose the columns yourself, call `Load`.
+`Load` creates the grid's model (`GridTable`) and shows it in the control.
+`GridTable` holds the column definitions, the data, and the sort and filter state.
 
-`TableOptions` に表全体の設定を、`ColumnDefinition` に列ごとの設定を書きます。
-`new ColumnDefinition("価格", "Price")` の 1 つ目は見出し、2 つ目は値を取り出すプロパティの名前です。
+Put settings for the whole grid in `TableOptions`, and settings for each column in `ColumnDefinition`.
+In `new ColumnDefinition("Price", "Price")`, the first argument is the column title and the second is the name of the property that holds the value.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/ColumnsForm.cs#columns)]
 
-![列を設定した商品一覧](../images/winforms/tutorial-columns.png)
+![Product list with column settings](../images/winforms/tutorial-columns.png)
 
-ここで使った設定です。
+These are the settings used here.
 
-| 設定 | 意味 | 既定値 |
+| Setting | Meaning | Default |
 |---|---|---|
-| `TableOptions.Layout` | 列の幅の決め方。`FitColumns` は、表の幅いっぱいに列を広げます | `FitData`（中身に合わせた幅） |
-| `ColumnDefinition.Width` | 列の幅（ピクセル） | なし（自動） |
-| `ColumnDefinition.HozAlign` | セルの文字の寄せ方 | `Left` |
-| `ColumnDefinition.Formatter` | 表示の書式の名前 | なし（値をそのまま文字にする） |
-| `ColumnDefinition.FormatterParams` | 書式に渡す設定 | なし |
+| `TableOptions.Layout` | How column widths are decided. `FitColumns` stretches the columns to fill the grid's width | `FitData` (width fits the content) |
+| `ColumnDefinition.Width` | Column width (pixels) | None (automatic) |
+| `ColumnDefinition.HozAlign` | Text alignment in the cells | `Left` |
+| `ColumnDefinition.Formatter` | Name of the display format | None (the value is shown as text) |
+| `ColumnDefinition.FormatterParams` | Settings passed to the format | None |
 
-書式の例です。
+Examples of formats:
 
-- `money`: 数値を桁区切りで表示します。`symbol` で通貨記号、`precision` で小数の桁数を決めます。
-- `tickCross`: true をチェックの印で表示します。`crossElement` を false にすると、false のときは何も表示しません。
-- `datetime`: 日時を `outputFormat` の形で表示します。
+- `money`: Shows a number with thousands separators. `symbol` sets the currency symbol, and `precision` sets the number of decimal places.
+- `tickCross`: Shows true as a check mark. If you set `crossElement` to false, nothing is shown for false.
+- `datetime`: Shows a date and time in the `outputFormat` format.
 
-`Load` と `DataSource` の順番は、どちらが先でもかまいません。
-`DataSource` に入っているデータは、新しく作った表にも渡されます。
+You can call `Load` and set `DataSource` in either order.
+The data already in `DataSource` is also given to the newly created grid.
 
-### 5. 並べ替えと絞り込み
+### 5. Sorting and filtering
 
-並べ替えは、何も設定しなくても使えます。
+Sorting works without any settings.
 
-- 見出しをクリックすると、その列で並べ替えます。もう一度クリックすると、逆の順になります。
-- Shift キーを押しながら別の見出しをクリックすると、複数の列で並べ替えます。
+- Click a column header to sort by that column. Click it again to reverse the order.
+- Hold down Shift and click another header to sort by more than one column.
 
-最初から並べておくには、`InitialSort` を使います。
-複数の列を書くときは、**後に書いた列ほど優先されます**。
+To sort from the start, use `InitialSort`.
+When you list more than one column, **columns listed later take priority**.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#initialsort)]
 
-見出しの下に絞り込みの入力欄を出すには、列に `HeaderFilter` を設定します。
+To show a filter input box under a column header, set `HeaderFilter` on the column.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#headerfilter)]
 
-- `"input"`: 文字の入力欄です。入力した文字を含む行だけが残ります。大文字と小文字は区別しません。
-- `"list"`: その列にある値の一覧から選びます。選んだ値と同じ行だけが残ります。
+- `"input"`: A text box. Only rows that contain the typed text remain. Upper and lower case are not distinguished.
+- `"list"`: You choose from the list of values in that column. Only rows with the chosen value remain.
 
-入力欄の絞り込みは、入力が 300 ミリ秒止まったときに行われます（`TableOptions.HeaderFilterLiveFilterDelay`）。
+The input box filter runs when typing stops for 300 milliseconds (`TableOptions.HeaderFilterLiveFilterDelay`).
 
-コードから絞り込むこともできます。
-次の例は、ボタンで「在庫が 0 より多い商品だけ」にし、別のボタンで元に戻します。
+You can also filter from code.
+In the next example, one button shows "only products with stock greater than 0", and another button removes the filter.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#layout)]
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#filter)]
 
-`_grid.Table` は、`Load` で作った表です。
+`_grid.Table` is the grid created by `Load`.
 
-- `SetFilter(項目, 比べ方, 値)` は、それまでのコードの絞り込みを置き換えます。比べ方には `"="`、`"!="`、`"<"`、`"<="`、`">"`、`">="`、`"like"`（含む）などがあります。
-- `ClearFilter()` は、コードの絞り込みを外します。見出しの入力欄の絞り込みは残ります。両方を外すには `ClearFilter(true)` を使います。
+- `SetFilter(field, comparison, value)` replaces any filter set from code before. Comparisons include `"="`, `"!="`, `"<"`, `"<="`, `">"`, `">="` and `"like"` (contains).
+- `ClearFilter()` removes the filter set from code. The header input box filters stay. To remove both, use `ClearFilter(true)`.
 
-次の画像は、分類を「果物」で絞り込み、分類の昇順と価格の高い順に並べた状態です。
+The next image shows the list filtered to the "Fruit" category, sorted by category (ascending) and by price (highest first).
 
-![分類で絞り込んだ商品一覧](../images/winforms/tutorial-sortfilter.png)
+![Product list filtered by category](../images/winforms/tutorial-sortfilter.png)
 
-### 6. 編集する
+### 6. Editing
 
-列に `Editor` を設定すると、その列のセルを編集できます。
-`Validators` には、入力できる値の条件を書きます。
+When you set `Editor` on a column, the cells in that column can be edited.
+In `Validators`, write the rules for the values that can be entered.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/EditForm.cs#editors)]
 
-| `Editor` | 編集のしかた |
+| `Editor` | How to edit |
 |---|---|
-| `"input"` | 文字を入力する |
-| `"number"` | 数値を入力する |
-| `"list"` | 一覧から選ぶ。選べる値は `EditorParams` の `values` に書く |
-| `"tickCross"` | クリックするか、Space キーを押すと、true と false が切り替わる |
+| `"input"` | Type text |
+| `"number"` | Type a number |
+| `"list"` | Choose from a list. Write the values to choose from in `values` in `EditorParams` |
+| `"tickCross"` | Click, or press Space, to switch between true and false |
 
-キーボードとマウスの操作です。
+Keyboard and mouse:
 
-- 編集できるセルをクリックすると、編集が始まります。
-- セルを選んだ状態で F2 キーを押すか、文字を打っても編集が始まります。
-  ただし `"list"` と `"tickCross"` の列は、文字を打っても編集は始まりません。
-- Enter キーで確定し、Esc キーで取り消します。
-- Tab キーで確定し、右の編集できるセルの編集に移ります。Shift+Tab で左に移ります。
+- Click an editable cell to start editing.
+- You can also start editing by pressing F2 or typing a character while a cell is selected.
+  However, typing a character does not start editing in `"list"` and `"tickCross"` columns.
+- Press Enter to confirm, and Esc to cancel.
+- Press Tab to confirm and move to the next editable cell on the right. Shift+Tab moves to the left.
 
-`Validators` の例です。
+Examples of `Validators`:
 
-- `"required"`: 空にできない
-- `"min:0"`: 0 以上
-- `"integer"`: 整数
+- `"required"`: Cannot be empty
+- `"min:0"`: 0 or more
+- `"integer"`: A whole number
 
-条件に合わない値で確定しようとすると、エディタは閉じません。
-正しい値を入れ直すか、Esc キーで取り消します。
+If you try to confirm a value that breaks a rule, the editor does not close.
+Enter a correct value, or press Esc to cancel.
 
-編集の結果は、イベントで受け取れます。
-この例では、フォームの下のラベルに表示します。
+You can get the result of an edit with events.
+In this example, it is shown in the label at the bottom of the form.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/EditForm.cs#layout)]
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/EditForm.cs#events)]
 
-- `CellEdited`: 編集で値が変わったときに起きます。前の値は `OldValue`、新しい値は `NewValue` です。
-- `ValidationFailed`: `Validators` の条件に合わない値で確定しようとしたときに起きます。
+- `CellEdited`: Raised when an edit changes a value. The old value is `OldValue`, and the new value is `NewValue`.
+- `ValidationFailed`: Raised when you try to confirm a value that breaks a `Validators` rule.
 
-次の画像は、価格のセルを編集している状態です。
+The next image shows a price cell being edited.
 
-![価格を編集している商品一覧](../images/winforms/tutorial-edit.png)
+![Product list with a price being edited](../images/winforms/tutorial-edit.png)
 
-### 7. データと連動させる
+### 7. Bind to your data
 
-ここまでの表は、`DataSource` の `BindingList` と連動しています。
-特別な設定はいりません。
+The grid so far is already bound to the `BindingList` in `DataSource`.
+No special settings are needed.
 
-- リストに商品を足すと、表に行が増えます。消すと、行も消えます。
-- 商品のプロパティを変えると、そのセルが描き直されます。
-- 表で編集した値は、リストの商品に入ります。表で消した行は、リストからも消えます。
+- When you add a product to the list, a row is added to the grid. When you remove it, the row is removed too.
+- When you change a product's property, that cell is redrawn.
+- Values edited in the grid go into the products in the list. Rows deleted in the grid are also removed from the list.
 
-次の例では、ボタンでリストと商品を変えます。
+In the next example, buttons change the list and the products.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/BindingForm.cs#changes)]
 
-表で編集した値がリストに入っていることは、`CellEdited` で確かめられます。
-`e.Cell.Row.Data` は、その行の商品（`Product`）そのものです。
+You can check with `CellEdited` that values edited in the grid go into the list.
+`e.Cell.Row.Data` is the row's product (`Product`) object itself.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/BindingForm.cs#writeback)]
 
-次の画像は、商品を追加し、その価格を表で 150 に変えた状態です。
-フォームの下に、リストの商品の値が出ています。
+The next image shows a product that was added and then had its price changed to 150 in the grid.
+The values of the product in the list are shown at the bottom of the form.
 
-![リストと連動した商品一覧](../images/winforms/tutorial-binding.png)
+![Product list bound to the list](../images/winforms/tutorial-binding.png)
 
-`DataSource` には `DataTable` もそのまま渡せます。
-列は `DataTable` の列から作られます。値のない所（`DBNull`）は空で表示されます。
+You can also pass a `DataTable` to `DataSource` as is.
+The columns are created from the `DataTable` columns. Missing values (`DBNull`) are shown as empty.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/DataTableForm.cs#datatable)]
 
-![DataTable を表示した表](../images/winforms/tutorial-datatable.png)
+![Grid showing a DataTable](../images/winforms/tutorial-datatable.png)
 
-`DataTable` でも、行の追加・削除と値の変更は表に反映されます。
-表で編集した値は、`DataTable` の行に入ります。
+With a `DataTable` too, added and removed rows and changed values appear in the grid.
+Values edited in the grid go into the `DataTable` rows.
 
-別のスレッドからデータを変えるときは、次の決まりがあります。
+When you change data from another thread, these rules apply:
 
-- **商品のプロパティの変更**は、どのスレッドからでもかまいません。表は UI スレッドで描き直します。
-- **リストへの追加・削除・並べ替え**は、UI スレッドで行ってください。
-  別のスレッドで行うと、`InvalidOperationException` が起きます。
-  メッセージには「UI スレッドから変更してください」と、直し方が書かれています。
-  WinForms では `Control.Invoke` を使って UI スレッドで変更します。
+- **Changing a product's property** is fine from any thread. The grid redraws on the UI thread.
+- **Adding, removing or reordering items in the list** must be done on the UI thread.
+  If you do it on another thread, an `InvalidOperationException` is thrown.
+  The message tells you how to fix it ("make the change on the UI thread").
+  In WinForms, use `Control.Invoke` to make the change on the UI thread.
 
-## 注意点
+## Notes
 
-- NuGet パッケージはまだ公開していません。この手順ではプロジェクト参照を使います。
-- Visual Studio のフォームデザイナーで `GridControl` を置けるかは、まだ確かめていません。この手順では、コードでフォームに置いています。
-- 例では、`Dock = DockStyle.Fill` の表を、上や下に置くコントロールより先に `Controls.Add` しています。この順にすると、表はボタンやラベルを除いた残りの場所に収まります。
-- 連動するのは、`BindingList`、`ObservableCollection`、`DataTable`、`BindingSource` のように変更を知らせるものです。
-  `List<T>` や配列は、後から項目を足したり消したりしても表には出ません（項目のプロパティの変更は反映されます）。
-- 値の変更が表に出るのは、`INotifyPropertyChanged` を実装したクラスだけです。
-- 商品の値が変わっても、並べ替えと絞り込みはやり直しません。行は今の位置のまま描き直されます。
-  並べ直すには、見出しをクリックするか、コードから並べ替えを設定し直します。
-- 列を自動で作ったとき、日時はそのまま（ISO 8601 の形で）表示されます。見やすくするには、列を設定して `datetime` の書式を使います。
-- 連動をやめるには、`TableOptions.ReactiveData` を false にします。
+- The NuGet package is not published yet. These steps use a project reference.
+- We have not yet checked whether you can place a `GridControl` with the Visual Studio Forms Designer. These steps add it to the form in code.
+- In the examples, the grid with `Dock = DockStyle.Fill` is added with `Controls.Add` before the controls docked at the top or bottom. In this order, the grid fills the space left over by the buttons and labels.
+- Binding works with sources that report changes, such as `BindingList`, `ObservableCollection`, `DataTable` and `BindingSource`.
+  With `List<T>` or arrays, items added or removed later do not appear in the grid (changes to item properties are shown).
+- Value changes appear in the grid only for classes that implement `INotifyPropertyChanged`.
+- When a product's values change, sorting and filtering are not run again. The row is redrawn where it is.
+  To sort again, click a header, or set the sort again from code.
+- When columns are created automatically, dates and times are shown as they are (in ISO 8601 format). To make them easier to read, set up the column and use the `datetime` format.
+- To turn off binding, set `TableOptions.ReactiveData` to false.
 
-## 次に読むもの
+## Read next
 
-- [WPF のチュートリアル](wpf.md)
-- [Avalonia のチュートリアル](avalonia.md)
-- 機能ごとの説明と逆引きは作成中です。
+- [WPF tutorial](wpf.md)
+- [Avalonia tutorial](avalonia.md)
+- Feature-by-feature guides and a task index are being written.

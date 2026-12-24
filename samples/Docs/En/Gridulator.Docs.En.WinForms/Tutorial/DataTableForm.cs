@@ -9,7 +9,7 @@ public class DataTableForm : Form
 {
     public DataTableForm()
     {
-        Text = "商品一覧（DataTable）";
+        Text = "Products (DataTable)";
         ClientSize = new Size(600, 300);
         var grid = new GridControl { Dock = DockStyle.Fill };
         Controls.Add(grid);
@@ -19,11 +19,11 @@ public class DataTableForm : Form
         table.Columns.Add("Code", typeof(string));
         table.Columns.Add("Name", typeof(string));
         table.Columns.Add("Price", typeof(decimal));
-        table.Rows.Add("P-001", "りんご", 360m);
-        table.Rows.Add("P-002", "みかん", 180m);
-        table.Rows.Add("P-003", "バナナ", DBNull.Value);
+        table.Rows.Add("P-001", "Apple", 360m);
+        table.Rows.Add("P-002", "Mandarin", 180m);
+        table.Rows.Add("P-003", "Banana", DBNull.Value);
 
-        // DataTable をそのまま渡せる。列は DataTable の列から作られる
+        // You can pass a DataTable as is. The grid columns are made from the DataTable columns
         grid.DataSource = table;
         // </datatable>
     }

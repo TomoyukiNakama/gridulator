@@ -14,16 +14,16 @@ public class BindingForm : Form
 
     public BindingForm()
     {
-        Text = "商品一覧";
+        Text = "Products";
         ClientSize = new Size(900, 480);
 
         var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true };
         buttons.Controls.AddRange(new Control[]
         {
-            NewButton("商品を追加", OnAdd),
-            NewButton("選んだ商品を削除", OnDeleteSelected),
-            NewButton("全商品を 10% 値上げ", OnRaisePrices),
-            NewButton("別スレッドで在庫を 1 つ増やす", OnRestockInBackground),
+            NewButton("Add product", OnAdd),
+            NewButton("Delete selected", OnDeleteSelected),
+            NewButton("Raise all prices by 10%", OnRaisePrices),
+            NewButton("Add 1 to stock on another thread", OnRestockInBackground),
         });
         Controls.Add(_grid);
         Controls.Add(buttons);
@@ -35,26 +35,26 @@ public class BindingForm : Form
             SelectableRows = true,
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
-                new ColumnDefinition("商品名", "Name") { Width = 160, Editor = "input" },
-                new ColumnDefinition("分類", "Category"),
-                new ColumnDefinition("価格", "Price")
+                new ColumnDefinition("Code", "Code") { Width = 80 },
+                new ColumnDefinition("Name", "Name") { Width = 160, Editor = "input" },
+                new ColumnDefinition("Category", "Category"),
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Formatter = "money",
-                    FormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0),
+                    FormatterParams = new ParamBag().With("symbol", "$").With("precision", 0),
                     Editor = "number",
                 },
-                new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right, Editor = "number" },
+                new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right, Editor = "number" },
             },
         });
 
         // <writeback>
-        // グリッドで編集した値は、リストの Product にそのまま入っている
+        // A value edited in the grid is stored directly in the Product in the list
         table.CellEdited += (_, e) =>
         {
             var product = (Product)e.Cell.Row.Data;
-            _status.Text = $"リストの値: {product.Name} の価格 {product.Price:#,0} 円、在庫 {product.Stock}";
+            _status.Text = $"In the list: {product.Name}, price ${product.Price:#,0}, stock {product.Stock}";
         };
         // </writeback>
 
@@ -71,12 +71,12 @@ public class BindingForm : Form
     // <changes>
     private void OnAdd(object? sender, EventArgs e)
     {
-        // リストに足すと、グリッドに行が増える
+        // Adding to the list adds a row to the grid
         _products.Add(new Product
         {
             Code = $"P-{_products.Count + 1:000}",
-            Name = "新しい商品",
-            Category = "果物",
+            Name = "New product",
+            Category = "Fruit",
             Price = 100,
             ReleaseDate = DateTime.Today,
         });
@@ -84,7 +84,7 @@ public class BindingForm : Form
 
     private void OnDeleteSelected(object? sender, EventArgs e)
     {
-        // リストから消すと、グリッドの行も消える
+        // Removing from the list removes the row from the grid
         foreach (var row in _grid.Table!.Selection.SelectedRows.ToList())
         {
             _products.Remove((Product)row.Data);
@@ -93,7 +93,7 @@ public class BindingForm : Form
 
     private void OnRaisePrices(object? sender, EventArgs e)
     {
-        // 項目のプロパティを変えると、そのセルが描き直される
+        // Changing an item's property redraws that cell
         foreach (var product in _products)
         {
             product.Price = Math.Round(product.Price * 1.1m);
@@ -102,7 +102,7 @@ public class BindingForm : Form
 
     private async void OnRestockInBackground(object? sender, EventArgs e)
     {
-        // プロパティの変更は別スレッドからでもよい（追加・削除は UI スレッドで行う）
+        // Property changes may come from any thread (add and remove items on the UI thread)
         await Task.Run(() =>
         {
             foreach (var product in _products) product.Stock++;

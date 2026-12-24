@@ -11,10 +11,10 @@ using Gridulator.Wpf;
 namespace Gridulator.Docs.Wpf;
 
 /// <summary>
-/// 起動: <c>Gridulator.Docs.Wpf [手順名] [--snapshot 画像.png]</c>。手順名は display / columns / sortfilter / edit / binding。
-/// --snapshot は文書の画像を撮るためのもので、画面の外にウィンドウを出して PNG に保存し、終了する。
-/// <c>--features docs/site [名前の先頭]</c> は機能ガイドの例（<see cref="DocExample"/>）をすべて動かし、
-/// 画像を images/features/名前.png に、文字の出力を features/output/名前.txt に保存して終了する。
+/// Usage: <c>Gridulator.Docs.En.Wpf [step] [--snapshot image.png]</c>. Steps: display / columns / sortfilter / edit / binding.
+/// --snapshot takes an image for the documentation: it shows the window off-screen, saves it as PNG and exits.
+/// <c>--features docs/site [name prefix]</c> runs all feature guide examples (<see cref="DocExample"/>),
+/// saves the images to images/features/name.png and the text output to features/output/name.txt, and exits.
 /// </summary>
 public partial class App : Application
 {
@@ -47,7 +47,7 @@ public partial class App : Application
             return;
         }
 
-        // 画面の外に、フォーカスを取らずに表示する（使用中の PC の操作を邪魔しない）
+        // Show off-screen without taking focus (so it does not disturb someone using the PC)
         window.WindowStartupLocation = WindowStartupLocation.Manual;
         window.Left = -32000;
         window.Top = -32000;
@@ -98,7 +98,7 @@ public partial class App : Application
         }
     }
 
-    /// <summary>画像のために、操作した後の状態を作る（チュートリアルのコードではない）。</summary>
+    /// <summary>Sets up the state after user actions, for the images (not tutorial code).</summary>
     private static void Prepare(string step, Window window)
     {
         var grid = FindGrid(window);
@@ -106,7 +106,7 @@ public partial class App : Application
         switch (step)
         {
             case "sortfilter":
-                table.Filter.SetHeaderFilterValue(table.GetColumn("Category")!, "果物");
+                table.Filter.SetHeaderFilterValue(table.GetColumn("Category")!, "Fruit");
                 break;
             case "edit":
                 Flush();

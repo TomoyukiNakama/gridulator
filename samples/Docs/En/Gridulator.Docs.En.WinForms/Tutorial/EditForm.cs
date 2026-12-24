@@ -10,12 +10,12 @@ public class EditForm : Form
 {
     public EditForm()
     {
-        Text = "商品一覧";
+        Text = "Products";
         ClientSize = new Size(900, 480);
 
         // <layout>
         var grid = new GridControl { Dock = DockStyle.Fill };
-        var status = new Label { Dock = DockStyle.Bottom, AutoSize = false, Height = 24, Text = "セルをクリックすると編集できます" };
+        var status = new Label { Dock = DockStyle.Bottom, AutoSize = false, Height = 24, Text = "Click a cell to edit it" };
         Controls.Add(grid);
         Controls.Add(status);
         // </layout>
@@ -25,34 +25,34 @@ public class EditForm : Form
             Layout = LayoutMode.FitColumns,
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
+                new ColumnDefinition("Code", "Code") { Width = 80 },
                 // <editors>
-                new ColumnDefinition("商品名", "Name")
+                new ColumnDefinition("Name", "Name")
                 {
                     Width = 160,
                     Editor = "input",
                     Validators = new List<string> { "required" },
                 },
-                new ColumnDefinition("分類", "Category")
+                new ColumnDefinition("Category", "Category")
                 {
                     Editor = "list",
-                    EditorParams = new ParamBag().With("values", new[] { "果物", "野菜", "飲料", "菓子" }),
+                    EditorParams = new ParamBag().With("values", new[] { "Fruit", "Vegetables", "Drinks", "Snacks" }),
                 },
-                new ColumnDefinition("価格", "Price")
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Formatter = "money",
-                    FormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0),
+                    FormatterParams = new ParamBag().With("symbol", "$").With("precision", 0),
                     Editor = "number",
                     Validators = new List<string> { "required", "min:0" },
                 },
-                new ColumnDefinition("在庫", "Stock")
+                new ColumnDefinition("Stock", "Stock")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Editor = "number",
                     Validators = new List<string> { "integer", "min:0" },
                 },
-                new ColumnDefinition("販売終了", "Discontinued")
+                new ColumnDefinition("Discontinued", "Discontinued")
                 {
                     HozAlign = HorizontalAlign.Center,
                     Formatter = "tickCross",
@@ -60,7 +60,7 @@ public class EditForm : Form
                     Editor = "tickCross",
                 },
                 // </editors>
-                new ColumnDefinition("発売日", "ReleaseDate")
+                new ColumnDefinition("Release date", "ReleaseDate")
                 {
                     Formatter = "datetime",
                     FormatterParams = new ParamBag().With("outputFormat", "yyyy/MM/dd"),
@@ -72,7 +72,7 @@ public class EditForm : Form
         table.CellEdited += (_, e) =>
             status.Text = $"{e.Cell.Column.Title}: {e.OldValue} → {e.NewValue}";
         table.ValidationFailed += (_, e) =>
-            status.Text = $"{e.Cell.Column.Title} に「{e.Value}」は入力できません";
+            status.Text = $"{e.Cell.Column.Title} cannot be \"{e.Value}\"";
         // </events>
 
         grid.DataSource = new BindingList<Product>(ProductCatalog.Create().ToList());
