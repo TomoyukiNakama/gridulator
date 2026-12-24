@@ -1,114 +1,114 @@
-# ツリー表示
+# Data tree
 
-## できること
+## What you can do
 
-- 子の行を持つデータを、木の形（ツリー）で表示します。子の行は、親の行のすぐ下に字下げして出ます。
-- 子の行は、さらに子の行を持てます。何段でも重ねられます。
-- 子のある行には、開閉のボタン（⊞ と ⊟）が出ます。クリックすると、子の行を出したり隠したりします。
-- 最初にどの行を開いておくかを決められます。
-- コードから開閉したり、子の行を足したり消したりできます。
+- Show data that has child rows as a tree. Child rows appear indented just below their parent row.
+- Child rows can have child rows of their own, to any depth.
+- Rows that have children show an expand/collapse button (⊞ and ⊟). Click it to show or hide the child rows.
+- Choose which rows start expanded.
+- Expand and collapse rows, and add or delete child rows, from code.
 
-## 最小のコード
+## Minimal code
 
-子の行は、データの 1 つのプロパティ（辞書なら 1 つのキー）に、コレクションで持たせます。
-この例では、次のクラスを使います。分類の行も商品の行も、同じクラスです。
+Put the child rows in one property of the data (one key for a dictionary) as a collection.
+This example uses the class below. Category rows and product rows use the same class.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#item)]
 
-データは次のとおりです。「その他」には子がありません。
+This is the data. "Other" has no children.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#data)]
 
-`DataTree` を `true` にし、子の行を持つプロパティの名前を `DataTreeChildField` に書きます。
+Set `DataTree` to `true`, and write the name of the property that holds the child rows in `DataTreeChildField`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#basic)]
 
-## 結果の画像
+## Result
 
-![分類の下に商品が、ぶどうの下にさらに 2 つの品種が字下げして並んだ表](../images/features/data-tree-basic.png)
+![A grid with products indented under each category, and two more varieties indented under Grapes](../images/features/data-tree-basic.png)
 
-開閉のボタンと字下げは、一番左の列に出ます。
-子の行の前には、親とのつながりを表す線（枝の線）が出ます。
+The expand/collapse button and the indent appear in the leftmost column.
+A line that shows the link to the parent (a branch line) appears in front of each child row.
 
-## よく使う設定
+## Common settings
 
-### 見た目と、最初の開き方
+### Look, and which rows start expanded
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#options)]
 
-![一番上の段だけを開き、枝の線を描かずに大きく字下げした表](../images/features/data-tree-options.png)
+![A grid with only the top level expanded, a larger indent, and no branch lines](../images/features/data-tree-options.png)
 
-`DataTreeStartExpandedFunction` には、行（`Row`）と段（一番上が 0）を受け取って、最初に開いておくなら `true` を返す関数を書きます。
-この例では一番上の段だけを開くので、「ぶどう」は閉じたままです。
+`DataTreeStartExpandedFunction` takes a function that receives the row (`Row`) and its level (the top level is 0), and returns `true` if the row should start expanded.
+This example expands only the top level, so "Grapes" stays collapsed.
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `DataTree` | ツリーで表示するか | `false` |
-| `DataTreeChildField` | 子の行を持つプロパティ（辞書ならキー）の名前 | `"_children"` |
-| `DataTreeStartExpanded` | 最初に、子のある行をすべて開いておくか | `false` |
-| `DataTreeStartExpandedFunction` | 行ごとに、最初に開いておくかを決める関数。`DataTreeStartExpanded` より優先されます | なし |
-| `DataTreeChildIndent` | 1 段ごとの字下げの幅 | `9` |
-| `DataTreeBranchElement` | 子の行の前に枝の線を描くか | `true` |
-| `DataTreeElementColumn` | 開閉のボタンと字下げを出す列の項目名 | なし（一番左の列） |
-| `DataTreeFilter` | 子の行も絞り込むか | `true` |
-| `DataTreeSort` | 子の行も並べ替えるか | `true` |
+| `DataTree` | Whether to show the data as a tree | `false` |
+| `DataTreeChildField` | Name of the property (the key for a dictionary) that holds the child rows | `"_children"` |
+| `DataTreeStartExpanded` | Whether all rows that have children start expanded | `false` |
+| `DataTreeStartExpandedFunction` | A function that decides, row by row, whether the row starts expanded. Takes priority over `DataTreeStartExpanded` | None |
+| `DataTreeChildIndent` | The indent width per level | `9` |
+| `DataTreeBranchElement` | Whether to draw a branch line in front of child rows | `true` |
+| `DataTreeElementColumn` | Field name of the column that shows the expand/collapse button and the indent | None (the leftmost column) |
+| `DataTreeFilter` | Whether to filter child rows too | `true` |
+| `DataTreeSort` | Whether to sort child rows too | `true` |
 
-子の行のプロパティの値は、次のように扱います。
+The value of the child property is handled like this:
 
-- コレクション（`List<T>`、`ObservableCollection<T>`、配列など）なら、その要素が 1 つずつ子の行になります。
-- コレクションでないオブジェクトなら、それが 1 つの子の行になります。
-- `null` なら、子はありません。
-- **空のコレクションでも、開閉のボタンが出ます。** 子がない行は `null` にしてください。
+- If it is a collection (`List<T>`, `ObservableCollection<T>`, an array and so on), each element becomes one child row.
+- If it is an object that is not a collection, it becomes one child row.
+- If it is `null`, there are no children.
+- **An empty collection still shows the expand/collapse button.** Use `null` for rows without children.
 
-### コードから操作する
+### Working from code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#code)]
 
-行を開いたり閉じたりするたびに、`DataTree` の `RowExpanded`、`RowCollapsed` イベントが起きます。
-`GridTable` ではなく、`GridTable.DataTree` のイベントです。
+The `RowExpanded` and `RowCollapsed` events of `DataTree` are raised every time a row is expanded or collapsed.
+They are events of `GridTable.DataTree`, not of `GridTable`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#event)]
 
-上の 2 つのコードを動かしたときの出力です。
-「メロン」を足してから消したので、最後は元の 3 つに戻っています。
+This is the output of the two pieces of code above.
+"Melon" was added and then deleted, so at the end there are 3 children again.
 
 [!code-text[](output/data-tree-code.txt)]
 
-| 行（`Row`）のメンバー | 意味 |
+| Row (`Row`) member | Meaning |
 |---|---|
-| `TreeExpand()`、`TreeCollapse()`、`TreeToggle()` | 開く、閉じる、切り替える |
-| `IsTreeExpanded` | 開いているか |
-| `HasTreeChildren` | 子があるか |
-| `TreeChildren` | 子の行 |
-| `TreeLevel` | 段。一番上が 0 です |
-| `TreeParent` | 親の行。一番上の段では `null` |
-| `Delete()` | 行を消します。子の行なら、親のデータのコレクションからも消します |
+| `TreeExpand()`, `TreeCollapse()`, `TreeToggle()` | Expand, collapse, toggle |
+| `IsTreeExpanded` | Whether the row is expanded |
+| `HasTreeChildren` | Whether the row has children |
+| `TreeChildren` | The child rows |
+| `TreeLevel` | The level. The top level is 0 |
+| `TreeParent` | The parent row. `null` for the top level |
+| `Delete()` | Deletes the row. For a child row, it is also removed from the parent data's collection |
 
-| `DataTree` のメンバー | 意味 |
+| `DataTree` member | Meaning |
 |---|---|
-| `AddChild(親の行, データ, top)` | 子の行を足して、足した行を返します。`top` が `true` なら先頭に、`false`（既定）なら末尾に足します。親のデータのコレクションにも足します |
-| `Expand(行)`、`Collapse(行)`、`Toggle(行)` | 開く、閉じる、切り替える |
-| `GetChildren(行)` | 子の行 |
-| `HasChildren(行)` | 子があるか |
-| `RowExpanded`、`RowCollapsed` | 開いた、閉じたときのイベント |
+| `AddChild(parent row, data, top)` | Adds a child row and returns the new row. If `top` is `true`, the row is added at the start; if `false` (default), at the end. It is also added to the parent data's collection |
+| `Expand(row)`, `Collapse(row)`, `Toggle(row)` | Expand, collapse, toggle |
+| `GetChildren(row)` | The child rows |
+| `HasChildren(row)` | Whether the row has children |
+| `RowExpanded`, `RowCollapsed` | Events raised when a row is expanded or collapsed |
 
-## 注意点
+## Notes
 
-- 開閉のボタンをクリックしても、行は選ばれません。編集も始まりません。
-- `GetRows()` と `GetRows(RowRange.Active)` は、一番上の段の行だけを返します。子の行は、`TreeChildren` でたどるか、`GetRows(RowRange.Display)`（今表示している行）で取り出します。
-- 絞り込みは、行ごとに、その行自身の値で決めます。親の行が絞り込みで隠れると、子の行も隠れます。子の行だけが条件に合っていても、表示されません。
-- `DataTreeFilter` が `true` のときは、子の行も同じ条件で絞り込みます。親の行の値で絞り込むと、条件に合わない子の行は隠れます。
-- 並べ替えは、同じ親を持つ子の行の中で行います。
-- `AddChild` は、親の行を開きません。親が閉じているときは、足した行は見えません。
-- 子の行をすべて消すと、親のプロパティは `null` になり（辞書ならキーが消え）、親の行は閉じます。
-- 子のコレクションを直接変えても（追加、削除）、表の行は変わりません。子の項目のプロパティを変えても、表はすぐには描き直しません。
-  どちらも、一番上の段のコレクションとは違う動きです。
-  子の行を足すときは `AddChild`、消すときは `Delete()`、値を変えるときは子の行の `Update` を使ってください。
-- 開閉の状態や子の行の数で、表示する行の数が変わります。[ページ分け](pagination.md)では、子の行も 1 行として数えます。
-- 子の行は[集計行](calculations.md)の計算に入りません。
-- `Selection.SelectAll()` と Ctrl + A は、一番上の段の行だけを選びます。子の行は、クリックすれば選べます。
-- **不具合**: 子のプロパティが `null` の行に `AddChild` で子を足すと、プロパティの型が `List<object>` でないとき（`ObservableCollection<CatalogItem>` など）に `InvalidCastException` が起きます。
-  先に、親のデータの子のプロパティに空のコレクション（例: `new ObservableCollection<CatalogItem>()`）を入れてから、`AddChild` を呼んでください。
-- 次の機能は未対応です: 親の行を選んだときに子の行も選ぶ、子の行を集計に入れる、開閉のボタンの絵を変える。
+- Clicking the expand/collapse button does not select the row. It does not start editing either.
+- `GetRows()` and `GetRows(RowRange.Active)` return only the top-level rows. To get child rows, follow `TreeChildren`, or use `GetRows(RowRange.Display)` (the rows displayed now).
+- Filtering decides for each row by that row's own values. When a parent row is hidden by a filter, its child rows are hidden too. A child row that matches the filter is not shown if its parent does not match.
+- When `DataTreeFilter` is `true`, child rows are filtered with the same condition. If you filter on a parent row's value, child rows that do not match are hidden.
+- Sorting happens among the child rows that have the same parent.
+- `AddChild` does not expand the parent row. If the parent is collapsed, the new row is not visible.
+- When all child rows are deleted, the parent's property becomes `null` (for a dictionary, the key is removed), and the parent row is collapsed.
+- Changing the child collection directly (adding or removing) does not change the grid's rows. Changing a property of a child item does not redraw the grid right away.
+  Both behave differently from the top-level collection.
+  To add a child row, use `AddChild`; to delete one, use `Delete()`; to change values, use `Update` on the child row.
+- The number of displayed rows changes with the expanded state and the number of child rows. In [pagination](pagination.md), child rows count as one row each.
+- Child rows are not included in [calculation rows](calculations.md).
+- `Selection.SelectAll()` and Ctrl + A select only the top-level rows. Child rows can be selected by clicking.
+- **Bug**: Calling `AddChild` on a row whose child property is `null` throws `InvalidCastException` when the property type is not `List<object>` (for example, `ObservableCollection<CatalogItem>`).
+  Put an empty collection (for example, `new ObservableCollection<CatalogItem>()`) in the parent data's child property first, then call `AddChild`.
+- These features are not supported: selecting child rows when the parent row is selected, including child rows in calculations, and changing the image of the expand/collapse button.

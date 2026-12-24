@@ -1,131 +1,131 @@
-# 行の選択
+# Row selection
 
-## できること
+## What you can do
 
-- 行をクリックして選びます。選んだ行は色が変わります。
-- 選んだ行を、コードから取り出せます。コードから選ぶこともできます。
-- 先頭にチェックボックスの列を出せます。
-- 選べる行の数や、選べる行を決められます。
-- 選んだ行が変わったことを、イベントで知れます。
+- Click rows to select them. Selected rows change color.
+- Get the selected rows from code. You can also select rows from code.
+- Show a checkbox column at the start of each row.
+- Limit how many rows can be selected, and which rows can be selected.
+- Get an event when the selected rows change.
 
-行の選択は、既定では使えません。`SelectableRows` を `true` にすると使えます。
+Row selection is off by default. Set `SelectableRows` to `true` to turn it on.
 
-## 最小のコード
+## Minimal code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#basic)]
 
-## 結果の画像
+## Result
 
-![2 行目と 4 行目を選んだ表](../images/features/selection-basic.png)
+![A grid with the 2nd and 4th rows selected](../images/features/selection-basic.png)
 
-この画像は、2 行目と 4 行目をクリックした後の状態です。
+This image shows the grid after clicking the 2nd and 4th rows.
 
-## よく使う設定
+## Common settings
 
-### マウスとキーボードでの選び方
+### Selecting with the mouse and keyboard
 
-選び方は `SelectableRowsRangeMode` で決めます。値は `"drag"`（既定）か `"click"` の文字です。
+`SelectableRowsRangeMode` decides how the mouse selects rows. The value is the string `"drag"` (default) or `"click"`.
 
-`"drag"` のとき:
+With `"drag"`:
 
-| 操作 | 結果 |
+| Action | Result |
 |---|---|
-| 行をクリック | その行の選択を切り替えます。他の行の選択はそのままです |
-| Shift キーを押しながらドラッグ | なぞった行の選択を切り替えます |
+| Click a row | Toggles that row. Other rows stay as they are |
+| Drag while holding Shift | Toggles the rows you drag over |
 
-`"click"` のとき（エクスプローラーの一覧に近い動きです）:
+With `"click"` (close to the file list in File Explorer):
 
-| 操作 | 結果 |
+| Action | Result |
 |---|---|
-| 行をクリック | その行だけを選びます。他の行の選択は外れます |
-| Ctrl キーを押しながらクリック | その行の選択を切り替えます |
-| Shift キーを押しながらクリック | 前にクリックした行からその行までを選びます。他の行の選択は外れます |
+| Click a row | Selects only that row. Other rows are deselected |
+| Click while holding Ctrl | Toggles that row |
+| Click while holding Shift | Selects the rows from the row you clicked before to this row. Other rows are deselected |
 
-どちらのときも、次のキーが使えます。
+In both modes, these keys work:
 
-| キー | 結果 |
+| Key | Result |
 |---|---|
-| Ctrl + A | すべての行を選びます（絞り込んでいるときは、残っている行だけ） |
-| Space | 今のセル（フォーカスのあるセル）の行の選択を切り替えます |
+| Ctrl + A | Selects all rows (when filtered, only the remaining rows) |
+| Space | Toggles the row of the current cell (the cell with focus) |
 
-### チェックボックスの列
+### Checkbox column
 
-`Formatter` が `"rowSelection"` の列は、行ごとに選択のチェックボックスを出します。
-この列には項目名（`Field`）を書きません。
+A column whose `Formatter` is `"rowSelection"` shows a selection checkbox in each row.
+Do not set a field name (`Field`) for this column.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#checkbox)]
 
-![先頭にチェックボックスの列がある表](../images/features/selection-checkbox.png)
+![A grid with a checkbox column at the start](../images/features/selection-checkbox.png)
 
-- 行のチェックボックスをクリックすると、その行の選択を切り替えます。`SelectableRowsRangeMode` にかかわらず、他の行の選択はそのままです。
-- 見出しのチェックボックスは、すべての行を選んでいるときにチェックが付きます。一部だけのときは「－」になります。
-- 見出しのチェックボックスをクリックすると、すべての行を選んでいるときはすべて外します。それ以外のときは、すべての行を選びます。
+- Clicking a row's checkbox toggles that row. Other rows stay as they are, whatever `SelectableRowsRangeMode` is.
+- The header checkbox is checked when all rows are selected. When only some rows are selected, it shows a dash.
+- Clicking the header checkbox deselects all rows when all rows are selected. Otherwise it selects all rows.
 
-### コードから選ぶ
+### Selecting from code
 
-選択の操作は、`GridTable` の `Selection` と、行（`Row`）にあります。
+The selection operations are on `GridTable.Selection` and on the row (`Row`).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#code)]
 
-| メンバー | 意味 |
+| Member | Meaning |
 |---|---|
-| `Row.Select()`、`Selection.Select(行)` | 1 行を選びます |
-| `Row.Deselect()`、`Selection.Deselect(行)` | 1 行の選択を外します |
-| `Row.ToggleSelect()`、`Selection.Toggle(行)` | 1 行の選択を切り替えます |
-| `Row.IsSelected` | その行を選んでいるか |
-| `Selection.SelectRows(行の並び)` | 複数の行を選びます |
-| `Selection.DeselectRows(行の並び)` | 複数の行の選択を外します |
-| `Selection.SelectAll()` | すべての行を選びます（絞り込んでいるときは、残っている行だけ） |
-| `Selection.DeselectAll()` | すべての選択を外します |
-| `Selection.SelectedRows` | 選んでいる行。選んだ順に並びます |
-| `Selection.GetSelectedData()` | 選んでいる行のデータ。選んだ順に並びます |
-| `Selection.IsSelectable(行)` | その行を選べるか |
+| `Row.Select()`, `Selection.Select(row)` | Selects one row |
+| `Row.Deselect()`, `Selection.Deselect(row)` | Deselects one row |
+| `Row.ToggleSelect()`, `Selection.Toggle(row)` | Toggles one row |
+| `Row.IsSelected` | Whether the row is selected |
+| `Selection.SelectRows(rows)` | Selects several rows |
+| `Selection.DeselectRows(rows)` | Deselects several rows |
+| `Selection.SelectAll()` | Selects all rows (when filtered, only the remaining rows) |
+| `Selection.DeselectAll()` | Deselects all rows |
+| `Selection.SelectedRows` | The selected rows, in the order they were selected |
+| `Selection.GetSelectedData()` | The data of the selected rows, in the order they were selected |
+| `Selection.IsSelectable(row)` | Whether the row can be selected |
 
-### 選んだ行が変わったことを知る
+### Knowing when the selection changes
 
-選んだ行が変わるたびに、`RowSelectionChanged` イベントが起きます。
-`SelectRows` や `DeselectAll` で複数の行をまとめて変えたときは、イベントは 1 回です。
+The `RowSelectionChanged` event is raised every time the selected rows change.
+When `SelectRows` or `DeselectAll` changes several rows at once, the event is raised once.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#event)]
 
-上の 2 つのコードを動かしたときの出力です。
+This is the output of the two pieces of code above:
 
 [!code-text[](output/selection-code.txt)]
 
-| `RowSelectionChangedEventArgs` | 意味 |
+| `RowSelectionChangedEventArgs` | Meaning |
 |---|---|
-| `Selected` | 今選んでいるすべての行 |
-| `Added` | 今回選ばれた行 |
-| `Removed` | 今回選択が外れた行 |
+| `Selected` | All rows selected now |
+| `Added` | Rows selected by this change |
+| `Removed` | Rows deselected by this change |
 
-### 選べる数と選べる行
+### Limiting how many rows and which rows
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#options)]
 
-この設定で、上から 6 行を順に選んだときの結果です。
-在庫が 0 の「もも」は選べません。4 行目を選んだときに、最初の行が外れます。
+This is the result of selecting the top 6 rows one by one with these settings.
+"Peach" has 0 stock, so it cannot be selected. When the 4th row is selected, the first row is deselected.
 
 [!code-text[](output/selection-options.txt)]
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `SelectableRows` | 行を選べるようにするか | `false` |
-| `SelectableRowsMax` | 選べる行の数の上限。`null` は上限なし | `null` |
-| `SelectableRowsRollingSelection` | 上限に達した後に選んだとき、最初に選んだ行を外すか。`false` なら、新しい行を選びません | `true` |
-| `SelectableRowsCheck` | 行を選べるかを決める関数。`false` を返した行は選べません | なし（すべて選べる） |
-| `SelectableRowsRangeMode` | マウスでの選び方（`"drag"` か `"click"`） | `"drag"` |
-| `SelectableRowsPersistence` | 絞り込みで隠れた行の選択を残すか。`false` なら、隠れた行の選択を外します | `true` |
+| `SelectableRows` | Whether rows can be selected | `false` |
+| `SelectableRowsMax` | The maximum number of selected rows. `null` means no limit | `null` |
+| `SelectableRowsRollingSelection` | When the limit is reached and another row is selected, whether to deselect the first selected row. If `false`, the new row is not selected | `true` |
+| `SelectableRowsCheck` | A function that decides whether a row can be selected. Rows for which it returns `false` cannot be selected | None (all rows can be selected) |
+| `SelectableRowsRangeMode` | How the mouse selects rows (`"drag"` or `"click"`) | `"drag"` |
+| `SelectableRowsPersistence` | Whether to keep the selection of rows hidden by a filter. If `false`, hidden rows are deselected | `true` |
 
-選んだ行の色は、`GridTable.Theme` の `RowSelectedBackground` で変えられます。
+To change the color of selected rows, set `RowSelectedBackground` in `GridTable.Theme`.
 
-## 注意点
+## Notes
 
-- `SelectableRows` が `false` のときは、コードから `Select` を呼んでも選びません。例外も起きません。
-- `SetData` でデータを入れ直すと、選択はすべて外れます。このとき `RowSelectionChanged` が起きます。
-- 行を消すと、その行の選択も外れます。
-- 編集できるセルをクリックすると、行を選ぶのと同時に編集も始まります。
-- 並べ替えても選択は変わりません。`SelectedRows` は表の並び順ではなく、選んだ順です。
-- **不具合**: `SelectableRowsCheck` で選べない行があると、見出しのチェックボックスにチェックが付きません（「－」のままです）。
-  このため、見出しのチェックボックスをクリックしても、選択を外せません。選択を外すときは `Selection.DeselectAll()` を呼んでください。
+- When `SelectableRows` is `false`, calling `Select` from code does not select the row. No exception is thrown.
+- Loading data again with `SetData` deselects all rows. `RowSelectionChanged` is raised at that time.
+- Deleting a row also removes it from the selection.
+- Clicking an editable cell selects the row and starts editing at the same time.
+- Sorting does not change the selection. `SelectedRows` is in the order the rows were selected, not the order in the grid.
+- **Bug**: If `SelectableRowsCheck` makes some rows unselectable, the header checkbox is never checked (it stays a dash).
+  Because of this, clicking the header checkbox cannot deselect the rows. To deselect them, call `Selection.DeselectAll()`.

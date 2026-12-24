@@ -1,2 +1,2 @@
-価格の平均: 304
-在庫が 0 の商品: 5
+Average price: 304
+Products with 0 stock: 5

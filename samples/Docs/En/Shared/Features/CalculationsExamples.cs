@@ -4,7 +4,7 @@ using Gridulator.Modules;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>集計行: 上と下に集計を出す。</summary>
+/// <summary>Calculation rows: show calculations at the top and bottom.</summary>
 public sealed class CalculationsBasic : DocExample
 {
     public override string Name => "calculations-basic";
@@ -17,20 +17,20 @@ public sealed class CalculationsBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // 下の集計行に、商品名の数を出す
-                new ColumnDefinition("商品名", "Name") { Width = 150, BottomCalc = "count" },
-                new ColumnDefinition("分類", "Category"),
+                // Show the number of product names in the bottom calculation row
+                new ColumnDefinition("Name", "Name") { Width = 150, BottomCalc = "count" },
+                new ColumnDefinition("Category", "Category"),
 
-                // 上の集計行に平均、下の集計行に最大を出す
-                new ColumnDefinition("価格", "Price")
+                // Show the average in the top row and the maximum in the bottom row
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     TopCalc = "avg",
                     BottomCalc = "max",
                 },
 
-                // 下の集計行に合計を出す
-                new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right, BottomCalc = "sum" },
+                // Show the total in the bottom row
+                new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right, BottomCalc = "sum" },
             },
         };
         // </basic>
@@ -38,7 +38,7 @@ public sealed class CalculationsBasic : DocExample
     }
 }
 
-/// <summary>集計行: 組み込みの集計の結果を確かめる（文書の表の裏付け）。</summary>
+/// <summary>Calculation rows: check the results of the built-in calculations (backs up the table in the docs).</summary>
 public sealed class CalculationsBuiltIn : DocExample
 {
     public override string Name => "calculations-builtin";
@@ -54,15 +54,15 @@ public sealed class CalculationsBuiltIn : DocExample
             new() { ["Value"] = 250 },
             new() { ["Value"] = null },
         },
-        Columns = { new ColumnDefinition("値", "Value") },
+        Columns = { new ColumnDefinition("Value", "Value") },
     };
 
     public override string? Output(GridTable table)
     {
-        var lines = new List<string> { "値: 100, 250, 250, null" };
+        var lines = new List<string> { "Values: 100, 250, 250, null" };
         foreach (var name in new[] { "avg", "max", "min", "sum", "concat", "count", "unique" })
         {
-            table.SetColumns(new[] { new ColumnDefinition("値", "Value") { BottomCalc = name } });
+            table.SetColumns(new[] { new ColumnDefinition("Value", "Value") { BottomCalc = name } });
             table.Calcs.Recalculate();
             var value = table.Calcs.BottomRow!.GetValue(table.GetColumns()[0]);
             lines.Add($"{name}: {value}");
@@ -72,12 +72,12 @@ public sealed class CalculationsBuiltIn : DocExample
     }
 }
 
-/// <summary>集計行: 集計の関数を自分で書く。</summary>
+/// <summary>Calculation rows: write your own calculation function.</summary>
 public sealed class CalculationsFunction : DocExample
 {
     public override string Name => "calculations-function";
 
-    public override int Width => 500;
+    public override int Width => 540;
 
     public override TableOptions CreateOptions()
     {
@@ -88,25 +88,27 @@ public sealed class CalculationsFunction : DocExample
             Columns = ProductColumns(),
         };
 
-        // 価格: 合計を「¥」付き、3 桁区切りの文字にする
+        // Price: format the total as text with "$" and thousands separators
         options.Columns[3].BottomCalcFunction = (values, data, parameters) =>
-            "¥" + values.Cast<decimal>().Sum().ToString("#,0", CultureInfo.InvariantCulture);
+            "$" + values.Cast<decimal>().Sum().ToString("#,0", CultureInfo.InvariantCulture);
 
-        // 在庫: 在庫が 0 の商品の数を数える
+        // Stock: count the products with 0 stock
         options.Columns[4].BottomCalcFunction = (values, data, parameters) =>
-            $"在庫切れ {values.Count(v => (int)v! == 0)}";
+            $"Out of stock {values.Count(v => (int)v! == 0)}";
 
-        // 列の幅は集計の文字を考えずに決まるので、入るように広げる
-        options.Columns[4].Width = 110;
+        // The column width ignores the calculation text, so make it wide enough
+        options.Columns[4].Width = 130;
         // </function>
         return options;
     }
 }
 
-/// <summary>集計行: グループごとの集計。</summary>
+/// <summary>Calculation rows: calculations per group.</summary>
 public sealed class CalculationsGroup : DocExample
 {
     public override string Name => "calculations-group";
+
+    public override int Width => 460;
 
     public override int Height => 400;
 
@@ -122,7 +124,7 @@ public sealed class CalculationsGroup : DocExample
             Columns = columns,
             GroupBy = new List<string> { "Category" },
 
-            // 集計をグループの中にだけ出す（表の下には出さない）
+            // Show calculations only inside groups (not at the bottom of the table)
             ColumnCalcs = ColumnCalcsMode.Group,
         };
         // </group>
@@ -130,7 +132,7 @@ public sealed class CalculationsGroup : DocExample
     }
 }
 
-/// <summary>集計行: 集計の値をコードから読む。</summary>
+/// <summary>Calculation rows: read calculation values from code.</summary>
 public sealed class CalculationsRead : DocExample
 {
     public override string Name => "calculations-read";
@@ -151,13 +153,13 @@ public sealed class CalculationsRead : DocExample
         // <read>
         var stock = table.GetColumn("Stock")!;
 
-        // 表の下の集計行（なければ null）
+        // The calculation row at the bottom of the table (null if there is none)
         var bottom = table.Calcs.BottomRow;
-        Log($"在庫の合計: {bottom?.GetValue(stock)}");
+        Log($"Total stock: {bottom?.GetValue(stock)}");
 
-        // 絞り込むと、残った行だけで計算し直す
-        table.Filter.SetFilter("Category", "=", "果物");
-        Log($"果物の在庫の合計: {table.Calcs.BottomRow?.GetValue(stock)}");
+        // After filtering, it recalculates with only the remaining rows
+        table.Filter.SetFilter("Category", "=", "Fruit");
+        Log($"Total stock of fruit: {table.Calcs.BottomRow?.GetValue(stock)}");
         // </read>
     }
 
@@ -166,7 +168,7 @@ public sealed class CalculationsRead : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>集計行: 集計に設定を渡す。名前を付けて登録する。</summary>
+/// <summary>Calculation rows: pass settings to a calculation. Register one by name.</summary>
 public sealed class CalculationsParams : DocExample
 {
     public override string Name => "calculations-params";
@@ -176,18 +178,18 @@ public sealed class CalculationsParams : DocExample
     public override TableOptions CreateOptions()
     {
         // <register>
-        // アプリの起動時に一度だけ登録する（すべての表で使える）
+        // Register once when the app starts (usable in every table)
         ColumnCalcsModule.Calculations["outOfStock"] = (values, data, parameters) => values.Count(v => (int)v! == 0);
         // </register>
 
         // <params>
         var columns = ProductColumns();
 
-        // 平均を整数に丸める
+        // Round the average to a whole number
         columns[3].BottomCalc = "avg";
         columns[3].BottomCalcParams = new ParamBag().With("precision", 0);
 
-        // 登録した名前を使う
+        // Use the registered name
         columns[4].BottomCalc = "outOfStock";
         // </params>
         return new TableOptions { Data = ProductCatalog.Create(), Columns = columns };
@@ -196,6 +198,6 @@ public sealed class CalculationsParams : DocExample
     public override string? Output(GridTable table)
     {
         var bottom = table.Calcs.BottomRow!;
-        return $"価格の平均: {bottom.GetValue(table.GetColumn("Price")!)}\n在庫が 0 の商品: {bottom.GetValue(table.GetColumn("Stock")!)}\n";
+        return $"Average price: {bottom.GetValue(table.GetColumn("Price")!)}\nProducts with 0 stock: {bottom.GetValue(table.GetColumn("Stock")!)}\n";
     }
 }

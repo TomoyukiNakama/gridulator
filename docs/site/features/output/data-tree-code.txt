@@ -1,6 +1,6 @@
-果物 を開いた
-  りんご（TreeLevel = 1）
-  ぶどう（TreeLevel = 1）
-  みかん（TreeLevel = 1）
-果物の Children の数: 3
-表示している行: 果物, りんご, ぶどう, みかん, 野菜, その他
+Expanded Fruit
+  Apple (TreeLevel = 1)
+  Grapes (TreeLevel = 1)
+  Mandarin (TreeLevel = 1)
+Number of Children of Fruit: 3
+Displayed rows: Fruit, Apple, Grapes, Mandarin, Vegetables, Other

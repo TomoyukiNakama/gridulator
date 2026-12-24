@@ -1,2 +1,2 @@
-もも（在庫 0）を選べるか: False
-選んでいる行: バナナ, ぶどう, いちご
+Can select Peach (stock 0): False
+Selected rows: Banana, Grapes, Strawberry

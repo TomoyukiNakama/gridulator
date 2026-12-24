@@ -1,96 +1,97 @@
-# 表示言語
+# Localization
 
-## できること
+## What you can do
 
-- 表が自分で出す文言（ページ分けのボタンなど）を、日本語にします。
-- 文言の一部を、自分で決めた文字に変えられます。
-- 表を作った後に、言語を切り替えられます。
+- The text that the grid shows by itself (pagination buttons and so on) is English by default. You can switch it to Japanese, which is built in.
+- Replace some of the text with your own words, or add your own language.
+- Switch the language after the table is created.
 
-列の見出しやセルの値は、アプリが渡した文字をそのまま出します。表示言語では変わりません。
+Column headers and cell values are shown exactly as your app passes them. The display language does not change them.
 
-## 最小のコード
+## Minimal code
 
-`TableOptions` の `Locale` に、言語の名前を書きます。
+Write the language name in `Locale` of `TableOptions`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LocalizationExamples.cs#ja)]
 
-この例の表は、分類でグループ化し、6 行ずつページに分け、商品名の列に見出しの絞り込みを付けています。
+The grid in this example is grouped by category, split into pages of 6 rows, and has a header filter on the Name column.
 
-## 結果の画像
+## Result
 
-![日本語の文言の表。「絞り込み...」「(8 件)」「表示中 1-5 / 26 行」「最初」「前へ」「次へ」「最後」が出ている](../images/features/localization-ja.png)
+![A grid whose own text is in Japanese: the header filter placeholder, the group header count, the row counter and the pagination buttons](../images/features/localization-ja.png)
 
-`Locale` を書かないときは、英語です。
+Without `Locale`, the text is English:
 
-![英語の文言の表。「filter column...」「(8 items)」「Showing 1-5 of 26 rows」「First」「Prev」「Next」「Last」が出ている](../images/features/localization-default.png)
+![A grid whose own text is in English: "filter column...", "(8 items)", "Showing 1-5 of 26 rows", "First", "Prev", "Next" and "Last"](../images/features/localization-default.png)
 
-## よく使う設定
+## Common settings
 
-### 使える言語
+### Available languages
 
-| `Locale` の値 | 言語 |
+| `Locale` value | Language |
 |---|---|
-| `null`（既定）、`"default"` | 英語 |
-| `"ja"` | 日本語 |
+| `null` (default), `"default"` | English |
+| `"ja"` | Japanese |
 
-- `"ja-JP"` のように `-` の付いた名前は、`-` の前の部分（`"ja"`）を使います。
-- 大文字と小文字は区別しません。
-- それ以外の名前（`"en"`、`"fr"` など）は、英語になります。
+- For a name with a `-`, such as `"ja-JP"`, the part before the `-` (`"ja"`) is used.
+- Upper and lower case are not distinguished.
+- Any other name (`"en"`, `"fr"` and so on) gives English.
 
-### 表示言語で変わる文言
+### Text that changes with the display language
 
-| キー | 英語 | 日本語 | 出る所 |
+| Key | English | Japanese | Where it appears |
 |---|---|---|---|
-| groups\|item | item | 件 | グループの見出し（行が 1 つのとき） |
-| groups\|items | items | 件 | グループの見出し（行が 2 つ以上のとき） |
-| pagination\|first | First | 最初 | ページ分けのボタン |
-| pagination\|prev | Prev | 前へ | ページ分けのボタン |
-| pagination\|next | Next | 次へ | ページ分けのボタン |
-| pagination\|last | Last | 最後 | ページ分けのボタン |
-| pagination\|first_title | First Page | 最初のページ | ボタンにマウスを置いたときの説明（ツールチップ） |
-| pagination\|prev_title | Prev Page | 前のページ | 同上 |
-| pagination\|next_title | Next Page | 次のページ | 同上 |
-| pagination\|last_title | Last Page | 最後のページ | 同上 |
-| pagination\|page_title | Show Page | ページを表示 | 数字のボタンのツールチップ（後ろにページの番号が付きます） |
-| pagination\|counter\|showing | Showing | 表示中 | ページ分けの行数の表示 |
-| pagination\|counter\|of | of | / | 同上 |
-| pagination\|counter\|rows | rows | 行 | 同上 |
-| pagination\|counter\|pages | pages | ページ | 同上 |
-| headerFilters\|default | filter column... | 絞り込み... | 見出しの絞り込みの欄の、空のときの薄い文字 |
+| groups\|item | item | 件 | Group header (when the group has 1 row) |
+| groups\|items | items | 件 | Group header (when the group has 2 or more rows) |
+| pagination\|first | First | 最初 | Pagination button |
+| pagination\|prev | Prev | 前へ | Pagination button |
+| pagination\|next | Next | 次へ | Pagination button |
+| pagination\|last | Last | 最後 | Pagination button |
+| pagination\|first_title | First Page | 最初のページ | Text shown when the mouse is over the button (tooltip) |
+| pagination\|prev_title | Prev Page | 前のページ | Same as above |
+| pagination\|next_title | Next Page | 次のページ | Same as above |
+| pagination\|last_title | Last Page | 最後のページ | Same as above |
+| pagination\|page_title | Show Page | ページを表示 | Tooltip of the number buttons (followed by the page number) |
+| pagination\|counter\|showing | Showing | 表示中 | Pagination row counter |
+| pagination\|counter\|of | of | / | Same as above |
+| pagination\|counter\|rows | rows | 行 | Same as above |
+| pagination\|counter\|pages | pages | ページ | Same as above |
+| headerFilters\|default | filter column... | 絞り込み... | Light placeholder text in an empty header filter box |
 
-見出しの絞り込みの薄い文字は、列の `HeaderFilterPlaceholder` を書いたときは、そちらを使います。
+If a column has `HeaderFilterPlaceholder`, the header filter uses that text instead.
 
-この他に `data|loading`、`data|error`、`pagination|page_size`、`pagination|all` のキーもありますが、今の版では画面に出ません。
+There are also the keys `data|loading`, `data|error`, `pagination|page_size` and `pagination|all`, but in the current version they do not appear on screen.
 
-### 文言を自分で決める
+### Choosing the text yourself
 
-言語ごとの文言は、`LocalizeModule.Languages` にあります（`LocalizeModule` は `Gridulator.Modules` 名前空間にあります）。
-言語の名前をキーにした辞書で、値は「キー → 文言」の辞書です。
-ここに新しい言語を足すと、その名前を `Locale` に書けます。
+The text for each language is in `LocalizeModule.Languages` (`LocalizeModule` is in the `Gridulator.Modules` namespace).
+It is a dictionary keyed by language name, and each value is a "key → text" dictionary.
+If you add a new language here, you can write its name in `Locale`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/LocalizationExamples.cs#custom)]
 
-![ページ分けのボタンが ≪ ‹ › ≫ の記号になった表](../images/features/localization-custom.png)
+![A grid whose pagination buttons are the symbols ≪ ‹ › ≫](../images/features/localization-custom.png)
 
-- 足した言語にないキーは、英語の文言を使います。日本語をもとにするときは、この例のように日本語の辞書を写してから変えてください。
-- `Languages` は、アプリ全体で 1 つです。変えると、すべての表に効きます。表を作る前に変えてください。
+- Keys that the added language does not have use the English text. That is why this example lists only the four keys it changes.
+  To base a language on Japanese, copy the Japanese dictionary first (`new Dictionary<string, string>(LocalizeModule.Languages["ja"])`), then change it.
+- There is only one `Languages` for the whole app. Changing it affects every table. Change it before creating tables.
 
-### 表を作った後に切り替える
+### Switching after the table is created
 
-`GridTable` の `Localize` で切り替えます。切り替えると、すぐに表の文言が変わります。
+Use `Localize` on `GridTable`. When you switch, the grid's text changes right away.
 
-| `Localize` のメンバー | 意味 |
+| `Localize` member | Meaning |
 |---|---|
-| `SetLocale(言語の名前)` | 言語を切り替えます。名前の扱いは `Locale` と同じです |
-| Locale | 今の言語の名前。英語のときは `"default"` |
-| LocaleChanged | `SetLocale` で言語を切り替えたときに起きるイベント |
-| `Text(キー)` | 今の言語の文言 |
-| Culture | 今の言語に合う `CultureInfo`。英語（`"default"`）のときと、名前に合うカルチャがないときは `null` |
+| `SetLocale(language name)` | Switches the language. The name is handled the same way as `Locale` |
+| `Locale` | The current language name. `"default"` for English |
+| `LocaleChanged` | Event raised when `SetLocale` switches the language |
+| `Text(key)` | The text of the key in the current language |
+| `Culture` | The `CultureInfo` that matches the current language. `null` for English (`"default"`) and when no culture matches the name |
 
-`Culture` は、文字の列の並べ替えで `SorterParams` の `locale` を `true` にしたときに、比べ方の言語として使います（[並べ替え](sorting.md)）。
+`Culture` is used as the comparison language when you sort a text column with `locale` set to `true` in `SorterParams` (see [Sorting](sorting.md)).
 
-## 注意点
+## Notes
 
-- `Locale` を書かないと、パソコンの言語が日本語でも英語になります。日本語にするときは、必ず `Locale = "ja"` を書いてください。
-- 表示言語は、数値や日付の表示の形を変えません。
-- 1 ページの行数を選ぶ欄（`pagination|page_size` などを使う所）は、まだありません（[ページ分け](pagination.md)）。
+- Without `Locale`, the text is English even if the computer's language is Japanese. To use Japanese, always write `Locale = "ja"`.
+- The display language does not change how numbers and dates are formatted.
+- There is no control yet for choosing the number of rows per page (the place that would use `pagination|page_size` and similar keys). See [Pagination](pagination.md).

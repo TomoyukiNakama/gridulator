@@ -1,147 +1,147 @@
-# 集計行
+# Calculation rows
 
-## できること
+## What you can do
 
-- 列の値の合計、平均、最大などを、集計行（集計の結果を出す行）に出します。
-- 集計行は、表の上（見出しのすぐ下）と表の下に出せます。どちらも、縦にスクロールしても動きません。
-- 集計の方法を、関数で自分で書けます。
-- グループ化した表では、グループごとにも集計します。
-- 絞り込みや編集で値が変わると、計算し直します。
+- Show the total, average, maximum and so on of a column's values in a calculation row (a row that shows calculation results).
+- Show calculation rows at the top of the grid (just below the headers) and at the bottom. Neither moves when you scroll vertically.
+- Write your own calculation as a function.
+- In a grouped grid, also calculate per group.
+- When values change through filtering or editing, the results are calculated again.
 
-## 最小のコード
+## Minimal code
 
-列（`ColumnDefinition`）の `TopCalc` に書くと上の集計行に、`BottomCalc` に書くと下の集計行に出ます。
+Set `TopCalc` on a column (`ColumnDefinition`) to show a result in the top calculation row, or `BottomCalc` for the bottom row.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#basic)]
 
-## 結果の画像
+## Result
 
-![上に価格の平均、下に商品の数、価格の最大、在庫の合計を出した表](../images/features/calculations-basic.png)
+![A grid with the average price at the top, and the number of products, the maximum price and the total stock at the bottom](../images/features/calculations-basic.png)
 
-集計を書いていない列の欄は、空になります。
+Cells of columns without a calculation are empty.
 
-## よく使う設定
+## Common settings
 
-### 組み込みの集計
+### Built-in calculations
 
-`TopCalc` と `BottomCalc` には、次の名前を書けます。
+You can write these names in `TopCalc` and `BottomCalc`.
 
-| 名前 | 結果 |
+| Name | Result |
 |---|---|
-| `"avg"` | 平均。小数 2 桁に丸めた文字を返します |
-| `"max"` | 最大 |
-| `"min"` | 最小 |
-| `"sum"` | 合計 |
-| `"count"` | 値のある行の数（`null` と空の文字は数えません） |
-| `"unique"` | 違う値の数 |
-| `"concat"` | 値をつなげた文字 |
+| `"avg"` | Average. Returns text rounded to 2 decimal places |
+| `"max"` | Maximum |
+| `"min"` | Minimum |
+| `"sum"` | Total |
+| `"count"` | Number of rows that have a value (`null` and empty strings are not counted) |
+| `"unique"` | Number of different values |
+| `"concat"` | The values joined into one string |
 
-`"avg"`、`"max"`、`"min"`、`"sum"` は、値を数値として計算します。**値が `null` の行は 0 として計算します。**
-値が 100、250、250、`null` の 4 行のときの結果です。
+`"avg"`, `"max"`, `"min"` and `"sum"` treat the values as numbers. **Rows whose value is `null` count as 0.**
+This is the result for 4 rows with the values 100, 250, 250 and `null`:
 
 [!code-text[](output/calculations-builtin.txt)]
 
-平均は 600 ÷ 4、最小は `null` を 0 とした結果です。
-値のない行を除いて計算したいときは、下の「自分で集計の関数を書く」の方法を使ってください。
+The average is 600 ÷ 4, and the minimum treats `null` as 0.
+To leave out rows without a value, write your own function as shown in "Writing your own calculation function" below.
 
-`TopCalcParams`、`BottomCalcParams` の `precision` で、小数の桁数を決められます。
+Use `precision` in `TopCalcParams` or `BottomCalcParams` to set the number of decimal places.
 
-| 名前 | `precision` の既定値 | `precision` を書いたとき |
+| Name | Default `precision` | When you set `precision` |
 |---|---|---|
-| `"avg"` | 2 | その桁で丸めます。0 なら整数です |
-| `"max"`、`"min"`、`"sum"` | なし（丸めない） | その桁数の文字にします（例: 1 なら `468.0`） |
+| `"avg"` | 2 | Rounds to that many places. 0 gives a whole number |
+| `"max"`, `"min"`, `"sum"` | None (no rounding) | Returns text with that many places (for example, 1 gives `468.0`) |
 
-下の「名前を付けて登録する」の例で、平均を整数に丸めています。
+The example in "Registering a calculation by name" below rounds the average to a whole number.
 
-### 自分で集計の関数を書く
+### Writing your own calculation function
 
-`TopCalcFunction`、`BottomCalcFunction` には、集計の関数を書きます。
-名前（`TopCalc`、`BottomCalc`）より優先されます。
+Write a calculation function in `TopCalcFunction` or `BottomCalcFunction`.
+It takes priority over the name (`TopCalc`, `BottomCalc`).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#function)]
 
-![価格の合計を円の形で、在庫が 0 の商品の数を出した表](../images/features/calculations-function.png)
+![A grid showing the total price as a dollar amount and the number of products with 0 stock](../images/features/calculations-function.png)
 
-| `CalcFunc` の引数 | 意味 |
+| `CalcFunc` parameter | Meaning |
 |---|---|
-| `values` | 集計する行の、この列の値 |
-| `data` | 集計する行のデータ |
-| `parameters` | `TopCalcParams`、`BottomCalcParams` に書いた設定 |
+| `values` | This column's values in the rows being calculated |
+| `data` | The data of the rows being calculated |
+| `parameters` | The settings written in `TopCalcParams` or `BottomCalcParams` |
 
-返した値は、そのまま文字にして集計行に出ます。
+The returned value is turned into text and shown in the calculation row as it is.
 
-### 名前を付けて登録する
+### Registering a calculation by name
 
-よく使う関数には名前を付けて、`ColumnCalcsModule.Calculations` に登録できます（`ColumnCalcsModule` は `Gridulator.Modules` 名前空間にあります）。
-登録した名前は、組み込みの集計と同じように、`TopCalc`、`BottomCalc` に書けます。
+You can give a function you use often a name and register it in `ColumnCalcsModule.Calculations` (`ColumnCalcsModule` is in the `Gridulator.Modules` namespace).
+You can then write the registered name in `TopCalc` or `BottomCalc`, like a built-in calculation.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#register)]
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#params)]
 
-上のコードを動かしたときの、下の集計行の値です。
+These are the values in the bottom calculation row when the code above runs:
 
 [!code-text[](output/calculations-params.txt)]
 
-`Calculations` は、アプリ全体で 1 つです。登録した名前は、すべての表で使えます。
-組み込みの名前と同じ名前で登録すると、組み込みの集計を置き換えます。
+There is only one `Calculations` for the whole app. A registered name can be used in every table.
+If you register a name that a built-in calculation uses, it replaces the built-in calculation.
 
-### グループごとの集計
+### Calculations per group
 
-[グループ化](grouping.md)した表では、グループの中にも集計行を出します。
-グループの集計は、そのグループの行だけで計算します。
+In a [grouped](grouping.md) grid, calculation rows are also shown inside groups.
+A group's calculation uses only the rows of that group.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#group)]
 
-![分類ごとに、グループの最後に在庫の合計を出した表](../images/features/calculations-group.png)
+![A grid showing the total stock at the end of each category group](../images/features/calculations-group.png)
 
-`TopCalc` の集計行はグループの見出しのすぐ下に、`BottomCalc` の集計行はグループの最後に出ます。
+The `TopCalc` row is shown just below the group header, and the `BottomCalc` row at the end of the group.
 
-集計行をどこに出すかは、`ColumnCalcs` で決めます。
+`ColumnCalcs` decides where calculation rows are shown.
 
-| `ColumnCalcsMode` | 表の上と下 | グループの中 |
+| `ColumnCalcsMode` | Top and bottom of the grid | Inside groups |
 |---|---|---|
-| `Both`（既定） | 出す | 出す |
-| `Table` | 出す | 出さない |
-| `Group` | グループ化していないときだけ出す | 出す |
-| `None` | 出さない | 出さない |
+| `Both` (default) | Shown | Shown |
+| `Table` | Shown | Not shown |
+| `Group` | Shown only when the grid is not grouped | Shown |
+| `None` | Not shown | Not shown |
 
-### 集計の値をコードから読む
+### Reading calculation values from code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#read)]
 
-上のコードを動かしたときの出力です。
+This is the output of the code above:
 
 [!code-text[](output/calculations-read.txt)]
 
-| メンバー | 意味 |
+| Member | Meaning |
 |---|---|
-| `Calcs.TopRow`、`Calcs.BottomRow` | 表の上と下の集計行（`CalcRow`）。なければ `null` |
-| `GroupRow.TopCalc`、`GroupRow.BottomCalc` | グループの集計行。なければ `null` |
-| `CalcRow.GetValue(列)` | その列の集計の値。集計がなければ `null` |
-| `CalcRow.Values` | 列と値の組 |
-| `Calcs.Recalculate()` | 集計を計算し直します |
+| `Calcs.TopRow`, `Calcs.BottomRow` | The calculation rows at the top and bottom of the grid (`CalcRow`). `null` if there is none |
+| `GroupRow.TopCalc`, `GroupRow.BottomCalc` | The calculation rows of a group. `null` if there is none |
+| `CalcRow.GetValue(column)` | The calculation value of that column. `null` if the column has no calculation |
+| `CalcRow.Values` | Pairs of column and value |
+| `Calcs.Recalculate()` | Calculates again |
 
-### 列の設定
+### Column settings
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `TopCalc` | 上の集計行の集計の名前 | なし |
-| `TopCalcFunction` | 上の集計行の集計の関数。`TopCalc` より優先されます | なし |
-| `TopCalcParams` | 上の集計行の集計に渡す設定 | なし |
-| `BottomCalc` | 下の集計行の集計の名前 | なし |
-| `BottomCalcFunction` | 下の集計行の集計の関数。`BottomCalc` より優先されます | なし |
-| `BottomCalcParams` | 下の集計行の集計に渡す設定 | なし |
+| `TopCalc` | Name of the calculation for the top row | None |
+| `TopCalcFunction` | Calculation function for the top row. Takes priority over `TopCalc` | None |
+| `TopCalcParams` | Settings passed to the top row's calculation | None |
+| `BottomCalc` | Name of the calculation for the bottom row | None |
+| `BottomCalcFunction` | Calculation function for the bottom row. Takes priority over `BottomCalc` | None |
+| `BottomCalcParams` | Settings passed to the bottom row's calculation | None |
 
-集計行の背景の色は、`GridTable.Theme` の `CalcBackground` で変えられます。
+To change the background color of calculation rows, set `CalcBackground` in `GridTable.Theme`.
 
-## 注意点
+## Notes
 
-- 表の上と下の集計は、絞り込んだ後に残っているすべての行で計算します。ページ分けしているときも、今のページだけでなく、すべてのページの行で計算します。
-- 値は、編集したとき、`UpdateRow` などで変えたとき、データの項目のプロパティが変わったときに計算し直します。
-- 集計行の値には、列の `Formatter` を使いません。値をそのまま文字にして出します。形を整えたいときは、集計の関数で文字にして返してください。
-- 列の幅は、集計行の文字を考えずに決まります。集計の文字が切れるときは、列の `Width` を広げてください。
-- 存在しない集計の名前を書くと、その欄は空になります。例外は起きません。
-- 何段にもグループ化したときは、一番内側のグループにだけ集計行が出ます。
-- 閉じたグループの集計行は出ません。
-- [ツリー表示](data-tree.md)の子の行は、集計に入りません。
+- The calculations at the top and bottom of the grid use all rows that remain after filtering. With pagination, they use the rows of all pages, not only the current page.
+- Values are calculated again when a cell is edited, when data is changed with `UpdateRow` and similar methods, and when a property of a data item changes.
+- Calculation rows do not use the column's `Formatter`. The value is turned into text as it is. To format it, return text from a calculation function.
+- Column widths are decided without looking at the calculation text. If the text is cut off, make the column's `Width` larger.
+- If you write a calculation name that does not exist, the cell is empty. No exception is thrown.
+- With groups in several levels, calculation rows are shown only in the innermost groups.
+- Calculation rows of closed groups are not shown.
+- Child rows of a [data tree](data-tree.md) are not included in calculations.

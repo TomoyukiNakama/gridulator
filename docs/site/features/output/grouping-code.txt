@@ -1,7 +1,7 @@
-果物: 8 行
-野菜: 7 行
-飲料: 6 行
-菓子: 5 行
-野菜 を閉じた
-野菜 を開いた
-グループ化しているか: False
+Fruit: 8 rows
+Vegetables: 7 rows
+Drinks: 6 rows
+Snacks: 5 rows
+Closed Vegetables
+Opened Vegetables
+Grouping enabled: False

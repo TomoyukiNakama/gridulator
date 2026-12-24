@@ -2,7 +2,7 @@ using Gridulator.Modules;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>表示言語: 表の文言の例で共通に使う設定（ページ分け、グループ、見出しの絞り込み）。</summary>
+/// <summary>Localization: settings shared by the examples (pagination, groups, header filter).</summary>
 internal static class LocalizationSample
 {
     public static TableOptions Create()
@@ -21,15 +21,15 @@ internal static class LocalizationSample
 
     private static List<ColumnDefinition> ProductColumnsWithFilter() => new()
     {
-        new ColumnDefinition("コード", "Code") { Width = 80 },
-        new ColumnDefinition("商品名", "Name") { Width = 150, HeaderFilter = "input" },
-        new ColumnDefinition("分類", "Category"),
-        new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right },
-        new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right },
+        new ColumnDefinition("Code", "Code") { Width = 80 },
+        new ColumnDefinition("Name", "Name") { Width = 150, HeaderFilter = "input" },
+        new ColumnDefinition("Category", "Category"),
+        new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right },
+        new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right },
     };
 }
 
-/// <summary>表示言語: 何も指定しないとき（英語）。</summary>
+/// <summary>Localization: nothing set (English).</summary>
 public sealed class LocalizationDefault : DocExample
 {
     public override string Name => "localization-default";
@@ -39,7 +39,7 @@ public sealed class LocalizationDefault : DocExample
     public override TableOptions CreateOptions() => LocalizationSample.Create();
 }
 
-/// <summary>表示言語: 日本語にする。</summary>
+/// <summary>Localization: switch to Japanese.</summary>
 public sealed class LocalizationJa : DocExample
 {
     public override string Name => "localization-ja";
@@ -51,14 +51,14 @@ public sealed class LocalizationJa : DocExample
         var options = LocalizationSample.Create();
 
         // <ja>
-        // 表の文言を日本語にする
+        // Show the grid's own text in Japanese
         options.Locale = "ja";
         // </ja>
         return options;
     }
 }
 
-/// <summary>表示言語: 文言の一部を自分で決める。</summary>
+/// <summary>Localization: choose some of the text yourself.</summary>
 public sealed class LocalizationCustom : DocExample
 {
     public override string Name => "localization-custom";
@@ -68,22 +68,22 @@ public sealed class LocalizationCustom : DocExample
     public override TableOptions CreateOptions()
     {
         // <custom>
-        // 日本語の文言を写して、ページ分けのボタンだけを記号に変える。
-        // 表を作る前に、一度だけ行う（アプリ全体の表に効く）
-        if (!LocalizeModule.Languages.ContainsKey("ja-symbols"))
+        // Add a language named "symbols" that changes only the pagination buttons.
+        // Keys not listed here use the English text.
+        // Do this once, before creating tables (it affects every table in the app)
+        if (!LocalizeModule.Languages.ContainsKey("symbols"))
         {
-            var texts = new Dictionary<string, string>(LocalizeModule.Languages["ja"])
+            LocalizeModule.Languages["symbols"] = new Dictionary<string, string>
             {
                 ["pagination|first"] = "≪",
                 ["pagination|prev"] = "‹",
                 ["pagination|next"] = "›",
                 ["pagination|last"] = "≫",
             };
-            LocalizeModule.Languages["ja-symbols"] = texts;
         }
 
         var options = LocalizationSample.Create();
-        options.Locale = "ja-symbols";
+        options.Locale = "symbols";
         // </custom>
         return options;
     }
