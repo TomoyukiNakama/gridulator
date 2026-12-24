@@ -171,4 +171,19 @@ public class GridControlTests
         control.View!.SetScroll(0, 300);
         Assert.Equal(300, v.Value);
     }
+
+    [Fact]
+    public void ScrollToRow_brings_an_added_row_into_view()
+    {
+        // Sample "Add row": the new row goes to the top while the view is scrolled to the bottom.
+        using var control = Create();
+        var view = control.View!;
+        view.SetScroll(0, view.MaxScrollY);
+        var row = control.Table!.AddRow(new Dictionary<string, object?> { ["id"] = 999, ["name"] = "New person" }, top: true);
+        control.ScrollToRow(row);
+        var index = view.Rows.ToList().IndexOf(row);
+        Assert.True(index >= 0);
+        var top = index * view.RowHeight;
+        Assert.InRange(top, view.ScrollY, view.ScrollY + view.BodyRect.Height - view.RowHeight);
+    }
 }

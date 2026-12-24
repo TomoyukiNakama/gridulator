@@ -32,6 +32,9 @@ public class GridControlTests
 
     private static void Ui(Action action) => Session.Dispatch(action, CancellationToken.None).GetAwaiter().GetResult();
 
+    /// <summary>Runs on the shared headless UI thread (one session per test assembly).</summary>
+    internal static void RunOnUi(Action action) => Ui(action);
+
     private static (Window Window, GridControl Grid) Create()
     {
         var grid = new GridControl();

@@ -46,6 +46,10 @@ public class GridControl : TemplatedControl
     static GridControl()
     {
         TableProperty.Changed.AddClassHandler<GridControl>((c, e) => c.OnTableChanged(e.NewValue as GridTable));
+
+        // Keyboard focus lives on the surface; Focus() on the control forwards it there (see OnGotFocus).
+        FocusableProperty.OverrideDefaultValue<GridControl>(true);
+        IsTabStopProperty.OverrideDefaultValue<GridControl>(false);
     }
 
     /// <summary>Creates the control.</summary>
