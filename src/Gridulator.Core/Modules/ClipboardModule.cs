@@ -25,7 +25,7 @@ public sealed class ClipboardModule : GridModule
     public event EventHandler<IReadOnlyList<Row>>? Pasted;
 
     /// <summary>Rows for a copy range: "active", "visible", "selected" or "all".</summary>
-    public IReadOnlyList<Row> RowsForRange(string range) => range switch
+    internal IReadOnlyList<Row> RowsForRange(string range) => range switch
     {
         "all" => Table.RowManager.Rows,
         "selected" => Table.Selection.SelectedRows,
@@ -63,7 +63,7 @@ public sealed class ClipboardModule : GridModule
     }
 
     /// <summary>Text for a single cell (copying the focused cell).</summary>
-    public string CellText(Cell cell) => JsValue.ToDisplayString(cell?.Value);
+    internal string CellText(Cell cell) => JsValue.ToDisplayString(cell?.Value);
 
     // Tabs/newlines inside a value would break the table layout when pasted into a spreadsheet,
     // so such values are quoted the way Excel does.
@@ -71,7 +71,7 @@ public sealed class ClipboardModule : GridModule
         value.IndexOfAny(new[] { '\t', '\n', '\r', '"' }) >= 0 ? "\"" + value.Replace("\"", "\"\"") + "\"" : value;
 
     /// <summary>Parses tab-separated text (with Excel-style quoting) into rows of strings.</summary>
-    public static List<List<string>> ParseTsv(string text)
+    internal static List<List<string>> ParseTsv(string text)
     {
         var rows = new List<List<string>>();
         if (string.IsNullOrEmpty(text)) return rows;
@@ -215,7 +215,7 @@ public sealed class ClipboardModule : GridModule
     /// The "table" paste parser: maps columns by header title, then by field, otherwise by position.
     /// Returns null when the text is a single value (upstream returns false).
     /// </summary>
-    public List<Dictionary<string, object?>>? ParseTable(string text)
+    internal List<Dictionary<string, object?>>? ParseTable(string text)
     {
         var data = text.Replace("\r\n", "\n").Split('\n').Select(r => r.Split('\t')).ToList();
         if (data.Count > 0 && data[data.Count - 1].Length == 1 && data[data.Count - 1][0].Length == 0) data.RemoveAt(data.Count - 1);

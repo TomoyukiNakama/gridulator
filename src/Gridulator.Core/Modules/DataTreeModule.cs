@@ -13,7 +13,7 @@ namespace Gridulator.Modules;
 public sealed class DataTreeModule : GridModule
 {
     /// <summary>Size of the expand/collapse control (upstream <c>.tabulator-data-tree-control</c>: 11px, 5px margin).</summary>
-    public const double ControlSize = 11;
+    internal const double ControlSize = 11;
 
     private const double ControlMargin = 5;
     private const double BranchWidth = 7;
@@ -33,7 +33,7 @@ public sealed class DataTreeModule : GridModule
     public event EventHandler<RowEventArgs>? RowCollapsed;
 
     /// <inheritdoc />
-    internal protected override void Initialize()
+    internal override void Initialize()
     {
         Table.RowManager.RegisterDisplayPipelineHandler(GetRows, 30);
     }

@@ -80,7 +80,7 @@ public sealed class LocalizeModule : GridModule
     public CultureInfo? Culture { get; private set; }
 
     /// <inheritdoc />
-    internal protected override void Initialize() => SetLocale(Table.Options.Locale ?? "default", raise: false);
+    internal override void Initialize() => SetLocale(Table.Options.Locale ?? "default", raise: false);
 
     /// <summary>Sets the locale (Tabulator <c>setLocale</c>); "default" for English. Falls back from "ja-JP" to "ja".</summary>
     public void SetLocale(string locale) => SetLocale(locale, raise: true);

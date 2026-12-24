@@ -38,7 +38,7 @@ public sealed class PageModule : GridModule
     public int CounterStartRow { get; private set; }
 
     /// <inheritdoc />
-    internal protected override void Initialize()
+    internal override void Initialize()
     {
         Size = Table.Options.PaginationSize;
         Page = Math.Max(1, Table.Options.PaginationInitialPage);

@@ -23,7 +23,7 @@ public sealed class PersistenceModule : GridModule
         _initial ??= Table.Options.InitialState is { Length: > 0 } text ? PersistedStateJson.Read(text) : null;
 
     /// <inheritdoc />
-    internal protected override void Initialize()
+    internal override void Initialize()
     {
         if (Initial is { } state) ApplyToOptions(state);
     }

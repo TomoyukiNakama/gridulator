@@ -1,0 +1,24 @@
+#nullable enable
+Gridulator.WinForms.GridControl
+Gridulator.WinForms.GridControl.GridControl() -> void
+Gridulator.WinForms.GridControl.LinkClicked -> System.EventHandler<string!>?
+Gridulator.WinForms.GridControl.Load(Gridulator.TableOptions! options) -> Gridulator.GridTable!
+Gridulator.WinForms.GridControl.RenderToBitmap() -> System.Drawing.Bitmap!
+Gridulator.WinForms.GridControl.ScrollToColumn(Gridulator.Column! column) -> void
+Gridulator.WinForms.GridControl.ScrollToRow(Gridulator.Row! row, Gridulator.Rendering.ScrollPosition position = Gridulator.Rendering.ScrollPosition.Nearest) -> void
+Gridulator.WinForms.GridControl.Table.get -> Gridulator.GridTable?
+Gridulator.WinForms.GridControl.Table.set -> void
+override Gridulator.WinForms.GridControl.Dispose(bool disposing) -> void
+override Gridulator.WinForms.GridControl.IsInputKey(System.Windows.Forms.Keys keyData) -> bool
+override Gridulator.WinForms.GridControl.OnDpiChangedAfterParent(System.EventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnGotFocus(System.EventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnKeyDown(System.Windows.Forms.KeyEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnKeyPress(System.Windows.Forms.KeyPressEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnLostFocus(System.EventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnMouseDown(System.Windows.Forms.MouseEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnMouseLeave(System.EventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnMouseMove(System.Windows.Forms.MouseEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnMouseUp(System.Windows.Forms.MouseEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnMouseWheel(System.Windows.Forms.MouseEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnPaint(System.Windows.Forms.PaintEventArgs! e) -> void
+override Gridulator.WinForms.GridControl.OnSizeChanged(System.EventArgs! e) -> void

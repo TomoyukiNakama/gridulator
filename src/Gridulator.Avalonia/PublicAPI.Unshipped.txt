@@ -1,0 +1,21 @@
+#nullable enable
+const Gridulator.Avalonia.GridControl.HorizontalScrollBarPartName = "PART_HorizontalScrollBar" -> string!
+const Gridulator.Avalonia.GridControl.SurfacePartName = "PART_Surface" -> string!
+const Gridulator.Avalonia.GridControl.VerticalScrollBarPartName = "PART_VerticalScrollBar" -> string!
+Gridulator.Avalonia.GridControl
+Gridulator.Avalonia.GridControl.GridControl() -> void
+Gridulator.Avalonia.GridControl.LinkClicked -> System.EventHandler<string!>?
+Gridulator.Avalonia.GridControl.Load(Gridulator.TableOptions! options) -> Gridulator.GridTable!
+Gridulator.Avalonia.GridControl.ScrollToColumn(Gridulator.Column! column) -> void
+Gridulator.Avalonia.GridControl.ScrollToRow(Gridulator.Row! row, Gridulator.Rendering.ScrollPosition position = Gridulator.Rendering.ScrollPosition.Nearest) -> void
+Gridulator.Avalonia.GridControl.Table.get -> Gridulator.GridTable?
+Gridulator.Avalonia.GridControl.Table.set -> void
+Gridulator.Avalonia.Primitives.GridSurface
+Gridulator.Avalonia.Primitives.GridSurface.GridSurface() -> void
+override Gridulator.Avalonia.GridControl.OnApplyTemplate(Avalonia.Controls.Primitives.TemplateAppliedEventArgs! e) -> void
+override Gridulator.Avalonia.GridControl.OnAttachedToLogicalTree(Avalonia.LogicalTree.LogicalTreeAttachmentEventArgs! e) -> void
+override Gridulator.Avalonia.GridControl.OnGotFocus(Avalonia.Input.FocusChangedEventArgs! e) -> void
+override Gridulator.Avalonia.GridControl.OnPropertyChanged(Avalonia.AvaloniaPropertyChangedEventArgs! change) -> void
+override Gridulator.Avalonia.Primitives.GridSurface.Render(Avalonia.Media.DrawingContext! context) -> void
+static Gridulator.Avalonia.GridControl.DefaultTheme.get -> Avalonia.Styling.ControlTheme!
+static readonly Gridulator.Avalonia.GridControl.TableProperty -> Avalonia.StyledProperty<Gridulator.GridTable?>!

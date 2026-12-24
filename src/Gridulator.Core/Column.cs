@@ -95,10 +95,10 @@ public sealed class Column
     internal void AddChild(Column child) => _children.Add(child);
 
     /// <summary>Reads this column's value from a row's data.</summary>
-    public object? GetFieldValue(object? data) => Accessor?.GetValue(data);
+    internal object? GetFieldValue(object? data) => Accessor?.GetValue(data);
 
     /// <summary>Writes this column's value to a row's data.</summary>
-    public void SetFieldValue(object data, object? value)
+    internal void SetFieldValue(object data, object? value)
     {
         if (Accessor is null) throw new InvalidOperationException($"Column '{Title}' has no field.");
         Accessor.SetValue(data, value);

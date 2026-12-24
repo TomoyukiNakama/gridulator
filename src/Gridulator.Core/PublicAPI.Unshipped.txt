@@ -1,0 +1,913 @@
+#nullable enable
+abstract Gridulator.DisplayRow.Kind.get -> Gridulator.DisplayRowKind
+abstract Gridulator.GridModule.Name.get -> string!
+abstract Gridulator.Rendering.CellContent.PlainText.get -> string!
+Gridulator.AddRowPosition
+Gridulator.AddRowPosition.Bottom = 0 -> Gridulator.AddRowPosition
+Gridulator.AddRowPosition.Top = 1 -> Gridulator.AddRowPosition
+Gridulator.CalcFunc
+Gridulator.CalcRow
+Gridulator.CalcRow.GetValue(Gridulator.Column! column) -> object?
+Gridulator.CalcRow.Group.get -> Gridulator.GroupRow?
+Gridulator.CalcRow.IsTop.get -> bool
+Gridulator.CalcRow.Values.get -> System.Collections.Generic.IReadOnlyDictionary<Gridulator.Column!, object?>!
+Gridulator.Cell
+Gridulator.Cell.ClearEdited() -> void
+Gridulator.Cell.ClearValidation() -> void
+Gridulator.Cell.Column.get -> Gridulator.Column!
+Gridulator.Cell.Field.get -> string?
+Gridulator.Cell.InitialValue.get -> object?
+Gridulator.Cell.IsEdited.get -> bool
+Gridulator.Cell.IsValid.get -> bool
+Gridulator.Cell.OldValue.get -> object?
+Gridulator.Cell.RestoreOldValue() -> void
+Gridulator.Cell.Row.get -> Gridulator.Row!
+Gridulator.Cell.SetValue(object? value) -> void
+Gridulator.Cell.Table.get -> Gridulator.GridTable!
+Gridulator.Cell.ValidationErrors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Gridulator.Cell.Value.get -> object?
+Gridulator.CellChangeSource
+Gridulator.CellChangeSource.Api = 0 -> Gridulator.CellChangeSource
+Gridulator.CellChangeSource.Edit = 1 -> Gridulator.CellChangeSource
+Gridulator.CellChangeSource.History = 2 -> Gridulator.CellChangeSource
+Gridulator.CellChangeSource.Paste = 3 -> Gridulator.CellChangeSource
+Gridulator.CellEventArgs
+Gridulator.CellEventArgs.Cell.get -> Gridulator.Cell!
+Gridulator.CellEventArgs.CellEventArgs(Gridulator.Cell! cell) -> void
+Gridulator.CellValueChangedEventArgs
+Gridulator.CellValueChangedEventArgs.Cell.get -> Gridulator.Cell!
+Gridulator.CellValueChangedEventArgs.CellValueChangedEventArgs(Gridulator.Cell! cell, object? oldValue, object? newValue, Gridulator.CellChangeSource source) -> void
+Gridulator.CellValueChangedEventArgs.NewValue.get -> object?
+Gridulator.CellValueChangedEventArgs.OldValue.get -> object?
+Gridulator.CellValueChangedEventArgs.Source.get -> Gridulator.CellChangeSource
+Gridulator.Column
+Gridulator.Column.Children.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Column!>!
+Gridulator.Column.Definition.get -> Gridulator.ColumnDefinition!
+Gridulator.Column.Field.get -> string?
+Gridulator.Column.Frozen.get -> Gridulator.FrozenSide
+Gridulator.Column.GetCells() -> System.Collections.Generic.IEnumerable<Gridulator.Cell!>!
+Gridulator.Column.GetLeaves() -> System.Collections.Generic.IEnumerable<Gridulator.Column!>!
+Gridulator.Column.HeaderFilterValue.get -> object?
+Gridulator.Column.Hide() -> void
+Gridulator.Column.HozAlign.get -> Gridulator.HorizontalAlign
+Gridulator.Column.IsGroup.get -> bool
+Gridulator.Column.IsResizable.get -> bool
+Gridulator.Column.IsSortable.get -> bool
+Gridulator.Column.Level.get -> int
+Gridulator.Column.MaxWidth.get -> double?
+Gridulator.Column.MinWidth.get -> double
+Gridulator.Column.Parent.get -> Gridulator.Column?
+Gridulator.Column.SetWidth(double width) -> void
+Gridulator.Column.Show() -> void
+Gridulator.Column.SortDirection.get -> Gridulator.SortDirection
+Gridulator.Column.Table.get -> Gridulator.GridTable!
+Gridulator.Column.Title.get -> string!
+Gridulator.Column.Visible.get -> bool
+Gridulator.Column.Width.get -> double
+Gridulator.Column.WidthFixed.get -> bool
+Gridulator.ColumnCalcsMode
+Gridulator.ColumnCalcsMode.Both = 0 -> Gridulator.ColumnCalcsMode
+Gridulator.ColumnCalcsMode.Group = 2 -> Gridulator.ColumnCalcsMode
+Gridulator.ColumnCalcsMode.None = 3 -> Gridulator.ColumnCalcsMode
+Gridulator.ColumnCalcsMode.Table = 1 -> Gridulator.ColumnCalcsMode
+Gridulator.ColumnDefinition
+Gridulator.ColumnDefinition.Accessor.get -> Gridulator.MutatorFunc?
+Gridulator.ColumnDefinition.Accessor.set -> void
+Gridulator.ColumnDefinition.AccessorParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.AccessorParams.set -> void
+Gridulator.ColumnDefinition.BottomCalc.get -> string?
+Gridulator.ColumnDefinition.BottomCalc.set -> void
+Gridulator.ColumnDefinition.BottomCalcFunction.get -> Gridulator.CalcFunc?
+Gridulator.ColumnDefinition.BottomCalcFunction.set -> void
+Gridulator.ColumnDefinition.BottomCalcParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.BottomCalcParams.set -> void
+Gridulator.ColumnDefinition.Clone() -> Gridulator.ColumnDefinition!
+Gridulator.ColumnDefinition.ColumnDefinition() -> void
+Gridulator.ColumnDefinition.ColumnDefinition(string! title, string? field = null) -> void
+Gridulator.ColumnDefinition.Columns.get -> System.Collections.Generic.IList<Gridulator.ColumnDefinition!>?
+Gridulator.ColumnDefinition.Columns.set -> void
+Gridulator.ColumnDefinition.Download.get -> bool
+Gridulator.ColumnDefinition.Download.set -> void
+Gridulator.ColumnDefinition.Editable.get -> bool?
+Gridulator.ColumnDefinition.Editable.set -> void
+Gridulator.ColumnDefinition.EditableFunction.get -> Gridulator.EditableFunc?
+Gridulator.ColumnDefinition.EditableFunction.set -> void
+Gridulator.ColumnDefinition.Editor.get -> string?
+Gridulator.ColumnDefinition.Editor.set -> void
+Gridulator.ColumnDefinition.EditorParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.EditorParams.set -> void
+Gridulator.ColumnDefinition.Field.get -> string?
+Gridulator.ColumnDefinition.Field.set -> void
+Gridulator.ColumnDefinition.Formatter.get -> string?
+Gridulator.ColumnDefinition.Formatter.set -> void
+Gridulator.ColumnDefinition.FormatterFunction.get -> Gridulator.FormatterFunc?
+Gridulator.ColumnDefinition.FormatterFunction.set -> void
+Gridulator.ColumnDefinition.FormatterParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.FormatterParams.set -> void
+Gridulator.ColumnDefinition.Frozen.get -> bool
+Gridulator.ColumnDefinition.Frozen.set -> void
+Gridulator.ColumnDefinition.HeaderFilter.get -> string?
+Gridulator.ColumnDefinition.HeaderFilter.set -> void
+Gridulator.ColumnDefinition.HeaderFilterEmptyCheck.get -> System.Func<object?, bool>?
+Gridulator.ColumnDefinition.HeaderFilterEmptyCheck.set -> void
+Gridulator.ColumnDefinition.HeaderFilterFunc.get -> string?
+Gridulator.ColumnDefinition.HeaderFilterFunc.set -> void
+Gridulator.ColumnDefinition.HeaderFilterFuncParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.HeaderFilterFuncParams.set -> void
+Gridulator.ColumnDefinition.HeaderFilterFunction.get -> Gridulator.FilterFunc?
+Gridulator.ColumnDefinition.HeaderFilterFunction.set -> void
+Gridulator.ColumnDefinition.HeaderFilterParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.HeaderFilterParams.set -> void
+Gridulator.ColumnDefinition.HeaderFilterPlaceholder.get -> string?
+Gridulator.ColumnDefinition.HeaderFilterPlaceholder.set -> void
+Gridulator.ColumnDefinition.HeaderHozAlign.get -> Gridulator.HorizontalAlign
+Gridulator.ColumnDefinition.HeaderHozAlign.set -> void
+Gridulator.ColumnDefinition.HeaderSort.get -> bool
+Gridulator.ColumnDefinition.HeaderSort.set -> void
+Gridulator.ColumnDefinition.HeaderSortStartingDir.get -> Gridulator.SortDirection
+Gridulator.ColumnDefinition.HeaderSortStartingDir.set -> void
+Gridulator.ColumnDefinition.HeaderSortTristate.get -> bool
+Gridulator.ColumnDefinition.HeaderSortTristate.set -> void
+Gridulator.ColumnDefinition.HeaderTooltip.get -> string?
+Gridulator.ColumnDefinition.HeaderTooltip.set -> void
+Gridulator.ColumnDefinition.HozAlign.get -> Gridulator.HorizontalAlign
+Gridulator.ColumnDefinition.HozAlign.set -> void
+Gridulator.ColumnDefinition.MaxInitialWidth.get -> double?
+Gridulator.ColumnDefinition.MaxInitialWidth.set -> void
+Gridulator.ColumnDefinition.MaxWidth.get -> double?
+Gridulator.ColumnDefinition.MaxWidth.set -> void
+Gridulator.ColumnDefinition.MinWidth.get -> double
+Gridulator.ColumnDefinition.MinWidth.set -> void
+Gridulator.ColumnDefinition.Movable.get -> bool
+Gridulator.ColumnDefinition.Movable.set -> void
+Gridulator.ColumnDefinition.Mutator.get -> Gridulator.MutatorFunc?
+Gridulator.ColumnDefinition.Mutator.set -> void
+Gridulator.ColumnDefinition.MutatorParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.MutatorParams.set -> void
+Gridulator.ColumnDefinition.Resizable.get -> bool
+Gridulator.ColumnDefinition.Resizable.set -> void
+Gridulator.ColumnDefinition.Sorter.get -> string?
+Gridulator.ColumnDefinition.Sorter.set -> void
+Gridulator.ColumnDefinition.SorterFunction.get -> Gridulator.SorterFunc?
+Gridulator.ColumnDefinition.SorterFunction.set -> void
+Gridulator.ColumnDefinition.SorterParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.SorterParams.set -> void
+Gridulator.ColumnDefinition.Tag.get -> object?
+Gridulator.ColumnDefinition.Tag.set -> void
+Gridulator.ColumnDefinition.Title.get -> string?
+Gridulator.ColumnDefinition.Title.set -> void
+Gridulator.ColumnDefinition.Tooltip.get -> System.Func<Gridulator.Cell!, string?>?
+Gridulator.ColumnDefinition.Tooltip.set -> void
+Gridulator.ColumnDefinition.TopCalc.get -> string?
+Gridulator.ColumnDefinition.TopCalc.set -> void
+Gridulator.ColumnDefinition.TopCalcFunction.get -> Gridulator.CalcFunc?
+Gridulator.ColumnDefinition.TopCalcFunction.set -> void
+Gridulator.ColumnDefinition.TopCalcParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.TopCalcParams.set -> void
+Gridulator.ColumnDefinition.ValidatorFunctions.get -> System.Collections.Generic.IList<Gridulator.ValidatorFunc!>?
+Gridulator.ColumnDefinition.ValidatorFunctions.set -> void
+Gridulator.ColumnDefinition.Validators.get -> System.Collections.Generic.IList<string!>?
+Gridulator.ColumnDefinition.Validators.set -> void
+Gridulator.ColumnDefinition.VertAlign.get -> Gridulator.VerticalAlign
+Gridulator.ColumnDefinition.VertAlign.set -> void
+Gridulator.ColumnDefinition.Visible.get -> bool
+Gridulator.ColumnDefinition.Visible.set -> void
+Gridulator.ColumnDefinition.Width.get -> Gridulator.ColumnWidth?
+Gridulator.ColumnDefinition.Width.set -> void
+Gridulator.ColumnDefinition.WidthGrow.get -> double
+Gridulator.ColumnDefinition.WidthGrow.set -> void
+Gridulator.ColumnDefinition.WidthShrink.get -> double
+Gridulator.ColumnDefinition.WidthShrink.set -> void
+Gridulator.ColumnEventArgs
+Gridulator.ColumnEventArgs.Column.get -> Gridulator.Column!
+Gridulator.ColumnEventArgs.ColumnEventArgs(Gridulator.Column! column) -> void
+Gridulator.ColumnWidth
+Gridulator.ColumnWidth.ColumnWidth() -> void
+Gridulator.ColumnWidth.Equals(Gridulator.ColumnWidth other) -> bool
+Gridulator.ColumnWidth.IsPercent.get -> bool
+Gridulator.ColumnWidth.Resolve(double tableWidth) -> double
+Gridulator.ColumnWidth.Value.get -> double
+Gridulator.Data.ParamBag
+Gridulator.Data.ParamBag.Get<T>(string! key, T? defaultValue = default(T?)) -> T?
+Gridulator.Data.ParamBag.GetBool(string! key, bool defaultValue = false) -> bool
+Gridulator.Data.ParamBag.GetDouble(string! key, double defaultValue = 0) -> double
+Gridulator.Data.ParamBag.GetIntOrNull(string! key) -> int?
+Gridulator.Data.ParamBag.GetString(string! key, string? defaultValue = null) -> string?
+Gridulator.Data.ParamBag.ParamBag() -> void
+Gridulator.Data.ParamBag.ParamBag(System.Collections.Generic.IDictionary<string!, object?>! values) -> void
+Gridulator.Data.ParamBag.With(string! key, object? value) -> Gridulator.Data.ParamBag!
+Gridulator.DataFilteredEventArgs
+Gridulator.DataFilteredEventArgs.DataFilteredEventArgs(System.Collections.Generic.IReadOnlyList<Gridulator.FilterSpec!>! filters, System.Collections.Generic.IReadOnlyList<Gridulator.Row!>! rows) -> void
+Gridulator.DataFilteredEventArgs.Filters.get -> System.Collections.Generic.IReadOnlyList<Gridulator.FilterSpec!>!
+Gridulator.DataFilteredEventArgs.Rows.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.DataSortedEventArgs
+Gridulator.DataSortedEventArgs.DataSortedEventArgs(System.Collections.Generic.IReadOnlyList<Gridulator.SortSpec!>! sorters, System.Collections.Generic.IReadOnlyList<Gridulator.Row!>! rows) -> void
+Gridulator.DataSortedEventArgs.Rows.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.DataSortedEventArgs.Sorters.get -> System.Collections.Generic.IReadOnlyList<Gridulator.SortSpec!>!
+Gridulator.DisplayRow
+Gridulator.DisplayRow.DisplayRow() -> void
+Gridulator.DisplayRow.Height.get -> double?
+Gridulator.DisplayRow.Height.set -> void
+Gridulator.DisplayRowKind
+Gridulator.DisplayRowKind.Calc = 2 -> Gridulator.DisplayRowKind
+Gridulator.DisplayRowKind.Data = 0 -> Gridulator.DisplayRowKind
+Gridulator.DisplayRowKind.Group = 1 -> Gridulator.DisplayRowKind
+Gridulator.EditableFunc
+Gridulator.EditTrigger
+Gridulator.EditTrigger.Click = 1 -> Gridulator.EditTrigger
+Gridulator.EditTrigger.DoubleClick = 2 -> Gridulator.EditTrigger
+Gridulator.EditTrigger.Focus = 0 -> Gridulator.EditTrigger
+Gridulator.FilterFunc
+Gridulator.FilterSpec
+Gridulator.FilterSpec.AnyOf.get -> System.Collections.Generic.IReadOnlyList<Gridulator.FilterSpec!>?
+Gridulator.FilterSpec.Field.get -> string?
+Gridulator.FilterSpec.FilterSpec(string! field, string! type, object? value, Gridulator.Data.ParamBag? parameters = null) -> void
+Gridulator.FilterSpec.Function.get -> Gridulator.RowFilterFunc?
+Gridulator.FilterSpec.Params.get -> Gridulator.Data.ParamBag!
+Gridulator.FilterSpec.Type.get -> string?
+Gridulator.FilterSpec.Value.get -> object?
+Gridulator.FormatterFunc
+Gridulator.FrozenSide
+Gridulator.FrozenSide.Left = 1 -> Gridulator.FrozenSide
+Gridulator.FrozenSide.None = 0 -> Gridulator.FrozenSide
+Gridulator.FrozenSide.Right = 2 -> Gridulator.FrozenSide
+Gridulator.GridModule
+Gridulator.GridTable
+Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition! definition, Gridulator.Column? relativeTo = null, bool before = false) -> Gridulator.Column!
+Gridulator.GridTable.AddData(System.Collections.IEnumerable! data, bool? top = null) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.GridTable.AddRow(object! data, bool? top = null, Gridulator.Row? relativeTo = null) -> Gridulator.Row!
+Gridulator.GridTable.BlockRedraw() -> void
+Gridulator.GridTable.Calcs.get -> Gridulator.Modules.ColumnCalcsModule!
+Gridulator.GridTable.CellClick -> System.EventHandler<Gridulator.Input.CellClickEventArgs!>?
+Gridulator.GridTable.CellDoubleClick -> System.EventHandler<Gridulator.Input.CellClickEventArgs!>?
+Gridulator.GridTable.CellEdited -> System.EventHandler<Gridulator.CellValueChangedEventArgs!>?
+Gridulator.GridTable.CellValueChanged -> System.EventHandler<Gridulator.CellValueChangedEventArgs!>?
+Gridulator.GridTable.ClearData() -> void
+Gridulator.GridTable.Clipboard.get -> Gridulator.Modules.ClipboardModule!
+Gridulator.GridTable.ColumnMoved -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.GridTable.ColumnResized -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.GridTable.ColumnVisibilityChanged -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary<string!, object?>! values) -> object!
+Gridulator.GridTable.DataChanged -> System.EventHandler?
+Gridulator.GridTable.DataFiltered -> System.EventHandler<Gridulator.DataFilteredEventArgs!>?
+Gridulator.GridTable.DataLoaded -> System.EventHandler?
+Gridulator.GridTable.DataSorted -> System.EventHandler<Gridulator.DataSortedEventArgs!>?
+Gridulator.GridTable.DataTree.get -> Gridulator.Modules.DataTreeModule!
+Gridulator.GridTable.DeleteColumn(Gridulator.Column! column) -> void
+Gridulator.GridTable.DeleteRow(Gridulator.Row! row) -> void
+Gridulator.GridTable.Edit.get -> Gridulator.Modules.EditModule!
+Gridulator.GridTable.Export.get -> Gridulator.Modules.ExportModule!
+Gridulator.GridTable.Filter.get -> Gridulator.Modules.FilterModule!
+Gridulator.GridTable.Format.get -> Gridulator.Modules.FormatModule!
+Gridulator.GridTable.GetColumn(string! field) -> Gridulator.Column?
+Gridulator.GridTable.GetColumns(bool structured = false) -> System.Collections.Generic.IReadOnlyList<Gridulator.Column!>!
+Gridulator.GridTable.GetData(bool activeOnly = false) -> System.Collections.Generic.IReadOnlyList<object!>!
+Gridulator.GridTable.GetDataCount(bool activeOnly = false) -> int
+Gridulator.GridTable.GetRow(object? index) -> Gridulator.Row?
+Gridulator.GridTable.GetRows(Gridulator.RowRange range = Gridulator.RowRange.All) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.GridTable.GridTable(Gridulator.TableOptions? options = null) -> void
+Gridulator.GridTable.Groups.get -> Gridulator.Modules.GroupRowsModule!
+Gridulator.GridTable.GroupVisibilityChanged -> System.EventHandler<Gridulator.GroupEventArgs!>?
+Gridulator.GridTable.HeaderClick -> System.EventHandler<Gridulator.Input.HeaderClickEventArgs!>?
+Gridulator.GridTable.History.get -> Gridulator.Modules.HistoryModule!
+Gridulator.GridTable.Localize.get -> Gridulator.Modules.LocalizeModule!
+Gridulator.GridTable.MoveColumn(Gridulator.Column! from, Gridulator.Column! to, bool after) -> void
+Gridulator.GridTable.Mutator.get -> Gridulator.Modules.MutatorModule!
+Gridulator.GridTable.Options.get -> Gridulator.TableOptions!
+Gridulator.GridTable.PageLoaded -> System.EventHandler?
+Gridulator.GridTable.Pages.get -> Gridulator.Modules.PageModule!
+Gridulator.GridTable.Persistence.get -> Gridulator.Modules.PersistenceModule!
+Gridulator.GridTable.Redraw(bool force = false) -> void
+Gridulator.GridTable.RestoreRedraw() -> void
+Gridulator.GridTable.RowAdded -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.RowDeleted -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.RowSelectionChanged -> System.EventHandler<Gridulator.RowSelectionChangedEventArgs!>?
+Gridulator.GridTable.RowUpdated -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.Selection.get -> Gridulator.Modules.SelectRowModule!
+Gridulator.GridTable.SetCellValue(Gridulator.Cell! cell, object? value, Gridulator.CellChangeSource source) -> void
+Gridulator.GridTable.SetColumns(System.Collections.Generic.IEnumerable<Gridulator.ColumnDefinition!>! definitions) -> void
+Gridulator.GridTable.SetData(System.Collections.IEnumerable? data) -> void
+Gridulator.GridTable.Sort.get -> Gridulator.Modules.SortModule!
+Gridulator.GridTable.Theme.get -> Gridulator.Rendering.GridTheme!
+Gridulator.GridTable.Theme.set -> void
+Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string!, object?>!>! items) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.GridTable.UpdateRow(Gridulator.Row! row, System.Collections.Generic.IDictionary<string!, object?>! changes) -> void
+Gridulator.GridTable.Validate.get -> Gridulator.Modules.ValidateModule!
+Gridulator.GridTable.ValidationFailed -> System.EventHandler<Gridulator.ValidationFailedEventArgs!>?
+Gridulator.GroupEventArgs
+Gridulator.GroupEventArgs.Group.get -> Gridulator.GroupRow!
+Gridulator.GroupEventArgs.GroupEventArgs(Gridulator.GroupRow! group) -> void
+Gridulator.GroupHeaderFunc
+Gridulator.GroupRow
+Gridulator.GroupRow.AllRows.get -> System.Collections.Generic.IEnumerable<Gridulator.Row!>!
+Gridulator.GroupRow.BottomCalc.get -> Gridulator.CalcRow?
+Gridulator.GroupRow.Field.get -> string?
+Gridulator.GroupRow.HeaderText.get -> string!
+Gridulator.GroupRow.Hide() -> void
+Gridulator.GroupRow.IsVisible.get -> bool
+Gridulator.GroupRow.Key.get -> object?
+Gridulator.GroupRow.Level.get -> int
+Gridulator.GroupRow.Parent.get -> Gridulator.GroupRow?
+Gridulator.GroupRow.Rows.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.GroupRow.Show() -> void
+Gridulator.GroupRow.SubGroups.get -> System.Collections.Generic.IReadOnlyList<Gridulator.GroupRow!>!
+Gridulator.GroupRow.Table.get -> Gridulator.GridTable!
+Gridulator.GroupRow.Toggle() -> void
+Gridulator.GroupRow.TopCalc.get -> Gridulator.CalcRow?
+Gridulator.HorizontalAlign
+Gridulator.HorizontalAlign.Center = 1 -> Gridulator.HorizontalAlign
+Gridulator.HorizontalAlign.Left = 0 -> Gridulator.HorizontalAlign
+Gridulator.HorizontalAlign.Right = 2 -> Gridulator.HorizontalAlign
+Gridulator.Input.CellClickEventArgs
+Gridulator.Input.CellClickEventArgs.Cell.get -> Gridulator.Cell!
+Gridulator.Input.CellClickEventArgs.CellClickEventArgs(Gridulator.Cell! cell, Gridulator.Input.KeyModifiers modifiers) -> void
+Gridulator.Input.CellClickEventArgs.Modifiers.get -> Gridulator.Input.KeyModifiers
+Gridulator.Input.HeaderClickEventArgs
+Gridulator.Input.HeaderClickEventArgs.Column.get -> Gridulator.Column!
+Gridulator.Input.HeaderClickEventArgs.HeaderClickEventArgs(Gridulator.Column! column) -> void
+Gridulator.Input.KeyModifiers
+Gridulator.Input.KeyModifiers.Alt = 4 -> Gridulator.Input.KeyModifiers
+Gridulator.Input.KeyModifiers.Control = 2 -> Gridulator.Input.KeyModifiers
+Gridulator.Input.KeyModifiers.None = 0 -> Gridulator.Input.KeyModifiers
+Gridulator.Input.KeyModifiers.Shift = 1 -> Gridulator.Input.KeyModifiers
+Gridulator.LayoutMode
+Gridulator.LayoutMode.FitColumns = 4 -> Gridulator.LayoutMode
+Gridulator.LayoutMode.FitData = 0 -> Gridulator.LayoutMode
+Gridulator.LayoutMode.FitDataFill = 1 -> Gridulator.LayoutMode
+Gridulator.LayoutMode.FitDataStretch = 2 -> Gridulator.LayoutMode
+Gridulator.LayoutMode.FitDataTable = 3 -> Gridulator.LayoutMode
+Gridulator.Modules.ClipboardModule
+Gridulator.Modules.ClipboardModule.Copied -> System.EventHandler<string!>?
+Gridulator.Modules.ClipboardModule.CopyText(string? range = null) -> string!
+Gridulator.Modules.ClipboardModule.Paste(string! text, Gridulator.Cell? focusedCell = null) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Modules.ClipboardModule.Pasted -> System.EventHandler<System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!>?
+Gridulator.Modules.ClipboardModule.ToText(System.Collections.Generic.IEnumerable<Gridulator.Row!>! rows, bool includeHeader) -> string!
+Gridulator.Modules.ColumnCalcsModule
+Gridulator.Modules.ColumnCalcsModule.BottomRow.get -> Gridulator.CalcRow?
+Gridulator.Modules.ColumnCalcsModule.HasBottomCalcs.get -> bool
+Gridulator.Modules.ColumnCalcsModule.HasTopCalcs.get -> bool
+Gridulator.Modules.ColumnCalcsModule.Recalculate() -> void
+Gridulator.Modules.ColumnCalcsModule.TopRow.get -> Gridulator.CalcRow?
+Gridulator.Modules.DataTreeModule
+Gridulator.Modules.DataTreeModule.AddChild(Gridulator.Row! parent, object! data, bool top = false) -> Gridulator.Row!
+Gridulator.Modules.DataTreeModule.Collapse(Gridulator.Row! row) -> void
+Gridulator.Modules.DataTreeModule.ElementColumn.get -> Gridulator.Column?
+Gridulator.Modules.DataTreeModule.Expand(Gridulator.Row! row) -> void
+Gridulator.Modules.DataTreeModule.GetChildren(Gridulator.Row! row) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Modules.DataTreeModule.HasChildren(Gridulator.Row! row) -> bool
+Gridulator.Modules.DataTreeModule.IsEnabled.get -> bool
+Gridulator.Modules.DataTreeModule.RowCollapsed -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.Modules.DataTreeModule.RowExpanded -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.Modules.DataTreeModule.Toggle(Gridulator.Row! row) -> void
+Gridulator.Modules.EditModule
+Gridulator.Modules.EditModule.BeginEdit(Gridulator.Cell! cell) -> bool
+Gridulator.Modules.EditModule.BeginEdit(Gridulator.Cell! cell, string? typedText) -> bool
+Gridulator.Modules.EditModule.Cancel() -> void
+Gridulator.Modules.EditModule.CellEditCancelled -> System.EventHandler<Gridulator.CellEventArgs!>?
+Gridulator.Modules.EditModule.CellEditing -> System.EventHandler<Gridulator.CellEventArgs!>?
+Gridulator.Modules.EditModule.Commit(object? editorValue) -> bool
+Gridulator.Modules.EditModule.EditingCell.get -> Gridulator.Cell?
+Gridulator.Modules.EditModule.IsEditable(Gridulator.Cell! cell) -> bool
+Gridulator.Modules.ExportModule
+Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable<Gridulator.Row!>? rows = null, string! delimiter = ",", bool bom = false) -> string!
+Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable<Gridulator.Row!>? rows = null, bool indent = true) -> string!
+Gridulator.Modules.FilterModule
+Gridulator.Modules.FilterModule.AddFilter(Gridulator.FilterSpec! filter) -> void
+Gridulator.Modules.FilterModule.AddFilter(string! field, string! type, object? value, Gridulator.Data.ParamBag? parameters = null) -> void
+Gridulator.Modules.FilterModule.ClearFilter(bool includeHeaderFilters = false) -> void
+Gridulator.Modules.FilterModule.ClearHeaderFilter() -> void
+Gridulator.Modules.FilterModule.GetFilters(bool includeHeaderFilters = false) -> System.Collections.Generic.IReadOnlyList<Gridulator.FilterSpec!>!
+Gridulator.Modules.FilterModule.GetHeaderFilters() -> System.Collections.Generic.IReadOnlyList<Gridulator.FilterSpec!>!
+Gridulator.Modules.FilterModule.GetHeaderFilterValue(Gridulator.Column! column) -> object?
+Gridulator.Modules.FilterModule.Refresh() -> void
+Gridulator.Modules.FilterModule.RemoveFilter(string! field, string! type, object? value) -> void
+Gridulator.Modules.FilterModule.SearchData(string! field, string! type, object? value) -> System.Collections.Generic.IReadOnlyList<object!>!
+Gridulator.Modules.FilterModule.SearchRows(string! field, string! type, object? value) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Modules.FilterModule.SearchRows(System.Collections.Generic.IEnumerable<Gridulator.FilterSpec!>! filters) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc! function) -> void
+Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc! function, Gridulator.Data.ParamBag? parameters) -> void
+Gridulator.Modules.FilterModule.SetFilter(string! field, string! type, object? value) -> void
+Gridulator.Modules.FilterModule.SetFilter(string! field, string! type, object? value, Gridulator.Data.ParamBag? parameters) -> void
+Gridulator.Modules.FilterModule.SetFilter(System.Collections.Generic.IEnumerable<Gridulator.FilterSpec!>! filters) -> void
+Gridulator.Modules.FilterModule.SetHeaderFilterValue(Gridulator.Column! column, object? value) -> void
+Gridulator.Modules.FormatModule
+Gridulator.Modules.FormatModule.Format(Gridulator.Cell! cell) -> Gridulator.Rendering.CellContent!
+Gridulator.Modules.FormatModule.FormatText(Gridulator.Cell! cell) -> string!
+Gridulator.Modules.GroupRowsModule
+Gridulator.Modules.GroupRowsModule.AllGroups() -> System.Collections.Generic.IEnumerable<Gridulator.GroupRow!>!
+Gridulator.Modules.GroupRowsModule.Groups.get -> System.Collections.Generic.IReadOnlyList<Gridulator.GroupRow!>!
+Gridulator.Modules.GroupRowsModule.IsEnabled.get -> bool
+Gridulator.Modules.GroupRowsModule.SetGroupBy(params string![]! fields) -> void
+Gridulator.Modules.GroupRowsModule.SetGroupBy(params System.Func<object!, object?>![]! functions) -> void
+Gridulator.Modules.GroupRowsModule.SetGroupVisible(Gridulator.GroupRow! group, bool visible) -> void
+Gridulator.Modules.HistoryModule
+Gridulator.Modules.HistoryModule.CanRedo.get -> bool
+Gridulator.Modules.HistoryModule.CanUndo.get -> bool
+Gridulator.Modules.HistoryModule.Changed -> System.EventHandler?
+Gridulator.Modules.HistoryModule.Clear() -> void
+Gridulator.Modules.HistoryModule.Redo() -> bool
+Gridulator.Modules.HistoryModule.RedoSize.get -> int
+Gridulator.Modules.HistoryModule.Undo() -> bool
+Gridulator.Modules.HistoryModule.UndoSize.get -> int
+Gridulator.Modules.LocalizeModule
+Gridulator.Modules.LocalizeModule.Culture.get -> System.Globalization.CultureInfo?
+Gridulator.Modules.LocalizeModule.Locale.get -> string!
+Gridulator.Modules.LocalizeModule.LocaleChanged -> System.EventHandler?
+Gridulator.Modules.LocalizeModule.SetLocale(string! locale) -> void
+Gridulator.Modules.LocalizeModule.Text(string! path) -> string!
+Gridulator.Modules.MutatorModule
+Gridulator.Modules.MutatorModule.Enabled.get -> bool
+Gridulator.Modules.MutatorModule.Enabled.set -> void
+Gridulator.Modules.PageModule
+Gridulator.Modules.PageModule.CounterPageRows.get -> int
+Gridulator.Modules.PageModule.CounterStartRow.get -> int
+Gridulator.Modules.PageModule.CounterTotalRows.get -> int
+Gridulator.Modules.PageModule.GetPageButtons() -> System.Collections.Generic.IReadOnlyList<int>!
+Gridulator.Modules.PageModule.IsEnabled.get -> bool
+Gridulator.Modules.PageModule.MaxPage.get -> int
+Gridulator.Modules.PageModule.NextPage() -> bool
+Gridulator.Modules.PageModule.Page.get -> int
+Gridulator.Modules.PageModule.PreviousPage() -> bool
+Gridulator.Modules.PageModule.SetEnabled(bool enabled) -> void
+Gridulator.Modules.PageModule.SetPage(int page) -> bool
+Gridulator.Modules.PageModule.SetPageSize(int size) -> void
+Gridulator.Modules.PageModule.SetPageToRow(Gridulator.Row! row) -> bool
+Gridulator.Modules.PageModule.Size.get -> int
+Gridulator.Modules.PageModule.TotalRows.get -> int
+Gridulator.Modules.PersistenceModule
+Gridulator.Modules.PersistenceModule.Restore(string! state, Gridulator.PersistenceParts parts = Gridulator.PersistenceParts.All) -> void
+Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts parts = Gridulator.PersistenceParts.All) -> string!
+Gridulator.Modules.SelectRowModule
+Gridulator.Modules.SelectRowModule.BeginDragSelect(Gridulator.Row! row) -> void
+Gridulator.Modules.SelectRowModule.Deselect(Gridulator.Row! row) -> void
+Gridulator.Modules.SelectRowModule.DeselectAll() -> void
+Gridulator.Modules.SelectRowModule.DeselectRows(System.Collections.Generic.IEnumerable<Gridulator.Row!>! rows) -> void
+Gridulator.Modules.SelectRowModule.DragSelectEnter(Gridulator.Row! row) -> void
+Gridulator.Modules.SelectRowModule.DragSelectLeave(Gridulator.Row! row) -> void
+Gridulator.Modules.SelectRowModule.EndDragSelect() -> bool
+Gridulator.Modules.SelectRowModule.GetSelectedData() -> System.Collections.Generic.IReadOnlyList<object!>!
+Gridulator.Modules.SelectRowModule.HandleRowClick(Gridulator.Row! row, bool shift, bool ctrl) -> void
+Gridulator.Modules.SelectRowModule.HeaderCheckState() -> bool?
+Gridulator.Modules.SelectRowModule.IsEnabled.get -> bool
+Gridulator.Modules.SelectRowModule.IsSelectable(Gridulator.Row! row) -> bool
+Gridulator.Modules.SelectRowModule.Select(Gridulator.Row! row) -> void
+Gridulator.Modules.SelectRowModule.SelectAll() -> void
+Gridulator.Modules.SelectRowModule.SelectedRows.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Modules.SelectRowModule.SelectRows(System.Collections.Generic.IEnumerable<Gridulator.Row!>! rows) -> void
+Gridulator.Modules.SelectRowModule.Toggle(Gridulator.Row! row) -> void
+Gridulator.Modules.SortModule
+Gridulator.Modules.SortModule.ClearSort() -> void
+Gridulator.Modules.SortModule.GetSorters() -> System.Collections.Generic.IReadOnlyList<Gridulator.SortSpec!>!
+Gridulator.Modules.SortModule.SetSort(string! field, Gridulator.SortDirection dir) -> void
+Gridulator.Modules.SortModule.SetSort(System.Collections.Generic.IEnumerable<Gridulator.SortSpec!>! sorters) -> void
+Gridulator.Modules.ValidateModule
+Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable<Gridulator.Cell!>? cells = null) -> void
+Gridulator.Modules.ValidateModule.InvalidCells.get -> System.Collections.Generic.IReadOnlyCollection<Gridulator.Cell!>!
+Gridulator.Modules.ValidateModule.Validate(Gridulator.Cell! cell, object? value) -> System.Collections.Generic.IReadOnlyList<string!>!
+Gridulator.Modules.ValidateModule.ValidateCell(Gridulator.Cell! cell) -> bool
+Gridulator.Modules.ValidateModule.ValidateTable() -> System.Collections.Generic.IReadOnlyList<Gridulator.Cell!>!
+Gridulator.MutatorFunc
+Gridulator.PersistenceParts
+Gridulator.PersistenceParts.All = Gridulator.PersistenceParts.Sort | Gridulator.PersistenceParts.Filter | Gridulator.PersistenceParts.HeaderFilter | Gridulator.PersistenceParts.Group | Gridulator.PersistenceParts.Page | Gridulator.PersistenceParts.Columns -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.Columns = 32 -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.Filter = 2 -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.Group = 8 -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.HeaderFilter = 4 -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.None = 0 -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.Page = 16 -> Gridulator.PersistenceParts
+Gridulator.PersistenceParts.Sort = 1 -> Gridulator.PersistenceParts
+Gridulator.Rendering.CellContent
+Gridulator.Rendering.CellContent.Background.get -> Gridulator.Rendering.GridColor?
+Gridulator.Rendering.CellContent.Background.set -> void
+Gridulator.Rendering.CellContent.CellContent() -> void
+Gridulator.Rendering.CheckboxContent
+Gridulator.Rendering.CheckboxContent.CheckboxContent(bool? isChecked) -> void
+Gridulator.Rendering.CheckboxContent.IsChecked.get -> bool?
+Gridulator.Rendering.GlyphContent
+Gridulator.Rendering.GlyphContent.GlyphContent(Gridulator.Rendering.GlyphKind kind) -> void
+Gridulator.Rendering.GlyphContent.Kind.get -> Gridulator.Rendering.GlyphKind
+Gridulator.Rendering.GlyphKind
+Gridulator.Rendering.GlyphKind.Cross = 1 -> Gridulator.Rendering.GlyphKind
+Gridulator.Rendering.GlyphKind.Handle = 2 -> Gridulator.Rendering.GlyphKind
+Gridulator.Rendering.GlyphKind.Tick = 0 -> Gridulator.Rendering.GlyphKind
+Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridColor.A.get -> byte
+Gridulator.Rendering.GridColor.B.get -> byte
+Gridulator.Rendering.GridColor.Equals(Gridulator.Rendering.GridColor other) -> bool
+Gridulator.Rendering.GridColor.G.get -> byte
+Gridulator.Rendering.GridColor.GridColor() -> void
+Gridulator.Rendering.GridColor.GridColor(byte a, byte r, byte g, byte b) -> void
+Gridulator.Rendering.GridColor.IsTransparent.get -> bool
+Gridulator.Rendering.GridColor.R.get -> byte
+Gridulator.Rendering.GridColor.WithAlpha(byte a) -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridFont
+Gridulator.Rendering.GridFont.Bold.get -> bool
+Gridulator.Rendering.GridFont.Equals(Gridulator.Rendering.GridFont? other) -> bool
+Gridulator.Rendering.GridFont.Family.get -> string!
+Gridulator.Rendering.GridFont.GridFont(string! family, double size, bool bold = false, bool italic = false) -> void
+Gridulator.Rendering.GridFont.Italic.get -> bool
+Gridulator.Rendering.GridFont.Size.get -> double
+Gridulator.Rendering.GridFont.With(bool? bold = null, bool? italic = null, double? size = null) -> Gridulator.Rendering.GridFont!
+Gridulator.Rendering.GridTheme
+Gridulator.Rendering.GridTheme.Background.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Background.set -> void
+Gridulator.Rendering.GridTheme.Border.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Border.set -> void
+Gridulator.Rendering.GridTheme.CalcBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.CalcBackground.set -> void
+Gridulator.Rendering.GridTheme.CellFont.get -> Gridulator.Rendering.GridFont!
+Gridulator.Rendering.GridTheme.CellFont.set -> void
+Gridulator.Rendering.GridTheme.CellPaddingX.get -> double
+Gridulator.Rendering.GridTheme.CellPaddingX.set -> void
+Gridulator.Rendering.GridTheme.CellPaddingY.get -> double
+Gridulator.Rendering.GridTheme.CellPaddingY.set -> void
+Gridulator.Rendering.GridTheme.Cross.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Cross.set -> void
+Gridulator.Rendering.GridTheme.EditBox.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.EditBox.set -> void
+Gridulator.Rendering.GridTheme.Error.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Error.set -> void
+Gridulator.Rendering.GridTheme.FocusBorder.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.FocusBorder.set -> void
+Gridulator.Rendering.GridTheme.FooterActive.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.FooterActive.set -> void
+Gridulator.Rendering.GridTheme.FooterBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.FooterBackground.set -> void
+Gridulator.Rendering.GridTheme.FooterBorder.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.FooterBorder.set -> void
+Gridulator.Rendering.GridTheme.FooterHeight.get -> double
+Gridulator.Rendering.GridTheme.FooterHeight.set -> void
+Gridulator.Rendering.GridTheme.FooterText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.FooterText.set -> void
+Gridulator.Rendering.GridTheme.GridTheme() -> void
+Gridulator.Rendering.GridTheme.GroupBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.GroupBackground.set -> void
+Gridulator.Rendering.GridTheme.GroupIndent.get -> double
+Gridulator.Rendering.GridTheme.GroupIndent.set -> void
+Gridulator.Rendering.GridTheme.GroupText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.GroupText.set -> void
+Gridulator.Rendering.GridTheme.HeaderBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.HeaderBackground.set -> void
+Gridulator.Rendering.GridTheme.HeaderBorder.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.HeaderBorder.set -> void
+Gridulator.Rendering.GridTheme.HeaderFilterHeight.get -> double
+Gridulator.Rendering.GridTheme.HeaderFilterHeight.set -> void
+Gridulator.Rendering.GridTheme.HeaderFont.get -> Gridulator.Rendering.GridFont!
+Gridulator.Rendering.GridTheme.HeaderFont.set -> void
+Gridulator.Rendering.GridTheme.HeaderPadding.get -> double
+Gridulator.Rendering.GridTheme.HeaderPadding.set -> void
+Gridulator.Rendering.GridTheme.HeaderSeparator.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.HeaderSeparator.set -> void
+Gridulator.Rendering.GridTheme.HeaderText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.HeaderText.set -> void
+Gridulator.Rendering.GridTheme.HoverHighlight.get -> bool
+Gridulator.Rendering.GridTheme.HoverHighlight.set -> void
+Gridulator.Rendering.GridTheme.Link.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Link.set -> void
+Gridulator.Rendering.GridTheme.PlaceholderText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.PlaceholderText.set -> void
+Gridulator.Rendering.GridTheme.ResizeHandleWidth.get -> double
+Gridulator.Rendering.GridTheme.ResizeHandleWidth.set -> void
+Gridulator.Rendering.GridTheme.RowAltBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowAltBackground.set -> void
+Gridulator.Rendering.GridTheme.RowBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowBackground.set -> void
+Gridulator.Rendering.GridTheme.RowBorder.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowBorder.set -> void
+Gridulator.Rendering.GridTheme.RowHoverBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowHoverBackground.set -> void
+Gridulator.Rendering.GridTheme.RowSelectedBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowSelectedBackground.set -> void
+Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover.set -> void
+Gridulator.Rendering.GridTheme.RowText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RowText.set -> void
+Gridulator.Rendering.GridTheme.SortArrowActive.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.SortArrowActive.set -> void
+Gridulator.Rendering.GridTheme.SortArrowInactive.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.SortArrowInactive.set -> void
+Gridulator.Rendering.GridTheme.SortArrowWidth.get -> double
+Gridulator.Rendering.GridTheme.SortArrowWidth.set -> void
+Gridulator.Rendering.GridTheme.Star.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Star.set -> void
+Gridulator.Rendering.GridTheme.StarEmpty.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.StarEmpty.set -> void
+Gridulator.Rendering.GridTheme.StripedRows.get -> bool
+Gridulator.Rendering.GridTheme.StripedRows.set -> void
+Gridulator.Rendering.GridTheme.Tick.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.Tick.set -> void
+Gridulator.Rendering.ImageContent
+Gridulator.Rendering.ImageContent.Height.get -> double?
+Gridulator.Rendering.ImageContent.Height.set -> void
+Gridulator.Rendering.ImageContent.ImageContent(string! source) -> void
+Gridulator.Rendering.ImageContent.Source.get -> string!
+Gridulator.Rendering.ImageContent.Width.get -> double?
+Gridulator.Rendering.ImageContent.Width.set -> void
+Gridulator.Rendering.ProgressContent
+Gridulator.Rendering.ProgressContent.Color.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.ProgressContent.Fraction.get -> double
+Gridulator.Rendering.ProgressContent.Legend.get -> string?
+Gridulator.Rendering.ProgressContent.Legend.set -> void
+Gridulator.Rendering.ProgressContent.LegendAlign.get -> Gridulator.HorizontalAlign
+Gridulator.Rendering.ProgressContent.LegendAlign.set -> void
+Gridulator.Rendering.ProgressContent.LegendColor.get -> Gridulator.Rendering.GridColor?
+Gridulator.Rendering.ProgressContent.LegendColor.set -> void
+Gridulator.Rendering.ProgressContent.ProgressContent(double fraction, Gridulator.Rendering.GridColor color) -> void
+Gridulator.Rendering.ScrollPosition
+Gridulator.Rendering.ScrollPosition.Bottom = 3 -> Gridulator.Rendering.ScrollPosition
+Gridulator.Rendering.ScrollPosition.Center = 2 -> Gridulator.Rendering.ScrollPosition
+Gridulator.Rendering.ScrollPosition.Nearest = 0 -> Gridulator.Rendering.ScrollPosition
+Gridulator.Rendering.ScrollPosition.Top = 1 -> Gridulator.Rendering.ScrollPosition
+Gridulator.Rendering.StarContent
+Gridulator.Rendering.StarContent.StarContent(double value, int stars) -> void
+Gridulator.Rendering.StarContent.Stars.get -> int
+Gridulator.Rendering.StarContent.Value.get -> double
+Gridulator.Rendering.TextContent
+Gridulator.Rendering.TextContent.Bold.get -> bool
+Gridulator.Rendering.TextContent.Bold.set -> void
+Gridulator.Rendering.TextContent.Foreground.get -> Gridulator.Rendering.GridColor?
+Gridulator.Rendering.TextContent.Foreground.set -> void
+Gridulator.Rendering.TextContent.Italic.get -> bool
+Gridulator.Rendering.TextContent.Italic.set -> void
+Gridulator.Rendering.TextContent.Text.get -> string!
+Gridulator.Rendering.TextContent.TextContent(string! text) -> void
+Gridulator.Rendering.TextContent.Underline.get -> bool
+Gridulator.Rendering.TextContent.Underline.set -> void
+Gridulator.Rendering.TextContent.Url.get -> string?
+Gridulator.Rendering.TextContent.Url.set -> void
+Gridulator.Rendering.TextContent.Wrap.get -> bool
+Gridulator.Rendering.TextContent.Wrap.set -> void
+Gridulator.Rendering.TickCrossContent
+Gridulator.Rendering.TickCrossContent.ShowCross.get -> bool
+Gridulator.Rendering.TickCrossContent.ShowCross.set -> void
+Gridulator.Rendering.TickCrossContent.TickCrossContent(bool? value) -> void
+Gridulator.Rendering.TickCrossContent.Value.get -> bool?
+Gridulator.Rendering.ToggleContent
+Gridulator.Rendering.ToggleContent.OffColor.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.ToggleContent.On.get -> bool
+Gridulator.Rendering.ToggleContent.OnColor.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.ToggleContent.ToggleContent(bool on, Gridulator.Rendering.GridColor onColor, Gridulator.Rendering.GridColor offColor) -> void
+Gridulator.Rendering.TrafficLightContent
+Gridulator.Rendering.TrafficLightContent.Color.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.TrafficLightContent.Text.get -> string!
+Gridulator.Rendering.TrafficLightContent.TrafficLightContent(Gridulator.Rendering.GridColor color, string! text) -> void
+Gridulator.Row
+Gridulator.Row.Data.get -> object!
+Gridulator.Row.Delete() -> void
+Gridulator.Row.Deselect() -> void
+Gridulator.Row.GetCell(Gridulator.Column! column) -> Gridulator.Cell!
+Gridulator.Row.GetCell(string! field) -> Gridulator.Cell?
+Gridulator.Row.GetData() -> object!
+Gridulator.Row.GetValue(string! field) -> object?
+Gridulator.Row.Group.get -> Gridulator.GroupRow?
+Gridulator.Row.HasTreeChildren.get -> bool
+Gridulator.Row.Index.get -> object?
+Gridulator.Row.IsDeleted.get -> bool
+Gridulator.Row.IsSelected.get -> bool
+Gridulator.Row.IsTreeExpanded.get -> bool
+Gridulator.Row.Position.get -> int
+Gridulator.Row.Select() -> void
+Gridulator.Row.Table.get -> Gridulator.GridTable!
+Gridulator.Row.ToggleSelect() -> void
+Gridulator.Row.TreeChildren.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Row.TreeCollapse() -> void
+Gridulator.Row.TreeExpand() -> void
+Gridulator.Row.TreeLevel.get -> int
+Gridulator.Row.TreeParent.get -> Gridulator.Row?
+Gridulator.Row.TreeToggle() -> void
+Gridulator.Row.Update(System.Collections.Generic.IDictionary<string!, object?>! changes) -> void
+Gridulator.RowEventArgs
+Gridulator.RowEventArgs.Row.get -> Gridulator.Row!
+Gridulator.RowEventArgs.RowEventArgs(Gridulator.Row! row) -> void
+Gridulator.RowFilterFunc
+Gridulator.RowRange
+Gridulator.RowRange.Active = 1 -> Gridulator.RowRange
+Gridulator.RowRange.All = 0 -> Gridulator.RowRange
+Gridulator.RowRange.Display = 2 -> Gridulator.RowRange
+Gridulator.RowSelectionChangedEventArgs
+Gridulator.RowSelectionChangedEventArgs.Added.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.RowSelectionChangedEventArgs.Removed.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.RowSelectionChangedEventArgs.RowSelectionChangedEventArgs(System.Collections.Generic.IReadOnlyList<Gridulator.Row!>! selected, System.Collections.Generic.IReadOnlyList<Gridulator.Row!>! added, System.Collections.Generic.IReadOnlyList<Gridulator.Row!>! removed) -> void
+Gridulator.RowSelectionChangedEventArgs.Selected.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.SortDirection
+Gridulator.SortDirection.Asc = 1 -> Gridulator.SortDirection
+Gridulator.SortDirection.Desc = 2 -> Gridulator.SortDirection
+Gridulator.SortDirection.None = 0 -> Gridulator.SortDirection
+Gridulator.SorterFunc
+Gridulator.SortSpec
+Gridulator.SortSpec.Dir.get -> Gridulator.SortDirection
+Gridulator.SortSpec.Field.get -> string!
+Gridulator.SortSpec.SortSpec(string! field, Gridulator.SortDirection dir) -> void
+Gridulator.TableOptions
+Gridulator.TableOptions.AddRowPos.get -> Gridulator.AddRowPosition
+Gridulator.TableOptions.AddRowPos.set -> void
+Gridulator.TableOptions.AutoColumns.get -> bool
+Gridulator.TableOptions.AutoColumns.set -> void
+Gridulator.TableOptions.Clipboard.get -> bool
+Gridulator.TableOptions.Clipboard.set -> void
+Gridulator.TableOptions.ClipboardCopyHeader.get -> bool
+Gridulator.TableOptions.ClipboardCopyHeader.set -> void
+Gridulator.TableOptions.ClipboardCopyRowRange.get -> string!
+Gridulator.TableOptions.ClipboardCopyRowRange.set -> void
+Gridulator.TableOptions.ClipboardPaste.get -> bool
+Gridulator.TableOptions.ClipboardPaste.set -> void
+Gridulator.TableOptions.ClipboardPasteAction.get -> string!
+Gridulator.TableOptions.ClipboardPasteAction.set -> void
+Gridulator.TableOptions.ColumnCalcs.get -> Gridulator.ColumnCalcsMode
+Gridulator.TableOptions.ColumnCalcs.set -> void
+Gridulator.TableOptions.ColumnHeaderSortMulti.get -> bool
+Gridulator.TableOptions.ColumnHeaderSortMulti.set -> void
+Gridulator.TableOptions.Columns.get -> System.Collections.Generic.IList<Gridulator.ColumnDefinition!>!
+Gridulator.TableOptions.Columns.set -> void
+Gridulator.TableOptions.Data.get -> System.Collections.IEnumerable?
+Gridulator.TableOptions.Data.set -> void
+Gridulator.TableOptions.DataTree.get -> bool
+Gridulator.TableOptions.DataTree.set -> void
+Gridulator.TableOptions.DataTreeBranchElement.get -> bool
+Gridulator.TableOptions.DataTreeBranchElement.set -> void
+Gridulator.TableOptions.DataTreeChildField.get -> string!
+Gridulator.TableOptions.DataTreeChildField.set -> void
+Gridulator.TableOptions.DataTreeChildIndent.get -> double
+Gridulator.TableOptions.DataTreeChildIndent.set -> void
+Gridulator.TableOptions.DataTreeElementColumn.get -> string?
+Gridulator.TableOptions.DataTreeElementColumn.set -> void
+Gridulator.TableOptions.DataTreeFilter.get -> bool
+Gridulator.TableOptions.DataTreeFilter.set -> void
+Gridulator.TableOptions.DataTreeSort.get -> bool
+Gridulator.TableOptions.DataTreeSort.set -> void
+Gridulator.TableOptions.DataTreeStartExpanded.get -> bool
+Gridulator.TableOptions.DataTreeStartExpanded.set -> void
+Gridulator.TableOptions.DataTreeStartExpandedFunction.get -> System.Func<Gridulator.Row!, int, bool>?
+Gridulator.TableOptions.DataTreeStartExpandedFunction.set -> void
+Gridulator.TableOptions.EditTriggerEvent.get -> Gridulator.EditTrigger
+Gridulator.TableOptions.EditTriggerEvent.set -> void
+Gridulator.TableOptions.GroupBy.get -> System.Collections.Generic.IList<string!>?
+Gridulator.TableOptions.GroupBy.set -> void
+Gridulator.TableOptions.GroupByFunctions.get -> System.Collections.Generic.IList<System.Func<object!, object?>!>?
+Gridulator.TableOptions.GroupByFunctions.set -> void
+Gridulator.TableOptions.GroupHeader.get -> System.Collections.Generic.IList<Gridulator.GroupHeaderFunc!>?
+Gridulator.TableOptions.GroupHeader.set -> void
+Gridulator.TableOptions.GroupStartOpen.get -> bool
+Gridulator.TableOptions.GroupStartOpen.set -> void
+Gridulator.TableOptions.GroupToggleOnHeaderClick.get -> bool
+Gridulator.TableOptions.GroupToggleOnHeaderClick.set -> void
+Gridulator.TableOptions.HeaderFilterLiveFilterDelay.get -> int
+Gridulator.TableOptions.HeaderFilterLiveFilterDelay.set -> void
+Gridulator.TableOptions.HeaderVisible.get -> bool
+Gridulator.TableOptions.HeaderVisible.set -> void
+Gridulator.TableOptions.History.get -> bool
+Gridulator.TableOptions.History.set -> void
+Gridulator.TableOptions.Index.get -> string!
+Gridulator.TableOptions.Index.set -> void
+Gridulator.TableOptions.InitialFilter.get -> System.Collections.Generic.IList<Gridulator.FilterSpec!>?
+Gridulator.TableOptions.InitialFilter.set -> void
+Gridulator.TableOptions.InitialHeaderFilter.get -> System.Collections.Generic.IDictionary<string!, object?>?
+Gridulator.TableOptions.InitialHeaderFilter.set -> void
+Gridulator.TableOptions.InitialSort.get -> System.Collections.Generic.IList<Gridulator.SortSpec!>?
+Gridulator.TableOptions.InitialSort.set -> void
+Gridulator.TableOptions.InitialState.get -> string?
+Gridulator.TableOptions.InitialState.set -> void
+Gridulator.TableOptions.Keybindings.get -> bool
+Gridulator.TableOptions.Keybindings.set -> void
+Gridulator.TableOptions.Layout.get -> Gridulator.LayoutMode
+Gridulator.TableOptions.Layout.set -> void
+Gridulator.TableOptions.LayoutColumnsOnNewData.get -> bool
+Gridulator.TableOptions.LayoutColumnsOnNewData.set -> void
+Gridulator.TableOptions.Locale.get -> string?
+Gridulator.TableOptions.Locale.set -> void
+Gridulator.TableOptions.MovableColumns.get -> bool
+Gridulator.TableOptions.MovableColumns.set -> void
+Gridulator.TableOptions.NestedFieldSeparator.get -> string?
+Gridulator.TableOptions.NestedFieldSeparator.set -> void
+Gridulator.TableOptions.Pagination.get -> bool
+Gridulator.TableOptions.Pagination.set -> void
+Gridulator.TableOptions.PaginationButtonCount.get -> int
+Gridulator.TableOptions.PaginationButtonCount.set -> void
+Gridulator.TableOptions.PaginationCounter.get -> string?
+Gridulator.TableOptions.PaginationCounter.set -> void
+Gridulator.TableOptions.PaginationInitialPage.get -> int
+Gridulator.TableOptions.PaginationInitialPage.set -> void
+Gridulator.TableOptions.PaginationSize.get -> int
+Gridulator.TableOptions.PaginationSize.set -> void
+Gridulator.TableOptions.PaginationSizeSelector.get -> System.Collections.Generic.IList<int>?
+Gridulator.TableOptions.PaginationSizeSelector.set -> void
+Gridulator.TableOptions.Placeholder.get -> string?
+Gridulator.TableOptions.Placeholder.set -> void
+Gridulator.TableOptions.RenderVerticalBuffer.get -> int
+Gridulator.TableOptions.RenderVerticalBuffer.set -> void
+Gridulator.TableOptions.ResizableColumns.get -> bool
+Gridulator.TableOptions.ResizableColumns.set -> void
+Gridulator.TableOptions.RowFactory.get -> System.Func<System.Collections.Generic.IDictionary<string!, object?>!, object!>?
+Gridulator.TableOptions.RowFactory.set -> void
+Gridulator.TableOptions.RowHeight.get -> double?
+Gridulator.TableOptions.RowHeight.set -> void
+Gridulator.TableOptions.SelectableRows.get -> bool
+Gridulator.TableOptions.SelectableRows.set -> void
+Gridulator.TableOptions.SelectableRowsCheck.get -> System.Func<Gridulator.Row!, bool>?
+Gridulator.TableOptions.SelectableRowsCheck.set -> void
+Gridulator.TableOptions.SelectableRowsMax.get -> int?
+Gridulator.TableOptions.SelectableRowsMax.set -> void
+Gridulator.TableOptions.SelectableRowsPersistence.get -> bool
+Gridulator.TableOptions.SelectableRowsPersistence.set -> void
+Gridulator.TableOptions.SelectableRowsRangeMode.get -> string!
+Gridulator.TableOptions.SelectableRowsRangeMode.set -> void
+Gridulator.TableOptions.SelectableRowsRollingSelection.get -> bool
+Gridulator.TableOptions.SelectableRowsRollingSelection.set -> void
+Gridulator.TableOptions.SortOrderReverse.get -> bool
+Gridulator.TableOptions.SortOrderReverse.set -> void
+Gridulator.TableOptions.TableOptions() -> void
+Gridulator.TableOptions.ValidationMode.get -> string!
+Gridulator.TableOptions.ValidationMode.set -> void
+Gridulator.ValidationFailedEventArgs
+Gridulator.ValidationFailedEventArgs.Cell.get -> Gridulator.Cell!
+Gridulator.ValidationFailedEventArgs.Errors.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Gridulator.ValidationFailedEventArgs.ValidationFailedEventArgs(Gridulator.Cell! cell, object? value, System.Collections.Generic.IReadOnlyList<string!>! errors) -> void
+Gridulator.ValidationFailedEventArgs.Value.get -> object?
+Gridulator.ValidatorFunc
+Gridulator.VerticalAlign
+Gridulator.VerticalAlign.Bottom = 2 -> Gridulator.VerticalAlign
+Gridulator.VerticalAlign.Middle = 1 -> Gridulator.VerticalAlign
+Gridulator.VerticalAlign.Top = 0 -> Gridulator.VerticalAlign
+override Gridulator.CalcRow.Kind.get -> Gridulator.DisplayRowKind
+override Gridulator.Cell.ToString() -> string!
+override Gridulator.Column.ToString() -> string!
+override Gridulator.ColumnWidth.Equals(object? obj) -> bool
+override Gridulator.ColumnWidth.GetHashCode() -> int
+override Gridulator.ColumnWidth.ToString() -> string!
+override Gridulator.FilterSpec.ToString() -> string!
+override Gridulator.GroupRow.Kind.get -> Gridulator.DisplayRowKind
+override Gridulator.GroupRow.ToString() -> string!
+override Gridulator.Modules.ClipboardModule.Name.get -> string!
+override Gridulator.Modules.ColumnCalcsModule.Name.get -> string!
+override Gridulator.Modules.DataTreeModule.Name.get -> string!
+override Gridulator.Modules.EditModule.Name.get -> string!
+override Gridulator.Modules.ExportModule.Name.get -> string!
+override Gridulator.Modules.FilterModule.Name.get -> string!
+override Gridulator.Modules.FormatModule.Name.get -> string!
+override Gridulator.Modules.GroupRowsModule.Name.get -> string!
+override Gridulator.Modules.HistoryModule.Name.get -> string!
+override Gridulator.Modules.LocalizeModule.InitOrder.get -> int
+override Gridulator.Modules.LocalizeModule.Name.get -> string!
+override Gridulator.Modules.MutatorModule.Name.get -> string!
+override Gridulator.Modules.PageModule.Name.get -> string!
+override Gridulator.Modules.PersistenceModule.InitOrder.get -> int
+override Gridulator.Modules.PersistenceModule.Name.get -> string!
+override Gridulator.Modules.SelectRowModule.Name.get -> string!
+override Gridulator.Modules.SortModule.Name.get -> string!
+override Gridulator.Modules.ValidateModule.Name.get -> string!
+override Gridulator.Rendering.CheckboxContent.PlainText.get -> string!
+override Gridulator.Rendering.GlyphContent.PlainText.get -> string!
+override Gridulator.Rendering.GridColor.Equals(object? obj) -> bool
+override Gridulator.Rendering.GridColor.GetHashCode() -> int
+override Gridulator.Rendering.GridColor.ToString() -> string!
+override Gridulator.Rendering.GridFont.Equals(object? obj) -> bool
+override Gridulator.Rendering.GridFont.GetHashCode() -> int
+override Gridulator.Rendering.ImageContent.PlainText.get -> string!
+override Gridulator.Rendering.ProgressContent.PlainText.get -> string!
+override Gridulator.Rendering.StarContent.PlainText.get -> string!
+override Gridulator.Rendering.TextContent.PlainText.get -> string!
+override Gridulator.Rendering.TickCrossContent.PlainText.get -> string!
+override Gridulator.Rendering.ToggleContent.PlainText.get -> string!
+override Gridulator.Rendering.TrafficLightContent.PlainText.get -> string!
+override Gridulator.Row.Kind.get -> Gridulator.DisplayRowKind
+override Gridulator.Row.ToString() -> string!
+override Gridulator.SortSpec.ToString() -> string!
+static Gridulator.ColumnDefinition.ValueTooltip.get -> System.Func<Gridulator.Cell!, string?>!
+static Gridulator.ColumnWidth.implicit operator Gridulator.ColumnWidth(double pixels) -> Gridulator.ColumnWidth
+static Gridulator.ColumnWidth.implicit operator Gridulator.ColumnWidth(string! text) -> Gridulator.ColumnWidth
+static Gridulator.ColumnWidth.operator !=(Gridulator.ColumnWidth left, Gridulator.ColumnWidth right) -> bool
+static Gridulator.ColumnWidth.operator ==(Gridulator.ColumnWidth left, Gridulator.ColumnWidth right) -> bool
+static Gridulator.ColumnWidth.Parse(string! text) -> Gridulator.ColumnWidth
+static Gridulator.ColumnWidth.Percent(double value) -> Gridulator.ColumnWidth
+static Gridulator.ColumnWidth.Pixels(double value) -> Gridulator.ColumnWidth
+static Gridulator.Data.ParamBag.Empty.get -> Gridulator.Data.ParamBag!
+static Gridulator.FilterSpec.FromFunction(Gridulator.RowFilterFunc! function, Gridulator.Data.ParamBag? parameters = null) -> Gridulator.FilterSpec!
+static Gridulator.FilterSpec.Or(params Gridulator.FilterSpec![]! filters) -> Gridulator.FilterSpec!
+static Gridulator.Modules.ColumnCalcsModule.Calculations.get -> System.Collections.Generic.Dictionary<string!, Gridulator.CalcFunc!>!
+static Gridulator.Modules.FilterModule.Filters.get -> System.Collections.Generic.Dictionary<string!, Gridulator.FilterFunc!>!
+static Gridulator.Modules.FilterModule.HasHeaderFilter(Gridulator.Column! column) -> bool
+static Gridulator.Modules.FormatModule.Formatters.get -> System.Collections.Generic.Dictionary<string!, Gridulator.FormatterFunc!>!
+static Gridulator.Modules.LocalizeModule.Languages.get -> System.Collections.Generic.Dictionary<string!, System.Collections.Generic.Dictionary<string!, string!>!>!
+static Gridulator.Modules.SortModule.Sorters.get -> System.Collections.Generic.Dictionary<string!, Gridulator.SorterFunc!>!
+static Gridulator.Modules.ValidateModule.HasValidators(Gridulator.Column! column) -> bool
+static Gridulator.Modules.ValidateModule.Validators.get -> System.Collections.Generic.Dictionary<string!, Gridulator.ValidatorFunc!>!
+static Gridulator.Rendering.CellContent.Empty.get -> Gridulator.Rendering.CellContent!
+static Gridulator.Rendering.CellContent.FromText(string! text) -> Gridulator.Rendering.TextContent!
+static Gridulator.Rendering.GridColor.FromRgb(byte r, byte g, byte b) -> Gridulator.Rendering.GridColor
+static Gridulator.Rendering.GridColor.operator !=(Gridulator.Rendering.GridColor left, Gridulator.Rendering.GridColor right) -> bool
+static Gridulator.Rendering.GridColor.operator ==(Gridulator.Rendering.GridColor left, Gridulator.Rendering.GridColor right) -> bool
+static Gridulator.Rendering.GridColor.Parse(string! text) -> Gridulator.Rendering.GridColor
+static Gridulator.Rendering.GridColor.Transparent.get -> Gridulator.Rendering.GridColor
+static Gridulator.Rendering.GridColor.TryParse(string? text, out Gridulator.Rendering.GridColor color) -> bool
+static Gridulator.Rendering.GridTheme.Default.get -> Gridulator.Rendering.GridTheme!
+static Gridulator.Rendering.GridTheme.Midnight.get -> Gridulator.Rendering.GridTheme!
+virtual Gridulator.CalcFunc.Invoke(System.Collections.Generic.IReadOnlyList<object?>! values, System.Collections.Generic.IReadOnlyList<object!>! data, Gridulator.Data.ParamBag! parameters) -> object?
+virtual Gridulator.EditableFunc.Invoke(Gridulator.Cell! cell) -> bool
+virtual Gridulator.FilterFunc.Invoke(object? filterValue, object? rowValue, object! rowData, Gridulator.Data.ParamBag! parameters) -> bool
+virtual Gridulator.FormatterFunc.Invoke(Gridulator.Cell! cell, Gridulator.Data.ParamBag! parameters) -> Gridulator.Rendering.CellContent!
+virtual Gridulator.GridModule.InitOrder.get -> int
+virtual Gridulator.GroupHeaderFunc.Invoke(object? value, int count, System.Collections.Generic.IReadOnlyList<object!>! data, Gridulator.GroupRow! group) -> string!
+virtual Gridulator.MutatorFunc.Invoke(object? value, object! data, string! type, Gridulator.Data.ParamBag! parameters, Gridulator.Cell? cell) -> object?
+virtual Gridulator.RowFilterFunc.Invoke(object! rowData, Gridulator.Data.ParamBag! parameters) -> bool
+virtual Gridulator.SorterFunc.Invoke(object? a, object? b, Gridulator.Row! aRow, Gridulator.Row! bRow, Gridulator.Column! column, Gridulator.SortDirection dir, Gridulator.Data.ParamBag! parameters) -> int
+virtual Gridulator.ValidatorFunc.Invoke(Gridulator.Cell! cell, object? value, object? parameter) -> bool

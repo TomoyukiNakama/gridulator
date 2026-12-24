@@ -8,7 +8,7 @@ namespace Gridulator;
 public abstract class GridModule
 {
     /// <summary>Creates the module.</summary>
-    protected GridModule(GridTable table) => Table = table ?? throw new ArgumentNullException(nameof(table));
+    private protected GridModule(GridTable table) => Table = table ?? throw new ArgumentNullException(nameof(table));
 
     /// <summary>The owning table.</summary>
     protected GridTable Table { get; }
@@ -20,8 +20,8 @@ public abstract class GridModule
     public virtual int InitOrder => 0;
 
     /// <summary>Called once after columns are created and before data is loaded.</summary>
-    internal protected virtual void Initialize() { }
+    internal virtual void Initialize() { }
 
     /// <summary>Called after the columns were (re)built.</summary>
-    internal protected virtual void OnColumnsChanged() { }
+    internal virtual void OnColumnsChanged() { }
 }

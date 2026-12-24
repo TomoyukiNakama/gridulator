@@ -36,13 +36,13 @@ public sealed class SortModule : GridModule
     };
 
     /// <inheritdoc />
-    internal protected override void Initialize()
+    internal override void Initialize()
     {
         if (Table.Options.InitialSort is { Count: > 0 } initial) SetSortList(initial);
     }
 
     /// <inheritdoc />
-    internal protected override void OnColumnsChanged()
+    internal override void OnColumnsChanged()
     {
         _resolved.Clear();
         _sortList = _sortList.Where(s => Table.Columns.Leaves.Contains(s.Column)).ToList();
@@ -73,7 +73,7 @@ public sealed class SortModule : GridModule
     /// Applies a header click: cycles the column's direction, adding to the existing sort
     /// when <paramref name="multi"/> (Shift/Ctrl) and <see cref="TableOptions.ColumnHeaderSortMulti"/> are set.
     /// </summary>
-    public void HeaderClick(Column column, bool multi)
+    internal void HeaderClick(Column column, bool multi)
     {
         if (column is null) throw new ArgumentNullException(nameof(column));
         if (!column.IsSortable) return;

@@ -38,7 +38,7 @@ public sealed class MutatorModule : GridModule
     /// Returns a dictionary copy of a row's data with accessors applied (Tabulator <c>getData(type)</c>
     /// for "clipboard"/"download"); only fields that have columns are included.
     /// </summary>
-    public Dictionary<string, object?> GetAccessedData(Row row, string type)
+    internal Dictionary<string, object?> GetAccessedData(Row row, string type)
     {
         if (row is null) throw new ArgumentNullException(nameof(row));
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);

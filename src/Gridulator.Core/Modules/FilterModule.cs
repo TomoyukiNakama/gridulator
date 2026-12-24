@@ -22,7 +22,7 @@ public sealed class FilterModule : GridModule
     public static Dictionary<string, FilterFunc> Filters { get; } = BuiltInFilters.Create();
 
     /// <inheritdoc />
-    internal protected override void Initialize()
+    internal override void Initialize()
     {
         if (Table.Options.InitialFilter is { } initial) _filters.AddRange(initial);
         if (Table.Options.InitialHeaderFilter is { } headers)
@@ -36,13 +36,16 @@ public sealed class FilterModule : GridModule
     }
 
     /// <inheritdoc />
-    internal protected override void OnColumnsChanged()
+    internal override void OnColumnsChanged()
     {
         foreach (var c in _headerFilters.Keys.Where(c => !Table.Columns.Leaves.Contains(c)).ToList()) _headerFilters.Remove(c);
     }
 
+    /// <summary>Replaces all filters with one (Tabulator <c>setFilter(field, type, value)</c>).</summary>
+    public void SetFilter(string field, string type, object? value) => SetFilter(field, type, value, null);
+
     /// <summary>Replaces all filters with one (Tabulator <c>setFilter(field, type, value, params)</c>).</summary>
-    public void SetFilter(string field, string type, object? value, ParamBag? parameters = null) =>
+    public void SetFilter(string field, string type, object? value, ParamBag? parameters) =>
         SetFilter(new[] { new FilterSpec(field, type, value, parameters) });
 
     /// <summary>Replaces all filters (Tabulator <c>setFilter(array)</c>). Entries are ANDed.</summary>
@@ -55,7 +58,10 @@ public sealed class FilterModule : GridModule
     }
 
     /// <summary>Replaces all filters with a custom function.</summary>
-    public void SetFilter(RowFilterFunc function, ParamBag? parameters = null) =>
+    public void SetFilter(RowFilterFunc function) => SetFilter(function, null);
+
+    /// <summary>Replaces all filters with a custom function that receives <paramref name="parameters"/>.</summary>
+    public void SetFilter(RowFilterFunc function, ParamBag? parameters) =>
         SetFilter(new[] { FilterSpec.FromFunction(function, parameters) });
 
     /// <summary>Adds a filter (Tabulator <c>addFilter</c>).</summary>

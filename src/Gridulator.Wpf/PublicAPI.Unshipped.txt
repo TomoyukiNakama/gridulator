@@ -1,0 +1,17 @@
+#nullable enable
+const Gridulator.Wpf.GridControl.HorizontalScrollBarPartName = "PART_HorizontalScrollBar" -> string!
+const Gridulator.Wpf.GridControl.SurfacePartName = "PART_Surface" -> string!
+const Gridulator.Wpf.GridControl.VerticalScrollBarPartName = "PART_VerticalScrollBar" -> string!
+Gridulator.Wpf.GridControl
+Gridulator.Wpf.GridControl.GridControl() -> void
+Gridulator.Wpf.GridControl.LinkClicked -> System.EventHandler<string!>?
+Gridulator.Wpf.GridControl.Load(Gridulator.TableOptions! options) -> Gridulator.GridTable!
+Gridulator.Wpf.GridControl.ScrollToColumn(Gridulator.Column! column) -> void
+Gridulator.Wpf.GridControl.ScrollToRow(Gridulator.Row! row, Gridulator.Rendering.ScrollPosition position = Gridulator.Rendering.ScrollPosition.Nearest) -> void
+Gridulator.Wpf.GridControl.Table.get -> Gridulator.GridTable?
+Gridulator.Wpf.GridControl.Table.set -> void
+Gridulator.Wpf.Primitives.GridSurface
+Gridulator.Wpf.Primitives.GridSurface.GridSurface() -> void
+override Gridulator.Wpf.GridControl.OnApplyTemplate() -> void
+override Gridulator.Wpf.GridControl.OnGotKeyboardFocus(System.Windows.Input.KeyboardFocusChangedEventArgs! e) -> void
+static readonly Gridulator.Wpf.GridControl.TableProperty -> System.Windows.DependencyProperty!

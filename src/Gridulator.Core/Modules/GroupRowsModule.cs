@@ -26,7 +26,7 @@ public sealed class GroupRowsModule : GridModule
     public bool IsEnabled => _groupFuncs.Count > 0;
 
     /// <inheritdoc />
-    internal protected override void Initialize() => Configure(Table.Options.GroupByFunctions, Table.Options.GroupBy);
+    internal override void Initialize() => Configure(Table.Options.GroupByFunctions, Table.Options.GroupBy);
 
     private void Configure(IList<Func<object, object?>>? funcs, IList<string>? fields)
     {
