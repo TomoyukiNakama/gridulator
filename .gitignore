@@ -497,3 +497,6 @@ DECISIONS.md
 REPORT.md
 MANUAL_CHECK.md
 DOCS_OUTLINE.md
+docs/site/_site/
+docs/site/obj/
+DOCS_FINDINGS.md
