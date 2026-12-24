@@ -2,9 +2,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:g="using:Gridulator.Avalonia"
         x:Class="Gridulator.Docs.Avalonia.Features.ThemeWindow"
-        Title="商品一覧" Width="600" Height="400">
+        Title="Products" Width="600" Height="400">
     <!-- <grid> -->
-    <!-- 枠の色、太さ、角の丸みは、コントロールのプロパティで決める -->
+    <!-- The border color, thickness and corner radius are set by the control's properties -->
     <g:GridControl x:Name="Grid" BorderBrush="#2f5597" BorderThickness="1" CornerRadius="4" Margin="8" />
     <!-- </grid> -->
 </Window>

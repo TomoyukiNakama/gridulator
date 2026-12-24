@@ -4,7 +4,7 @@ using Gridulator.Wpf;
 
 namespace Gridulator.Docs.Wpf.Features;
 
-/// <summary>機能ガイド「行の追加・削除・更新」の、コントロールを使う例。</summary>
+/// <summary>Example for the "Adding, deleting and updating rows" feature guide that uses the control.</summary>
 public class RowsFeatureWindow : Window
 {
     private readonly GridControl _grid = new();
@@ -20,7 +20,7 @@ public class RowsFeatureWindow : Window
         // <scroll>
         var row = _grid.Table!.AddRow(product);
 
-        // 足した行が見える所までスクロールする。ScrollPosition.Center は、行を真ん中に出す
+        // Scroll until the added row is visible. ScrollPosition.Center puts the row in the middle
         _grid.ScrollToRow(row, ScrollPosition.Center);
         // </scroll>
     }

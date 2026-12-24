@@ -5,7 +5,7 @@
     xmlns:g="clr-namespace:Gridulator.Wpf;assembly=Gridulator.Wpf"
     xmlns:p="clr-namespace:Gridulator.Wpf.Primitives;assembly=Gridulator.Wpf">
 
-    <!-- App.xaml の Application.Resources などに入れると、すべての GridControl に効く -->
+    <!-- Put it in Application.Resources in App.xaml (or similar) to apply it to every GridControl -->
     <Style TargetType="{x:Type g:GridControl}">
         <Setter Property="Template">
             <Setter.Value>
@@ -20,9 +20,9 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <!-- 表を描く部分。名前は PART_Surface で、必ず置く -->
+                            <!-- The part that draws the table. Its name is PART_Surface, and it is required -->
                             <p:GridSurface x:Name="PART_Surface" />
-                            <!-- スクロールバー。なくてもよい（ホイールとキーボードではスクロールできる） -->
+                            <!-- Scroll bars. Optional (the wheel and keyboard still scroll) -->
                             <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Orientation="Vertical" Visibility="Collapsed" />
                             <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="1" Orientation="Horizontal" Visibility="Collapsed" />
                         </Grid>

@@ -4,7 +4,7 @@ using Gridulator.WinForms;
 
 namespace Gridulator.Docs.WinForms.Features;
 
-/// <summary>機能ガイド「見た目（テーマ）」の WinForms の例。</summary>
+/// <summary>WinForms example for the "Appearance (themes)" feature guide.</summary>
 public class ThemeForm : Form
 {
     public ThemeForm()
@@ -14,20 +14,20 @@ public class ThemeForm : Form
         Controls.Add(grid);
         var table = grid.Load(new TableOptions { Data = ProductCatalog.Create(), AutoColumns = true });
 
-        // セルの色と文字は、表の Theme で決める
+        // The cell colors and fonts are set by the table's Theme
         table.Theme = GridTheme.Midnight;
         // </code>
     }
 
-    /// <summary>Main の最初に呼ぶ（Application.Run より前）。</summary>
+    /// <summary>Call at the start of Main (before Application.Run).</summary>
     public static void ConfigureHighDpi()
     {
         // <highdpi>
 #if NET
-        // .NET 8 以降: モニターごとの DPI に合わせて描く
+        // .NET 8 and later: draw for the DPI of each monitor
         Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
 #endif
-        // .NET Framework では、App.config と app.manifest で設定する
+        // On .NET Framework, set it in App.config and app.manifest
         Application.EnableVisualStyles();
         // </highdpi>
     }

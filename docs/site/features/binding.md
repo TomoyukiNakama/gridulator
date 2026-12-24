@@ -1,47 +1,47 @@
-# データ連動
+# Data binding
 
-## できること
+## What you can do
 
-表に渡したコレクションと、表の中身を連動させます。
+Keep the collection you pass to the table and the table's contents in sync.
 
-- コレクションに項目を足したり消したりすると、表の行も増えたり減ったりします。
-- 項目のプロパティを変えると、その行が描き直されます。
-- 表で編集した値は、コレクションの項目に入ります。表で足した行と消した行も、コレクションに反映されます。
+- When you add or remove items in the collection, rows are added to or removed from the table.
+- When you change a property of an item, that row is redrawn.
+- Values edited in the table go into the collection's items. Rows added and deleted in the table are also reflected in the collection.
 
-この連動は、何も設定しなくても働きます（`TableOptions.ReactiveData` の既定は `true`）。
-連動するのは、変更を知らせるコレクションです。
+This works without any settings (`TableOptions.ReactiveData` is `true` by default).
+It works with collections that report their changes.
 
-| 渡すもの | 追加・削除などを追いかける | 項目の値の変更を追いかける | 表の追加・削除を書き戻す |
+| What you pass | Follows adds, removes, etc. | Follows changes to item values | Writes table adds and deletes back |
 |---|---|---|---|
-| `ObservableCollection<T>` | する | 項目が `INotifyPropertyChanged` を実装していればする | する |
-| `BindingList<T>` | する | 項目が `INotifyPropertyChanged` を実装していればする | する |
-| `DataView`（`DataTable.DefaultView`） | する | する | する |
-| `List<T>`、配列 | しない | 項目が `INotifyPropertyChanged` を実装していればする | しない |
+| `ObservableCollection<T>` | Yes | Yes, if the items implement `INotifyPropertyChanged` | Yes |
+| `BindingList<T>` | Yes | Yes, if the items implement `INotifyPropertyChanged` | Yes |
+| `DataView` (`DataTable.DefaultView`) | Yes | Yes | Yes |
+| `List<T>`, arrays | No | Yes, if the items implement `INotifyPropertyChanged` | No |
 
-`INotifyPropertyChanged` は、プロパティの値が変わったことを知らせるインターフェイスです。
-チュートリアルの `Product` クラスが実装しています。
+`INotifyPropertyChanged` is an interface that reports that a property value has changed.
+The `Product` class in the tutorial implements it.
 
-ここでは、チュートリアルの「データと連動させる」より詳しく説明します。
+This page goes into more detail than step 7 of the tutorials, which keeps the data in sync.
 
-## 最小のコード
+## Minimal code
 
-渡し方は UI ごとに違います。
+How you pass the data depends on the UI.
 
 ### WPF
 
-`GridControl` の `ItemsSource` に、コレクションをバインドします。
+Bind a collection to the `ItemsSource` of `GridControl`.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Tutorial/DisplayWindow.xaml#window)]
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Tutorial/ProductsViewModel.cs#viewmodel)]
 
-コードで入れてもかまいません。
+You can also set it in code.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/BindingFeatureWindow.cs#code)]
 
 ### WinForms
 
-`GridControl` の `DataSource` に入れます。
+Set it to the `DataSource` of `GridControl`.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#bindinglist)]
 
@@ -49,160 +49,160 @@
 
 ### Avalonia
 
-`GridControl` の `ItemsSource` に、コレクションをバインドします。
+Bind a collection to the `ItemsSource` of `GridControl`.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/DisplayWindow.axaml#window)]
 
-コードで入れてもかまいません。
+You can also set it in code.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/BindingFeatureWindow.cs#code)]
 
-### 列と Load
+### Columns and Load
 
-上の例では列を指定していないので、項目の公開プロパティから列が自動で作られます。
-列を決めるときは、`Load` に `TableOptions` を渡します。
-`ItemsSource`（WinForms では `DataSource`）に入っているデータは、`Load` で作った表にも渡されます。
-`Load` と `ItemsSource` の順番は、どちらが先でもかまいません。
+The examples above do not specify columns, so columns are created automatically from the items' public properties.
+To choose the columns, pass `TableOptions` to `Load`.
+The data in `ItemsSource` (`DataSource` in WinForms) is also passed to the table that `Load` creates.
+`Load` and `ItemsSource` can be set in either order.
 
-## 結果の画像
+## Result
 
-次の例は、表を作った後でコレクションを変えます。
-ここでは `ItemsSource` を使わず、`TableOptions.Data` にコレクションを直接渡しています。
-この渡し方でも、同じように連動します。
+The next example changes the collection after the table is created.
+Here the collection is passed directly to `TableOptions.Data`, without `ItemsSource`.
+This works in the same way.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/BindingExamples.cs#data)]
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/BindingExamples.cs#changes)]
 
-![コレクションの変更が反映された表。先頭に新しい商品があり、みかんが消え、りんごの価格が 9800 になっている](../images/features/binding-data.png)
+![A table that shows the collection changes. A new product is at the top, Mandarin is gone, and the price of Apple is 9800](../images/features/binding-data.png)
 
-## よく使う設定
+## Common settings
 
-### 表に反映されるもの
+### What is reflected in the table
 
-コレクションの次の変更が、表に反映されます。
+These changes to the collection are reflected in the table.
 
-| コレクションの変更 | 表の動き |
+| Change to the collection | What the table does |
 |---|---|
-| 追加（`Add`、`Insert`） | コレクションと同じ位置に行を足します |
-| 削除（`Remove`、`RemoveAt`） | その項目の行を消します |
-| 移動（`Move`） | 行を同じ位置に動かします |
-| 置き換え（`collection[i] = 新しい項目`） | 古い行を消し、新しい行を足します |
-| まとめての変更（`Clear` など、Reset の通知） | コレクションの今の中身に合わせます。残った項目の行は、そのまま使います |
-| 項目のプロパティの変更 | その行を描き直します。列の集計も計算し直します |
+| Add (`Add`, `Insert`) | Adds a row at the same position as in the collection |
+| Remove (`Remove`, `RemoveAt`) | Deletes that item's row |
+| Move (`Move`) | Moves the row to the same position |
+| Replace (`collection[i] = newItem`) | Deletes the old row and adds a new row |
+| Bulk change (`Clear` and other Reset notifications) | Matches the current contents of the collection. Rows for items that remain are kept as they are |
+| Change to an item property | Redraws that row. Column calculations are also recalculated |
 
-- 行は、項目のオブジェクトそのもので見分けます。値が同じでも、別のオブジェクトなら別の行です。
-- 項目を足したり動かしたりしても、残った行の選択の状態は変わりません。
-- 足した行にも、今の並べ替えと絞り込みが効きます。
-- 項目の**値**が変わったときは、並べ替えと絞り込みをやり直しません。行は今の位置のまま描き直されます。
-- 項目の値が変わると、`GridTable.RowUpdated` イベントが起きます。
+- Rows are identified by the item object itself. Two different objects are different rows, even if their values are the same.
+- Adding or moving items does not change the selection of the remaining rows.
+- The current sort and filter also apply to added rows.
+- When an item's **values** change, the sort and filter are not run again. The row is redrawn where it is.
+- When an item's value changes, the `GridTable.RowUpdated` event is raised.
 
-UI スレッドでコレクションを続けて変えたときは、表の並べ替えと絞り込みは、UI スレッドの手が空いたときに 1 回だけ行います。
-たくさんの項目をループで足しても、重くなりません。
-その間に `GetRows` や `GetData` などで表から読むと、その時点の変更をすぐに反映してから返します。
+When you change the collection several times in a row on the UI thread, the table sorts and filters only once, when the UI thread is idle.
+Adding many items in a loop does not slow things down.
+If you read from the table in the meantime (with `GetRows`, `GetData` and so on), it applies the pending changes first and then returns.
 
-### 書き戻されるもの
+### What is written back
 
-表での次の操作は、コレクションにも反映されます。
+These operations in the table are also reflected in the collection.
 
-| 表での操作 | コレクションへの反映 |
+| Operation in the table | What happens in the collection |
 |---|---|
-| セルの編集、`UpdateRow`、貼り付け | 項目のプロパティに値が入ります |
-| `AddRow`、`AddData`、行の貼り付け | 項目を足します。表の行の順に合う位置に入ります |
-| `DeleteRow` | 項目を消します |
-| 元に戻す・やり直す（`History`） | 上の操作と同じように反映されます |
+| Cell edits, `UpdateRow`, paste | The value goes into the item's property |
+| `AddRow`, `AddData`, pasting rows | Adds an item, at the position that matches the order of the table rows |
+| `DeleteRow` | Removes the item |
+| Undo and redo (`History`) | Reflected in the same way as the operations above |
 
-セルの値は、項目のオブジェクトに直接書きます。
-そのため、セルの編集は、どのコレクションを渡しても（`List<T>` でも）項目に入ります。
+Cell values are written directly to the item object.
+So cell edits go into the item whatever collection you passed (even `List<T>`).
 
-`AddRow` に、コレクションの項目と違う型のデータを渡すこともできます（例: `Product` のコレクションに `Dictionary`）。
-このときは、行は表にだけ足され、コレクションには入りません。
+You can pass `AddRow` data of a different type from the collection's items (for example, a `Dictionary` for a collection of `Product`).
+In that case the row is added only to the table, not to the collection.
 
-### DataTable と DataView
+### DataTable and DataView
 
-`DataTable` は、`DataView` を通して渡します。
+Pass a `DataTable` through a `DataView`.
 
-- WPF の `ItemsSource` には、`DataTable.DefaultView` を渡します。`ItemsSource` の型は `IEnumerable` なので、`DataTable` そのものは渡せません。
-- WinForms の `DataSource` には、`DataTable` をそのまま渡せます（中で `DefaultView` を使います）。
-- Avalonia で `DataView` を渡したときの動きは、まだ確かめていません。
+- For `ItemsSource` in WPF, pass `DataTable.DefaultView`. `ItemsSource` is of type `IEnumerable`, so you cannot pass the `DataTable` itself.
+- For `DataSource` in WinForms, you can pass the `DataTable` as it is (it uses `DefaultView` internally).
+- What happens when you pass a `DataView` in Avalonia has not been checked yet.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/BindingFeatureWindow.cs#datatable)]
 
-- 列を指定しないときは、`DataTable` の列から列が作られます。行が 0 件でも作られます。
-- 値のない所（`DBNull`）は、表では値なし（null）として扱います。空で表示されます。
-- 表で値を消すと、`DataTable` には `DBNull` が入ります。
-- 表で入れた値は、列の型に変換してから `DataTable` に入れます（例: 文字の `"7"` を `int` の列に入れると `7`）。
-- 表で行を足すと、`DataView.AddNew` で `DataTable` に行を作り、値を写します。その後、表の行のデータ（`Row.Data`）は新しい `DataRowView` になります。
+- When you do not specify columns, columns are created from the `DataTable` columns. This works even with 0 rows.
+- Empty values (`DBNull`) are treated as no value (null) in the table. They are shown as empty.
+- When you clear a value in the table, `DBNull` goes into the `DataTable`.
+- Values entered in the table are converted to the column type before they go into the `DataTable` (for example, the text `"7"` in an `int` column becomes `7`).
+- When you add a row in the table, it creates a row in the `DataTable` with `DataView.AddNew` and copies the values. After that, the table row's data (`Row.Data`) is the new `DataRowView`.
 
-WinForms では、`BindingSource` を通して渡すこともできます。
-`BindingSource` の `Filter` で絞り込んだ結果が、表に出ます。
+In WinForms, you can also pass it through a `BindingSource`.
+The result filtered with the `BindingSource`'s `Filter` is shown in the table.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#bindingsource)]
 
-### スレッドの決まり
+### Threading rules
 
-別のスレッドからデータを変えるときは、次の決まりがあります。
+When you change data from another thread, these rules apply.
 
-- **項目のプロパティの変更**は、どのスレッドからでもかまいません。
-  表は変更をためておき、UI スレッドで行ごとに 1 回描き直します。
-- **コレクションの追加・削除・移動・置き換え**は、UI スレッドで行ってください。
-  別のスレッドで行うと、そのコードに `InvalidOperationException` が起きます。
-  メッセージは「グリッドに表示中のデータが UI スレッド以外から変更されました。UI スレッドから変更してください」で始まり、UI ごとの直し方が続きます。
-  例外が起きた後、表は UI スレッドでコレクションの今の中身に合わせ直します。
+- **Changes to item properties** can be made from any thread.
+  The table collects the changes and redraws each row once on the UI thread.
+- **Adding, removing, moving and replacing items in the collection** must be done on the UI thread.
+  If you do it on another thread, that code gets an `InvalidOperationException`.
+  The message starts with a sentence saying (in Japanese) that data shown in the grid was changed from a thread other than the UI thread and must be changed from the UI thread, followed by how to fix it for each UI.
+  After the exception, the table matches the current contents of the collection again on the UI thread.
 
-時間のかかる読み込みは別のスレッドで行い、コレクションへの追加は UI スレッドに戻ってから行います。
-`await` の後は UI スレッドに戻っているので、そのまま足せます。
-別のスレッドのコードから足すときは、UI スレッドに処理を渡します。
+Do slow loading on another thread, and add to the collection after you are back on the UI thread.
+After `await` you are back on the UI thread, so you can add directly.
+When adding from code on another thread, hand the work to the UI thread.
 
-WPF（`Dispatcher.Invoke`）:
+WPF (`Dispatcher.Invoke`):
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/BindingFeatureWindow.cs#thread)]
 
-WinForms（`Control.Invoke`）:
+WinForms (`Control.Invoke`):
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#thread)]
 
-Avalonia（`Dispatcher.UIThread.Post`）:
+Avalonia (`Dispatcher.UIThread.Post`):
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/BindingFeatureWindow.cs#thread)]
 
-### 画面から外れている間
+### While off screen
 
-- **WPF**: `GridControl` がウィンドウから外れている間（`Unloaded` の後。タブを切り替えたときなど）は、コレクションの変更を追いかけません。
-  もう一度表示されたとき（`Loaded`）に、コレクションの今の中身に合わせます。
-- **Avalonia**: ビジュアルツリーから外れている間は、同じように追いかけません。もう一度つながったときに合わせます。
-- **WinForms**: 表を差し替えるか、コントロールを `Dispose` するまで、追いかけ続けます。
+- **WPF**: While the `GridControl` is out of the window (after `Unloaded`, for example when you switch tabs), it does not follow changes to the collection.
+  When it is shown again (`Loaded`), it matches the current contents of the collection.
+- **Avalonia**: While it is out of the visual tree, it does not follow changes either. It matches again when it is reattached.
+- **WinForms**: It keeps following until you replace the table or `Dispose` the control.
 
-追いかけない間は、表はコレクションと項目のイベントを登録していません。
-そのため、長く生きるコレクションが、画面から外れた表をメモリに残し続けることはありません。
+While it is not following, the table has no handlers registered on the collection or the items.
+So a long-lived collection does not keep an off-screen table in memory.
 
-### 連動をやめる
+### Turning binding off
 
-`ReactiveData` を `false` にすると、連動しません。
+Set `ReactiveData` to `false` to turn it off.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/BindingExamples.cs#off)]
 
-- コレクションに項目を足しても、表には出ません。
-- 表で行を足したり消したりしても、コレクションは変わりません。
-- セルの値は項目のオブジェクトから読むので、項目の値を変えると、次に描き直したときに新しい値が出ます。すぐには描き直しません。
+- Adding items to the collection does not show them in the table.
+- Adding or deleting rows in the table does not change the collection.
+- Cell values are read from the item objects, so when you change an item's value, the new value appears the next time the table is redrawn. It is not redrawn right away.
 
-次は、コレクションに 1 件足してから、表で 1 行消したときの出力です。
+This is the output after adding 1 item to the collection and then deleting 1 row in the table.
 
 [!code-text[](output/binding-reactive-off.txt)]
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `ReactiveData` | コレクションと表を連動させるか | `true` |
-| `Data` | 表に出すデータ。`ItemsSource`（WinForms では `DataSource`）があれば、そちらが使われます | なし |
+| `ReactiveData` | Whether to keep the collection and table in sync | `true` |
+| `Data` | The data to show. If `ItemsSource` (`DataSource` in WinForms) is set, that is used instead | None |
 
-## 注意点
+## Notes
 
-- コレクションへの追加・削除は、必ず UI スレッドで行ってください。別のスレッドで行うと例外になります。
-- 項目の値が変わっても、並べ替えと絞り込みはやり直しません。並べ直すには、コードから並べ替えを設定し直します。
-- `List<T>` と配列は、表を作ったときの中身のままです。後から足しても表には出ません。
-- コードで `SetData` や `ClearData` を呼ぶと、表は新しいデータに切り替わり、それまでのコレクションを追いかけなくなります。
-  コレクションの中身は変わりません。コレクションを空にしたいときは、コレクションの `Clear` を呼んでください。
-  （[行の追加・削除・更新](rows.md) も見てください。）
-- `ItemsSource`（WinForms では `DataSource`）に別のコレクションを入れると、表はそのコレクションに切り替わります。
-- 項目の値の変更が表に出るのは、`INotifyPropertyChanged` を実装したクラス（または `DataView`）だけです。
-- WinForms の `DataSource` に、リストでもリストのもと（`IListSource`）でもないものを入れると、`ArgumentException` が起きます。
+- Always add to and remove from the collection on the UI thread. Doing it on another thread throws an exception.
+- When item values change, the sort and filter are not run again. To re-sort, set the sort again from code.
+- `List<T>` and arrays stay as they were when the table was created. Items added later do not appear in the table.
+- When you call `SetData` or `ClearData` from code, the table switches to the new data and stops following the previous collection.
+  The collection's contents do not change. To empty the collection, call the collection's `Clear`.
+  (See also [Adding, deleting and updating rows](rows.md).)
+- When you set another collection to `ItemsSource` (`DataSource` in WinForms), the table switches to that collection.
+- Changes to item values appear in the table only for classes that implement `INotifyPropertyChanged` (or for `DataView`).
+- If you set something to the WinForms `DataSource` that is neither a list nor a list source (`IListSource`), an `ArgumentException` is thrown.

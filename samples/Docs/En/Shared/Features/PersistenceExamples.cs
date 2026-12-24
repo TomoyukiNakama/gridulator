@@ -2,7 +2,7 @@ using System.IO;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>状態の保存: 今の状態を文字にする。</summary>
+/// <summary>Persistence: turn the current state into text.</summary>
 public sealed class PersistenceSave : DocExample
 {
     public override string Name => "persistence-save";
@@ -11,17 +11,17 @@ public sealed class PersistenceSave : DocExample
 
     public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
 
-    /// <summary>利用者が表を操作した後の状態を作り、保存した文字を返す。</summary>
+    /// <summary>Sets up the state after the user has worked with the table, and returns the saved text.</summary>
     internal static string SaveAfterChanges(GridTable table)
     {
-        // 利用者の操作の代わり: 価格の高い順に並べ、在庫のある行だけにし、コードの列を隠し、商品名の列を広げる
+        // Instead of user actions: sort by price (highest first), keep only rows in stock, hide the Code column, widen the Name column
         table.Sort.SetSort("Price", SortDirection.Desc);
         table.Filter.SetFilter("Stock", ">", 0);
         table.GetColumn("Code")!.Hide();
         table.GetColumn("Name")!.SetWidth(200);
 
         // <save>
-        // 並べ替え、絞り込み、列の幅・順・表示を、1 つの文字にする
+        // Put the sort, filter, and column widths, order and visibility into one string
         string state = table.Persistence.Save();
         // </save>
         return state;
@@ -30,22 +30,25 @@ public sealed class PersistenceSave : DocExample
     public override string? Output(GridTable table) => SaveAfterChanges(table) + "\n";
 }
 
-/// <summary>状態の保存: 保存した文字から表を作る。</summary>
+/// <summary>Persistence: create a table from saved text.</summary>
 public sealed class PersistenceRestore : DocExample
 {
     public override string Name => "persistence-restore";
+
+    // The English column titles are wider, so the image is wider than the default 440.
+    public override int Width => 480;
 
     public override int Height => 230;
 
     public override TableOptions CreateOptions()
     {
-        // 画像のため: 前回の表を作る。画面に出していない表は列の幅が決まっていない（0）ので、幅を入れておく
+        // For the image: create the previous table. A table that is not on screen has no column widths yet (0), so set them
         var previous = new GridTable(new TableOptions { Data = ProductCatalog.Create(), Columns = ProductColumns() });
-        foreach (var column in previous.GetColumns()) column.SetWidth(column.Field == "Name" ? 150 : 64);
+        foreach (var column in previous.GetColumns()) column.SetWidth(column.Field switch { "Name" => 150, "Category" => 90, _ => 64 });
         var saved = PersistenceSave.SaveAfterChanges(previous);
 
         // <initial>
-        // 前回保存した文字を InitialState に入れると、その状態で表が開く
+        // Put the text saved last time in InitialState, and the table opens in that state
         var options = new TableOptions
         {
             Data = ProductCatalog.Create(),
@@ -57,7 +60,7 @@ public sealed class PersistenceRestore : DocExample
     }
 }
 
-/// <summary>状態の保存: 一部だけ保存・復元する。</summary>
+/// <summary>Persistence: save and restore only some parts.</summary>
 public sealed class PersistencePartsExample : DocExample
 {
     public override string Name => "persistence-parts";
@@ -74,10 +77,10 @@ public sealed class PersistencePartsExample : DocExample
         table.Filter.SetFilter("Stock", ">", 0);
 
         // <parts>
-        // 並べ替えだけを保存する
+        // Save only the sort
         string sortOnly = table.Persistence.Save(PersistenceParts.Sort);
 
-        // すべてを保存しておき、後で並べ替えだけを戻す（絞り込みは戻さない）
+        // Save everything, then later restore only the sort (not the filter)
         string state = table.Persistence.Save();
         table.Sort.ClearSort();
         table.Filter.ClearFilter();
@@ -85,13 +88,13 @@ public sealed class PersistencePartsExample : DocExample
         // </parts>
 
         _log.Add(sortOnly);
-        _log.Add($"並べ替え: {string.Join(", ", table.Sort.GetSorters())}、絞り込み: {table.Filter.GetFilters().Count} 件");
+        _log.Add($"Sort: {string.Join(", ", table.Sort.GetSorters())}, filters: {table.Filter.GetFilters().Count}");
     }
 
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>状態の保存: ファイルに保存して、次の起動で読む。</summary>
+/// <summary>Persistence: save to a file and read it at the next start.</summary>
 public sealed class PersistenceFile : DocExample
 {
     public override string Name => "persistence-file";
@@ -109,12 +112,12 @@ public sealed class PersistenceFile : DocExample
         File.Delete(path);
         var reopened = new GridTable(options);
         var missing = GridState.Load(new TableOptions(), path);
-        return $"開き直した表の並べ替え: {string.Join(", ", reopened.Sort.GetSorters())}\nファイルがないとき: {missing.InitialState ?? "null"}\n";
+        return $"Sort of the reopened table: {string.Join(", ", reopened.Sort.GetSorters())}\nWhen there is no file: {missing.InitialState ?? "null"}\n";
     }
 }
 
 // <file>
-/// <summary>表の状態をファイルに保存し、次の起動で読み込む。</summary>
+/// <summary>Saves the table state to a file and loads it at the next start.</summary>
 public static class GridState
 {
     public static void Save(GridTable table, string path)

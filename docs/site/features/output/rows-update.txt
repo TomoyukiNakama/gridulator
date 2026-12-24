@@ -1,4 +1,4 @@
-更新した行の数: 1
-P-001 りんご: 価格 400、在庫 5
-P-002 みかん: 価格 250、在庫 26
-P-003 バナナ: 価格 460、在庫 0
+Rows updated: 1
+P-001 Apple: price 400, stock 5
+P-002 Mandarin: price 250, stock 26
+P-003 Banana: price 460, stock 0

@@ -1,2 +1,2 @@
 {"version":1,"sort":[{"field":"Price","dir":"desc"}]}
-並べ替え: Price Desc、絞り込み: 0 件
+Sort: Price Desc, filters: 0

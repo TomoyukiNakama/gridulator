@@ -1,6 +1,6 @@
 namespace Gridulator.Docs.Features;
 
-/// <summary>クリップボード: 設定。</summary>
+/// <summary>Clipboard: options.</summary>
 public sealed class ClipboardOptions : DocExample
 {
     public override string Name => "clipboard-options";
@@ -16,13 +16,13 @@ public sealed class ClipboardOptions : DocExample
             Columns = ProductColumns(),
             Index = "Code",
 
-            // Ctrl+C と Ctrl+V を使う（既定は true）
+            // Use Ctrl+C and Ctrl+V (default true)
             Clipboard = true,
 
-            // 行をコピーするとき、1 行目に見出しを入れる（既定は true）
+            // When copying rows, put the headers on the first line (default true)
             ClipboardCopyHeader = true,
 
-            // 貼り付けた行を、Index（Code）が同じ行に上書きする（既定は "insert"）
+            // Pasted rows overwrite the rows with the same Index (Code) (default "insert")
             ClipboardPasteAction = "update",
         };
         // </options>
@@ -32,11 +32,11 @@ public sealed class ClipboardOptions : DocExample
     public override string? Output(GridTable table)
     {
         table.Clipboard.Paste("Code\tStock\nP-001\t77");
-        return $"P-001 の在庫: {table.GetRow("P-001")!.GetValue("Stock")}\n";
+        return $"Stock of P-001: {table.GetRow("P-001")!.GetValue("Stock")}\n";
     }
 }
 
-/// <summary>クリップボード: コードからコピーの文字を作る。</summary>
+/// <summary>Clipboard: make the copy text from code.</summary>
 public sealed class ClipboardCopy : DocExample
 {
     public override string Name => "clipboard-copy";
@@ -50,17 +50,17 @@ public sealed class ClipboardCopy : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <copy>
-        table.Clipboard.Copied += (_, text) => Log($"Copied: {text.Length} 文字");
+        table.Clipboard.Copied += (_, text) => Log($"Copied: {text.Length} characters");
 
-        // 果物だけに絞り込んでから、コピーする文字を作る
-        table.Filter.SetFilter("Category", "=", "果物");
+        // Filter to fruit only, then make the text to copy
+        table.Filter.SetFilter("Category", "=", "Fruit");
         string text = table.Clipboard.CopyText();
 
-        // 好きな行を、見出しなしで文字にする（Copied は起きない）
+        // Turn any rows into text without headers (Copied is not raised)
         string twoRows = table.Clipboard.ToText(table.GetRows().Take(2), includeHeader: false);
         // </copy>
 
-        Log("--- CopyText() の先頭 3 行");
+        Log("--- First 3 lines of CopyText()");
         foreach (var line in text.Split('\n').Take(3)) Log(line);
         Log("--- ToText()");
         Log(twoRows);
@@ -71,10 +71,13 @@ public sealed class ClipboardCopy : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>クリップボード: コードから貼り付ける。</summary>
+/// <summary>Clipboard: paste from code.</summary>
 public sealed class ClipboardPaste : DocExample
 {
     public override string Name => "clipboard-paste";
+
+    // The English column titles are wider, so the image is wider than the default 440 to show the Stock column.
+    public override int Width => 480;
 
     public override int Height => 230;
 
@@ -83,19 +86,19 @@ public sealed class ClipboardPaste : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <paste>
-        table.Clipboard.Pasted += (_, rows) => Log($"Pasted: {rows.Count} 行");
+        table.Clipboard.Pasted += (_, rows) => Log($"Pasted: {rows.Count} rows");
 
-        // タブ区切りの文字。1 行目の見出しで列を決める
-        var text = "コード\t商品名\t分類\t価格\n" +
-                   "N-001\t新商品A\t果物\t120\n" +
-                   "N-002\t新商品B\t野菜\t80";
+        // Tab-separated text. The headers on the first line decide the columns
+        var text = "Code\tName\tCategory\tPrice\n" +
+                   "N-001\tNew product A\tFruit\t120\n" +
+                   "N-002\tNew product B\tVegetables\t80";
 
-        // ClipboardPasteAction の既定は "insert"。表の先頭に行を足す
+        // ClipboardPasteAction defaults to "insert". It adds rows at the top of the table
         IReadOnlyList<Row> rows = table.Clipboard.Paste(text);
         // </paste>
 
         var first = table.GetRows(RowRange.Display)[0];
-        Log($"表の先頭の行: {first.GetValue("Name")}（データの型は {first.Data.GetType().Name}）");
+        Log($"First row of the table: {first.GetValue("Name")} (data type {first.Data.GetType().Name})");
     }
 
     private readonly List<string> _log = new();
@@ -105,10 +108,13 @@ public sealed class ClipboardPaste : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>クリップボード: range で、選んだセルから貼り付ける。</summary>
+/// <summary>Clipboard: with range, paste from the chosen cell.</summary>
 public sealed class ClipboardRange : DocExample
 {
     public override string Name => "clipboard-range";
+
+    // The English column titles are wider, so the image is wider than the default 440 to show the Stock column.
+    public override int Width => 480;
 
     public override int Height => 230;
 
@@ -123,7 +129,7 @@ public sealed class ClipboardRange : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <range>
-        // りんごの価格のセルから、右と下に向かって書き込む
+        // Write to the right and down, starting from the price cell of Apple
         Cell start = table.GetRow("P-001")!.GetCell("Price")!;
         table.Clipboard.Paste("1000\t1\n2000\t2", start);
         // </range>

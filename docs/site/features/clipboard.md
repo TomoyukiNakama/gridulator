@@ -1,147 +1,147 @@
-# クリップボード
+# Clipboard
 
-## できること
+## What you can do
 
-- Ctrl+C で、選んだ行や、選んだセルの値をコピーします。
-- Ctrl+V で、クリップボードの文字を表に貼り付けます。
-  行として足す、同じ行に上書きする、すべてを入れ替える、選んだセルから書き込む、の 4 つから選べます。
-- Excel などの表計算ソフトとの間で、コピーと貼り付けができます。文字は、タブ区切り（TSV）です。
-- コードから、コピーする文字を作ったり、文字を貼り付けたりできます。
+- Ctrl+C copies the selected rows, or the value of the selected cell.
+- Ctrl+V pastes the clipboard text into the table.
+  You can choose one of 4 ways: add as rows, overwrite the matching rows, replace everything, or write from the selected cell.
+- You can copy and paste between the table and spreadsheet apps such as Excel. The text is tab-separated (TSV).
+- From code, you can make the text to copy and paste text.
 
-コピーと貼り付けは、何も設定しなくても使えます。
+Copy and paste work without any settings.
 
-## 最小のコード
+## Minimal code
 
-貼り付けのしかたは `ClipboardPasteAction` で決めます。
-次の例は、貼り付けた行を、コードが同じ行に上書きします。
-行を見分ける項目は `Index` で決めます（[行の追加・削除・更新](rows.md) を見てください）。
+`ClipboardPasteAction` decides how pasting works.
+The next example overwrites the rows that have the same code as the pasted rows.
+The field that identifies a row is set with `Index` (see [Adding, deleting and updating rows](rows.md)).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#options)]
 
-この表に、次の文字を貼り付けると、P-001 の在庫が 77 になります。
+If you paste the following text into this table, the stock of P-001 becomes 77.
 
 ```text
 Code	Stock
 P-001	77
 ```
 
-## 結果の画像
+## Result
 
-次の画像は、既定の `"insert"` で 2 行を貼り付けた後の表です。
-貼り付けた行は、表の先頭に入ります。
+The next image shows the table after pasting 2 rows with the default `"insert"`.
+The pasted rows go to the top of the table.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#paste)]
 
-![先頭に新商品A と新商品B が入った表](../images/features/clipboard-paste.png)
+![A table with New product A and New product B at the top](../images/features/clipboard-paste.png)
 
 [!code-text[](output/clipboard-paste.txt)]
 
-足した行のデータは、表の今の行と同じクラス（ここでは `Product`）で作ります。
-文字の値は、プロパティの型に変換します（`"120"` は `decimal` の 120）。
+The data of the added rows is created with the same class as the current rows (here `Product`).
+Text values are converted to the property type (`"120"` becomes the `decimal` 120).
 
-## よく使う設定
+## Common settings
 
-### キーボードの操作
+### Keyboard
 
-| 操作 | 動き |
+| Key | What it does |
 |---|---|
-| Ctrl+C（行を選んでいるとき） | 選んだ行をコピーします。1 行目は見出しです（`ClipboardCopyHeader`） |
-| Ctrl+C（行を選ばず、セルを選んでいるとき） | そのセルの値だけをコピーします。見出しは付きません |
-| Ctrl+C（どちらも選んでいないとき） | `ClipboardCopyRowRange` の行をコピーします |
-| Ctrl+V | `ClipboardPasteAction` のしかたで貼り付けます |
+| Ctrl+C (rows selected) | Copies the selected rows. The first line is the headers (`ClipboardCopyHeader`) |
+| Ctrl+C (no rows selected, a cell selected) | Copies only that cell's value. No headers |
+| Ctrl+C (nothing selected) | Copies the rows of `ClipboardCopyRowRange` |
+| Ctrl+V | Pastes in the way set by `ClipboardPasteAction` |
 
-行を選べるのは、`TableOptions.SelectableRows` が `true` のときです。
-`TableOptions.Keybindings` を `false` にすると、Ctrl+C と Ctrl+V も働きません。
+Rows can be selected when `TableOptions.SelectableRows` is `true`.
+When `TableOptions.Keybindings` is `false`, Ctrl+C and Ctrl+V do not work either.
 
-### 貼り付けのしかた
+### Paste actions
 
-| `ClipboardPasteAction` | 動き |
+| `ClipboardPasteAction` | What it does |
 |---|---|
-| `"insert"`（既定） | 貼り付けた行を、表の先頭に足します |
-| `"update"` | 貼り付けた行の `Index` の値で表の行を探し、その行の値を上書きします。見つからない行は無視します |
-| `"replace"` | 表の行をすべて消し、貼り付けた行に入れ替えます |
-| `"range"` | 選んでいるセルを左上として、右と下に向かってセルに書き込みます |
+| `"insert"` (default) | Adds the pasted rows at the top of the table |
+| `"update"` | Finds table rows by the `Index` value of the pasted rows and overwrites their values. Rows that are not found are ignored |
+| `"replace"` | Deletes all table rows and replaces them with the pasted rows |
+| `"range"` | Writes into cells to the right and down, with the selected cell as the top-left |
 
-`"insert"`、`"update"`、`"replace"` では、貼り付ける文字の 1 行目で、どの列の値かを決めます。
+With `"insert"`, `"update"` and `"replace"`, the first line of the pasted text decides which column each value belongs to.
 
-1. 1 行目がすべて列の見出し（`ColumnDefinition` の 1 つ目の引数）と一致すれば、見出しとして使います。
-2. そうでなく、すべて列の項目名と一致すれば、項目名として使います。
-3. どちらでもなければ、1 行目もデータとして扱い、表示している列の順に当てはめます。
+1. If every value on the first line matches a column title (the first argument of `ColumnDefinition`), they are used as titles.
+2. Otherwise, if every value matches a column field name, they are used as field names.
+3. If neither, the first line is treated as data too, and the values are matched to the visible columns in order.
 
-`"range"` の例です。りんごの価格のセルから書き込みます。
+Here is a `"range"` example. It writes from the price cell of Apple.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#range)]
 
-![りんごとみかんの価格と在庫が書き換わった表](../images/features/clipboard-range.png)
+![A table where the price and stock of Apple and Mandarin have been overwritten](../images/features/clipboard-range.png)
 
-- 書き込むのは、表示している行と列の範囲だけです。はみ出した分は捨てます。行は足しません。
-- 値は、そのセルの今の値の型に変換します。変換できない値は、そのセルを飛ばします。
-- コードから `"range"` で貼り付けるときは、左上のセル（`Cell`）を `Paste` の 2 つ目の引数に渡します。渡さないと何もしません。
+- Only the range of visible rows and columns is written. Anything outside is dropped. No rows are added.
+- Values are converted to the type of the cell's current value. Values that cannot be converted skip that cell.
+- When you paste with `"range"` from code, pass the top-left cell (`Cell`) as the second argument of `Paste`. Without it, nothing happens.
 
-### コードからコピーの文字を作る
+### Making the copy text from code
 
-`GridTable.Clipboard` の `CopyText` は、コピーする文字を返します。
-システムのクリップボードには入れません。入れるときは、UI の機能（WPF と WinForms は `Clipboard.SetText`）を使います。
+`CopyText` of `GridTable.Clipboard` returns the text to copy.
+It does not put it on the system clipboard. To do that, use the UI's feature (`Clipboard.SetText` in WPF and WinForms).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#copy)]
 
 [!code-text[](output/clipboard-copy.txt)]
 
-| メソッド | 意味 |
+| Method | Meaning |
 |---|---|
-| `CopyText()` | コピーする文字を返します。行を選んでいればその行、なければ `ClipboardCopyRowRange` の行です。`Copied` イベントが起きます |
-| `CopyText(範囲)` | 範囲の名前（下の表）の行の文字を返します。`Copied` イベントが起きます |
-| `ToText(行, 見出しを入れるか)` | 渡した行の文字を返します。イベントは起きません |
-| `Paste(文字)` | 文字を `ClipboardPasteAction` のしかたで貼り付け、変わった行を返します |
-| `Paste(文字, セル)` | `"range"` のとき、そのセルから書き込みます |
+| `CopyText()` | Returns the text to copy: the selected rows if any, otherwise the rows of `ClipboardCopyRowRange`. Raises the `Copied` event |
+| `CopyText(range)` | Returns the text of the rows of the named range (table below). Raises the `Copied` event |
+| `ToText(rows, includeHeader)` | Returns the text of the rows you pass. No event is raised |
+| `Paste(text)` | Pastes the text in the way set by `ClipboardPasteAction` and returns the changed rows |
+| `Paste(text, cell)` | With `"range"`, writes from that cell |
 
-`ClipboardCopyRowRange` に使える名前です。
+The names you can use for `ClipboardCopyRowRange`:
 
-| 名前 | コピーする行 |
+| Name | Rows copied |
 |---|---|
-| `"active"`（既定） | 絞り込みを通った行。並べ替えた順です |
-| `"visible"` | 表示している順の行（ページ分けのときは今のページ、グループ分けのときは開いているグループの行）。画面に見えている行だけではありません |
-| `"selected"` | 選んでいる行 |
-| `"all"` | すべての行。読み込んだ順です |
+| `"active"` (default) | Rows that pass the filter, in sorted order |
+| `"visible"` | Rows in display order (with pagination, the current page; with grouping, the rows of open groups). Not only the rows you can see on screen |
+| `"selected"` | Selected rows |
+| `"all"` | All rows, in load order |
 
-### コピーする文字の形
+### Format of the copy text
 
-- 列はタブで、行は改行（`\n`）で区切ります。最後の行の後に改行は付きません。
-- コピーするのは、表示している列のうち、項目名があり、`ColumnDefinition.Download` が `true` の列です。
-- 見出しは、列の見出し（`Title`）です。
-- 値は、表示の書式（`Formatter`）をかける前の値です。日時は `2020-02-17T00:00:00.0000000` のような形になります。
-  形を変えるときは、列の `Accessor` を使います。2 つ目の引数 `type` が `"clipboard"` のときがコピーです（[書き出し](export.md) の例を見てください）。
-- 値にタブ、改行、`"` が入っているときは、Excel と同じように `"` で囲みます。
+- Columns are separated by tabs and rows by line breaks (`\n`). There is no line break after the last row.
+- The columns copied are the visible columns that have a field name and whose `ColumnDefinition.Download` is `true`.
+- The headers are the column titles (`Title`).
+- Values are the values before the display format (`Formatter`) is applied. Dates look like `2020-02-17T00:00:00.0000000`.
+  To change the format, use the column's `Accessor`. Its second argument `type` is `"clipboard"` for copying (see the example in [Export](export.md)).
+- Values that contain a tab, a line break or `"` are enclosed in `"`, as Excel does.
 
-### イベント
+### Events
 
-| `GridTable.Clipboard` のイベント | 起きるとき |
+| `GridTable.Clipboard` event | Raised when |
 |---|---|
-| `Copied` | `CopyText` で文字を作ったとき。引数は作った文字です。Ctrl+C で 1 つのセルの値をコピーしたときは起きません |
-| `Pasted` | 貼り付けで行が変わったとき。引数は変わった行の一覧です |
+| `Copied` | Text is made with `CopyText`. The argument is the text. Not raised when Ctrl+C copies the value of one cell |
+| `Pasted` | A paste changes rows. The argument is the list of changed rows |
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `Clipboard` | Ctrl+C と Ctrl+V を使うか | `true` |
-| `ClipboardPaste` | 貼り付けを許すか。`false` にすると、Ctrl+V も `Paste` も何もしません | `true` |
-| `ClipboardCopyHeader` | 行をコピーするとき、1 行目に見出しを入れるか | `true` |
-| `ClipboardCopyRowRange` | 行を選んでいないときにコピーする行 | `"active"` |
-| `ClipboardPasteAction` | 貼り付けのしかた | `"insert"` |
-| `RowFactory` | `"insert"` と `"replace"` で行のデータを作る関数。なければ、今の行と同じクラスを作ります（引数なしのコンストラクタがないときは `Dictionary`） | なし |
+| `Clipboard` | Whether to use Ctrl+C and Ctrl+V | `true` |
+| `ClipboardPaste` | Whether to allow pasting. When `false`, Ctrl+V and `Paste` do nothing | `true` |
+| `ClipboardCopyHeader` | Whether to put the headers on the first line when copying rows | `true` |
+| `ClipboardCopyRowRange` | The rows to copy when no rows are selected | `"active"` |
+| `ClipboardPasteAction` | How to paste | `"insert"` |
+| `RowFactory` | A function that creates row data for `"insert"` and `"replace"`. If not set, an object of the same class as the current rows is created (a `Dictionary` if there is no parameterless constructor) | None |
 
-## 注意点
+## Notes
 
-- 既定の `"insert"` では、1 つのセルの値（タブも改行もない文字）を貼り付けても、何も起きません。
-  Ctrl+C でセルの値をコピーし、別のセルに Ctrl+V で貼り付けたいときは、`ClipboardPasteAction = "range"` にしてください。
-- `"update"` では、`Index` の項目が列にあり、貼り付ける文字にもその列があることが必要です。
-- `"replace"` は、`SetData` と同じように表のデータを入れ替えます。
-  `ItemsSource` などのコレクションと連動しているときは、連動が切れます。コレクションの中身は変わりません。
-- **`"insert"`、`"update"`、`"replace"` は、`"` で囲んだ値を正しく読めません（不具合です）。**
-  値にタブや改行が入っている行をコピーして貼り付けると、値が `"` 付きのまま途中で切れ、残りが隣の列に入ります。
-  `"range"` は正しく読めます。
-- `"insert"` は、`TableOptions.AddRowPos` にかかわらず、表の先頭に足します。
-- セルの範囲（四角い範囲）を選んでコピーする機能は、未対応です。コピーできるのは、行か 1 つのセルです。
-- `ClipboardCopyRowRange` と `ClipboardPasteAction` に、表にない名前を書いても例外は起きません。
-  `ClipboardCopyRowRange` は `"active"`、`ClipboardPasteAction` は `"insert"` として動きます。
+- With the default `"insert"`, pasting the value of one cell (text with no tabs or line breaks) does nothing.
+  If you want to copy a cell value with Ctrl+C and paste it into another cell with Ctrl+V, set `ClipboardPasteAction = "range"`.
+- `"update"` needs the `Index` field to be a column, and the pasted text must have that column too.
+- `"replace"` replaces the table data in the same way as `SetData`.
+  When the table is bound to a collection through `ItemsSource` or similar, the binding is broken. The collection's contents do not change.
+- **`"insert"`, `"update"` and `"replace"` cannot read values enclosed in `"` correctly (this is a bug).**
+  If you copy and paste rows whose values contain tabs or line breaks, a value is cut off with the `"` still in it, and the rest goes into the next column.
+  `"range"` reads them correctly.
+- `"insert"` adds at the top of the table regardless of `TableOptions.AddRowPos`.
+- Selecting and copying a block of cells (a rectangular range) is not supported. You can copy rows or one cell.
+- If you write a name that does not exist for `ClipboardCopyRowRange` or `ClipboardPasteAction`, no exception is thrown.
+  `ClipboardCopyRowRange` works as `"active"`, and `ClipboardPasteAction` as `"insert"`.

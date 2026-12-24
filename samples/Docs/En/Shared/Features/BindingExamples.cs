@@ -2,10 +2,13 @@ using System.Collections.ObjectModel;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>データ連動: TableOptions.Data に渡したコレクションを変える。</summary>
+/// <summary>Data binding: change the collection passed to TableOptions.Data.</summary>
 public sealed class BindingData : DocExample
 {
     public override string Name => "binding-data";
+
+    // The English column titles are wider, so the image is wider than the default 440 to show the Stock column.
+    public override int Width => 480;
 
     public override int Height => 260;
 
@@ -14,7 +17,7 @@ public sealed class BindingData : DocExample
 
     public override TableOptions CreateOptions() => new()
     {
-        // ItemsSource や DataSource を使わず、TableOptions.Data に直接渡しても連動する
+        // Passing it straight to TableOptions.Data, without ItemsSource or DataSource, also keeps them in sync
         Data = _products,
         Columns = ProductColumns(),
     };
@@ -23,19 +26,19 @@ public sealed class BindingData : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <changes>
-        // 先頭に足す → 表の先頭に行が増える
-        _products.Insert(0, new Product { Code = "N-001", Name = "新しい商品", Category = "果物", Price = 100 });
+        // Insert at the start -> a row appears at the top of the table
+        _products.Insert(0, new Product { Code = "N-001", Name = "New product", Category = "Fruit", Price = 100 });
 
-        // 消す → 表からも消える（みかん）
+        // Remove -> the row disappears from the table too (Mandarin)
         _products.RemoveAt(2);
 
-        // プロパティを変える → そのセルが描き直される（りんごの価格）
+        // Change a property -> that cell is redrawn (the price of Apple)
         _products[1].Price = 9800;
         // </changes>
     }
 }
 
-/// <summary>データ連動: ReactiveData = false のとき。</summary>
+/// <summary>Data binding: when ReactiveData = false.</summary>
 public sealed class BindingReactiveOff : DocExample
 {
     public override string Name => "binding-reactive-off";
@@ -51,16 +54,16 @@ public sealed class BindingReactiveOff : DocExample
         Index = "Code",
 
         // <off>
-        // コレクションの変更を追いかけず、表の変更も書き戻さない
+        // Do not follow changes to the collection, and do not write table changes back
         ReactiveData = false,
         // </off>
     };
 
     public override string? Output(GridTable table)
     {
-        _products.Add(new Product { Code = "N-001", Name = "新しい商品" });
+        _products.Add(new Product { Code = "N-001", Name = "New product" });
         var afterAdd = table.GetDataCount();
         table.GetRow("P-001")!.Delete();
-        return $"コレクションに足した後の表: {afterAdd} 行\n表で消した後のコレクション: {_products.Count} 件\n";
+        return $"Table after adding to the collection: {afterAdd} rows\nCollection after deleting in the table: {_products.Count} items\n";
     }
 }

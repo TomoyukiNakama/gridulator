@@ -1,6 +1,6 @@
-RowAdded: 新商品
+RowAdded: New product
 DataChanged
-RowUpdated: 新商品
+RowUpdated: New product
 DataChanged
-RowDeleted: 新商品
+RowDeleted: New product
 DataChanged

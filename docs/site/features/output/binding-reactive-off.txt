@@ -1,2 +1,2 @@
-コレクションに足した後の表: 26 行
-表で消した後のコレクション: 27 件
+Table after adding to the collection: 26 rows
+Collection after deleting in the table: 27 items
