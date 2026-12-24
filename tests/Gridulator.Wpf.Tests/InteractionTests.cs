@@ -46,6 +46,8 @@ public class InteractionTests
 
         public Fixture()
         {
+            // The person using the PC may hold Shift/Ctrl while the tests run; use no modifiers.
+            Primitives.GridSurface.ModifierSource = () => ModifierKeys.None;
             Grid = new GridControl();
             Grid.Load(DemoData.CreateOptions(200));
             _source = new HwndSource(new HwndSourceParameters("GridulatorTest") { Width = 1000, Height = 500, WindowStyle = 0 })

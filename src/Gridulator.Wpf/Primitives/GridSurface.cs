@@ -291,10 +291,13 @@ public sealed class GridSurface : FrameworkElement, IGridHost
 
     // ---------------- mouse ----------------
 
+    /// <summary>Current modifier keys. Tests replace it so the real keyboard state cannot change their result.</summary>
+    internal static Func<ModifierKeys> ModifierSource { get; set; } = () => Keyboard.Modifiers;
+
     private static KeyModifiers Mods()
     {
         var m = KeyModifiers.None;
-        var k = Keyboard.Modifiers;
+        var k = ModifierSource();
         if ((k & ModifierKeys.Shift) != 0) m |= KeyModifiers.Shift;
         if ((k & ModifierKeys.Control) != 0) m |= KeyModifiers.Control;
         if ((k & ModifierKeys.Alt) != 0) m |= KeyModifiers.Alt;
@@ -395,7 +398,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         if (e is null || e.Handled || _controller is null || e.OriginalSource != this) return;
         var key = MapKey(e.Key == Key.System ? e.SystemKey : e.Key);
         if (key == GridKey.None) return;
-        if (key == GridKey.Tab && (Keyboard.Modifiers & ModifierKeys.Control) != 0) return;
+        if (key == GridKey.Tab && (ModifierSource() & ModifierKeys.Control) != 0) return;
         if (_controller.KeyDown(key, Mods())) e.Handled = true;
     }
 
@@ -513,8 +516,8 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         var multiline = _editorRequest.Kind == EditorKind.MultilineText;
         var isList = _editorRequest.Kind == EditorKind.List;
         var dropDownOpen = _editor is ComboBox { IsDropDownOpen: true };
-        var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) != 0;
-        var shift = (Keyboard.Modifiers & ModifierKeys.Shift) != 0;
+        var ctrl = (ModifierSource() & ModifierKeys.Control) != 0;
+        var shift = (ModifierSource() & ModifierKeys.Shift) != 0;
 
         if (e.Key == Key.Escape)
         {
