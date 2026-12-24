@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Media;
@@ -88,12 +89,12 @@ public class GridControlTests
         window.MouseDown(p, MouseButton.Left);
         window.MouseUp(p, MouseButton.Left); // click on an editable cell starts editing (editTriggerEvent focus)
         Dispatcher.UIThread.RunJobs();
-        var box = grid.GetVisualChildren().OfType<TextBox>().Single();
+        var box = grid.GetVisualDescendants().OfType<TextBox>().Single();
         box.Text = "Typed";
         window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null);
         Dispatcher.UIThread.RunJobs();
         Assert.Equal("Typed", view.Rows.OfType<Row>().First().GetValue("name"));
-        Assert.Empty(grid.GetVisualChildren().OfType<TextBox>());
+        Assert.Empty(grid.GetVisualDescendants().OfType<TextBox>());
         window.Close();
     });
 
@@ -104,12 +105,12 @@ public class GridControlTests
         var cell = grid.View!.Rows.OfType<Row>().First().GetCell("name")!;
         var original = cell.Value;
         grid.Controller!.BeginEdit(cell, null);
-        grid.GetVisualChildren().OfType<TextBox>().Single().Text = string.Empty;
-        Assert.False(((IGridHost)grid).CommitActiveEditor());
-        Assert.Single(grid.GetVisualChildren().OfType<TextBox>());
+        grid.GetVisualDescendants().OfType<TextBox>().Single().Text = string.Empty;
+        Assert.False(((IGridHost)grid.Surface!).CommitActiveEditor());
+        Assert.Single(grid.GetVisualDescendants().OfType<TextBox>());
         Assert.Equal(original, cell.Value);
         grid.Controller.CancelEditor();
-        Assert.Empty(grid.GetVisualChildren().OfType<TextBox>());
+        Assert.Empty(grid.GetVisualDescendants().OfType<TextBox>());
         window.Close();
     });
 
@@ -119,11 +120,11 @@ public class GridControlTests
         var (window, grid) = Create();
         var cell = grid.View!.Rows.OfType<Row>().First().GetCell("gender")!;
         grid.Controller!.BeginEdit(cell, null);
-        var combo = grid.GetVisualChildren().OfType<ComboBox>().Single();
+        var combo = grid.GetVisualDescendants().OfType<ComboBox>().Single();
         Assert.Equal(2, combo.ItemCount);
         var expected = cell.Value as string == "male" ? "female" : "male";
         combo.SelectedIndex = expected == "female" ? 1 : 0;
-        ((IGridHost)grid).CommitActiveEditor();
+        ((IGridHost)grid.Surface!).CommitActiveEditor();
         Assert.Equal(expected, cell.Value);
         window.Close();
     });
@@ -136,9 +137,83 @@ public class GridControlTests
         var name = grid.Table!.GetColumn("name")!;
         window.MouseMove(new Point(view.GetColumnViewX(name) + 10, view.BodyRect.Y + 5));
         Dispatcher.UIThread.RunJobs();
-        Assert.Equal(view.Rows.OfType<Row>().First().GetValue("name"), ToolTip.GetTip(grid));
+        Assert.Equal(view.Rows.OfType<Row>().First().GetValue("name"), ToolTip.GetTip(grid.Surface!));
         window.MouseMove(new Point(view.GetColumnViewX(grid.Table.GetColumn("rating")!) + 10, 8));
-        Assert.Equal("Rating out of 5", ToolTip.GetTip(grid));
+        Assert.Equal("Rating out of 5", ToolTip.GetTip(grid.Surface!));
+        window.Close();
+    });
+
+    [Fact]
+    public void Default_theme_provides_surface_and_scrollbars() => Ui(() =>
+    {
+        var (window, grid) = Create();
+        Assert.Same(GridControl.DefaultTheme, grid.Theme);
+        Assert.NotNull(grid.Surface);
+        Assert.Equal(2, grid.GetVisualDescendants().OfType<ScrollBar>().Count());
+        Assert.Equal(grid.Surface!.Bounds.Width, grid.View!.ViewportWidth);
+        Assert.True(grid.Surface.Bounds.Width < 900, "surface leaves room for the vertical scroll bar");
+        window.Close();
+    });
+
+    [Fact]
+    public void Application_control_theme_replaces_the_default() => Ui(() =>
+    {
+        // A ControlTheme keyed by the control type in resources wins over the built-in one; scroll bars are optional.
+        var theme = new global::Avalonia.Styling.ControlTheme(typeof(GridControl))
+        {
+            Setters =
+            {
+                new global::Avalonia.Styling.Setter(TemplatedControl.TemplateProperty, new global::Avalonia.Controls.Templates.FuncControlTemplate<GridControl>((_, scope) =>
+                    new Border
+                    {
+                        BorderBrush = Brushes.Red,
+                        BorderThickness = new Thickness(3),
+                        Child = new global::Gridulator.Avalonia.Primitives.GridSurface { Name = "PART_Surface" }.RegisterInNameScope(scope),
+                    })),
+            },
+        };
+        var grid = new GridControl();
+        grid.Load(DemoData.CreateOptions(200));
+        var window = new Window { Width = 900, Height = 500, Content = grid };
+        window.Resources[typeof(GridControl)] = theme;
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Same(theme, grid.Theme); // the resource theme replaced the built-in fallback
+        Assert.Empty(grid.GetVisualDescendants().OfType<ScrollBar>());
+        Assert.Equal(894, grid.View!.ViewportWidth);
+        grid.Controller!.Wheel(0, 3, Gridulator.Input.KeyModifiers.None);
+        Assert.True(grid.View.ScrollY > 0);
+        window.Close();
+    });
+
+    [Fact]
+    public void Theme_set_in_code_is_kept() => Ui(() =>
+    {
+        var mine = new global::Avalonia.Styling.ControlTheme(typeof(GridControl)) { BasedOn = GridControl.DefaultTheme };
+        var grid = new GridControl { Theme = mine };
+        var window = new Window { Width = 900, Height = 500, Content = grid };
+        window.Resources[typeof(GridControl)] = new global::Avalonia.Styling.ControlTheme(typeof(GridControl));
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Same(mine, grid.Theme);
+        Assert.NotNull(grid.Surface);
+        window.Close();
+    });
+
+    [Fact]
+    public void Horizontal_scrollbar_stays_hidden_when_columns_fit() => Ui(() =>
+    {
+        // Regression: ScrollBar recomputed IsVisible from its range and showed an unneeded horizontal bar.
+        var grid = new GridControl();
+        grid.Load(DemoData.CreateOptions(1000)); // fitColumns: never needs horizontal scrolling
+        var window = new Window { Width = 1100, Height = 587, Content = grid };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        var bars = grid.GetVisualDescendants().OfType<ScrollBar>().ToList();
+        Assert.True(bars.Single(b => b.Orientation == global::Avalonia.Layout.Orientation.Vertical).IsVisible);
+        Assert.False(bars.Single(b => b.Orientation == global::Avalonia.Layout.Orientation.Horizontal).IsVisible);
+        Assert.Equal(587, grid.View!.ViewportHeight);
         window.Close();
     });
 
@@ -146,7 +221,7 @@ public class GridControlTests
     public void Scrollbars_follow_view() => Ui(() =>
     {
         var (window, grid) = Create();
-        var v = grid.GetVisualChildren().OfType<ScrollBar>().Single(s => s.Orientation == global::Avalonia.Layout.Orientation.Vertical);
+        var v = grid.GetVisualDescendants().OfType<ScrollBar>().Single(s => s.Orientation == global::Avalonia.Layout.Orientation.Vertical);
         Assert.True(v.IsVisible);
         grid.View!.SetScroll(0, 300);
         Assert.Equal(300, v.Value);

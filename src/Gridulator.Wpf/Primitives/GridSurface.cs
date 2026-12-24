@@ -172,7 +172,9 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         if (bar is null || bar.Visibility != Visibility.Visible) return 0;
         var set = vertical ? bar.Width : bar.Height;
         if (!double.IsNaN(set)) return set;
-        var actual = vertical ? bar.ActualWidth : bar.ActualHeight;
+        // DesiredSize, not ActualWidth: the parent measures every child before arranging, but arranges the surface before
+        // the scroll bars, so a bar that was just shown has no actual size yet.
+        var actual = vertical ? bar.DesiredSize.Width : bar.DesiredSize.Height;
         return actual > 0 ? actual : vertical ? SystemParameters.VerticalScrollBarWidth : SystemParameters.HorizontalScrollBarHeight;
     }
 
