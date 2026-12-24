@@ -1,2 +1,2 @@
-Pasted: 2 行
-表の先頭の行: 新商品A（データの型は Product）
+Pasted: 2 rows
+First row of the table: New product A (data type Product)

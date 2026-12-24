@@ -1,122 +1,122 @@
-# 状態の保存と復元
+# Saving and restoring state
 
-## できること
+## What you can do
 
-利用者が変えた表の状態を 1 つの文字にして、後で元に戻します。
-たとえば、アプリを閉じるときに保存し、次に開いたときに同じ状態で表を出せます。
+Turn the table state that the user changed into one string, and restore it later.
+For example, you can save it when the app closes and show the table in the same state the next time it opens.
 
-保存できるのは、次の状態です。
+These parts of the state can be saved:
 
-- 並べ替え
-- 絞り込み（コードで設定したもの）と、見出しの入力欄の絞り込み
-- グループ分けの項目
-- ページの大きさと、今のページ
-- 列の順番、幅、表示・非表示
+- Sort
+- Filters (set from code) and header filters (the input boxes in the headers)
+- Group-by fields
+- Page size and current page
+- Column order, widths, and visibility
 
-行のデータは保存しません。データは、アプリがいつもの方法で読み込みます。
+Row data is not saved. Your app loads the data in its usual way.
 
-保存した文字をどこに置くか（ファイル、設定、データベースなど）は、アプリで決めます。
+Your app decides where to keep the saved string (a file, settings, a database and so on).
 
-## 最小のコード
+## Minimal code
 
-`GridTable.Persistence` の `Save` で、今の状態を文字にします。
+`Save` of `GridTable.Persistence` turns the current state into a string.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#save)]
 
-次の表を作るときに、その文字を `TableOptions.InitialState` に入れます。
+When you create the next table, put that string in `TableOptions.InitialState`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#initial)]
 
-## 結果の画像
+## Result
 
-保存する前に、表を次のように変えておきました。
+Before saving, the table was changed like this:
 
-- 価格の高い順に並べる
-- 在庫が 0 より多い行だけにする
-- コードの列を隠す
-- 商品名の列の幅を 200 にする
+- Sorted by price, highest first
+- Only rows with stock greater than 0
+- The Code column hidden
+- The Name column width set to 200
 
-保存した文字で新しく作った表です。同じ状態で開いています。
+This is a new table created from the saved string. It opens in the same state.
 
-![コードの列がなく、価格の高い順に並び、在庫 0 の行がない表](../images/features/persistence-restore.png)
+![A table without the Code column, sorted by price from highest, with no rows that have 0 stock](../images/features/persistence-restore.png)
 
-## よく使う設定
+## Common settings
 
-### 保存した文字の中身
+### Contents of the saved string
 
-`Save` が返すのは JSON の文字です。上の状態を保存すると、次のようになります（実際は 1 行です）。
+`Save` returns JSON text. Saving the state above gives the following (it is actually one line).
 
 [!code-text[](output/persistence-save.txt)]
 
-| キー | 中身 |
+| Key | Contents |
 |---|---|
-| `version` | 文字の形の版（今は 1） |
-| `sort` | 並べ替え。後のものほど優先されます |
-| `filter` | コードで設定した絞り込み（項目、比べ方、値） |
-| `headerFilter` | 見出しの入力欄の値 |
-| `groupBy` | グループ分けの項目名 |
-| `pageSize`、`page` | ページの大きさと、今のページ。ページ分けを使っていなくても入ります |
-| `columns` | 列の順番に、項目名、見出し、幅、表示するか |
+| `version` | The version of the format (currently 1) |
+| `sort` | The sort. Later entries have higher priority |
+| `filter` | Filters set from code (field, comparison, value) |
+| `headerFilter` | The values of the header filter boxes |
+| `groupBy` | The group-by field names |
+| `pageSize`, `page` | Page size and current page. Included even when pagination is not used |
+| `columns` | In column order: field name, title, width, and whether it is visible |
 
-アプリでこの文字の中を書き換えることは、想定していません。`Save` で作った文字を、そのまま `Restore` か `InitialState` に渡してください。
+Apps are not expected to edit the contents of this string. Pass the string made by `Save` as it is to `Restore` or `InitialState`.
 
-### ファイルに保存して、次の起動で読む
+### Saving to a file and reading it at the next start
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#file)]
 
-使うときは、たとえばウィンドウを閉じるときに `GridState.Save` を呼び、表を作るときに `GridState.Load` で `TableOptions` に読み込みます。
-保存先は、`Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)` の下など、利用者ごとのフォルダーにします。
+To use it, call `GridState.Save` when the window closes, for example, and load it into `TableOptions` with `GridState.Load` when you create the table.
+Save it in a per-user folder, such as under `Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)`.
 
 [!code-text[](output/persistence-file.txt)]
 
-### 動いている表に戻す
+### Restoring into a running table
 
-表を作り直さずに戻すときは、`Restore` を使います。
-`Save` と `Restore` は、2 つ目の引数で、扱う部分を選べます。
+To restore without recreating the table, use `Restore`.
+The second argument of `Save` and `Restore` chooses which parts to handle.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#parts)]
 
 [!code-text[](output/persistence-parts.txt)]
 
-1 行目は、並べ替えだけを保存した文字です。
-`Restore` では、並べ替えだけが戻り、絞り込みは戻っていません（0 件）。
+The first line is the string with only the sort saved.
+`Restore` brought back only the sort; the filter was not restored (0 filters).
 
-| `PersistenceParts` | 部分 |
+| `PersistenceParts` | Part |
 |---|---|
-| `Sort` | 並べ替え |
-| `Filter` | コードで設定した絞り込み |
-| `HeaderFilter` | 見出しの入力欄の絞り込み |
-| `Group` | グループ分け |
-| `Page` | ページの大きさと、今のページ |
-| `Columns` | 列の順番、幅、表示・非表示 |
-| `All`（既定） | 上のすべて |
-| `None` | なし |
+| `Sort` | Sort |
+| `Filter` | Filters set from code |
+| `HeaderFilter` | Header filters |
+| `Group` | Grouping |
+| `Page` | Page size and current page |
+| `Columns` | Column order, widths, and visibility |
+| `All` (default) | All of the above |
+| `None` | Nothing |
 
-- `PersistenceParts.Sort | PersistenceParts.Columns` のように、`|` で組み合わせます。
-- `Restore` で変わるのは、引数で選んだ部分のうち、文字に入っている部分だけです。それ以外は今のままです。
-- `InitialState` は、文字に入っている部分をすべて使います。
+- Combine them with `|`, as in `PersistenceParts.Sort | PersistenceParts.Columns`.
+- `Restore` changes only the parts that you chose in the argument and that are in the string. Everything else stays as it is.
+- `InitialState` uses every part that is in the string.
 
-### 表を作り直したときの列
+### Columns after the app changes
 
-保存した後でアプリを直し、列を足したり消したりしても、保存した文字はそのまま使えます。
+If you change your app after saving and add or remove columns, the saved string still works.
 
-- 保存した文字にない列（新しく足した列）は、保存した列の後ろに並びます。
-- 保存した文字にあって、今はない列は、無視します。
-- 列は項目名で見分けます。項目名のない列は、見出しで見分けます。
+- Columns that are not in the saved string (newly added columns) come after the saved columns.
+- Columns that are in the saved string but no longer exist are ignored.
+- Columns are identified by field name. Columns without a field name are identified by title.
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `InitialState` | 表を作るときに使う、`Save` で保存した文字 | なし |
+| `InitialState` | A string saved with `Save`, used when the table is created | None |
 
-## 注意点
+## Notes
 
-- 壊れた文字や、`Save` で作っていない文字を渡すと、`FormatException` が起きます。
-  `InitialState` に入れたときは、`Load`（`GridTable` を作るとき）で起きます。ファイルから読むときは、例外を受け止めて、保存した文字を使わずに表を作るようにしてください。
-- 列の幅は、自動で決まった幅も、数値として保存します。戻した後は、その幅で固定されます。
-- 関数で設定した絞り込み（`SetFilter(関数)`）と、関数でのグループ分けは保存しません。
-- 絞り込みの値は、JSON の値（文字、数値、true / false、null）として保存します。日時は文字になります。
-- 行の選択、スクロールの位置、編集中の値は保存しません。
-- **最初は隠していた列（`ColumnDefinition.Visible = false`）を `Column.Show()` で出してから保存しても、隠した状態で保存されます（不具合です）。**
-- **一度も描いていない表（コントロールを使わずに作った `GridTable` など）で `Save` すると、列の幅が 0 として保存されます（不具合です）。**
-  この文字で戻すと、列は一番狭い幅になります。表を表示した後で保存してください。
-  隠している列の幅も 0 になることがあります。
+- If you pass a broken string, or one not made by `Save`, a `FormatException` is thrown.
+  When it is in `InitialState`, it is thrown in `Load` (when the `GridTable` is created). When you read it from a file, catch the exception and create the table without the saved string.
+- Column widths are saved as numbers, even widths that were set automatically. After restoring, columns are fixed at those widths.
+- Filters set with a function (`SetFilter(function)`) and grouping by a function are not saved.
+- Filter values are saved as JSON values (text, numbers, true / false, null). Dates become text.
+- Row selection, scroll position, and values being edited are not saved.
+- **If a column that was hidden at first (`ColumnDefinition.Visible = false`) is shown with `Column.Show()` and then saved, it is saved as hidden (this is a bug).**
+- **If you call `Save` on a table that has never been drawn (such as a `GridTable` created without a control), column widths are saved as 0 (this is a bug).**
+  When you restore with this string, the columns get the narrowest width. Save after the table has been shown.
+  The widths of hidden columns can also be 0.

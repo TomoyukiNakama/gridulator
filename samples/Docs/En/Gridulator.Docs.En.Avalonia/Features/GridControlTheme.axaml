@@ -4,15 +4,15 @@
                     xmlns:g="using:Gridulator.Avalonia"
                     xmlns:p="using:Gridulator.Avalonia.Primitives">
 
-    <!-- キーを GridControl の型にすると、組み込みの見た目（GridControl.DefaultTheme）の代わりに使われる -->
+    <!-- With the GridControl type as the key, it is used instead of the built-in look (GridControl.DefaultTheme) -->
     <ControlTheme x:Key="{x:Type g:GridControl}" TargetType="g:GridControl">
         <Setter Property="Template">
             <ControlTemplate>
                 <Border BorderBrush="#2f5597" BorderThickness="1" CornerRadius="4" ClipToBounds="True">
                     <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,Auto">
-                        <!-- 表を描く部分。名前は PART_Surface で、必ず置く -->
+                        <!-- The part that draws the table. Its name is PART_Surface, and it is required -->
                         <p:GridSurface Name="PART_Surface" />
-                        <!-- スクロールバー。なくてもよい（ホイールとキーボードではスクロールできる） -->
+                        <!-- Scroll bars. Optional (the wheel and keyboard still scroll) -->
                         <ScrollBar Name="PART_VerticalScrollBar" Grid.Column="1" Orientation="Vertical" AllowAutoHide="False" Visibility="Disabled" />
                         <ScrollBar Name="PART_HorizontalScrollBar" Grid.Row="1" Orientation="Horizontal" AllowAutoHide="False" Visibility="Disabled" />
                     </Grid>

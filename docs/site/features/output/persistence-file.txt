@@ -1,2 +1,2 @@
-開き直した表の並べ替え: Stock Asc
-ファイルがないとき: null
+Sort of the reopened table: Stock Asc
+When there is no file: null

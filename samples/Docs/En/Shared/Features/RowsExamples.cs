@@ -2,10 +2,13 @@ using Gridulator.Data;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>行の操作: 行を追加する。</summary>
+/// <summary>Rows: add rows.</summary>
 public sealed class RowsAdd : DocExample
 {
     public override string Name => "rows-add";
+
+    // The English column titles are wider, so the image is wider than the default 440 to show the Stock column.
+    public override int Width => 480;
 
     public override int Height => 300;
 
@@ -17,7 +20,7 @@ public sealed class RowsAdd : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 行を見分ける項目。GetRow や UpdateData で使う（既定は "id"）
+            // The field that identifies a row. Used by GetRow and UpdateData (default "id")
             Index = "Code",
         };
         // </options>
@@ -27,28 +30,28 @@ public sealed class RowsAdd : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <add>
-        // 末尾に 1 行足す（AddRowPos の既定は Bottom）
-        table.AddRow(new Product { Code = "N-001", Name = "新商品A", Category = "果物", Price = 100 });
+        // Add one row at the end (AddRowPos defaults to Bottom)
+        table.AddRow(new Product { Code = "N-001", Name = "New product A", Category = "Fruit", Price = 100 });
 
-        // 先頭に 1 行足す
-        table.AddRow(new Product { Code = "N-002", Name = "新商品B", Category = "果物", Price = 200 }, top: true);
+        // Add one row at the start
+        table.AddRow(new Product { Code = "N-002", Name = "New product B", Category = "Fruit", Price = 200 }, top: true);
 
-        // コード P-002 の行のすぐ後に足す
-        table.AddRow(new Product { Code = "N-003", Name = "新商品C", Category = "果物", Price = 300 }, relativeTo: table.GetRow("P-002"));
+        // Add right after the row with code P-002
+        table.AddRow(new Product { Code = "N-003", Name = "New product C", Category = "Fruit", Price = 300 }, relativeTo: table.GetRow("P-002"));
 
-        // まとめて先頭に足す。渡した順のまま並ぶ
+        // Add several at the start. They keep the order you pass them in
         table.AddData(
             new[]
             {
-                new Product { Code = "N-004", Name = "新商品D", Category = "野菜", Price = 400 },
-                new Product { Code = "N-005", Name = "新商品E", Category = "野菜", Price = 500 },
+                new Product { Code = "N-004", Name = "New product D", Category = "Vegetables", Price = 400 },
+                new Product { Code = "N-005", Name = "New product E", Category = "Vegetables", Price = 500 },
             },
             top: true);
         // </add>
     }
 }
 
-/// <summary>行の操作: 行の値を変える。</summary>
+/// <summary>Rows: change row values.</summary>
 public sealed class RowsUpdate : DocExample
 {
     public override string Name => "rows-update";
@@ -62,26 +65,26 @@ public sealed class RowsUpdate : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <update>
-        // 1 行の値を変える。キーは項目名
+        // Change the values of one row. The keys are field names
         var apple = table.GetRow("P-001")!;
         table.UpdateRow(apple, new Dictionary<string, object?> { ["Price"] = 400, ["Stock"] = 5 });
 
-        // Row から直接変えてもよい（UpdateRow と同じ）
+        // You can also change it from the Row (same as UpdateRow)
         table.GetRow("P-002")!.Update(new Dictionary<string, object?> { ["Price"] = "250" });
 
-        // 複数の行をまとめて変える。どの行かは Index の項目（ここでは Code）で決まる
+        // Change several rows at once. The Index field (here Code) decides which row
         var updated = table.UpdateData(new[]
         {
             new Dictionary<string, object?> { ["Code"] = "P-003", ["Stock"] = 0 },
-            new Dictionary<string, object?> { ["Code"] = "X-999", ["Stock"] = 1 }, // 該当する行がないので無視される
+            new Dictionary<string, object?> { ["Code"] = "X-999", ["Stock"] = 1 }, // No matching row, so it is ignored
         });
         // </update>
 
-        Log($"更新した行の数: {updated.Count}");
+        Log($"Rows updated: {updated.Count}");
         foreach (var code in new[] { "P-001", "P-002", "P-003" })
         {
             var p = (Product)table.GetRow(code)!.Data;
-            Log($"{p.Code} {p.Name}: 価格 {p.Price}、在庫 {p.Stock}");
+            Log($"{p.Code} {p.Name}: price {p.Price}, stock {p.Stock}");
         }
     }
 
@@ -90,7 +93,7 @@ public sealed class RowsUpdate : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>行の操作: 行を消す、データを入れ替える。</summary>
+/// <summary>Rows: delete rows, replace the data.</summary>
 public sealed class RowsDelete : DocExample
 {
     public override string Name => "rows-delete";
@@ -103,37 +106,37 @@ public sealed class RowsDelete : DocExample
 
     public override void AfterLoad(GridTable table)
     {
-        Log($"最初: {table.GetDataCount()} 行");
+        Log($"At first: {table.GetDataCount()} rows");
 
         // <delete>
-        // 1 行消す
+        // Delete one row
         table.DeleteRow(table.GetRow("P-001")!);
 
-        // Row から消してもよい
+        // You can also delete it from the Row
         table.GetRow("P-002")!.Delete();
 
-        // 在庫が 0 の行をすべて消す。
-        // GetRows() の結果は表の中身そのものなので、ToList() で写してから回す
+        // Delete every row whose stock is 0.
+        // GetRows() returns the table's own list, so copy it with ToList() before looping
         foreach (var row in table.GetRows().ToList())
         {
             if (row.GetValue("Stock") is 0) row.Delete();
         }
         // </delete>
 
-        Log($"消した後: {table.GetDataCount()} 行");
+        Log($"After deleting: {table.GetDataCount()} rows");
 
         // <setdata>
-        // データをすべて入れ替える
+        // Replace all the data
         table.SetData(new List<Product>
         {
-            new() { Code = "S-001", Name = "入れ替えた商品", Category = "菓子", Price = 120 },
+            new() { Code = "S-001", Name = "Replacement product", Category = "Snacks", Price = 120 },
         });
 
-        // すべての行を消す
+        // Delete all rows
         table.ClearData();
         // </setdata>
 
-        Log($"ClearData の後: {table.GetDataCount()} 行");
+        Log($"After ClearData: {table.GetDataCount()} rows");
     }
 
     private void Log(string text) => _log.Add(text);
@@ -141,7 +144,7 @@ public sealed class RowsDelete : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>行の操作: 行とデータを取り出す。</summary>
+/// <summary>Rows: get rows and data.</summary>
 public sealed class RowsGet : DocExample
 {
     public override string Name => "rows-get";
@@ -161,31 +164,31 @@ public sealed class RowsGet : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <get>
-        // 果物だけに絞り込む（並べ替えは価格の高い順）
-        table.Filter.SetFilter("Category", "=", "果物");
+        // Filter to fruit only (sorted by price, highest first)
+        table.Filter.SetFilter("Category", "=", "Fruit");
 
-        // すべての行（読み込んだ順）
+        // All rows (in load order)
         IReadOnlyList<Row> all = table.GetRows(RowRange.All);
 
-        // 絞り込みを通った行（並べ替えた順）
+        // Rows that pass the filter (in sorted order)
         IReadOnlyList<Row> active = table.GetRows(RowRange.Active);
 
-        // 表示している順の行（ページ分けやグループ分けの後）
+        // Rows in display order (after pagination and grouping)
         IReadOnlyList<Row> display = table.GetRows(RowRange.Display);
 
-        Log($"All: {all.Count} 行、Active: {active.Count} 行、Display: {display.Count} 行");
-        Log($"件数: {table.GetDataCount()}、絞り込み後: {table.GetDataCount(activeOnly: true)}");
+        Log($"All: {all.Count} rows, Active: {active.Count} rows, Display: {display.Count} rows");
+        Log($"Count: {table.GetDataCount()}, after filter: {table.GetDataCount(activeOnly: true)}");
 
-        // 行のデータ（自分のクラスのオブジェクトそのもの）
+        // Row data (the objects of your own class)
         var products = table.GetData(activeOnly: true).Cast<Product>();
-        Log($"絞り込み後の先頭: {products.First().Name}");
+        Log($"First after filter: {products.First().Name}");
 
-        // Index の値で行を探す
+        // Find a row by its Index value
         Row? row = table.GetRow("P-004");
         if (row is not null)
         {
-            // Position は表示の順番（1 から）。表示していない行は 0
-            Log($"{row.GetValue("Name")} の Index: {row.Index}、Position: {row.Position}");
+            // Position is the display order (from 1). 0 for rows that are not shown
+            Log($"{row.GetValue("Name")}: Index {row.Index}, Position {row.Position}");
         }
         // </get>
     }
@@ -195,7 +198,7 @@ public sealed class RowsGet : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>行の操作: 行の変化を知らせるイベント。</summary>
+/// <summary>Rows: events that report row changes.</summary>
 public sealed class RowsEvents : DocExample
 {
     public override string Name => "rows-events";
@@ -213,11 +216,11 @@ public sealed class RowsEvents : DocExample
         table.RowUpdated += (_, e) => Log($"RowUpdated: {e.Row.GetValue("Name")}");
         table.RowDeleted += (_, e) => Log($"RowDeleted: {e.Row.GetValue("Name")}");
 
-        // データが変わるたびに起きる（読み込み、追加、変更、削除、編集）
+        // Raised every time the data changes (load, add, update, delete, edit)
         table.DataChanged += (_, _) => Log("DataChanged");
         // </events>
 
-        table.AddRow(new Product { Code = "N-001", Name = "新商品" });
+        table.AddRow(new Product { Code = "N-001", Name = "New product" });
         table.GetRow("N-001")!.Update(new Dictionary<string, object?> { ["Price"] = 100 });
         table.GetRow("N-001")!.Delete();
     }
@@ -227,7 +230,7 @@ public sealed class RowsEvents : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>行の操作: 表示中のコレクションへの書き戻し。</summary>
+/// <summary>Rows: writing back to the displayed collection.</summary>
 public sealed class RowsWriteBack : DocExample
 {
     public override string Name => "rows-writeback";
@@ -243,19 +246,19 @@ public sealed class RowsWriteBack : DocExample
         // <writeback>
         var products = ProductCatalog.Create(); // ObservableCollection<Product>
         table.SetData(products);
-        Log($"コレクション: {products.Count} 件");
+        Log($"Collection: {products.Count} items");
 
-        table.AddRow(new Product { Code = "N-001", Name = "新商品" }, top: true);
-        Log($"AddRow の後: {products.Count} 件、先頭は {products[0].Name}");
+        table.AddRow(new Product { Code = "N-001", Name = "New product" }, top: true);
+        Log($"After AddRow: {products.Count} items, first is {products[0].Name}");
 
         table.GetRow("N-001")!.Update(new Dictionary<string, object?> { ["Price"] = 500 });
-        Log($"Update の後: {products[0].Name} の価格は {products[0].Price}");
+        Log($"After Update: price of {products[0].Name} is {products[0].Price}");
 
         table.GetRow("N-001")!.Delete();
-        Log($"Delete の後: {products.Count} 件");
+        Log($"After Delete: {products.Count} items");
 
         table.ClearData();
-        Log($"ClearData の後: コレクションは {products.Count} 件、表は {table.GetDataCount()} 行");
+        Log($"After ClearData: collection has {products.Count} items, table has {table.GetDataCount()} rows");
         // </writeback>
     }
 

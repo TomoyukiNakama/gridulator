@@ -1,5 +1,5 @@
-コレクション: 26 件
-AddRow の後: 27 件、先頭は 新商品
-Update の後: 新商品 の価格は 500
-Delete の後: 26 件
-ClearData の後: コレクションは 26 件、表は 0 行
+Collection: 26 items
+After AddRow: 27 items, first is New product
+After Update: price of New product is 500
+After Delete: 26 items
+After ClearData: collection has 26 items, table has 0 rows

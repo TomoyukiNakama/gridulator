@@ -1,97 +1,97 @@
-# 書き出し
+# Export
 
-## できること
+## What you can do
 
-表の行を、CSV か JSON の文字にします。
+Turn the table's rows into CSV or JSON text.
 
-- 書き出すのは、絞り込みと並べ替えの後の行です。好きな行だけを渡すこともできます。
-- 列ごとに、書き出すかどうかと、書き出す値の形を決められます。
+- The rows exported are the rows after filtering and sorting. You can also pass only the rows you want.
+- For each column, you can choose whether to export it and the shape of the exported value.
 
-Gridulator が作るのは文字だけです。ファイルへの保存は、アプリのコードで行います。
+Gridulator only makes the text. Saving it to a file is done by your app's code.
 
-## 最小のコード
+## Minimal code
 
-`GridTable.Export` の `ToCsv` で、CSV の文字を作ります。
+`ToCsv` of `GridTable.Export` makes the CSV text.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#csv)]
 
-## 結果の画像
+## Result
 
-次の表（菓子だけに絞り込み、価格の高い順に並べたもの）を書き出します。
+This table (filtered to snacks only and sorted by price, highest first) is exported.
 
-![菓子の 5 行を価格の高い順に並べた表](../images/features/export-csv.png)
+![A table with the 5 snack rows sorted by price, highest first](../images/features/export-csv.png)
 
-書き出した CSV です。
+The exported CSV:
 
 [!code-text[](output/export-csv.txt)]
 
-- 1 行目は、列の見出しです。
-- 値はすべて `"` で囲みます。値の中の `"` は `""` にします。
-- 行は改行（`\n`）で区切ります。最後の行の後に改行は付きません。
-- 値は、表示の書式（`Formatter`）をかける前の値です。たとえば価格の列に `money` の書式を付けても、`¥360` ではなく `360` と書き出します。
+- The first line is the column titles.
+- Every value is enclosed in `"`. A `"` inside a value becomes `""`.
+- Rows are separated by line breaks (`\n`). There is no line break after the last row.
+- Values are the values before the display format (`Formatter`) is applied. For example, even if the price column uses the `money` formatter, it is exported as `360`, not as formatted text such as `¥360`.
 
-## よく使う設定
+## Common settings
 
-### ファイルに保存する
+### Saving to a file
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#file)]
 
 [!code-text[](output/export-file.txt)]
 
-`bom: true` にすると、文字の先頭に BOM（`EF BB BF`。UTF-8 であることを表す印）が付きます。
-日本語の CSV を Excel で開くときに、文字化けしなくなります。
+With `bom: true`, a BOM (`EF BB BF`, a mark that says the text is UTF-8) is added at the start of the text.
+Then non-ASCII text (such as accented letters or Japanese) in the CSV is not garbled when you open it in Excel.
 
-保存する場所は、アプリで決めます。
-利用者に選ばせるときは、UI の「名前を付けて保存」ダイアログ（WPF と WinForms は `SaveFileDialog`、Avalonia は `StorageProvider.SaveFilePickerAsync`）を使います。
+Your app decides where to save it.
+To let the user choose, use the UI's "Save as" dialog (`SaveFileDialog` in WPF and WinForms, `StorageProvider.SaveFilePickerAsync` in Avalonia).
 
-### ToCsv の引数
+### ToCsv arguments
 
-| 引数 | 意味 | 既定値 |
+| Argument | Meaning | Default |
 |---|---|---|
-| `rows` | 書き出す行 | `null`（絞り込みを通った行を、並べ替えた順で） |
-| `delimiter` | 値の区切り文字。タブ区切りにするなら `"\t"` | `","` |
-| `bom` | 先頭に BOM を付けるか | `false` |
+| `rows` | The rows to export | `null` (the rows that pass the filter, in sorted order) |
+| `delimiter` | The value separator. Use `"\t"` for tab-separated | `","` |
+| `bom` | Whether to add a BOM at the start | `false` |
 
 ### JSON
 
-`ToJson` で、JSON の配列の文字を作ります。
-1 つの行が 1 つのオブジェクトになり、キーは列の項目名です。
+`ToJson` makes the text of a JSON array.
+Each row becomes one object, and the keys are the column field names.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#json)]
 
 [!code-text[](output/export-json.txt)]
 
-| 引数 | 意味 | 既定値 |
+| Argument | Meaning | Default |
 |---|---|---|
-| `rows` | 書き出す行 | `null`（絞り込みを通った行を、並べ替えた順で） |
-| `indent` | 改行と字下げ（タブ）を入れて読みやすくするか。`false` なら 1 行にします | `true` |
+| `rows` | The rows to export | `null` (the rows that pass the filter, in sorted order) |
+| `indent` | Whether to add line breaks and indentation (tabs) for readability. When `false`, it is written on one line | `true` |
 
-数値と true / false は、JSON の数値と真偽値になります。日時は文字（`"2020-02-17T00:00:00.0000000"` の形）になります。
+Numbers and true / false become JSON numbers and booleans. Dates become text (in the form `"2020-02-17T00:00:00.0000000"`).
 
-### 列ごとの設定
+### Per-column settings
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#columns)]
 
 [!code-text[](output/export-columns.txt)]
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Download` | CSV に書き出すか。クリップボードのコピーにも効きます | `true` |
-| `Accessor` | 書き出す値を変える関数。3 つ目の引数 `type` は、CSV と JSON では `"download"`、クリップボードでは `"clipboard"` です | なし |
-| `AccessorParams` | `Accessor` の 4 つ目の引数に渡す設定 | なし |
+| `Download` | Whether to export the column to CSV. Also applies to clipboard copies | `true` |
+| `Accessor` | A function that changes the exported value. Its third argument `type` is `"download"` for CSV and JSON, and `"clipboard"` for the clipboard | None |
+| `AccessorParams` | Settings passed as the fourth argument of `Accessor` | None |
 
-- 隠している列（`Visible = false` や `Column.Hide()`）は、CSV に書き出しません。
-- 項目名のない列は、書き出しません。
-- `Accessor` を書かないと、日時は `2020-02-17T00:00:00.0000000` の形になります。表の表示と同じ形にしたいときは、上の例のように `Accessor` で文字にします。
+- Hidden columns (`Visible = false` or `Column.Hide()`) are not exported to CSV.
+- Columns without a field name are not exported.
+- Without an `Accessor`, dates are in the form `2020-02-17T00:00:00.0000000`. To use the same form as the table shows, turn them into text with an `Accessor`, as in the example above.
 
-## 注意点
+## Notes
 
-- **JSON（`ToJson`）は、`Download = false` の列と隠している列も書き出します（不具合です）。** CSV では書き出しません。
-  JSON から外したい列があるときは、今は `ToJson` の結果を使わず、自分で JSON を作ってください。
-- Excel（xlsx）、PDF、HTML への書き出しは、未対応です。
-- ファイルを読み込んで表にする機能（インポート）は、未対応です。
-- 表示の書式（`Formatter`）は、書き出しには使いません。書き出す値の形は `Accessor` で決めます。
+- **JSON (`ToJson`) also exports `Download = false` columns and hidden columns (this is a bug).** CSV does not export them.
+  If you need to leave columns out of the JSON, do not use the result of `ToJson` for now; build the JSON yourself.
+- Exporting to Excel (xlsx), PDF and HTML is not supported.
+- Reading a file into the table (import) is not supported.
+- The display format (`Formatter`) is not used for exporting. The shape of exported values is set with `Accessor`.
 
-次は、在庫の列を `Download = false` に、価格の列を `Visible = false` にした表を書き出した結果です。
+This is the result of exporting a table with the stock column set to `Download = false` and the price column set to `Visible = false`.
 
 [!code-text[](output/export-json-columns.txt)]

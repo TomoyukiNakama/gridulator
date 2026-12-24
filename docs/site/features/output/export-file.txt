@@ -1,1 +1,1 @@
-ファイルの先頭の 4 バイト: EF BB BF 22
+First 4 bytes of the file: EF BB BF 22

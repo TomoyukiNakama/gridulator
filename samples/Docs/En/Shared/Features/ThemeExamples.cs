@@ -2,10 +2,13 @@ using Gridulator.Rendering;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>テーマ: 用意されている暗いテーマを使う。</summary>
+/// <summary>Theme: use the built-in dark theme.</summary>
 public sealed class ThemeMidnight : DocExample
 {
     public override string Name => "theme-midnight";
+
+    // The English column titles are wider, so the image is wider than the default 440 to show the Stock column.
+    public override int Width => 480;
 
     public override int Height => 260;
 
@@ -14,7 +17,7 @@ public sealed class ThemeMidnight : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <midnight>
-        // Load が返した表の Theme に入れる
+        // Set it on the Theme of the table that Load returned
         table.Theme = GridTheme.Midnight;
         // </midnight>
     }
@@ -22,10 +25,13 @@ public sealed class ThemeMidnight : DocExample
     public override void Prepare(GridTable table) => table.Sort.SetSort("Price", SortDirection.Desc);
 }
 
-/// <summary>テーマ: 色、文字、余白を自分で決める。</summary>
+/// <summary>Theme: choose your own colors, fonts and padding.</summary>
 public sealed class ThemeCustom : DocExample
 {
     public override string Name => "theme-custom";
+
+    // The English column titles are wider, so the image is wider than the default 440 to show the Stock column.
+    public override int Width => 480;
 
     public override int Height => 260;
 
@@ -34,18 +40,18 @@ public sealed class ThemeCustom : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <custom>
-        // 既定のテーマをもとに、一部だけ変える
+        // Start from the default theme and change only some parts
         var theme = GridTheme.Default;
         theme.HeaderBackground = GridColor.Parse("#2f5597");
         theme.HeaderText = GridColor.FromRgb(255, 255, 255);
         theme.HeaderSeparator = GridColor.Parse("#1f3864");
         theme.RowAltBackground = GridColor.Parse("#eef3fb");
         theme.Background = GridColor.Parse("#ffffff");
-        theme.CellFont = new GridFont("Meiryo UI", 13);
-        theme.HeaderFont = new GridFont("Meiryo UI", 13, bold: true);
+        theme.CellFont = new GridFont("Segoe UI", 13);
+        theme.HeaderFont = new GridFont("Segoe UI", 13, bold: true);
         theme.CellPaddingY = 6;
 
-        // 変えたテーマを入れる。入れた時点で、行の高さと列の幅を計算し直す
+        // Set the changed theme. Row heights and column widths are recalculated when you set it
         table.Theme = theme;
         // </custom>
     }

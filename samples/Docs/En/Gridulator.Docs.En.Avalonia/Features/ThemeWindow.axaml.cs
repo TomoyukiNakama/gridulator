@@ -3,7 +3,7 @@ using Gridulator.Rendering;
 
 namespace Gridulator.Docs.Avalonia.Features;
 
-/// <summary>機能ガイド「見た目（テーマ）」の Avalonia の例。</summary>
+/// <summary>Avalonia example for the "Appearance (themes)" feature guide.</summary>
 public partial class ThemeWindow : Window
 {
     public ThemeWindow()
@@ -13,7 +13,7 @@ public partial class ThemeWindow : Window
         // <code>
         var table = Grid.Load(new TableOptions { Data = ProductCatalog.Create(), AutoColumns = true });
 
-        // セルの色と文字は、表の Theme で決める
+        // The cell colors and fonts are set by the table's Theme
         table.Theme = GridTheme.Midnight;
         // </code>
     }

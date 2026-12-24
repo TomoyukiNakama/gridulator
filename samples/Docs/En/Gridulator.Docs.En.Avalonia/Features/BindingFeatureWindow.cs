@@ -6,7 +6,7 @@ using Gridulator.Avalonia;
 
 namespace Gridulator.Docs.Avalonia.Features;
 
-/// <summary>機能ガイド「データ連動」の Avalonia の例（コードだけで作ったウィンドウ）。</summary>
+/// <summary>Avalonia example for the "Data binding" feature guide (a window built in code only).</summary>
 public class BindingFeatureWindow : Window
 {
     private readonly GridControl _grid = new();
@@ -17,7 +17,7 @@ public class BindingFeatureWindow : Window
         Content = _grid;
 
         // <code>
-        // XAML の {Binding} の代わりに、コードで ItemsSource に入れてもよい
+        // Instead of {Binding} in XAML, you can set ItemsSource in code
         _grid.ItemsSource = _products;
         // </code>
     }
@@ -25,17 +25,17 @@ public class BindingFeatureWindow : Window
     // <thread>
     public async void OnLoadInBackground(object? sender, RoutedEventArgs e)
     {
-        // 時間のかかる読み込みは別スレッドで行う
+        // Do slow loading on another thread
         var loaded = await Task.Run(() => ProductCatalog.Create().ToList());
 
-        // コレクションへの追加は UI スレッドで行う。
-        // await の後は UI スレッドに戻っているので、そのまま Add してよい
+        // Add to the collection on the UI thread.
+        // After await you are back on the UI thread, so you can call Add directly
         foreach (var product in loaded) _products.Add(product);
     }
 
     public void AddFromWorkerThread(Product product)
     {
-        // 別スレッドのコードから足すときは、Dispatcher.UIThread で UI スレッドに渡す
+        // When adding from code on another thread, hand it to the UI thread with Dispatcher.UIThread
         Dispatcher.UIThread.Post(() => _products.Add(product));
     }
     // </thread>

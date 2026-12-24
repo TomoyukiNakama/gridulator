@@ -5,13 +5,13 @@ using Gridulator.WinForms;
 
 namespace Gridulator.Docs.WinForms.Features;
 
-/// <summary>機能ガイド「データ連動」の WinForms の例。</summary>
+/// <summary>WinForms example for the "Data binding" feature guide.</summary>
 public class BindingFeatureForm : Form
 {
     private readonly GridControl _grid = new() { Dock = DockStyle.Fill };
 
     // <bindinglist>
-    // BindingList は、追加・削除と、項目のプロパティの変更を知らせる
+    // BindingList reports adds, removes and changes to item properties
     private readonly BindingList<Product> _products = new(ProductCatalog.Create().ToList());
     // </bindinglist>
 
@@ -33,7 +33,7 @@ public class BindingFeatureForm : Form
         table.Rows.Add("P-001", 360m);
         table.Rows.Add("P-002", 180m);
 
-        // BindingSource を通して渡すと、BindingSource の Filter も表に効く
+        // When passed through a BindingSource, the BindingSource's Filter also applies to the table
         var source = new BindingSource { DataSource = table };
         _grid.DataSource = source;
         source.Filter = "Price > 200";
@@ -43,17 +43,17 @@ public class BindingFeatureForm : Form
     // <thread>
     public async void OnLoadInBackground(object? sender, EventArgs e)
     {
-        // 時間のかかる読み込みは別スレッドで行う
+        // Do slow loading on another thread
         var loaded = await Task.Run(() => ProductCatalog.Create().ToList());
 
-        // リストへの追加は UI スレッドで行う。
-        // await の後は UI スレッドに戻っているので、そのまま Add してよい
+        // Add to the list on the UI thread.
+        // After await you are back on the UI thread, so you can call Add directly
         foreach (var product in loaded) _products.Add(product);
     }
 
     public void AddFromWorkerThread(Product product)
     {
-        // 別スレッドのコードから足すときは、Invoke で UI スレッドに渡す
+        // When adding from code on another thread, hand it to the UI thread with Invoke
         Invoke(new Action(() => _products.Add(product)));
     }
     // </thread>

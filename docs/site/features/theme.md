@@ -1,200 +1,200 @@
-# 見た目（テーマ）
+# Appearance (themes)
 
-## できること
+## What you can do
 
-- 表の色、文字（フォント）、余白を変えます。
-- 暗い色のテーマ（`GridTheme.Midnight`）を使えます。
-- WPF と Avalonia では、表のまわりの枠やスクロールバーを、テンプレートで変えられます。
+- Change the table's colors, fonts and padding.
+- Use a dark theme (`GridTheme.Midnight`).
+- In WPF and Avalonia, change the border and scroll bars around the table with a template.
 
-表の中（セル、見出し、行）の見た目は、`GridTheme` で決めます。
-`GridTheme` は 3 つの UI で共通です。同じテーマなら、WinForms、WPF、Avalonia で同じ見た目になります。
+The look of the inside of the table (cells, headers, rows) is set with `GridTheme`.
+`GridTheme` is shared by the 3 UIs. The same theme looks the same in WinForms, WPF and Avalonia.
 
-## 最小のコード
+## Minimal code
 
-`Load` が返した表（`GridTable`）の `Theme` に、テーマを入れます。
+Set a theme on the `Theme` of the table (`GridTable`) that `Load` returns.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ThemeExamples.cs#midnight)]
 
-## 結果の画像
+## Result
 
-![暗い色の表。見出しは濃い灰色、行は灰色の濃淡が交互になっている](../images/features/theme-midnight.png)
+![A dark table. The headers are dark gray, and the rows alternate between shades of gray](../images/features/theme-midnight.png)
 
-## よく使う設定
+## Common settings
 
-### 一部の色や文字を変える
+### Changing some colors or fonts
 
-`GridTheme.Default` は、既定のテーマの写しを返します。
-これをもとに、変えたいプロパティだけを書き換えて、`Theme` に入れます。
+`GridTheme.Default` returns a copy of the default theme.
+Start from it, change only the properties you want, and set it on `Theme`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ThemeExamples.cs#custom)]
 
-![見出しが青く、行の高さが少し高い表](../images/features/theme-custom.png)
+![A table with blue headers and slightly taller rows](../images/features/theme-custom.png)
 
-色は `GridColor` で表します。
+Colors are `GridColor` values.
 
-- `GridColor.Parse("#2f5597")`: `#rgb`、`#rrggbb`、`#aarrggbb`、`rgb(r, g, b)` の形と、いくつかの色の名前（`white`、`black`、`red`、`gray` など）を読みます。読めない文字は `FormatException` です。
-- `GridColor.FromRgb(255, 255, 255)`: 赤・緑・青を 0〜255 で指定します。
-- `new GridColor(a, r, g, b)`: 透明度（a）も指定します。
+- `GridColor.Parse("#2f5597")`: reads the forms `#rgb`, `#rrggbb`, `#aarrggbb` and `rgb(r, g, b)`, and some color names (`white`, `black`, `red`, `gray` and so on). Text it cannot read throws a `FormatException`.
+- `GridColor.FromRgb(255, 255, 255)`: red, green and blue from 0 to 255.
+- `new GridColor(a, r, g, b)`: also sets the opacity (a).
 
-文字は `GridFont` で表します。
-`new GridFont(フォント名, 大きさ, bold: 太字か, italic: 斜体か)` です。
+Fonts are `GridFont` values:
+`new GridFont(fontName, size, bold: isBold, italic: isItalic)`.
 
-### 大きさの単位
+### Units of size
 
-`GridTheme` の大きさ（文字の大きさ、余白、高さ）の単位は、1/96 インチです。
-WPF と Avalonia の大きさの単位と同じです。
-画面の拡大率が 150% なら、1.5 倍の数のピクセルで描きます。
+Sizes in `GridTheme` (font size, padding, heights) are in units of 1/96 inch.
+This is the same unit as WPF and Avalonia sizes.
+At 150% display scaling, they are drawn with 1.5 times as many pixels.
 
-文字の大きさも同じ単位です。ポイントではありません。
-既定の 14 は、10.5 ポイントです。
+Font size uses the same unit. It is not in points.
+The default 14 is 10.5 points.
 
-### GridTheme のプロパティ
+### GridTheme properties
 
-色のプロパティです。
+Color properties:
 
-| プロパティ | 色を付ける所 | 既定値 |
+| Property | What it colors | Default |
 |---|---|---|
-| `Background` | 表の背景（行のない所） | `#888888` |
-| `Border` | 表の外枠 | `#999999` |
-| `HeaderBackground` | 見出しの背景 | `#e6e6e6` |
-| `HeaderText` | 見出しの文字 | `#555555` |
-| `HeaderBorder` | 見出しの区切り線 | `#aaaaaa` |
-| `HeaderSeparator` | 見出しの下の線 | `#999999` |
-| `SortArrowActive` | 並べ替えている列の三角 | `#666666` |
-| `SortArrowInactive` | 並べ替えていない列の三角 | `#bbbbbb` |
-| `RowBackground` | 行の背景 | `#ffffff` |
-| `RowAltBackground` | 1 行おきの行の背景（`StripedRows` が `true` のとき） | `#efefef` |
-| `RowBorder` | 行とセルの区切り線 | `#aaaaaa` |
-| `RowText` | 行の文字 | `#333333` |
-| `RowHoverBackground` | マウスが乗っている行の背景 | `#bbbbbb` |
-| `RowSelectedBackground` | 選んだ行の背景 | `#9abcea` |
-| `RowSelectedBackgroundHover` | 選んだ行にマウスが乗っているときの背景 | `#769bcc` |
-| `FocusBorder` | 選んでいるセルの枠 | `#2975dd` |
-| `EditBox` | 編集中のセルの枠 | `#1d68cd` |
-| `Error` | 入力のチェック（`Validators`）に合わないセルの枠 | `#dd0000` |
-| `GroupBackground` | グループの見出し行の背景 | `#cccccc` |
-| `GroupText` | グループの見出し行の文字 | `#333333` |
-| `CalcBackground` | 集計の行の背景 | `#e6e6e6` |
-| `FooterBackground` | ページ切り替えの帯の背景 | `#e6e6e6` |
-| `FooterText` | ページ切り替えの帯の文字 | `#555555` |
-| `FooterBorder` | ページ切り替えの帯の線 | `#aaaaaa` |
-| `FooterActive` | 今のページのボタンの文字 | `#dd0000` |
-| `PlaceholderText` | 行がないときに出す文字（`TableOptions.Placeholder`） | `#cccccc` |
-| `Link` | リンクの文字 | `#1d68cd` |
-| `Tick` | チェックの印（`tickCross` の書式） | `#2dc214` |
-| `Cross` | バツの印（`tickCross` の書式） | `#ce1515` |
-| `Star` | 星（`star` の書式） | `#ffea00` |
-| `StarEmpty` | 空の星の線 | `#999999` |
+| `Background` | The table background (where there are no rows) | `#888888` |
+| `Border` | The outer border of the table | `#999999` |
+| `HeaderBackground` | Header background | `#e6e6e6` |
+| `HeaderText` | Header text | `#555555` |
+| `HeaderBorder` | Lines between headers | `#aaaaaa` |
+| `HeaderSeparator` | The line below the headers | `#999999` |
+| `SortArrowActive` | The triangle of a sorted column | `#666666` |
+| `SortArrowInactive` | The triangle of an unsorted column | `#bbbbbb` |
+| `RowBackground` | Row background | `#ffffff` |
+| `RowAltBackground` | Background of every other row (when `StripedRows` is `true`) | `#efefef` |
+| `RowBorder` | Lines between rows and cells | `#aaaaaa` |
+| `RowText` | Row text | `#333333` |
+| `RowHoverBackground` | Background of the row under the mouse | `#bbbbbb` |
+| `RowSelectedBackground` | Background of selected rows | `#9abcea` |
+| `RowSelectedBackgroundHover` | Background of a selected row under the mouse | `#769bcc` |
+| `FocusBorder` | The border of the selected cell | `#2975dd` |
+| `EditBox` | The border of the cell being edited | `#1d68cd` |
+| `Error` | The border of a cell that fails input checks (`Validators`) | `#dd0000` |
+| `GroupBackground` | Background of group header rows | `#cccccc` |
+| `GroupText` | Text of group header rows | `#333333` |
+| `CalcBackground` | Background of calculation rows | `#e6e6e6` |
+| `FooterBackground` | Background of the pagination bar | `#e6e6e6` |
+| `FooterText` | Text of the pagination bar | `#555555` |
+| `FooterBorder` | Lines of the pagination bar | `#aaaaaa` |
+| `FooterActive` | Text of the current page button | `#dd0000` |
+| `PlaceholderText` | Text shown when there are no rows (`TableOptions.Placeholder`) | `#cccccc` |
+| `Link` | Link text | `#1d68cd` |
+| `Tick` | Tick marks (`tickCross` formatter) | `#2dc214` |
+| `Cross` | Cross marks (`tickCross` formatter) | `#ce1515` |
+| `Star` | Stars (`star` formatter) | `#ffea00` |
+| `StarEmpty` | Outline of empty stars | `#999999` |
 
-文字と大きさのプロパティです。
+Font and size properties:
 
-| プロパティ | 意味 | 既定値 |
+| Property | Meaning | Default |
 |---|---|---|
-| `CellFont` | セルの文字 | `Segoe UI`、14 |
-| `HeaderFont` | 見出しの文字 | `Segoe UI`、14、太字 |
-| `CellPaddingX` | セルの左右の余白 | 4 |
-| `CellPaddingY` | セルの上下の余白 | 4 |
-| `HeaderPadding` | 見出しの余白 | 4 |
-| `SortArrowWidth` | 並べ替えの三角のために見出しに空ける幅 | 18 |
-| `HeaderFilterHeight` | 見出しの下の絞り込みの入力欄の高さ | 26 |
-| `FooterHeight` | ページ切り替えの帯の高さ | 34 |
-| `ResizeHandleWidth` | 見出しの端で、列の幅を変えられる所の幅 | 6 |
-| `GroupIndent` | グループの段ごとの字下げ | 20 |
-| `StripedRows` | 1 行おきに背景の色を変えるか | `true` |
-| `HoverHighlight` | マウスが乗っている行の色を変えるか | `true` |
+| `CellFont` | Cell font | `Segoe UI`, 14 |
+| `HeaderFont` | Header font | `Segoe UI`, 14, bold |
+| `CellPaddingX` | Left and right padding of cells | 4 |
+| `CellPaddingY` | Top and bottom padding of cells | 4 |
+| `HeaderPadding` | Header padding | 4 |
+| `SortArrowWidth` | Width left in the header for the sort triangle | 18 |
+| `HeaderFilterHeight` | Height of the filter input box below the header | 26 |
+| `FooterHeight` | Height of the pagination bar | 34 |
+| `ResizeHandleWidth` | Width of the area at the edge of a header where you can resize the column | 6 |
+| `GroupIndent` | Indent for each group level | 20 |
+| `StripedRows` | Whether to change the background color of every other row | `true` |
+| `HoverHighlight` | Whether to change the color of the row under the mouse | `true` |
 
-行の高さは、`CellFont` の高さと `CellPaddingY` から決まります。
-決まった高さにしたいときは、`TableOptions.RowHeight` を使います。
+Row height is decided by the height of `CellFont` and `CellPaddingY`.
+For a fixed height, use `TableOptions.RowHeight`.
 
-`GridTheme.Midnight` は、`Background`、`Border`、見出し、行、グループ、集計、ページ切り替えの帯、並べ替えの三角、`PlaceholderText`、`Link` の色を暗い色にしたテーマです。
-文字と大きさは既定と同じです。
+`GridTheme.Midnight` is a theme with dark colors for `Background`, `Border`, the headers, rows, groups, calculations, pagination bar, sort triangles, `PlaceholderText` and `Link`.
+Fonts and sizes are the same as the default.
 
-### WPF: 枠とテンプレート
+### WPF: border and template
 
-WPF の `GridControl` は、テンプレートを持つコントロール（`Control`）です。
-既定のテンプレートは、枠（`Border`）の中に、表を描く部分とスクロールバーを置いています。
+The WPF `GridControl` is a control with a template (`Control`).
+The default template puts the part that draws the table and the scroll bars inside a border (`Border`).
 
-枠の色と太さは、コントロールのプロパティで変えられます。
-`BorderBrush`、`BorderThickness`、`Padding`、`Background` がテンプレートに渡されます。
+You can change the border color and thickness with the control's properties.
+`BorderBrush`, `BorderThickness`, `Padding` and `Background` are passed to the template.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/ThemeWindow.xaml#grid)]
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/ThemeWindow.xaml.cs#code)]
 
-枠の形やスクロールバーを変えるときは、スタイルでテンプレートを置き換えます。
+To change the shape of the border or the scroll bars, replace the template with a style.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/GridControlStyle.xaml#style)]
 
-| テンプレートの部品の名前 | 型 | 必要か |
+| Template part name | Type | Required |
 |---|---|---|
-| `PART_Surface` | `Gridulator.Wpf.Primitives.GridSurface` | 必ず置きます。表はここに描かれます |
-| `PART_VerticalScrollBar` | `ScrollBar` | なくてもかまいません |
-| `PART_HorizontalScrollBar` | `ScrollBar` | なくてもかまいません |
+| `PART_Surface` | `Gridulator.Wpf.Primitives.GridSurface` | Required. The table is drawn here |
+| `PART_VerticalScrollBar` | `ScrollBar` | Optional |
+| `PART_HorizontalScrollBar` | `ScrollBar` | Optional |
 
-スクロールバーは、必要なときだけ表示されます（`GridControl` が `Visibility` を切り替えます）。
-部品の名前は、`GridControl.SurfacePartName` などの定数にもなっています。
+The scroll bars are shown only when needed (`GridControl` switches their `Visibility`).
+The part names are also available as constants, such as `GridControl.SurfacePartName`.
 
-### Avalonia: 枠とコントロールテーマ
+### Avalonia: border and control theme
 
-Avalonia の `GridControl` は、テンプレートを持つコントロール（`TemplatedControl`）です。
-既定の見た目は `GridControl.DefaultTheme`（`ControlTheme`）です。
+The Avalonia `GridControl` is a control with a template (`TemplatedControl`).
+Its default look is `GridControl.DefaultTheme` (a `ControlTheme`).
 
-枠の色、太さ、角の丸みは、コントロールのプロパティで変えられます。
-`BorderBrush`、`BorderThickness`、`CornerRadius`、`Padding`、`Background` がテンプレートに渡されます。
+You can change the border color, thickness and corner radius with the control's properties.
+`BorderBrush`, `BorderThickness`, `CornerRadius`, `Padding` and `Background` are passed to the template.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/ThemeWindow.axaml#grid)]
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/ThemeWindow.axaml.cs#code)]
 
-テンプレートを置き換えるときは、`GridControl` の型をキーにした `ControlTheme` を、アプリやウィンドウのリソースに入れます。
-`App.axaml` の `Application.Resources` に入れると、すべての `GridControl` に効きます。
+To replace the template, put a `ControlTheme` keyed by the `GridControl` type in the app or window resources.
+If you put it in `Application.Resources` in `App.axaml`, it applies to every `GridControl`.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/GridControlTheme.axaml#theme)]
 
-部品の名前と役割は、WPF と同じです（`PART_Surface` の型は `Gridulator.Avalonia.Primitives.GridSurface`）。
-コントロールの `Theme` プロパティに `ControlTheme` を直接入れたときは、そちらが使われます。
+The part names and their roles are the same as in WPF (the type of `PART_Surface` is `Gridulator.Avalonia.Primitives.GridSurface`).
+If you set a `ControlTheme` directly on the control's `Theme` property, that one is used.
 
-Avalonia では、言葉が 2 つあるので気をつけてください。
+In Avalonia, be careful: there are two kinds of "theme".
 
-- `GridControl.Theme`: Avalonia の `ControlTheme`（枠とテンプレート）
-- `GridTable.Theme`: Gridulator の `GridTheme`（表の中の色と文字）
+- `GridControl.Theme`: the Avalonia `ControlTheme` (border and template)
+- `GridTable.Theme`: the Gridulator `GridTheme` (colors and fonts inside the table)
 
 ### WinForms
 
-WinForms の `GridControl` には、テンプレートはありません。
-見た目は、`GridTable.Theme` で決めます。
+The WinForms `GridControl` has no template.
+Its look is set with `GridTable.Theme`.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/ThemeForm.cs#code)]
 
-`BackColor` は、表を `Load` する前だけ使われます。表を出した後は、`GridTheme.Background` で塗ります。
-編集中に出る入力欄の文字は、`CellFont` に合わせます。
+`BackColor` is used only before a table is loaded with `Load`. After the table is shown, it is painted with `GridTheme.Background`.
+The text of the input box shown while editing follows `CellFont`.
 
-### 高 DPI（画面の拡大率）
+### High DPI (display scaling)
 
-WPF と Avalonia は、UI が拡大率に合わせて描くので、設定はいりません。
+WPF and Avalonia need no settings, because the UI draws for the scaling.
 
-WinForms では、アプリを高 DPI に対応させると、`GridControl` は拡大率に合わせて描きます。
-拡大率の違うモニターにウィンドウを動かしたときも、描き直します。
+In WinForms, when the app is made DPI-aware, `GridControl` draws for the scaling.
+It also redraws when you move the window to a monitor with different scaling.
 
-.NET 8 以降では、`Main` の最初で設定します。
+On .NET 8 and later, set it at the start of `Main`.
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/ThemeForm.cs#highdpi)]
 
-.NET Framework 4.7.2 では、`App.config` と `app.manifest` で設定します。
+On .NET Framework 4.7.2, set it in `App.config` and `app.manifest`.
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/App.config)]
 
 [!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/app.manifest)]
 
-`app.manifest` は、プロジェクトの `ApplicationManifest` で指定します。
+Set `app.manifest` with the project's `ApplicationManifest`.
 
-## 注意点
+## Notes
 
-- 表に入れた後のテーマのプロパティを書き換えても、表はすぐには描き直しません。行の高さも計算し直しません。
-  テーマを書き換えたら、もう一度 `Theme` に入れてください。`Theme` に入れると、行の高さと列の幅を計算し直して描き直します。
-- `GridTheme.Default` と `GridTheme.Midnight` は、呼ぶたびに新しい写しを返します。書き換えても、ほかの表には影響しません。
-- 表ごとにテーマを持ちます。アプリ全体の既定のテーマを変える設定はありません。表を作るたびに `Theme` に入れてください。
-- `TableOptions` にはテーマの設定はありません。`Load` の後で `GridTable.Theme` に入れます。
-- WPF の `Style` や Avalonia の `ControlTheme` で、セルの色や文字は変えられません。`GridTheme` を使ってください。
-- 指定したフォントがない PC では、ほかのフォントで描かれます。
-- このページの WPF のテンプレート、Avalonia の `ControlTheme`、WinForms の例の画像はありません。表の中の見た目は、上の画像と同じです。
+- If you change properties of a theme after it has been set on a table, the table is not redrawn right away. Row heights are not recalculated either.
+  After changing a theme, set it on `Theme` again. Setting `Theme` recalculates row heights and column widths and redraws.
+- `GridTheme.Default` and `GridTheme.Midnight` return a new copy each time. Changing it does not affect other tables.
+- Each table has its own theme. There is no setting to change the default theme for the whole app. Set `Theme` each time you create a table.
+- `TableOptions` has no theme setting. Set `GridTable.Theme` after `Load`.
+- WPF `Style` and Avalonia `ControlTheme` cannot change cell colors or fonts. Use `GridTheme`.
+- On a PC that does not have the specified font, another font is used.
+- There are no images for the WPF template, the Avalonia `ControlTheme`, or the WinForms example on this page. The inside of the table looks the same as in the images above.

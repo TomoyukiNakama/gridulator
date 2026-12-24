@@ -1,4 +1,4 @@
-All: 26 行、Active: 8 行、Display: 8 行
-件数: 26、絞り込み後: 8
-絞り込み後の先頭: メロン
-ぶどう の Index: P-004、Position: 5
+All: 26 rows, Active: 8 rows, Display: 8 rows
+Count: 26, after filter: 8
+First after filter: Melon
+Grapes: Index P-004, Position 5
