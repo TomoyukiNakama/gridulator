@@ -1,2 +1,2 @@
-在庫の合計: 468
-果物の在庫の合計: 163
+Total stock: 468
+Total stock of fruit: 163

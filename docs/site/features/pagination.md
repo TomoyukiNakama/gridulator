@@ -1,83 +1,83 @@
-# ページ分け
+# Pagination
 
-## できること
+## What you can do
 
-- 行を決まった数ずつページに分けて、1 ページずつ表示します。
-- 表の下に、ページを移るボタンが出ます。
-- 何行目を表示しているかを、表の下に出せます。
-- コードからページを移ったり、1 ページの行数を変えたりできます。
+- Split rows into pages of a fixed number of rows, and show one page at a time.
+- Buttons for moving between pages appear below the grid.
+- Show which rows are displayed below the grid.
+- Move between pages and change the number of rows per page from code.
 
-ページ分けは、表に読み込んだデータを分けるだけです。サーバーからページごとにデータを読み込む機能はありません。
+Pagination only splits the data already loaded into the grid. There is no feature for loading data from a server page by page.
 
-## 最小のコード
+## Minimal code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PaginationExamples.cs#basic)]
 
-## 結果の画像
+## Result
 
-![8 行ずつに分けた表の 2 ページ目。下にページのボタンと「Showing 9-16 of 26 rows」が出ている](../images/features/pagination-basic.png)
+![Page 2 of a grid split into pages of 8 rows. Page buttons and "Showing 9-16 of 26 rows" appear at the bottom](../images/features/pagination-basic.png)
 
-この画像は、「Next」ボタンを 1 回クリックした後の状態です。
+This image shows the grid after clicking the "Next" button once.
 
-表の下の右側に、ページを移るボタンが並びます。
+The buttons for moving between pages are at the bottom right of the grid.
 
-| ボタン | 動き |
+| Button | Action |
 |---|---|
-| First | 最初のページに移ります |
-| Prev | 前のページに移ります |
-| 数字 | そのページに移ります。今のページは赤い字になります |
-| Next | 次のページに移ります |
-| Last | 最後のページに移ります |
+| First | Goes to the first page |
+| Prev | Goes to the previous page |
+| Numbers | Go to that page. The current page is shown in red |
+| Next | Goes to the next page |
+| Last | Goes to the last page |
 
-移れないボタン（最初のページでの First や Prev など）は、薄い色になり、押せません。
-ボタンの文字は、表示言語で変わります（[表示言語](localization.md)）。
+Buttons that cannot be used (such as First and Prev on the first page) are dimmed and cannot be clicked.
+The button text changes with the display language (see [Localization](localization.md)).
 
-## よく使う設定
+## Common settings
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `Pagination` | ページ分けをするか | `false` |
-| `PaginationSize` | 1 ページの行数 | `10` |
-| `PaginationInitialPage` | 最初に表示するページ。ページ数より大きいときは、最後のページになります | `1` |
-| `PaginationButtonCount` | 数字のボタンをいくつまで出すか。今のページが真ん中に来るように出します | `5` |
-| `PaginationCounter` | 表の下の左側に出す文字。`"rows"` は「Showing 9-16 of 26 rows」、`"pages"` は「Showing 2 of 4 pages」の形です | `null`（出さない） |
-| `PaginationSizeSelector` | **未対応**。設定しても何も起きません | `null` |
+| `Pagination` | Whether to split rows into pages | `false` |
+| `PaginationSize` | Number of rows per page | `10` |
+| `PaginationInitialPage` | The page shown first. If it is larger than the number of pages, the last page is shown | `1` |
+| `PaginationButtonCount` | The maximum number of number buttons. They are placed so that the current page is in the middle | `5` |
+| `PaginationCounter` | Text shown at the bottom left of the grid. `"rows"` shows "Showing 9-16 of 26 rows", `"pages"` shows "Showing 2 of 4 pages" | `null` (not shown) |
+| `PaginationSizeSelector` | **Not supported**. Setting it does nothing | `null` |
 
-### コードからページを移る
+### Moving between pages from code
 
-ページの操作は、`GridTable` の `Pages` にあります。
+The page operations are on `GridTable.Pages`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PaginationExamples.cs#code)]
 
-ページが変わるたびに、`PageLoaded` イベントが起きます。
+The `PageLoaded` event is raised every time the page changes.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/PaginationExamples.cs#event)]
 
-上の 2 つのコードを動かしたときの出力です。
+This is the output of the two pieces of code above:
 
 [!code-text[](output/pagination-code.txt)]
 
-| `Pages` のメンバー | 意味 |
+| `Pages` member | Meaning |
 |---|---|
-| `Page` | 今のページ。最初のページが 1 です |
-| `MaxPage` | ページの数 |
-| `Size` | 1 ページの行数。0 はすべての行 |
-| `SetPage(ページ)` | そのページに移ります。範囲の外なら `false` を返し、ページは変わりません |
-| `NextPage()`、`PreviousPage()` | 次のページ、前のページに移ります。移れないときは `false` を返します |
-| `SetPageSize(行数)` | 1 ページの行数を変えます。0 にすると、すべての行を 1 ページに出します |
-| `SetPageToRow(行)` | その行があるページに移ります。行が絞り込みで隠れているときは `false` を返します |
-| `SetEnabled(true か false)` | ページ分けを途中で始めたり、やめたりします。始めると 1 ページ目になります |
-| `IsEnabled` | ページ分けをしているか |
+| `Page` | The current page. The first page is 1 |
+| `MaxPage` | The number of pages |
+| `Size` | Number of rows per page. 0 means all rows |
+| `SetPage(page)` | Goes to that page. If the page is out of range, returns `false` and the page does not change |
+| `NextPage()`, `PreviousPage()` | Go to the next or previous page. Return `false` if they cannot move |
+| `SetPageSize(rows)` | Changes the number of rows per page. 0 shows all rows on one page |
+| `SetPageToRow(row)` | Goes to the page that has the row. Returns `false` if the row is hidden by a filter |
+| `SetEnabled(true or false)` | Turns pagination on or off later. Turning it on goes to page 1 |
+| `IsEnabled` | Whether pagination is on |
 
-## 注意点
+## Notes
 
-- 1 ページの行数には、[グループ](grouping.md)の見出しの行、グループの[集計行](calculations.md)、[ツリー表示](data-tree.md)の子の行も 1 行として数えます。
-  このため、グループ化した表では、1 ページのデータの行が `PaginationSize` より少なくなります。
-- 並べ替えや絞り込みをしても、今のページのままです。ページの数が減って今のページがなくなったときは、最後のページになります。このときは `PageLoaded` が起きません。
-- `SetPageSize` で行数を変えても、ページの番号はそのままです。最初のページに戻したいときは、続けて `SetPage(1)` を呼んでください。
-- `PageLoaded` は、表を作ったときには起きません。`SetPage` で今と同じページを指定したときは起きます。
-- 表の上と下の集計行は、今のページだけでなく、すべてのページの行で計算します。
-- `GetRows(RowRange.Display)` は、今のページの行だけを返します。すべての行がほしいときは `GetRows(RowRange.Active)`（絞り込み後の行）か `GetRows()` を使います。
-- 1 ページの行数を利用者が選ぶ欄（`PaginationSizeSelector`）は未対応です。
+- The number of rows per page also counts [group](grouping.md) header rows, group [calculation rows](calculations.md) and [data tree](data-tree.md) child rows as one row each.
+  Because of this, a page of a grouped grid has fewer data rows than `PaginationSize`.
+- Sorting and filtering keep the current page. If the number of pages goes down and the current page no longer exists, the last page is shown. `PageLoaded` is not raised in this case.
+- Changing the number of rows with `SetPageSize` keeps the page number. To go back to the first page, call `SetPage(1)` after it.
+- `PageLoaded` is not raised when the table is created. It is raised when `SetPage` is called with the current page.
+- The calculation rows at the top and bottom of the grid use the rows of all pages, not only the current page.
+- `GetRows(RowRange.Display)` returns only the rows of the current page. To get all rows, use `GetRows(RowRange.Active)` (rows after filtering) or `GetRows()`.
+- A control for the user to choose the number of rows per page (`PaginationSizeSelector`) is not supported.

@@ -1,6 +1,6 @@
 namespace Gridulator.Docs.Features;
 
-/// <summary>ページ分け: 決まった行数ごとにページに分ける。</summary>
+/// <summary>Pagination: split rows into pages of a fixed size.</summary>
 public sealed class PaginationBasic : DocExample
 {
     public override string Name => "pagination-basic";
@@ -17,11 +17,11 @@ public sealed class PaginationBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 8 行ずつページに分ける
+            // Split into pages of 8 rows
             Pagination = true,
             PaginationSize = 8,
 
-            // 下の左側に「何行目から何行目か」を出す
+            // Show "which rows are shown" at the bottom left
             PaginationCounter = "rows",
         };
         // </basic>
@@ -30,12 +30,12 @@ public sealed class PaginationBasic : DocExample
 
     public override void Prepare(GridTable table)
     {
-        // 画像のために、「Next」ボタンをクリックした状態にする
+        // For the image, show the state after clicking the "Next" button
         table.Pages.NextPage();
     }
 }
 
-/// <summary>ページ分け: コードからページを動かす。PageLoaded で結果を受け取る。</summary>
+/// <summary>Pagination: change pages from code. Get the result with PageLoaded.</summary>
 public sealed class PaginationCode : DocExample
 {
     public override string Name => "pagination-code";
@@ -59,26 +59,26 @@ public sealed class PaginationCode : DocExample
         {
             var pages = table.Pages;
             var first = (Product)table.GetRows(RowRange.Display)[0].Data;
-            Log($"{pages.Page} / {pages.MaxPage} ページ（先頭は {first.Name}）");
+            Log($"Page {pages.Page} of {pages.MaxPage} (first row: {first.Name})");
         };
         // </event>
 
         // <code>
         var pages = table.Pages;
 
-        // 3 ページ目に移る。範囲の外なら false が返り、ページは変わらない
+        // Go to page 3. If the page is out of range, it returns false and the page does not change
         pages.SetPage(3);
-        Log($"10 ページ目に移れたか: {pages.SetPage(10)}");
+        Log($"Moved to page 10: {pages.SetPage(10)}");
 
-        // 前のページ、次のページ
+        // Previous page, next page
         pages.PreviousPage();
         pages.NextPage();
 
-        // 1 ページの行数を 5 にする
+        // Set the page size to 5 rows
         pages.SetPageSize(5);
 
-        // 「緑茶」の行があるページに移る
-        var row = table.GetRows().First(r => ((Product)r.Data).Name == "緑茶");
+        // Go to the page that has the "Green tea" row
+        var row = table.GetRows().First(r => ((Product)r.Data).Name == "Green tea");
         pages.SetPageToRow(row);
         // </code>
     }

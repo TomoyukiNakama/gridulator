@@ -1,9 +1,11 @@
 namespace Gridulator.Docs.Features;
 
-/// <summary>グループ化: 1 つの項目でまとめる。</summary>
+/// <summary>Grouping: group by one field.</summary>
 public sealed class GroupingBasic : DocExample
 {
     public override string Name => "grouping-basic";
+
+    public override int Width => 460;
 
     public override TableOptions CreateOptions()
     {
@@ -13,7 +15,7 @@ public sealed class GroupingBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 分類の値ごとに行をまとめる
+            // Group rows by the value of Category
             GroupBy = new List<string> { "Category" },
         };
         // </basic>
@@ -21,10 +23,12 @@ public sealed class GroupingBasic : DocExample
     }
 }
 
-/// <summary>グループ化: 見出しの文字を決め、閉じた状態で始める。</summary>
+/// <summary>Grouping: set the header text and start with groups closed.</summary>
 public sealed class GroupingHeader : DocExample
 {
     public override string Name => "grouping-header";
+
+    public override int Width => 460;
 
     public override int Height => 240;
 
@@ -37,14 +41,14 @@ public sealed class GroupingHeader : DocExample
             Columns = ProductColumns(),
             GroupBy = new List<string> { "Category" },
 
-            // 最初はすべてのグループを閉じておく
+            // Start with all groups closed
             GroupStartOpen = false,
 
-            // 見出しの文字を作る。value はグループの値、count は行の数、data は行のデータ
+            // Build the header text. value is the group value, count is the number of rows, data is the row data
             GroupHeader = new List<GroupHeaderFunc>
             {
                 (value, count, data, group) =>
-                    $"{value}：{count} 品、在庫の合計 {data.Cast<Product>().Sum(p => p.Stock)}",
+                    $"{value}: {count} products, total stock {data.Cast<Product>().Sum(p => p.Stock)}",
             },
         };
         // </header>
@@ -53,15 +57,17 @@ public sealed class GroupingHeader : DocExample
 
     public override void Prepare(GridTable table)
     {
-        // 画像のために、2 つ目のグループの見出しをクリックして開いた状態にする
+        // For the image, show the state after clicking the second group header to open it
         table.Groups.Groups[1].Show();
     }
 }
 
-/// <summary>グループ化: 関数で 2 段にまとめる。</summary>
+/// <summary>Grouping: group in two levels with functions.</summary>
 public sealed class GroupingFunctions : DocExample
 {
     public override string Name => "grouping-functions";
+
+    public override int Width => 460;
 
     public override int Height => 360;
 
@@ -73,11 +79,11 @@ public sealed class GroupingFunctions : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 1 段目は分類、2 段目は価格の帯でまとめる。関数には行のデータが渡される
+            // Level 1 groups by category, level 2 by price range. Each function gets the row data
             GroupByFunctions = new List<Func<object, object?>>
             {
                 data => ((Product)data).Category,
-                data => ((Product)data).Price < 300 ? "300 円未満" : "300 円以上",
+                data => ((Product)data).Price < 300 ? "Under 300" : "300 and over",
             },
         };
         // </functions>
@@ -86,12 +92,12 @@ public sealed class GroupingFunctions : DocExample
 
     public override void Prepare(GridTable table)
     {
-        // 画像のために、2 つ目以降の分類を閉じる
+        // For the image, close every category after the first
         foreach (var group in table.Groups.Groups.Skip(1)) group.Hide();
     }
 }
 
-/// <summary>グループ化: コードからまとめ方を変え、開閉する。</summary>
+/// <summary>Grouping: change the grouping and open/close groups from code.</summary>
 public sealed class GroupingCode : DocExample
 {
     public override string Name => "grouping-code";
@@ -107,29 +113,29 @@ public sealed class GroupingCode : DocExample
         // <event>
         table.GroupVisibilityChanged += (_, e) =>
         {
-            Log($"{e.Group.Key} を{(e.Group.IsVisible ? "開いた" : "閉じた")}");
+            Log($"{(e.Group.IsVisible ? "Opened" : "Closed")} {e.Group.Key}");
         };
         // </event>
 
         // <code>
-        // 分類でまとめる
+        // Group by category
         table.Groups.SetGroupBy("Category");
 
-        // 一番外側のグループを順に見る
+        // Go through the outermost groups
         foreach (var group in table.Groups.Groups)
         {
-            Log($"{group.Key}: {group.Rows.Count} 行");
+            Log($"{group.Key}: {group.Rows.Count} rows");
         }
 
-        // 「野菜」のグループを閉じて、また開く
-        var vegetables = table.Groups.Groups.First(g => Equals(g.Key, "野菜"));
+        // Close the "Vegetables" group, then open it again
+        var vegetables = table.Groups.Groups.First(g => Equals(g.Key, "Vegetables"));
         vegetables.Hide();
         vegetables.Show();
 
-        // グループ化をやめる
+        // Stop grouping
         table.Groups.SetGroupBy(Array.Empty<string>());
         // </code>
-        Log($"グループ化しているか: {table.Groups.IsEnabled}");
+        Log($"Grouping enabled: {table.Groups.IsEnabled}");
     }
 
     private void Log(string text) => _log.Add(text);

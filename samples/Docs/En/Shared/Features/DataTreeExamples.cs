@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 namespace Gridulator.Docs.Features;
 
 // <item>
-/// <summary>ツリー表示の 1 行。分類も商品も、この形で表す。</summary>
+/// <summary>One row of the tree. Both categories and products use this shape.</summary>
 public class CatalogItem
 {
     public string Name { get; set; } = string.Empty;
@@ -12,12 +12,12 @@ public class CatalogItem
 
     public int? Stock { get; set; }
 
-    /// <summary>子の行。子がなければ null。</summary>
+    /// <summary>Child rows. null if there are no children.</summary>
     public ObservableCollection<CatalogItem>? Children { get; set; }
 }
 // </item>
 
-/// <summary>ツリー表示の例で共通に使うデータと列。</summary>
+/// <summary>Data and columns shared by the data tree examples.</summary>
 internal static class CatalogTree
 {
     // <data>
@@ -25,44 +25,44 @@ internal static class CatalogTree
     {
         new CatalogItem
         {
-            Name = "果物",
+            Name = "Fruit",
             Children = new()
             {
-                new CatalogItem { Name = "りんご", Price = 120, Stock = 13 },
+                new CatalogItem { Name = "Apple", Price = 120, Stock = 13 },
                 new CatalogItem
                 {
-                    Name = "ぶどう",
+                    Name = "Grapes",
                     Children = new()
                     {
-                        new CatalogItem { Name = "巨峰", Price = 480, Stock = 6 },
-                        new CatalogItem { Name = "シャインマスカット", Price = 980, Stock = 2 },
+                        new CatalogItem { Name = "Concord", Price = 480, Stock = 6 },
+                        new CatalogItem { Name = "Muscat", Price = 980, Stock = 2 },
                     },
                 },
-                new CatalogItem { Name = "みかん", Price = 80, Stock = 26 },
+                new CatalogItem { Name = "Mandarin", Price = 80, Stock = 26 },
             },
         },
         new CatalogItem
         {
-            Name = "野菜",
+            Name = "Vegetables",
             Children = new()
             {
-                new CatalogItem { Name = "キャベツ", Price = 160, Stock = 9 },
-                new CatalogItem { Name = "トマト", Price = 200, Stock = 0 },
+                new CatalogItem { Name = "Cabbage", Price = 160, Stock = 9 },
+                new CatalogItem { Name = "Tomato", Price = 200, Stock = 0 },
             },
         },
-        new CatalogItem { Name = "その他" },
+        new CatalogItem { Name = "Other" },
     };
     // </data>
 
     public static List<ColumnDefinition> Columns() => new()
     {
-        new ColumnDefinition("名前", "Name") { Width = 200 },
-        new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right },
-        new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right },
+        new ColumnDefinition("Name", "Name") { Width = 200 },
+        new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right },
+        new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right },
     };
 }
 
-/// <summary>ツリー表示: 子の行を持つデータを表示する。</summary>
+/// <summary>Data tree: show data that has child rows.</summary>
 public sealed class DataTreeBasic : DocExample
 {
     public override string Name => "data-tree-basic";
@@ -77,16 +77,16 @@ public sealed class DataTreeBasic : DocExample
             Data = CatalogTree.Create(),
             Columns =
             {
-                new ColumnDefinition("名前", "Name") { Width = 200 },
-                new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right },
-                new ColumnDefinition("在庫", "Stock") { HozAlign = HorizontalAlign.Right },
+                new ColumnDefinition("Name", "Name") { Width = 200 },
+                new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right },
+                new ColumnDefinition("Stock", "Stock") { HozAlign = HorizontalAlign.Right },
             },
 
-            // ツリーで表示する。子の行は Children プロパティにある
+            // Show as a tree. Child rows are in the Children property
             DataTree = true,
             DataTreeChildField = "Children",
 
-            // 最初からすべて開いておく
+            // Start with every row expanded
             DataTreeStartExpanded = true,
         };
         // </basic>
@@ -94,7 +94,7 @@ public sealed class DataTreeBasic : DocExample
     }
 }
 
-/// <summary>ツリー表示: 見た目と最初の開き方を変える。</summary>
+/// <summary>Data tree: change the look and which rows start expanded.</summary>
 public sealed class DataTreeOptions : DocExample
 {
     public override string Name => "data-tree-options";
@@ -111,11 +111,11 @@ public sealed class DataTreeOptions : DocExample
             DataTree = true,
             DataTreeChildField = "Children",
 
-            // 1 段ごとに 24 ずつ字下げし、枝の線は描かない
+            // Indent 24 per level and do not draw branch lines
             DataTreeChildIndent = 24,
             DataTreeBranchElement = false,
 
-            // 一番上の段（level が 0）の行だけ、最初から開いておく
+            // Start with only the top-level rows (level 0) expanded
             DataTreeStartExpandedFunction = (row, level) => level == 0,
         };
         // </options>
@@ -123,7 +123,7 @@ public sealed class DataTreeOptions : DocExample
     }
 }
 
-/// <summary>ツリー表示: コードから開閉し、子を足す。</summary>
+/// <summary>Data tree: expand/collapse and add children from code.</summary>
 public sealed class DataTreeCode : DocExample
 {
     public override string Name => "data-tree-code";
@@ -143,31 +143,31 @@ public sealed class DataTreeCode : DocExample
     public override void AfterLoad(GridTable table)
     {
         // <event>
-        table.DataTree.RowExpanded += (_, e) => Log($"{e.Row.GetValue("Name")} を開いた");
-        table.DataTree.RowCollapsed += (_, e) => Log($"{e.Row.GetValue("Name")} を閉じた");
+        table.DataTree.RowExpanded += (_, e) => Log($"Expanded {e.Row.GetValue("Name")}");
+        table.DataTree.RowCollapsed += (_, e) => Log($"Collapsed {e.Row.GetValue("Name")}");
         // </event>
 
         // <code>
-        // 一番上の段の行（子の行は含まない）
-        var fruits = table.GetRows().First(r => (string?)r.GetValue("Name") == "果物");
+        // Top-level rows (child rows are not included)
+        var fruits = table.GetRows().First(r => (string?)r.GetValue("Name") == "Fruit");
 
-        // 開く。閉じるときは TreeCollapse、切り替えるときは TreeToggle
+        // Expand. Use TreeCollapse to collapse and TreeToggle to toggle
         fruits.TreeExpand();
 
-        // 子の行を見る
+        // Go through the child rows
         foreach (var child in fruits.TreeChildren)
         {
-            Log($"  {child.GetValue("Name")}（TreeLevel = {child.TreeLevel}）");
+            Log($"  {child.GetValue("Name")} (TreeLevel = {child.TreeLevel})");
         }
 
-        // 子の行を末尾に足す。データの Children にも足される
-        var melon = table.DataTree.AddChild(fruits, new CatalogItem { Name = "メロン", Price = 600, Stock = 3 });
+        // Add a child row at the end. It is also added to Children in the data
+        var melon = table.DataTree.AddChild(fruits, new CatalogItem { Name = "Melon", Price = 600, Stock = 3 });
 
-        // 子の行を消す。データの Children からも消える
+        // Delete the child row. It is also removed from Children in the data
         melon.Delete();
         // </code>
-        Log($"果物の Children の数: {((CatalogItem)fruits.Data).Children!.Count}");
-        Log("表示している行: " + string.Join(", ", table.GetRows(RowRange.Display).Select(r => r.GetValue("Name"))));
+        Log($"Number of Children of Fruit: {((CatalogItem)fruits.Data).Children!.Count}");
+        Log("Displayed rows: " + string.Join(", ", table.GetRows(RowRange.Display).Select(r => r.GetValue("Name"))));
     }
 
     private void Log(string text) => _log.Add(text);

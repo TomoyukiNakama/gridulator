@@ -1,9 +1,11 @@
 namespace Gridulator.Docs.Features;
 
-/// <summary>行の選択: 行をクリックで選べるようにする。</summary>
+/// <summary>Row selection: let the user select rows by clicking.</summary>
 public sealed class SelectionBasic : DocExample
 {
     public override string Name => "selection-basic";
+
+    public override int Width => 460;
 
     public override TableOptions CreateOptions()
     {
@@ -13,7 +15,7 @@ public sealed class SelectionBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 行をクリックで選べるようにする
+            // Let the user select rows by clicking
             SelectableRows = true,
         };
         // </basic>
@@ -22,26 +24,26 @@ public sealed class SelectionBasic : DocExample
 
     public override void Prepare(GridTable table)
     {
-        // 画像のために、2 行目と 4 行目をクリックした状態にする
+        // For the image, show the state after clicking the 2nd and 4th rows
         var rows = table.GetRows(RowRange.Display);
         rows[1].Select();
         rows[3].Select();
     }
 }
 
-/// <summary>行の選択: チェックボックスの列。</summary>
+/// <summary>Row selection: a checkbox column.</summary>
 public sealed class SelectionCheckbox : DocExample
 {
     public override string Name => "selection-checkbox";
 
-    public override int Width => 480;
+    public override int Width => 500;
 
     public override TableOptions CreateOptions()
     {
         // <checkbox>
         var columns = ProductColumns();
 
-        // 先頭に、選択のチェックボックスを出す列を入れる
+        // Insert a column at the start that shows selection checkboxes
         columns.Insert(0, new ColumnDefinition
         {
             Formatter = "rowSelection",
@@ -67,7 +69,7 @@ public sealed class SelectionCheckbox : DocExample
     }
 }
 
-/// <summary>行の選択: コードから選ぶ。RowSelectionChanged で結果を受け取る。</summary>
+/// <summary>Row selection: select from code. Get the result with RowSelectionChanged.</summary>
 public sealed class SelectionCode : DocExample
 {
     public override string Name => "selection-code";
@@ -84,31 +86,31 @@ public sealed class SelectionCode : DocExample
         // <event>
         table.RowSelectionChanged += (_, e) =>
         {
-            // e.Selected は今選んでいるすべての行、e.Added と e.Removed は今回の変化
-            Log($"選択 {e.Selected.Count} 行（+{e.Added.Count} / -{e.Removed.Count}）");
+            // e.Selected is all rows selected now; e.Added and e.Removed are this change
+            Log($"Selected {e.Selected.Count} rows (+{e.Added.Count} / -{e.Removed.Count})");
         };
         // </event>
 
         // <code>
         var rows = table.GetRows();
 
-        // 1 行ずつ選ぶ
+        // Select one row at a time
         rows[0].Select();
         table.Selection.Select(rows[1]);
 
-        // まとめて選ぶ（イベントは 1 回）
+        // Select several rows at once (one event)
         table.Selection.SelectRows(new[] { rows[2], rows[3] });
 
-        // 選んでいる行のデータを取り出す（選んだ順）
+        // Get the data of the selected rows (in the order they were selected)
         foreach (Product product in table.Selection.GetSelectedData())
         {
             Log(product.Name);
         }
 
-        // 1 行の選択を外す
+        // Deselect one row
         rows[1].Deselect();
 
-        // すべての選択を外す
+        // Deselect all rows
         table.Selection.DeselectAll();
         // </code>
     }
@@ -118,7 +120,7 @@ public sealed class SelectionCode : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>行の選択: 選べる数と選べる行を決める。</summary>
+/// <summary>Row selection: limit how many rows and which rows can be selected.</summary>
 public sealed class SelectionOptions : DocExample
 {
     public override string Name => "selection-options";
@@ -134,10 +136,10 @@ public sealed class SelectionOptions : DocExample
             Columns = ProductColumns(),
             SelectableRows = true,
 
-            // 選べるのは 3 行まで。4 行目を選ぶと、最初に選んだ行が外れる
+            // Up to 3 rows. Selecting a 4th row deselects the first selected row
             SelectableRowsMax = 3,
 
-            // 在庫のない商品は選べない
+            // Products with no stock cannot be selected
             SelectableRowsCheck = row => ((Product)row.Data).Stock > 0,
         };
         // </options>
@@ -146,7 +148,7 @@ public sealed class SelectionOptions : DocExample
 
     public override string? Output(GridTable table)
     {
-        // 文書の説明の裏付け: 在庫 0 の行は選べず、4 行選ぶと最初の行が外れる
+        // Backs up the docs: rows with 0 stock cannot be selected, and selecting 4 rows deselects the first
         var rows = table.GetRows();
         var log = new List<string>();
         foreach (var row in rows.Take(6))
@@ -155,8 +157,8 @@ public sealed class SelectionOptions : DocExample
         }
 
         var product = (Product)rows[4].Data;
-        log.Add($"{product.Name}（在庫 {product.Stock}）を選べるか: {table.Selection.IsSelectable(rows[4])}");
-        log.Add("選んでいる行: " + string.Join(", ", table.Selection.GetSelectedData().Cast<Product>().Select(p => p.Name)));
+        log.Add($"Can select {product.Name} (stock {product.Stock}): {table.Selection.IsSelectable(rows[4])}");
+        log.Add("Selected rows: " + string.Join(", ", table.Selection.GetSelectedData().Cast<Product>().Select(p => p.Name)));
         return string.Join("\n", log) + "\n";
     }
 }

@@ -1,9 +1,9 @@
-選択 1 行（+1 / -0）
-選択 2 行（+1 / -0）
-選択 4 行（+2 / -0）
-りんご
-みかん
-バナナ
-ぶどう
-選択 3 行（+0 / -1）
-選択 0 行（+0 / -3）
+Selected 1 rows (+1 / -0)
+Selected 2 rows (+1 / -0)
+Selected 4 rows (+2 / -0)
+Apple
+Mandarin
+Banana
+Grapes
+Selected 3 rows (+0 / -1)
+Selected 0 rows (+0 / -3)

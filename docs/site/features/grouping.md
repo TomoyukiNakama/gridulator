@@ -1,118 +1,118 @@
-# グループ化
+# Grouping
 
-## できること
+## What you can do
 
-- 同じ値を持つ行をまとめて、グループにします。グループの先頭には見出しの行が出ます。
-- 見出しの行をクリックすると、グループを閉じたり開いたりします。
-- 2 段、3 段とグループを重ねられます。
-- 値の代わりに、関数でまとめ方を決められます。
-- 見出しの文字を自分で決められます。
-- コードからまとめ方を変えたり、グループを開閉したりできます。
+- Put rows that have the same value into a group. Each group starts with a header row.
+- Click a header row to close or open the group.
+- Nest groups in two, three or more levels.
+- Use a function instead of a value to decide the groups.
+- Choose the header text yourself.
+- Change the grouping and open or close groups from code.
 
-## 最小のコード
+## Minimal code
 
-まとめる項目の名前を `GroupBy` に書きます。
+Write the name of the field to group by in `GroupBy`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#basic)]
 
-## 結果の画像
+## Result
 
-![分類ごとにまとめた表](../images/features/grouping-basic.png)
+![A grid grouped by category](../images/features/grouping-basic.png)
 
-見出しの行には、グループの値と行の数が出ます。
-左の三角は、グループが開いているか閉じているかを表します。
+The header row shows the group value and the number of rows.
+The triangle on the left shows whether the group is open or closed.
 
-見出しの「items」の部分は、表示言語で変わります。`Locale = "ja"` にすると「件」になります（[表示言語](localization.md)）。
+The word "items" in the header changes with the display language. With `Locale = "ja"` it is shown in Japanese (see [Localization](localization.md)).
 
-## よく使う設定
+## Common settings
 
-### 見出しの文字と、最初に閉じておく
+### Header text, and starting with groups closed
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#header)]
 
-![すべてのグループを閉じた状態から、野菜のグループだけを開いた表](../images/features/grouping-header.png)
+![A grid that started with all groups closed, with only the Vegetables group opened](../images/features/grouping-header.png)
 
-この画像は、表を作った後に「野菜」の見出しをクリックした状態です。
+This image shows the grid after clicking the "Vegetables" header.
 
-`GroupHeader` には、段ごとに 1 つずつ関数を書きます。1 つ目が一番外側の段です。
-関数が段の数より少ないときは、足りない段に 1 つ目の関数を使います。
+`GroupHeader` takes one function per level. The first one is for the outermost level.
+If there are fewer functions than levels, the first function is used for the missing levels.
 
-| `GroupHeaderFunc` の引数 | 意味 |
+| `GroupHeaderFunc` parameter | Meaning |
 |---|---|
-| `value` | グループの値 |
-| `count` | グループの中の行の数（内側のグループの行も含みます） |
-| `data` | グループの中の行のデータ |
-| `group` | グループ（`GroupRow`） |
+| `value` | The group value |
+| `count` | The number of rows in the group (including rows in inner groups) |
+| `data` | The data of the rows in the group |
+| `group` | The group (`GroupRow`) |
 
-### 関数でまとめる、何段にもまとめる
+### Grouping with functions, and in several levels
 
-`GroupByFunctions` には、行のデータを受け取って、まとめるための値を返す関数を書きます。
-関数を 2 つ書くと、2 段にまとめます。`GroupBy` も同じで、項目名を 2 つ書くと 2 段になります。
+`GroupByFunctions` takes functions that receive the row data and return the value to group by.
+With two functions, rows are grouped in two levels. `GroupBy` works the same way: two field names make two levels.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#functions)]
 
-![分類の中を、さらに価格の帯でまとめた表](../images/features/grouping-functions.png)
+![A grid where each category is grouped again by price range](../images/features/grouping-functions.png)
 
-この画像は、「果物」以外の分類を閉じた状態です。
+This image shows the grid with every category except "Fruit" closed.
 
-### コードから操作する
+### Working from code
 
-グループの操作は、`GridTable` の `Groups` と、グループ（`GroupRow`）にあります。
+The grouping operations are on `GridTable.Groups` and on the group (`GroupRow`).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#code)]
 
-グループを開いたり閉じたりするたびに、`GroupVisibilityChanged` イベントが起きます。
+The `GroupVisibilityChanged` event is raised every time a group is opened or closed.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#event)]
 
-上の 2 つのコードを動かしたときの出力です。
+This is the output of the two pieces of code above:
 
 [!code-text[](output/grouping-code.txt)]
 
-| `Groups` のメンバー | 意味 |
+| `Groups` member | Meaning |
 |---|---|
-| `SetGroupBy(項目名, ...)` | 項目名でまとめ直します。空の配列（`Array.Empty<string>()`）を渡すと、グループ化をやめます |
-| `SetGroupBy(関数, ...)` | 関数でまとめ直します |
-| `Groups` | 一番外側のグループ |
-| `AllGroups()` | すべての段のグループ（外側から順に、深さ優先） |
-| `IsEnabled` | グループ化しているか |
-| `SetGroupVisible(グループ, 開くか)` | グループを開くか閉じます |
+| `SetGroupBy(field, ...)` | Groups again by field names. Pass an empty array (`Array.Empty<string>()`) to stop grouping |
+| `SetGroupBy(function, ...)` | Groups again with functions |
+| `Groups` | The outermost groups |
+| `AllGroups()` | The groups of all levels (from the outside in, depth first) |
+| `IsEnabled` | Whether the grid is grouped |
+| `SetGroupVisible(group, visible)` | Opens or closes a group |
 
-| `GroupRow` のメンバー | 意味 |
+| `GroupRow` member | Meaning |
 |---|---|
-| `Key` | グループの値 |
-| `Level` | 段。一番外側が 0 です |
-| `Parent` | 1 つ外側のグループ。一番外側では `null` |
-| `SubGroups` | 1 つ内側のグループ |
-| `Rows` | グループの中の行。内側のグループがあるときは空です |
-| `AllRows` | 内側のグループも含めた、すべての行 |
-| `HeaderText` | 見出しの文字 |
-| `IsVisible` | 開いているか |
-| `Show()`、`Hide()`、`Toggle()` | 開く、閉じる、切り替える |
+| `Key` | The group value |
+| `Level` | The level. The outermost level is 0 |
+| `Parent` | The group one level out. `null` for the outermost level |
+| `SubGroups` | The groups one level in |
+| `Rows` | The rows in the group. Empty when the group has inner groups |
+| `AllRows` | All rows, including those in inner groups |
+| `HeaderText` | The header text |
+| `IsVisible` | Whether the group is open |
+| `Show()`, `Hide()`, `Toggle()` | Open, close, toggle |
 
-行（`Row`）の `Group` で、その行が入っている一番内側のグループがわかります。
+`Group` on a row (`Row`) tells you the innermost group that the row is in.
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `GroupBy` | まとめる項目名。外側の段から順に書きます | なし |
-| `GroupByFunctions` | まとめるための値を返す関数。`GroupBy` より優先されます | なし |
-| `GroupStartOpen` | 最初にグループを開いておくか | `true` |
-| `GroupHeader` | 見出しの文字を作る関数。段ごとに 1 つ | なし（値と行の数） |
-| `GroupToggleOnHeaderClick` | 見出しの行のクリックで開閉するか | `true` |
+| `GroupBy` | The field names to group by, from the outermost level | None |
+| `GroupByFunctions` | Functions that return the value to group by. They take priority over `GroupBy` | None |
+| `GroupStartOpen` | Whether groups start open | `true` |
+| `GroupHeader` | Functions that build the header text, one per level | None (value and number of rows) |
+| `GroupToggleOnHeaderClick` | Whether clicking a header row opens or closes the group | `true` |
 
-見出しの行の色と、段ごとの字下げは、`GridTable.Theme` の `GroupBackground`、`GroupText`、`GroupIndent` で変えられます。
+To change the color of header rows and the indent of each level, set `GroupBackground`, `GroupText` and `GroupIndent` in `GridTable.Theme`.
 
-## 注意点
+## Notes
 
-- グループは、行が最初に出てくる順に並びます。並べ替えると、グループの順も変わります。グループを値の順に並べたいときは、同じ項目で並べ替えてください（[並べ替え](sorting.md)）。
-- 値が `null` の行は、「null」という見出しのグループにまとまります。
-- 開いているか閉じているかは、グループの値ごとに覚えています。並べ替えや絞り込みの後も、`SetGroupBy` でまとめ直した後も、そのままです。
-- `Show()` や `Hide()` を呼ぶと、開閉の状態が変わらないときも `GroupVisibilityChanged` が起きます。
-- `SetGroupBy()` と引数なしで書くと、コンパイルエラー（呼び出しがあいまい）になります。グループ化をやめるときは `SetGroupBy(Array.Empty<string>())` と書いてください。
-- 行の値を変えても、その行はすぐには別のグループに移りません。次に並べ替えや絞り込みをしたときに、まとめ直します。
-- グループの見出しの行は、`GetRows` で返る行には入りません。
-- ページ分けと一緒に使うと、見出しの行も 1 行として数えます（[ページ分け](pagination.md)）。
-- 見出しの文字に書けるのは、ただの文字だけです。色や太さを部分ごとに変えることはできません。
-- グループごとの集計は、[集計行](calculations.md) を見てください。
+- Groups are in the order in which their first row appears. Sorting also changes the order of groups. To put groups in value order, sort by the same field (see [Sorting](sorting.md)).
+- Rows whose value is `null` go into a group with the header "null".
+- Whether a group is open or closed is remembered for each group value. It stays the same after sorting or filtering, and after grouping again with `SetGroupBy`.
+- `Show()` and `Hide()` raise `GroupVisibilityChanged` even when the open/closed state does not change.
+- `SetGroupBy()` with no arguments is a compile error (ambiguous call). To stop grouping, write `SetGroupBy(Array.Empty<string>())`.
+- Changing a row's value does not move the row to another group right away. Rows are grouped again the next time you sort or filter.
+- Group header rows are not included in the rows returned by `GetRows`.
+- With pagination, a header row counts as one row (see [Pagination](pagination.md)).
+- The header text can only be plain text. You cannot change the color or weight of parts of it.
+- For calculations per group, see [Calculation rows](calculations.md).
