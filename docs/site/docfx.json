@@ -1,17 +1,42 @@
 {
   "build": {
     "content": [
-      { "files": [ "**/*.md", "**/toc.yml" ], "exclude": [ "_site/**" ] }
+      {
+        "files": [
+          "**/*.md",
+          "**/toc.yml"
+        ],
+        "exclude": [
+          "_site/**"
+        ]
+      }
     ],
     "resource": [
-      { "files": [ "images/**" ] }
+      {
+        "files": [
+          "images/**",
+          "ja/images/**"
+        ]
+      }
     ],
     "output": "_site",
-    "template": [ "default", "modern" ],
+    "template": [
+      "default",
+      "modern",
+      "template"
+    ],
     "globalMetadata": {
       "_appTitle": "Gridulator",
-      "_lang": "ja",
+      "_lang": "en",
       "_enableSearch": true
+    },
+    "fileMetadata": {
+      "_lang": {
+        "ja/**": "ja"
+      },
+      "_jaNav": {
+        "ja/**": true
+      }
     }
   }
 }

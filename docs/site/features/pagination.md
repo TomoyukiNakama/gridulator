@@ -11,7 +11,7 @@
 
 ## 最小のコード
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PaginationExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PaginationExamples.cs#basic)]
 
 ## 結果の画像
 
@@ -49,11 +49,11 @@
 
 ページの操作は、`GridTable` の `Pages` にあります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PaginationExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PaginationExamples.cs#code)]
 
 ページが変わるたびに、`PageLoaded` イベントが起きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PaginationExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PaginationExamples.cs#event)]
 
 上の 2 つのコードを動かしたときの出力です。
 

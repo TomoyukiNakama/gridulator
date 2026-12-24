@@ -13,7 +13,7 @@
 
 列の `Formatter` に書式の名前を書きます。書式の設定は `FormatterParams` に書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FormattersExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#basic)]
 
 `FormatterParams` は `ParamBag` です。`ParamBag` は、名前と値の組を入れる辞書です。
 `With(名前, 値)` で組を足し、続けて書けます。
@@ -54,7 +54,7 @@
 
 次の例は、`link`、`lookup`、`array`、`rownum` を使います。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FormattersExamples.cs#text)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#text)]
 
 ![No. の列に 1 から 3、サイトの列に青い下線のリンク、状態の列に受付・対応中・完了、タグの列に「新規 / 急ぎ」などが出た表](../images/features/formatters-text.png)
 
@@ -81,7 +81,7 @@
 色は、`"red"` のような名前、`"#rrggbb"`、`"rgb(r, g, b)"` で書きます。
 `progress` と `traffic` の `color` に色の配列を書くと、`min` から `max` までを配列の数で等分し、値の位置の色を使います。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FormattersExamples.cs#shapes)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#shapes)]
 
 ![進み具合の棒、評価の星、危険度の色の丸、稼働のスイッチ、色で塗ったセルが並んだ表](../images/features/formatters-shapes.png)
 
@@ -91,7 +91,7 @@
 関数の引数は、セル（`Cell`）と、`FormatterParams` の設定（`ParamBag`）です。
 セルの値は `cell.Value`、同じ行のほかの値は `cell.Row.GetValue(項目名)` で読めます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FormattersExamples.cs#function)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#function)]
 
 ![在庫が 0 の行に、赤い太字で「品切れ」と出た表](../images/features/formatters-function.png)
 
@@ -114,7 +114,7 @@
 `FormatModule.Formatters` に関数を足すと、組み込みの書式と同じように、名前で使えます。
 いくつもの列や表で同じ書式を使うときに便利です。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FormattersExamples.cs#register)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FormattersExamples.cs#register)]
 
 値が `0.1234` の行と null の行を、この書式で出したときの文字です。
 

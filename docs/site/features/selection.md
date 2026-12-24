@@ -12,7 +12,7 @@
 
 ## 最小のコード
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SelectionExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#basic)]
 
 ## 結果の画像
 
@@ -53,7 +53,7 @@
 `Formatter` が `"rowSelection"` の列は、行ごとに選択のチェックボックスを出します。
 この列には項目名（`Field`）を書きません。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SelectionExamples.cs#checkbox)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#checkbox)]
 
 ![先頭にチェックボックスの列がある表](../images/features/selection-checkbox.png)
 
@@ -65,7 +65,7 @@
 
 選択の操作は、`GridTable` の `Selection` と、行（`Row`）にあります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SelectionExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#code)]
 
 | メンバー | 意味 |
 |---|---|
@@ -86,7 +86,7 @@
 選んだ行が変わるたびに、`RowSelectionChanged` イベントが起きます。
 `SelectRows` や `DeselectAll` で複数の行をまとめて変えたときは、イベントは 1 回です。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SelectionExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#event)]
 
 上の 2 つのコードを動かしたときの出力です。
 
@@ -100,7 +100,7 @@
 
 ### 選べる数と選べる行
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SelectionExamples.cs#options)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SelectionExamples.cs#options)]
 
 この設定で、上から 6 行を順に選んだときの結果です。
 在庫が 0 の「もも」は選べません。4 行目を選んだときに、最初の行が外れます。

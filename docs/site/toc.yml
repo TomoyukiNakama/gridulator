@@ -1,6 +1,6 @@
-- name: はじめに
+- name: Introduction
   href: index.md
-- name: チュートリアル
+- name: Tutorials
   items:
     - name: WinForms
       href: tutorials/winforms.md
@@ -8,53 +8,55 @@
       href: tutorials/wpf.md
     - name: Avalonia
       href: tutorials/avalonia.md
-- name: 機能ガイド
+- name: Feature guide
   items:
-    - name: 機能ガイドについて
+    - name: About the feature guide
       href: features/index.md
-    - name: 列の定義
+    - name: Columns
       href: features/columns.md
-    - name: 列の幅とレイアウト
+    - name: Column width and layout
       href: features/layout.md
-    - name: 列の固定
+    - name: Frozen columns
       href: features/frozen.md
-    - name: 表示の書式
+    - name: Formatters
       href: features/formatters.md
-    - name: ツールチップ
+    - name: Tooltips
       href: features/tooltips.md
-    - name: 並べ替え
+    - name: Sorting
       href: features/sorting.md
-    - name: 絞り込み（フィルタ）
+    - name: Filtering
       href: features/filtering.md
-    - name: 編集
+    - name: Editing
       href: features/editing.md
-    - name: 入力チェック
+    - name: Validation
       href: features/validation.md
-    - name: 元に戻す・やり直し
+    - name: Undo and redo
       href: features/history.md
-    - name: 行の選択
+    - name: Row selection
       href: features/selection.md
-    - name: グループ化
+    - name: Grouping
       href: features/grouping.md
-    - name: 集計行
+    - name: Column calculations
       href: features/calculations.md
-    - name: ページ分け
+    - name: Pagination
       href: features/pagination.md
-    - name: ツリー表示
+    - name: Tree data
       href: features/data-tree.md
-    - name: データ連動
+    - name: Data binding
       href: features/binding.md
-    - name: 行の追加・削除・更新
+    - name: Adding, deleting and updating rows
       href: features/rows.md
-    - name: クリップボード
+    - name: Clipboard
       href: features/clipboard.md
-    - name: 書き出し
+    - name: Export
       href: features/export.md
-    - name: 状態の保存と復元
+    - name: Saving and restoring state
       href: features/persistence.md
-    - name: 見た目（テーマ）
+    - name: Appearance (themes)
       href: features/theme.md
-    - name: 表示言語
+    - name: Display language
       href: features/localization.md
-    - name: クリック等のイベント
+    - name: Events (clicks and more)
       href: features/events.md
+- name: 日本語
+  href: ja/index.md

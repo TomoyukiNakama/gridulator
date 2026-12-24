@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 文書（docs/site）のコード例。チュートリアルの各手順を 1 つのウィンドウにしている。 -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net472;net10.0-windows</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
+    <Compile Include="..\Shared\Features\*.cs" Link="Shared\Features\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- <reference> -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Gridulator.Wpf\Gridulator.Wpf.csproj" />
+  </ItemGroup>
+  <!-- </reference> -->
+</Project>

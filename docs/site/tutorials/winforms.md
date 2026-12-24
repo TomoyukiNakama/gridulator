@@ -37,7 +37,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 自分のアプリの `.csproj` に、次の参照を足します。
 パスは、ソースを置いた場所に合わせて書き換えてください。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.WinForms/Gridulator.Docs.WinForms.csproj#reference)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Gridulator.Docs.En.WinForms.csproj#reference)]
 
 参照するのは `Gridulator.WinForms` だけで足ります。
 表の計算を受け持つ `Gridulator.Core` は、一緒に参照されます。
@@ -48,14 +48,14 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 値が変わったことを表に知らせるため、`INotifyPropertyChanged` を実装します。
 これは手順 7 の「データと連動させる」で使います。表示するだけなら、普通のプロパティでもかまいません。
 
-[!code-csharp[](../../../samples/Docs/Shared/Product.cs#product)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Product.cs#product)]
 
 ### 3. 表を置く
 
 フォームに `GridControl` を置き、`DataSource` に商品のリストを入れます。
 `GridControl` は、Gridulator の WinForms 用のコントロールです。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/DisplayForm.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/DisplayForm.cs#code)]
 
 `BindingList` は、追加や削除を知らせてくれるリストです。
 `ProductCatalog.Create()` は例のデータを作るメソッドです。自分のデータに置き換えてください。
@@ -84,7 +84,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 `TableOptions` に表全体の設定を、`ColumnDefinition` に列ごとの設定を書きます。
 `new ColumnDefinition("価格", "Price")` の 1 つ目は見出し、2 つ目は値を取り出すプロパティの名前です。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/ColumnsForm.cs#columns)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/ColumnsForm.cs#columns)]
 
 ![列を設定した商品一覧](../images/winforms/tutorial-columns.png)
 
@@ -117,11 +117,11 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 最初から並べておくには、`InitialSort` を使います。
 複数の列を書くときは、**後に書いた列ほど優先されます**。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/SortFilterForm.cs#initialsort)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#initialsort)]
 
 見出しの下に絞り込みの入力欄を出すには、列に `HeaderFilter` を設定します。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/SortFilterForm.cs#headerfilter)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#headerfilter)]
 
 - `"input"`: 文字の入力欄です。入力した文字を含む行だけが残ります。大文字と小文字は区別しません。
 - `"list"`: その列にある値の一覧から選びます。選んだ値と同じ行だけが残ります。
@@ -131,9 +131,9 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 コードから絞り込むこともできます。
 次の例は、ボタンで「在庫が 0 より多い商品だけ」にし、別のボタンで元に戻します。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/SortFilterForm.cs#layout)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#layout)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/SortFilterForm.cs#filter)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/SortFilterForm.cs#filter)]
 
 `_grid.Table` は、`Load` で作った表です。
 
@@ -149,7 +149,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 列に `Editor` を設定すると、その列のセルを編集できます。
 `Validators` には、入力できる値の条件を書きます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/EditForm.cs#editors)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/EditForm.cs#editors)]
 
 | `Editor` | 編集のしかた |
 |---|---|
@@ -178,9 +178,9 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 編集の結果は、イベントで受け取れます。
 この例では、フォームの下のラベルに表示します。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/EditForm.cs#layout)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/EditForm.cs#layout)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/EditForm.cs#events)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/EditForm.cs#events)]
 
 - `CellEdited`: 編集で値が変わったときに起きます。前の値は `OldValue`、新しい値は `NewValue` です。
 - `ValidationFailed`: `Validators` の条件に合わない値で確定しようとしたときに起きます。
@@ -200,12 +200,12 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 
 次の例では、ボタンでリストと商品を変えます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/BindingForm.cs#changes)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/BindingForm.cs#changes)]
 
 表で編集した値がリストに入っていることは、`CellEdited` で確かめられます。
 `e.Cell.Row.Data` は、その行の商品（`Product`）そのものです。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/BindingForm.cs#writeback)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/BindingForm.cs#writeback)]
 
 次の画像は、商品を追加し、その価格を表で 150 に変えた状態です。
 フォームの下に、リストの商品の値が出ています。
@@ -215,7 +215,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 `DataSource` には `DataTable` もそのまま渡せます。
 列は `DataTable` の列から作られます。値のない所（`DBNull`）は空で表示されます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Tutorial/DataTableForm.cs#datatable)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Tutorial/DataTableForm.cs#datatable)]
 
 ![DataTable を表示した表](../images/winforms/tutorial-datatable.png)
 

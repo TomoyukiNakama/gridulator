@@ -10,7 +10,7 @@
 
 ## 最小のコード
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/HistoryExamples.cs#options)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#options)]
 
 ## 結果の画像
 
@@ -36,7 +36,7 @@
 
 元に戻す操作は、`GridTable` の `History` にあります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/HistoryExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#code)]
 
 [!code-text[](output/history-basic.txt)]
 
@@ -55,7 +55,7 @@
 
 「元に戻す」「やり直し」のボタンを置くときは、次の 2 つのイベントで、ボタンを押せるかどうかを更新します。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/HistoryExamples.cs#state)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#state)]
 
 - `table.DataChanged`: 編集や、行の追加・削除の後に起きます。
 - `table.History.Changed`: 元に戻したときと、やり直したときに起きます。
@@ -81,7 +81,7 @@
 
 ### 元に戻したときのイベント
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/HistoryExamples.cs#events)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#events)]
 
 編集で 150 にした後、元に戻して、やり直したときの出力です。
 

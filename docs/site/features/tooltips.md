@@ -13,7 +13,7 @@
 
 セルのツールチップは `ColumnDefinition.Tooltip`、見出しのツールチップは `ColumnDefinition.HeaderTooltip` に書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/TooltipsExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/TooltipsExamples.cs#basic)]
 
 `Tooltip` には、セル（`Cell`）を受け取って文字を返す関数を書きます。
 null か空の文字を返したセルには、ツールチップを出しません。

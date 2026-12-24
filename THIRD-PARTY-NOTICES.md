@@ -66,3 +66,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## DocFX
+
+`docs/site/template/layout/_master.tmpl` is copied from the DocFX modern template (version 2.82.0) and changed slightly.
+
+- Source: https://github.com/dotnet/docfx
+- License: MIT
+- Copyright (c) .NET Foundation and Contributors

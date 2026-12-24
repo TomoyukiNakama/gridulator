@@ -18,11 +18,11 @@
 まず、行を見分ける項目を `Index` で決めておきます。
 `Index` は、その行だけが持つ値の項目名です。ここでは商品のコード（`Code`）にします。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#options)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#options)]
 
 行を足します。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#add)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#add)]
 
 - `top: true` で先頭に、`top: false` で末尾に足します。書かないときは `TableOptions.AddRowPos` に従います。
 - `relativeTo` に行を渡すと、その行の隣に足します。先頭に足す指定（`top: true`、または `top` を書かずに `AddRowPos` が `Top`）なら前に、それ以外は後ろに足します。
@@ -40,7 +40,7 @@
 
 ### 値を変える
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#update)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#update)]
 
 [!code-text[](output/rows-update.txt)]
 
@@ -52,9 +52,9 @@
 
 ### 消す・入れ替える
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#delete)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#delete)]
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#setdata)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#setdata)]
 
 [!code-text[](output/rows-delete.txt)]
 
@@ -66,7 +66,7 @@
 
 ### 行とデータを取り出す
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#get)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#get)]
 
 [!code-text[](output/rows-get.txt)]
 
@@ -87,7 +87,7 @@
 スクロールは、表ではなくコントロール（`GridControl`）のメソッドで行います。
 WinForms、WPF、Avalonia のどれでも、書き方は同じです。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/RowsFeatureWindow.cs#scroll)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/RowsFeatureWindow.cs#scroll)]
 
 | `ScrollPosition` | 行をどこに出すか |
 |---|---|
@@ -100,7 +100,7 @@ WinForms、WPF、Avalonia のどれでも、書き方は同じです。
 
 ### 行の変化を知らせるイベント
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#events)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#events)]
 
 行を足し、値を変え、消したときの出力です。
 
@@ -121,7 +121,7 @@ WinForms、WPF、Avalonia のどれでも、書き方は同じです。
 `AddRow` と `DeleteRow` の結果がコレクションにも入ります。
 `UpdateRow` の値は、項目のオブジェクトに直接入ります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/RowsExamples.cs#writeback)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#writeback)]
 
 [!code-text[](output/rows-writeback.txt)]
 

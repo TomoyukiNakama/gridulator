@@ -13,7 +13,7 @@
 レイアウトは、`TableOptions.Layout` で選びます。
 次の例は、列の幅を合わせて、表の幅にちょうど収めます（`LayoutMode.FitColumns`）。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LayoutExamples.cs#fitcolumns)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#fitcolumns)]
 
 ## 結果の画像
 
@@ -60,7 +60,7 @@
 
 ### 列ごとの幅の設定
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LayoutExamples.cs#width)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#width)]
 
 上のコードを、幅 440 の表で動かしたときの列の幅です。
 
@@ -102,7 +102,7 @@
 `MovableColumns = true` にすると、見出しを左右にドラッグして、列の順を変えられます。
 ドラッグ中は、列を置く位置に線が出ます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LayoutExamples.cs#movable)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#movable)]
 
 `Movable = false` の列は、ドラッグしても動きません。ほかの列をその前後に置くことはできます。
 列グループの見出しをドラッグすると、グループごと動きます。
@@ -112,7 +112,7 @@
 列は、`GridTable` の `GetColumn`（項目名で探す）と `GetColumns`（すべての列）で取り出します。
 取り出した `Column` と `GridTable` のメソッドで、列を操作します。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LayoutExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#code)]
 
 ![価格、商品名、在庫、発売日の列の表。商品名の列は幅 120](../images/features/layout-code.png)
 
@@ -134,7 +134,7 @@
 
 列が変わると、`GridTable` のイベントが起きます。利用者の操作でも、コードからの操作でも起きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LayoutExamples.cs#events)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#events)]
 
 上の 2 つのコードを動かしたときの出力です。
 

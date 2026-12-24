@@ -13,7 +13,7 @@
 
 `Load` が返した表（`GridTable`）の `Theme` に、テーマを入れます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ThemeExamples.cs#midnight)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ThemeExamples.cs#midnight)]
 
 ## 結果の画像
 
@@ -26,7 +26,7 @@
 `GridTheme.Default` は、既定のテーマの写しを返します。
 これをもとに、変えたいプロパティだけを書き換えて、`Theme` に入れます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ThemeExamples.cs#custom)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ThemeExamples.cs#custom)]
 
 ![見出しが青く、行の高さが少し高い表](../images/features/theme-custom.png)
 
@@ -117,13 +117,13 @@ WPF の `GridControl` は、テンプレートを持つコントロール（`Con
 枠の色と太さは、コントロールのプロパティで変えられます。
 `BorderBrush`、`BorderThickness`、`Padding`、`Background` がテンプレートに渡されます。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/ThemeWindow.xaml#grid)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/ThemeWindow.xaml#grid)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/ThemeWindow.xaml.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/ThemeWindow.xaml.cs#code)]
 
 枠の形やスクロールバーを変えるときは、スタイルでテンプレートを置き換えます。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/GridControlStyle.xaml#style)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/GridControlStyle.xaml#style)]
 
 | テンプレートの部品の名前 | 型 | 必要か |
 |---|---|---|
@@ -142,14 +142,14 @@ Avalonia の `GridControl` は、テンプレートを持つコントロール�
 枠の色、太さ、角の丸みは、コントロールのプロパティで変えられます。
 `BorderBrush`、`BorderThickness`、`CornerRadius`、`Padding`、`Background` がテンプレートに渡されます。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Features/ThemeWindow.axaml#grid)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/ThemeWindow.axaml#grid)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Features/ThemeWindow.axaml.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/ThemeWindow.axaml.cs#code)]
 
 テンプレートを置き換えるときは、`GridControl` の型をキーにした `ControlTheme` を、アプリやウィンドウのリソースに入れます。
 `App.axaml` の `Application.Resources` に入れると、すべての `GridControl` に効きます。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Features/GridControlTheme.axaml#theme)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/GridControlTheme.axaml#theme)]
 
 部品の名前と役割は、WPF と同じです（`PART_Surface` の型は `Gridulator.Avalonia.Primitives.GridSurface`）。
 コントロールの `Theme` プロパティに `ControlTheme` を直接入れたときは、そちらが使われます。
@@ -164,7 +164,7 @@ Avalonia では、言葉が 2 つあるので気をつけてください。
 WinForms の `GridControl` には、テンプレートはありません。
 見た目は、`GridTable.Theme` で決めます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/ThemeForm.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/ThemeForm.cs#code)]
 
 `BackColor` は、表を `Load` する前だけ使われます。表を出した後は、`GridTheme.Background` で塗ります。
 編集中に出る入力欄の文字は、`CellFont` に合わせます。
@@ -178,13 +178,13 @@ WinForms では、アプリを高 DPI に対応させると、`GridControl` は�
 
 .NET 8 以降では、`Main` の最初で設定します。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/ThemeForm.cs#highdpi)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/ThemeForm.cs#highdpi)]
 
 .NET Framework 4.7.2 では、`App.config` と `app.manifest` で設定します。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.WinForms/App.config)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/App.config)]
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.WinForms/app.manifest)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/app.manifest)]
 
 `app.manifest` は、プロジェクトの `ApplicationManifest` で指定します。
 

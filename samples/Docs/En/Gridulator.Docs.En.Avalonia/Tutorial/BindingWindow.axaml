@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:g="using:Gridulator.Avalonia"
+        xmlns:t="using:Gridulator.Docs.Avalonia.Tutorial"
+        x:Class="Gridulator.Docs.Avalonia.Tutorial.BindingWindow"
+        x:DataType="t:ProductsViewModel"
+        Title="商品一覧" Width="900" Height="480">
+    <!-- <layout> -->
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4" Spacing="4">
+            <Button Content="商品を追加" Click="OnAdd" />
+            <Button Content="選んだ商品を削除" Click="OnDeleteSelected" />
+            <Button Content="全商品を 10% 値上げ" Click="OnRaisePrices" />
+            <Button Content="別スレッドで在庫を 1 つ増やす" Click="OnRestockInBackground" />
+        </StackPanel>
+        <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="6,4" />
+        <g:GridControl x:Name="Grid" ItemsSource="{Binding Products}" />
+    </DockPanel>
+    <!-- </layout> -->
+</Window>

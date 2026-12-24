@@ -14,7 +14,7 @@
 
 列の `Editor` にエディタの名前を書くと、その列のセルを編集できます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EditingExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#basic)]
 
 `Editor` を書かない列は、編集できません。
 
@@ -55,7 +55,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 ### エディタに渡す設定（EditorParams）
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EditingExamples.cs#params)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#params)]
 
 次の画像は、サイズの列を編集している状態です。値は `"M"` ですが、一覧には「中」と出ます。
 
@@ -81,7 +81,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 クリックの代わりにダブルクリックで始めるには、`TableOptions.EditTriggerEvent` を変えます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EditingExamples.cs#trigger)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#trigger)]
 
 | `EditTriggerEvent` の値 | 編集を始める操作 |
 |---|---|
@@ -106,7 +106,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 ### 編集できるかどうかを決める
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EditingExamples.cs#editable)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#editable)]
 
 [!code-text[](output/editing-editable.txt)]
 
@@ -121,7 +121,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 ### 編集のイベント
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EditingExamples.cs#events)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#events)]
 
 | イベント | 起きるとき | 引数 |
 |---|---|---|
@@ -135,7 +135,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 ### コードから編集する
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EditingExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#code)]
 
 上の 2 つのコードを動かしたときの出力です。
 

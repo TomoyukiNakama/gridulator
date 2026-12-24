@@ -13,7 +13,7 @@ namespace Gridulator.Docs.Wpf;
 /// <summary>
 /// 起動: <c>Gridulator.Docs.Wpf [手順名] [--snapshot 画像.png]</c>。手順名は display / columns / sortfilter / edit / binding。
 /// --snapshot は文書の画像を撮るためのもので、画面の外にウィンドウを出して PNG に保存し、終了する。
-/// <c>--features docs/site [名前の先頭]</c> は機能ガイドの例（<see cref="DocExample"/>）をすべて動かし、
+/// <c>--features docs/site/ja [名前の先頭]</c> は機能ガイドの例（<see cref="DocExample"/>）をすべて動かし、
 /// 画像を images/features/名前.png に、文字の出力を features/output/名前.txt に保存して終了する。
 /// </summary>
 public partial class App : Application

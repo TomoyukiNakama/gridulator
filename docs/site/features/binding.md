@@ -31,31 +31,31 @@
 
 `GridControl` の `ItemsSource` に、コレクションをバインドします。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Wpf/Tutorial/DisplayWindow.xaml#window)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Tutorial/DisplayWindow.xaml#window)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Tutorial/ProductsViewModel.cs#viewmodel)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Tutorial/ProductsViewModel.cs#viewmodel)]
 
 コードで入れてもかまいません。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/BindingFeatureWindow.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/BindingFeatureWindow.cs#code)]
 
 ### WinForms
 
 `GridControl` の `DataSource` に入れます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/BindingFeatureForm.cs#bindinglist)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#bindinglist)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/BindingFeatureForm.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#code)]
 
 ### Avalonia
 
 `GridControl` の `ItemsSource` に、コレクションをバインドします。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/DisplayWindow.axaml#window)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/DisplayWindow.axaml#window)]
 
 コードで入れてもかまいません。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Features/BindingFeatureWindow.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/BindingFeatureWindow.cs#code)]
 
 ### 列と Load
 
@@ -70,9 +70,9 @@
 ここでは `ItemsSource` を使わず、`TableOptions.Data` にコレクションを直接渡しています。
 この渡し方でも、同じように連動します。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/BindingExamples.cs#data)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/BindingExamples.cs#data)]
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/BindingExamples.cs#changes)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/BindingExamples.cs#changes)]
 
 ![コレクションの変更が反映された表。先頭に新しい商品があり、みかんが消え、りんごの価格が 9800 になっている](../images/features/binding-data.png)
 
@@ -126,7 +126,7 @@ UI スレッドでコレクションを続けて変えたときは、表の並�
 - WinForms の `DataSource` には、`DataTable` をそのまま渡せます（中で `DefaultView` を使います）。
 - Avalonia で `DataView` を渡したときの動きは、まだ確かめていません。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/BindingFeatureWindow.cs#datatable)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/BindingFeatureWindow.cs#datatable)]
 
 - 列を指定しないときは、`DataTable` の列から列が作られます。行が 0 件でも作られます。
 - 値のない所（`DBNull`）は、表では値なし（null）として扱います。空で表示されます。
@@ -137,7 +137,7 @@ UI スレッドでコレクションを続けて変えたときは、表の並�
 WinForms では、`BindingSource` を通して渡すこともできます。
 `BindingSource` の `Filter` で絞り込んだ結果が、表に出ます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/BindingFeatureForm.cs#bindingsource)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#bindingsource)]
 
 ### スレッドの決まり
 
@@ -156,15 +156,15 @@ WinForms では、`BindingSource` を通して渡すこともできます。
 
 WPF（`Dispatcher.Invoke`）:
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/BindingFeatureWindow.cs#thread)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/BindingFeatureWindow.cs#thread)]
 
 WinForms（`Control.Invoke`）:
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/BindingFeatureForm.cs#thread)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/BindingFeatureForm.cs#thread)]
 
 Avalonia（`Dispatcher.UIThread.Post`）:
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Features/BindingFeatureWindow.cs#thread)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/BindingFeatureWindow.cs#thread)]
 
 ### 画面から外れている間
 
@@ -180,7 +180,7 @@ Avalonia（`Dispatcher.UIThread.Post`）:
 
 `ReactiveData` を `false` にすると、連動しません。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/BindingExamples.cs#off)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/BindingExamples.cs#off)]
 
 - コレクションに項目を足しても、表には出ません。
 - 表で行を足したり消したりしても、コレクションは変わりません。

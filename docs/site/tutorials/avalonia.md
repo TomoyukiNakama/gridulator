@@ -40,7 +40,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 自分のアプリの `.csproj` に、次の参照を足します。
 パスは、ソースを置いた場所に合わせて書き換えてください。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Gridulator.Docs.Avalonia.csproj#reference)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Gridulator.Docs.En.Avalonia.csproj#reference)]
 
 参照するのは `Gridulator.Avalonia` だけで足ります。
 表の計算を受け持つ `Gridulator.Core` は、一緒に参照されます。
@@ -51,13 +51,13 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 値が変わったことを表に知らせるため、`INotifyPropertyChanged` を実装します。
 これは手順 7 の「データと連動させる」で使います。表示するだけなら、普通のプロパティでもかまいません。
 
-[!code-csharp[](../../../samples/Docs/Shared/Product.cs#product)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Product.cs#product)]
 
 画面に渡すデータの入れ物（ビューモデル）を作ります。
 `ObservableCollection` は、追加や削除を知らせてくれるコレクションです。
 `ProductCatalog.Create()` は例のデータを作るメソッドです。自分のデータに置き換えてください。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/ProductsViewModel.cs#viewmodel)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/ProductsViewModel.cs#viewmodel)]
 
 ### 3. 表を置く
 
@@ -65,14 +65,14 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 `GridControl` は、Gridulator の Avalonia 用のコントロールです。
 `xmlns:g="using:Gridulator.Avalonia"` で、`g:` を Gridulator のコントロールの名前空間にします。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/DisplayWindow.axaml#window)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/DisplayWindow.axaml#window)]
 
 `x:DataType` は、バインディングの元になる型です。
 この例のプロジェクトは、バインディングをコンパイル時に確かめる設定（`AvaloniaUseCompiledBindingsByDefault`）にしているので、指定が必要です。
 
 コードビハインドで、ビューモデルを `DataContext` に入れます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/DisplayWindow.axaml.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/DisplayWindow.axaml.cs#code)]
 
 ## 結果の画像
 
@@ -97,12 +97,12 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 
 AXAML では、コードから呼べるようにコントロールに名前を付けます。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/ColumnsWindow.axaml#grid)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/ColumnsWindow.axaml#grid)]
 
 `TableOptions` に表全体の設定を、`ColumnDefinition` に列ごとの設定を書きます。
 `new ColumnDefinition("価格", "Price")` の 1 つ目は見出し、2 つ目は値を取り出すプロパティの名前です。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/ColumnsWindow.axaml.cs#columns)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/ColumnsWindow.axaml.cs#columns)]
 
 ![列を設定した商品一覧](../images/avalonia/tutorial-columns.png)
 
@@ -135,11 +135,11 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 最初から並べておくには、`InitialSort` を使います。
 複数の列を書くときは、**後に書いた列ほど優先されます**。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/SortFilterWindow.axaml.cs#initialsort)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/SortFilterWindow.axaml.cs#initialsort)]
 
 見出しの下に絞り込みの入力欄を出すには、列に `HeaderFilter` を設定します。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/SortFilterWindow.axaml.cs#headerfilter)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/SortFilterWindow.axaml.cs#headerfilter)]
 
 - `"input"`: 文字の入力欄です。入力した文字を含む行だけが残ります。大文字と小文字は区別しません。
 - `"list"`: その列にある値の一覧から選びます。選んだ値と同じ行だけが残ります。
@@ -149,9 +149,9 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 コードから絞り込むこともできます。
 次の例は、ボタンで「在庫が 0 より多い商品だけ」にし、別のボタンで元に戻します。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/SortFilterWindow.axaml#layout)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/SortFilterWindow.axaml#layout)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/SortFilterWindow.axaml.cs#filter)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/SortFilterWindow.axaml.cs#filter)]
 
 `Grid.Table` は、`Load` で作った表です。
 
@@ -167,7 +167,7 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 列に `Editor` を設定すると、その列のセルを編集できます。
 `Validators` には、入力できる値の条件を書きます。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/EditWindow.axaml.cs#editors)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/EditWindow.axaml.cs#editors)]
 
 | `Editor` | 編集のしかた |
 |---|---|
@@ -196,9 +196,9 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 編集の結果は、イベントで受け取れます。
 この例では、ウィンドウの下の文字に表示します。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/EditWindow.axaml#layout)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/EditWindow.axaml#layout)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/EditWindow.axaml.cs#events)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/EditWindow.axaml.cs#events)]
 
 - `CellEdited`: 編集で値が変わったときに起きます。前の値は `OldValue`、新しい値は `NewValue` です。
 - `ValidationFailed`: `Validators` の条件に合わない値で確定しようとしたときに起きます。
@@ -218,14 +218,14 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 
 次の例では、ボタンでコレクションと商品を変えます。
 
-[!code-xml[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/BindingWindow.axaml#layout)]
+[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/BindingWindow.axaml#layout)]
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/BindingWindow.axaml.cs#changes)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/BindingWindow.axaml.cs#changes)]
 
 表で編集した値がコレクションに入っていることは、`CellEdited` で確かめられます。
 `e.Cell.Row.Data` は、その行の商品（`Product`）そのものです。
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Tutorial/BindingWindow.axaml.cs#writeback)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Tutorial/BindingWindow.axaml.cs#writeback)]
 
 次の画像は、商品を追加し、その価格を表で 150 に変えた状態です。
 ウィンドウの下に、コレクションの商品の値が出ています。

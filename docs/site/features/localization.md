@@ -12,7 +12,7 @@
 
 `TableOptions` の `Locale` に、言語の名前を書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LocalizationExamples.cs#ja)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LocalizationExamples.cs#ja)]
 
 この例の表は、分類でグループ化し、6 行ずつページに分け、商品名の列に見出しの絞り込みを付けています。
 
@@ -68,7 +68,7 @@
 言語の名前をキーにした辞書で、値は「キー → 文言」の辞書です。
 ここに新しい言語を足すと、その名前を `Locale` に書けます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/LocalizationExamples.cs#custom)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LocalizationExamples.cs#custom)]
 
 ![ページ分けのボタンが ≪ ‹ › ≫ の記号になった表](../images/features/localization-custom.png)
 

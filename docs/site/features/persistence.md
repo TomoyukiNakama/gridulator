@@ -21,11 +21,11 @@
 
 `GridTable.Persistence` の `Save` で、今の状態を文字にします。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PersistenceExamples.cs#save)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#save)]
 
 次の表を作るときに、その文字を `TableOptions.InitialState` に入れます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PersistenceExamples.cs#initial)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#initial)]
 
 ## 結果の画像
 
@@ -62,7 +62,7 @@
 
 ### ファイルに保存して、次の起動で読む
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PersistenceExamples.cs#file)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#file)]
 
 使うときは、たとえばウィンドウを閉じるときに `GridState.Save` を呼び、表を作るときに `GridState.Load` で `TableOptions` に読み込みます。
 保存先は、`Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)` の下など、利用者ごとのフォルダーにします。
@@ -74,7 +74,7 @@
 表を作り直さずに戻すときは、`Restore` を使います。
 `Save` と `Restore` は、2 つ目の引数で、扱う部分を選べます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/PersistenceExamples.cs#parts)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/PersistenceExamples.cs#parts)]
 
 [!code-text[](output/persistence-parts.txt)]
 

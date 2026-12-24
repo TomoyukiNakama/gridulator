@@ -12,7 +12,7 @@
 
 列（`ColumnDefinition`）の `TopCalc` に書くと上の集計行に、`BottomCalc` に書くと下の集計行に出ます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/CalculationsExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#basic)]
 
 ## 結果の画像
 
@@ -58,7 +58,7 @@
 `TopCalcFunction`、`BottomCalcFunction` には、集計の関数を書きます。
 名前（`TopCalc`、`BottomCalc`）より優先されます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/CalculationsExamples.cs#function)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#function)]
 
 ![価格の合計を円の形で、在庫が 0 の商品の数を出した表](../images/features/calculations-function.png)
 
@@ -75,9 +75,9 @@
 よく使う関数には名前を付けて、`ColumnCalcsModule.Calculations` に登録できます（`ColumnCalcsModule` は `Gridulator.Modules` 名前空間にあります）。
 登録した名前は、組み込みの集計と同じように、`TopCalc`、`BottomCalc` に書けます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/CalculationsExamples.cs#register)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#register)]
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/CalculationsExamples.cs#params)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#params)]
 
 上のコードを動かしたときの、下の集計行の値です。
 
@@ -91,7 +91,7 @@
 [グループ化](grouping.md)した表では、グループの中にも集計行を出します。
 グループの集計は、そのグループの行だけで計算します。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/CalculationsExamples.cs#group)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#group)]
 
 ![分類ごとに、グループの最後に在庫の合計を出した表](../images/features/calculations-group.png)
 
@@ -108,7 +108,7 @@
 
 ### 集計の値をコードから読む
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/CalculationsExamples.cs#read)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/CalculationsExamples.cs#read)]
 
 上のコードを動かしたときの出力です。
 

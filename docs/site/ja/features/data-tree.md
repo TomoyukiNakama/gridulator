@@ -1,0 +1,114 @@
+# ツリー表示
+
+## できること
+
+- 子の行を持つデータを、木の形（ツリー）で表示します。子の行は、親の行のすぐ下に字下げして出ます。
+- 子の行は、さらに子の行を持てます。何段でも重ねられます。
+- 子のある行には、開閉のボタン（⊞ と ⊟）が出ます。クリックすると、子の行を出したり隠したりします。
+- 最初にどの行を開いておくかを決められます。
+- コードから開閉したり、子の行を足したり消したりできます。
+
+## 最小のコード
+
+子の行は、データの 1 つのプロパティ（辞書なら 1 つのキー）に、コレクションで持たせます。
+この例では、次のクラスを使います。分類の行も商品の行も、同じクラスです。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#item)]
+
+データは次のとおりです。「その他」には子がありません。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#data)]
+
+`DataTree` を `true` にし、子の行を持つプロパティの名前を `DataTreeChildField` に書きます。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#basic)]
+
+## 結果の画像
+
+![分類の下に商品が、ぶどうの下にさらに 2 つの品種が字下げして並んだ表](../images/features/data-tree-basic.png)
+
+開閉のボタンと字下げは、一番左の列に出ます。
+子の行の前には、親とのつながりを表す線（枝の線）が出ます。
+
+## よく使う設定
+
+### 見た目と、最初の開き方
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#options)]
+
+![一番上の段だけを開き、枝の線を描かずに大きく字下げした表](../images/features/data-tree-options.png)
+
+`DataTreeStartExpandedFunction` には、行（`Row`）と段（一番上が 0）を受け取って、最初に開いておくなら `true` を返す関数を書きます。
+この例では一番上の段だけを開くので、「ぶどう」は閉じたままです。
+
+### 表全体の設定
+
+| `TableOptions` の設定 | 意味 | 既定値 |
+|---|---|---|
+| `DataTree` | ツリーで表示するか | `false` |
+| `DataTreeChildField` | 子の行を持つプロパティ（辞書ならキー）の名前 | `"_children"` |
+| `DataTreeStartExpanded` | 最初に、子のある行をすべて開いておくか | `false` |
+| `DataTreeStartExpandedFunction` | 行ごとに、最初に開いておくかを決める関数。`DataTreeStartExpanded` より優先されます | なし |
+| `DataTreeChildIndent` | 1 段ごとの字下げの幅 | `9` |
+| `DataTreeBranchElement` | 子の行の前に枝の線を描くか | `true` |
+| `DataTreeElementColumn` | 開閉のボタンと字下げを出す列の項目名 | なし（一番左の列） |
+| `DataTreeFilter` | 子の行も絞り込むか | `true` |
+| `DataTreeSort` | 子の行も並べ替えるか | `true` |
+
+子の行のプロパティの値は、次のように扱います。
+
+- コレクション（`List<T>`、`ObservableCollection<T>`、配列など）なら、その要素が 1 つずつ子の行になります。
+- コレクションでないオブジェクトなら、それが 1 つの子の行になります。
+- `null` なら、子はありません。
+- **空のコレクションでも、開閉のボタンが出ます。** 子がない行は `null` にしてください。
+
+### コードから操作する
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#code)]
+
+行を開いたり閉じたりするたびに、`DataTree` の `RowExpanded`、`RowCollapsed` イベントが起きます。
+`GridTable` ではなく、`GridTable.DataTree` のイベントです。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#event)]
+
+上の 2 つのコードを動かしたときの出力です。
+「メロン」を足してから消したので、最後は元の 3 つに戻っています。
+
+[!code-text[](output/data-tree-code.txt)]
+
+| 行（`Row`）のメンバー | 意味 |
+|---|---|
+| `TreeExpand()`、`TreeCollapse()`、`TreeToggle()` | 開く、閉じる、切り替える |
+| `IsTreeExpanded` | 開いているか |
+| `HasTreeChildren` | 子があるか |
+| `TreeChildren` | 子の行 |
+| `TreeLevel` | 段。一番上が 0 です |
+| `TreeParent` | 親の行。一番上の段では `null` |
+| `Delete()` | 行を消します。子の行なら、親のデータのコレクションからも消します |
+
+| `DataTree` のメンバー | 意味 |
+|---|---|
+| `AddChild(親の行, データ, top)` | 子の行を足して、足した行を返します。`top` が `true` なら先頭に、`false`（既定）なら末尾に足します。親のデータのコレクションにも足します |
+| `Expand(行)`、`Collapse(行)`、`Toggle(行)` | 開く、閉じる、切り替える |
+| `GetChildren(行)` | 子の行 |
+| `HasChildren(行)` | 子があるか |
+| `RowExpanded`、`RowCollapsed` | 開いた、閉じたときのイベント |
+
+## 注意点
+
+- 開閉のボタンをクリックしても、行は選ばれません。編集も始まりません。
+- `GetRows()` と `GetRows(RowRange.Active)` は、一番上の段の行だけを返します。子の行は、`TreeChildren` でたどるか、`GetRows(RowRange.Display)`（今表示している行）で取り出します。
+- 絞り込みは、行ごとに、その行自身の値で決めます。親の行が絞り込みで隠れると、子の行も隠れます。子の行だけが条件に合っていても、表示されません。
+- `DataTreeFilter` が `true` のときは、子の行も同じ条件で絞り込みます。親の行の値で絞り込むと、条件に合わない子の行は隠れます。
+- 並べ替えは、同じ親を持つ子の行の中で行います。
+- `AddChild` は、親の行を開きません。親が閉じているときは、足した行は見えません。
+- 子の行をすべて消すと、親のプロパティは `null` になり（辞書ならキーが消え）、親の行は閉じます。
+- 子のコレクションを直接変えても（追加、削除）、表の行は変わりません。子の項目のプロパティを変えても、表はすぐには描き直しません。
+  どちらも、一番上の段のコレクションとは違う動きです。
+  子の行を足すときは `AddChild`、消すときは `Delete()`、値を変えるときは子の行の `Update` を使ってください。
+- 開閉の状態や子の行の数で、表示する行の数が変わります。[ページ分け](pagination.md)では、子の行も 1 行として数えます。
+- 子の行は[集計行](calculations.md)の計算に入りません。
+- `Selection.SelectAll()` と Ctrl + A は、一番上の段の行だけを選びます。子の行は、クリックすれば選べます。
+- **不具合**: 子のプロパティが `null` の行に `AddChild` で子を足すと、プロパティの型が `List<object>` でないとき（`ObservableCollection<CatalogItem>` など）に `InvalidCastException` が起きます。
+  先に、親のデータの子のプロパティに空のコレクション（例: `new ObservableCollection<CatalogItem>()`）を入れてから、`AddChild` を呼んでください。
+- 次の機能は未対応です: 親の行を選んだときに子の行も選ぶ、子の行を集計に入れる、開閉のボタンの絵を変える。

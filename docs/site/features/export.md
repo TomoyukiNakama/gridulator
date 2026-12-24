@@ -13,7 +13,7 @@ Gridulator が作るのは文字だけです。ファイルへの保存は、ア
 
 `GridTable.Export` の `ToCsv` で、CSV の文字を作ります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ExportExamples.cs#csv)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#csv)]
 
 ## 結果の画像
 
@@ -34,7 +34,7 @@ Gridulator が作るのは文字だけです。ファイルへの保存は、ア
 
 ### ファイルに保存する
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ExportExamples.cs#file)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#file)]
 
 [!code-text[](output/export-file.txt)]
 
@@ -57,7 +57,7 @@ Gridulator が作るのは文字だけです。ファイルへの保存は、ア
 `ToJson` で、JSON の配列の文字を作ります。
 1 つの行が 1 つのオブジェクトになり、キーは列の項目名です。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ExportExamples.cs#json)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#json)]
 
 [!code-text[](output/export-json.txt)]
 
@@ -70,7 +70,7 @@ Gridulator が作るのは文字だけです。ファイルへの保存は、ア
 
 ### 列ごとの設定
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ExportExamples.cs#columns)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ExportExamples.cs#columns)]
 
 [!code-text[](output/export-columns.txt)]
 

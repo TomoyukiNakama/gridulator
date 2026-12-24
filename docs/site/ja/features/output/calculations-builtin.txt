@@ -1,0 +1,8 @@
+値: 100, 250, 250, null
+avg: 150
+max: 250
+min: 0
+sum: 600
+concat: 100250250null
+count: 3
+unique: 3

@@ -13,7 +13,7 @@
 
 表を作ったときの絞り込みは、`InitialFilter` で決めます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#initial)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#initial)]
 
 `FilterSpec` の 1 つ目は列の項目名（`ColumnDefinition` の 2 つ目の引数）、2 つ目は比べ方、3 つ目は比べる値です。
 比べ方の種類は、下の「[比べ方の種類](#比べ方の種類)」の表にあります。
@@ -30,7 +30,7 @@
 
 絞り込みの操作は、`GridTable` の `Filter` にあります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#code)]
 
 | メソッド | 意味 |
 |---|---|
@@ -53,7 +53,7 @@
 
 絞り込むたびに、`DataFiltered` イベントが起きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#event)]
 
 上の 2 つのコードを動かしたときの出力です。
 `SearchData` では、イベントは起きません。
@@ -112,7 +112,7 @@
 true を返した行が残ります。
 1 つ目の引数は行のデータ、2 つ目は `SetFilter` の 2 つ目の引数に渡した設定（`ParamBag`）です。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#function)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#function)]
 
 ![在庫の金額が 1 万円以上の商品だけを表示した表](../images/features/filtering-function.png)
 
@@ -123,7 +123,7 @@ true を返した行が残ります。
 `FilterSpec.Or(...)` で作った条件は、中の条件の**どれか 1 つ**に合えば満たされます。
 ほかの条件と並べると、「かつ」で組み合わさります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#or)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#or)]
 
 ![分類が菓子か在庫が 0 で、価格が 200 より安い商品を表示した表](../images/features/filtering-or.png)
 
@@ -132,7 +132,7 @@ true を返した行が残ります。
 `FilterModule.Filters` に関数を足すと、自分の比べ方を名前で使えます。
 関数の引数は、条件の値、行の値、行のデータ、設定（`ParamBag`）の順です。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#register)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#register)]
 
 [!code-text[](output/filtering-register.txt)]
 
@@ -141,7 +141,7 @@ true を返した行が残ります。
 列に `HeaderFilter` を設定すると、見出しの下に入力欄が出ます。
 利用者は、ここに入力したり、一覧から選んだりして絞り込みます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#header)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#header)]
 
 次の画像は、分類で「果物」を選び、在庫に「10」と入力した状態です。
 
@@ -183,7 +183,7 @@ true を返した行が残ります。
 
 ### 見出しの絞り込みをコードから扱う
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FilteringExamples.cs#headercode)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#headercode)]
 
 [!code-text[](output/filtering-headercode.txt)]
 

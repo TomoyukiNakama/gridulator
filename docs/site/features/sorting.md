@@ -14,7 +14,7 @@
 
 表を作ったときの並び順は、`InitialSort` で決めます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SortingExamples.cs#initial)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#initial)]
 
 `SortSpec` の 1 つ目は列の項目名（`ColumnDefinition` の 2 つ目の引数）、2 つ目は向きです。
 `SortDirection.Asc` は小さい順（昇順）、`SortDirection.Desc` は大きい順（降順）です。
@@ -34,7 +34,7 @@
 
 並べ替えの操作は、`GridTable` の `Sort` にあります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SortingExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#code)]
 
 | メソッド | 意味 |
 |---|---|
@@ -47,7 +47,7 @@
 
 並べ替えるたびに、`DataSorted` イベントが起きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SortingExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#event)]
 
 上の 2 つのコードを動かしたときの出力です。
 `ClearSort()` の後も、並べ替えなしの状態でイベントが起きます。
@@ -56,7 +56,7 @@
 
 ### 列ごとの設定
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SortingExamples.cs#columns)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#columns)]
 
 | `ColumnDefinition` の設定 | 意味 | 既定値 |
 |---|---|---|
@@ -105,7 +105,7 @@
 `a` が前なら負の数、`b` が前なら正の数、同じなら 0 を返します。
 昇順として書きます。降順のときは、Gridulator が逆にします。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/SortingExamples.cs#function)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/SortingExamples.cs#function)]
 
 ![分類を決めた順に並べた表](../images/features/sorting-function.png)
 

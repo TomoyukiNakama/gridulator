@@ -15,7 +15,7 @@
 列の `Validators` に、条件を文字で書きます。
 条件に設定が要るものは、`"min:0"` のように `:` の後に書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ValidationExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#basic)]
 
 複数の条件を書くと、すべての条件に合う値だけを入力できます。
 
@@ -64,7 +64,7 @@
 | `"highlight"` | 値を入れて、セルに赤い枠を付けます |
 | `"manual"` | 編集のときは調べません。コードから調べたときだけ印を付けます |
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ValidationExamples.cs#highlight)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#highlight)]
 
 次の画像は、`"highlight"` で、商品名を空にし、価格に「-20」を入れた状態です。
 
@@ -80,7 +80,7 @@
 条件に合わない値で確定しようとすると、`ValidationFailed` イベントが起きます。
 `"blocking"` と `"highlight"` で起きます。`"manual"` では起きません。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ValidationExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#event)]
 
 結果の画像の操作をしたときの出力です。
 
@@ -99,7 +99,7 @@
 その列だけで使う条件は、`ValidatorFunctions` に関数で書きます。
 何度も使う条件は、`ValidateModule.Validators` に名前を付けて登録すると、`Validators` に名前で書けます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ValidationExamples.cs#custom)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#custom)]
 
 関数の引数は、セル、入力された値、設定の順です。条件に合えば true を返します。
 `Validators` に書いた条件では、設定に `:` の後の文字が入ります。`ValidatorFunctions` では、設定は null です。
@@ -111,7 +111,7 @@
 
 ### コードからチェックする
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ValidationExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#code)]
 
 [!code-text[](output/validation-code.txt)]
 

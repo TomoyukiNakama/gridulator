@@ -9,7 +9,7 @@
 
 固定する列に、`ColumnDefinition.Frozen = true` を書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/FrozenExamples.cs#frozen)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/FrozenExamples.cs#frozen)]
 
 左右どちらに固定するかは、列の位置で決まります。
 

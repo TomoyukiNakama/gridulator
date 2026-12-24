@@ -13,7 +13,7 @@
 
 まとめる項目の名前を `GroupBy` に書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/GroupingExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#basic)]
 
 ## 結果の画像
 
@@ -28,7 +28,7 @@
 
 ### 見出しの文字と、最初に閉じておく
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/GroupingExamples.cs#header)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#header)]
 
 ![すべてのグループを閉じた状態から、野菜のグループだけを開いた表](../images/features/grouping-header.png)
 
@@ -49,7 +49,7 @@
 `GroupByFunctions` には、行のデータを受け取って、まとめるための値を返す関数を書きます。
 関数を 2 つ書くと、2 段にまとめます。`GroupBy` も同じで、項目名を 2 つ書くと 2 段になります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/GroupingExamples.cs#functions)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#functions)]
 
 ![分類の中を、さらに価格の帯でまとめた表](../images/features/grouping-functions.png)
 
@@ -59,11 +59,11 @@
 
 グループの操作は、`GridTable` の `Groups` と、グループ（`GroupRow`）にあります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/GroupingExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#code)]
 
 グループを開いたり閉じたりするたびに、`GroupVisibilityChanged` イベントが起きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/GroupingExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/GroupingExamples.cs#event)]
 
 上の 2 つのコードを動かしたときの出力です。
 

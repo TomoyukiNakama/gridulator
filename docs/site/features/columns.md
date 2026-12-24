@@ -12,7 +12,7 @@
 
 `TableOptions.Columns` に、`ColumnDefinition` を表示する順に並べます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ColumnsExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#basic)]
 
 `ColumnDefinition` の 1 つ目の引数は見出しの文字（`Title`）です。
 2 つ目の引数は項目名（`Field`）です。項目名は、行のデータから値を取り出すときの名前です。
@@ -49,16 +49,16 @@
 
 隠した列は、コードから表示できます。`GridTable` の `GetColumn` で列を探し、`Show` を呼びます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ColumnsExamples.cs#show)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#show)]
 
 ### 入れ子の項目
 
 項目名を `.` で区切ると、プロパティの中のプロパティの値を出せます。
 次の例では、`Customer` クラスの `Address` プロパティの中にある値を出します。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ColumnsExamples.cs#nested-data)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#nested-data)]
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ColumnsExamples.cs#nested)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#nested)]
 
 ![取引先、都道府県、市区町村の 3 列の表](../images/features/columns-nested.png)
 
@@ -73,7 +73,7 @@
 `Field` を書かずに `Columns` に子の列を並べると、列グループになります。
 列グループは、子の列の上に見出しを 1 段足して、子の列をまとめます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ColumnsExamples.cs#groups)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#groups)]
 
 ![商品（コード、商品名）、分類、販売（価格、在庫）の 2 段の見出しの表](../images/features/columns-groups.png)
 
@@ -85,7 +85,7 @@
 
 `TableOptions.AutoColumns` を `true` にして `Columns` を空にすると、最初の行のデータから列を作ります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ColumnsExamples.cs#auto)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ColumnsExamples.cs#auto)]
 
 ![Code、Name、Category、Price、Stock、Discontinued、ReleaseDate の列が並んだ表](../images/features/columns-auto.png)
 

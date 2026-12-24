@@ -16,7 +16,7 @@
 セルと見出しのクリックを受け取ります。
 `table` は、コントロールの `Load` が返した `GridTable` です。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EventsExamples.cs#click)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EventsExamples.cs#click)]
 
 `Status` は、例のクラスの文字のプロパティです。自分の画面のラベルなどに置き換えてください。
 
@@ -63,7 +63,7 @@
 
 列の書式を `"link"` にすると、セルの値がリンクとして表示されます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/EventsExamples.cs#link)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/EventsExamples.cs#link)]
 
 ![コードの列がリンクとして表示された表](../images/features/events-link.png)
 
@@ -81,15 +81,15 @@
 
 WinForms:
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.WinForms/Features/LinkClickedExample.cs#linkclicked)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/LinkClickedExample.cs#linkclicked)]
 
 WPF:
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Wpf/Features/LinkClickedExample.cs#linkclicked)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/LinkClickedExample.cs#linkclicked)]
 
 Avalonia:
 
-[!code-csharp[](../../../samples/Docs/Gridulator.Docs.Avalonia/Features/LinkClickedExample.cs#linkclicked)]
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/LinkClickedExample.cs#linkclicked)]
 
 `LinkClicked` は、`CellClick` の後に起きます。
 リンクの列が編集できるとき（`Editor` があるとき）は、クリックで編集が始まり、`LinkClicked` は起きません。

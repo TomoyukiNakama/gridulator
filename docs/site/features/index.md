@@ -65,4 +65,4 @@ WPF と Avalonia の `ItemsSource`、WinForms の `DataSource` を使う場合�
 
 多くの例では、次の列を使います。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DocExample.cs#columns)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DocExample.cs#columns)]

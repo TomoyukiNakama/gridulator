@@ -16,7 +16,7 @@
 次の例は、貼り付けた行を、コードが同じ行に上書きします。
 行を見分ける項目は `Index` で決めます（[行の追加・削除・更新](rows.md) を見てください）。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ClipboardExamples.cs#options)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#options)]
 
 この表に、次の文字を貼り付けると、P-001 の在庫が 77 になります。
 
@@ -30,7 +30,7 @@ P-001	77
 次の画像は、既定の `"insert"` で 2 行を貼り付けた後の表です。
 貼り付けた行は、表の先頭に入ります。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ClipboardExamples.cs#paste)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#paste)]
 
 ![先頭に新商品A と新商品B が入った表](../images/features/clipboard-paste.png)
 
@@ -70,7 +70,7 @@ P-001	77
 
 `"range"` の例です。りんごの価格のセルから書き込みます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ClipboardExamples.cs#range)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#range)]
 
 ![りんごとみかんの価格と在庫が書き換わった表](../images/features/clipboard-range.png)
 
@@ -83,7 +83,7 @@ P-001	77
 `GridTable.Clipboard` の `CopyText` は、コピーする文字を返します。
 システムのクリップボードには入れません。入れるときは、UI の機能（WPF と WinForms は `Clipboard.SetText`）を使います。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/ClipboardExamples.cs#copy)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#copy)]
 
 [!code-text[](output/clipboard-copy.txt)]
 

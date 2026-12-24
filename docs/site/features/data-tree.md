@@ -13,15 +13,15 @@
 子の行は、データの 1 つのプロパティ（辞書なら 1 つのキー）に、コレクションで持たせます。
 この例では、次のクラスを使います。分類の行も商品の行も、同じクラスです。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DataTreeExamples.cs#item)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#item)]
 
 データは次のとおりです。「その他」には子がありません。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DataTreeExamples.cs#data)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#data)]
 
 `DataTree` を `true` にし、子の行を持つプロパティの名前を `DataTreeChildField` に書きます。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DataTreeExamples.cs#basic)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#basic)]
 
 ## 結果の画像
 
@@ -34,7 +34,7 @@
 
 ### 見た目と、最初の開き方
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DataTreeExamples.cs#options)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#options)]
 
 ![一番上の段だけを開き、枝の線を描かずに大きく字下げした表](../images/features/data-tree-options.png)
 
@@ -64,12 +64,12 @@
 
 ### コードから操作する
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DataTreeExamples.cs#code)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#code)]
 
 行を開いたり閉じたりするたびに、`DataTree` の `RowExpanded`、`RowCollapsed` イベントが起きます。
 `GridTable` ではなく、`GridTable.DataTree` のイベントです。
 
-[!code-csharp[](../../../samples/Docs/Shared/Features/DataTreeExamples.cs#event)]
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#event)]
 
 上の 2 つのコードを動かしたときの出力です。
 「メロン」を足してから消したので、最後は元の 3 つに戻っています。
