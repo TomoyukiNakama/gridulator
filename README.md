@@ -2,6 +2,8 @@
 
 A data grid control for WinForms, WPF and Avalonia, modelled on the JavaScript grid library [Tabulator](https://github.com/tabulator-tables/tabulator) (MIT).
 
+**Documentation (Japanese):** https://tomoyukinakama.github.io/gridulator/ — tutorials for WinForms, WPF and Avalonia, and a feature guide.
+
 All the logic lives in a shared, UI-independent Core: sorting, filtering, grouping, paging, editing and validation, history, selection, clipboard, column calculations, tree data, persistence and virtual scrolling. Each platform only draws the grid and passes input through.
 
 **.NET 10 is the primary target** (tests run on .NET 10 and .NET Framework 4.7.2).
