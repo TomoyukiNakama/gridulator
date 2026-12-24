@@ -4,6 +4,10 @@ A data grid control for WinForms, WPF and Avalonia, modelled on the JavaScript g
 
 All the logic lives in a shared, UI-independent Core: sorting, filtering, grouping, paging, editing and validation, history, selection, clipboard, column calculations, tree data, persistence and virtual scrolling. Each platform only draws the grid and passes input through.
 
+**.NET 10 is the primary target** (tests run on .NET 10 and .NET Framework 4.7.2).
+.NET 8 builds are still shipped, but Microsoft support for .NET 8 (and .NET 9) ended on 2026-11-10; they are not tested routinely.
+.NET Framework 4.7.2 or later is supported by the WinForms and WPF packages.
+
 | Package | Targets |
 |---|---|
 | `Gridulator.Core` | netstandard2.0, net8.0, net10.0 |
