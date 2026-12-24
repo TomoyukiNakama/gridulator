@@ -12,5 +12,49 @@
   items:
     - name: 機能ガイドについて
       href: features/index.md
+    - name: 列の定義
+      href: features/columns.md
+    - name: 列の幅とレイアウト
+      href: features/layout.md
+    - name: 列の固定
+      href: features/frozen.md
+    - name: 表示の書式
+      href: features/formatters.md
+    - name: ツールチップ
+      href: features/tooltips.md
     - name: 並べ替え
       href: features/sorting.md
+    - name: 絞り込み（フィルタ）
+      href: features/filtering.md
+    - name: 編集
+      href: features/editing.md
+    - name: 入力チェック
+      href: features/validation.md
+    - name: 元に戻す・やり直し
+      href: features/history.md
+    - name: 行の選択
+      href: features/selection.md
+    - name: グループ化
+      href: features/grouping.md
+    - name: 集計行
+      href: features/calculations.md
+    - name: ページ分け
+      href: features/pagination.md
+    - name: ツリー表示
+      href: features/data-tree.md
+    - name: データ連動
+      href: features/binding.md
+    - name: 行の追加・削除・更新
+      href: features/rows.md
+    - name: クリップボード
+      href: features/clipboard.md
+    - name: 書き出し
+      href: features/export.md
+    - name: 状態の保存と復元
+      href: features/persistence.md
+    - name: 見た目（テーマ）
+      href: features/theme.md
+    - name: 表示言語
+      href: features/localization.md
+    - name: クリック等のイベント
+      href: features/events.md

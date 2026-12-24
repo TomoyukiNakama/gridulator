@@ -3,6 +3,46 @@
 機能ガイドでは、Gridulator の機能を 1 ページに 1 つずつ説明します。
 初めて使うときは、先に UI ごとのチュートリアル（[WinForms](../tutorials/winforms.md)、[WPF](../tutorials/wpf.md)、[Avalonia](../tutorials/avalonia.md)）を読んでください。
 
+## ページの一覧
+
+### 列と表示
+
+- [列の定義](columns.md)
+- [列の幅とレイアウト](layout.md)
+- [列の固定](frozen.md)
+- [表示の書式](formatters.md)
+- [ツールチップ](tooltips.md)
+
+### 並べ替え・絞り込み・編集
+
+- [並べ替え](sorting.md)
+- [絞り込み（フィルタ）](filtering.md)
+- [編集](editing.md)
+- [入力チェック](validation.md)
+- [元に戻す・やり直し](history.md)
+
+### 行のまとめ方
+
+- [行の選択](selection.md)
+- [グループ化](grouping.md)
+- [集計行](calculations.md)
+- [ページ分け](pagination.md)
+- [ツリー表示](data-tree.md)
+
+### データ
+
+- [データ連動](binding.md)
+- [行の追加・削除・更新](rows.md)
+- [クリップボード](clipboard.md)
+- [書き出し](export.md)
+- [状態の保存と復元](persistence.md)
+
+### 見た目とそのほか
+
+- [見た目（テーマ）](theme.md)
+- [表示言語](localization.md)
+- [クリック等のイベント](events.md)
+
 ## 例の読み方
 
 ほとんどの例は、表の設定（`TableOptions`）を作るだけのコードです。

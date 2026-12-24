@@ -236,7 +236,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 - Visual Studio のフォームデザイナーで `GridControl` を置けるかは、まだ確かめていません。この手順では、コードでフォームに置いています。
 - 例では、`Dock = DockStyle.Fill` の表を、上や下に置くコントロールより先に `Controls.Add` しています。この順にすると、表はボタンやラベルを除いた残りの場所に収まります。
 - 連動するのは、`BindingList`、`ObservableCollection`、`DataTable`、`BindingSource` のように変更を知らせるものです。
-  `List<T>` や配列は、表示したときの内容のままです。後から足しても表には出ません。
+  `List<T>` や配列は、後から項目を足したり消したりしても表には出ません（項目のプロパティの変更は反映されます）。
 - 値の変更が表に出るのは、`INotifyPropertyChanged` を実装したクラスだけです。
 - 商品の値が変わっても、並べ替えと絞り込みはやり直しません。行は今の位置のまま描き直されます。
   並べ直すには、見出しをクリックするか、コードから並べ替えを設定し直します。

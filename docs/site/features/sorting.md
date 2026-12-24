@@ -67,6 +67,8 @@
 | `SorterParams` | 並べ替え方に渡す設定 | なし |
 | `SorterFunction` | 自分で書いた比べ方。`Sorter` より優先されます | なし |
 
+![列ごとの並べ替えを設定した表。コードの列には三角が出ない](../images/features/sorting-columns.png)
+
 `HeaderSort = false` にしても、コードからは並べ替えられます。
 
 `Sorter` に使える名前です。

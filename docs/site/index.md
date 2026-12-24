@@ -2,7 +2,7 @@
 
 Gridulator は、WinForms・WPF・Avalonia のアプリで使える表（データグリッド）のコントロールです。
 
-この文書は作成中です。今読めるのは、次のチュートリアルだけです。
+まず、使う UI のチュートリアルを読んでください。機能ごとの説明は[機能ガイド](features/index.md)にあります。
 
 - [WinForms のチュートリアル](tutorials/winforms.md)
 - [WPF のチュートリアル](tutorials/wpf.md)
