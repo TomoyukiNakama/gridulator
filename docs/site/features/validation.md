@@ -1,141 +1,141 @@
-# 入力チェック
+# Validation
 
-## できること
+## What you can do
 
-- 編集で入力した値が、条件に合うかを調べます。たとえば「空にできない」「0 以上」「10 文字まで」などです。
-- 条件に合わないときの動きを選べます。エディタを閉じずに入力し直させるか、値は入れてセルに印を付けるかです。
-- 条件に合わなかったことを、イベントで知らせます。
-- 自分で書いた関数を、条件として使えます。
-- コードから、表のすべてのセルをチェックできます。
+- Check whether a value entered by editing follows rules. For example, "cannot be empty", "0 or more", or "up to 10 characters".
+- Choose what happens when a value breaks a rule: keep the editor open so the user enters it again, or set the value and mark the cell.
+- Get an event when a value breaks a rule.
+- Use your own functions as rules.
+- Check all the cells of the table from code.
 
-入力チェックは、[編集](editing.md)で入力した値に対して行います。
+Validation is done on values entered by [editing](editing.md).
 
-## 最小のコード
+## Minimal code
 
-列の `Validators` に、条件を文字で書きます。
-条件に設定が要るものは、`"min:0"` のように `:` の後に書きます。
+Write rules as text in the column's `Validators`.
+For rules that need a setting, write it after `:`, as in `"min:0"`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#basic)]
 
-複数の条件を書くと、すべての条件に合う値だけを入力できます。
+If you write more than one rule, only values that follow all the rules can be entered.
 
-## 結果の画像
+## Result
 
-次の画像は、価格に「-5」と入力して Enter キーを押した状態です。
-`"min:0"` に合わないので、エディタは閉じません。
-正しい値を入れ直すか、Esc キーで取り消します。
+The image below shows the table after typing "-5" in Price and pressing Enter.
+The value breaks `"min:0"`, so the editor does not close.
+Enter a correct value, or cancel with the Esc key.
 
-![価格に -5 を入力して、エディタが閉じずに残っている表](../images/features/validation-basic.png)
+![A table where -5 was typed in Price and the editor stays open](../images/features/validation-basic.png)
 
-## よく使う設定
+## Common settings
 
-### 条件の種類
+### Rule types
 
-`Validators` に使える名前です。
-`required` 以外の条件は、値が空（null か空の文字）のときは調べません。空にさせないときは、`required` も書きます。
+These are the names you can use in `Validators`.
+Rules other than `required` are not checked when the value is empty (null or empty text). To prevent empty values, also write `required`.
 
-| 書き方 | 合う値 |
+| Syntax | Values that pass |
 |---|---|
-| `"required"` | 空でない値 |
-| `"numeric"` | 数値にできる値 |
-| `"integer"` | 整数にできる値（`"5"` は合い、`"5.5"` は合わない） |
-| `"float"` | 小数部分のある数値（`"5.5"` は合い、`"5"` は合わない） |
-| `"string"` | 数値にできない値（`"abc"` は合い、`"5"` は合わない） |
-| `"alphanumeric"` | 半角の英字と数字だけの値 |
-| `"min:数"` | 数以上の数値 |
-| `"max:数"` | 数以下の数値 |
-| `"minLength:数"` | 文字数が数以上 |
-| `"maxLength:数"` | 文字数が数以下 |
-| `"starts:文字"` | 文字で始まる。大文字と小文字は区別しません |
-| `"ends:文字"` | 文字で終わる。大文字と小文字は区別しません |
-| `"in:値の並び"` | 並びのどれかと同じ文字。値は縦線（&#124;）で区切ります（例: "in:赤&#124;青"）。大文字と小文字は区別します |
-| `"regex:正規表現"` | 正規表現に合う |
-| `"unique"` | ほかの行の同じ列に、同じ値がない |
+| `"required"` | Values that are not empty |
+| `"numeric"` | Values that can be converted to a number |
+| `"integer"` | Values that can be converted to an integer (`"5"` passes, `"5.5"` fails) |
+| `"float"` | Numbers with a fractional part (`"5.5"` passes, `"5"` fails) |
+| `"string"` | Values that cannot be converted to a number (`"abc"` passes, `"5"` fails) |
+| `"alphanumeric"` | Values made only of ASCII letters and digits |
+| `"min:number"` | Numbers greater than or equal to the number |
+| `"max:number"` | Numbers less than or equal to the number |
+| `"minLength:number"` | The length is at least the number |
+| `"maxLength:number"` | The length is at most the number |
+| `"starts:text"` | Starts with the text. Not case-sensitive |
+| `"ends:text"` | Ends with the text. Not case-sensitive |
+| `"in:list of values"` | Text equal to one of the values. Separate the values with a vertical bar (&#124;) (example: "in:red&#124;blue"). Case-sensitive |
+| `"regex:regular expression"` | Matches the regular expression |
+| `"unique"` | No other row has the same value in the same column |
 
-存在しない名前を書くと、その条件で調べるとき（編集の確定や `ValidateTable` など）に `InvalidOperationException` が起きます。
+If you write a name that does not exist, `InvalidOperationException` is thrown when that rule is checked (when an edit is committed, in `ValidateTable`, and so on).
 
-### 条件に合わないときの動き（ValidationMode）
+### What happens when a value breaks a rule (ValidationMode)
 
-`TableOptions.ValidationMode` で選びます。
+Choose with `TableOptions.ValidationMode`.
 
-| 値 | 動き |
+| Value | Behavior |
 |---|---|
-| `"blocking"`（既定） | 値を入れません。エディタを閉じずに残します |
-| `"highlight"` | 値を入れて、セルに赤い枠を付けます |
-| `"manual"` | 編集のときは調べません。コードから調べたときだけ印を付けます |
+| `"blocking"` (default) | The value is not set. The editor stays open |
+| `"highlight"` | The value is set, and the cell gets a red border |
+| `"manual"` | Nothing is checked when editing. Cells are marked only when you check from code |
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#highlight)]
 
-次の画像は、`"highlight"` で、商品名を空にし、価格に「-20」を入れた状態です。
+The image below shows `"highlight"` after emptying a Name and entering "-20" in Price.
 
-![条件に合わないセルに赤い枠が付いた表](../images/features/validation-highlight.png)
+![A table with red borders on the cells that break rules](../images/features/validation-highlight.png)
 
-赤い枠は、そのセルに条件に合う値を入れ直すと消えます。
+The red border disappears when you enter a valid value in that cell again.
 
-`"blocking"` で条件に合わないとき、エディタの外をクリックしても、ほかのセルには移りません。
-見出しのクリックでの並べ替えもしません。
+With `"blocking"`, when a value breaks a rule, clicking outside the editor does not move to another cell.
+Clicking a header does not sort either.
 
-### 条件に合わなかったことを知る
+### Know when a value breaks a rule
 
-条件に合わない値で確定しようとすると、`ValidationFailed` イベントが起きます。
-`"blocking"` と `"highlight"` で起きます。`"manual"` では起きません。
+When you try to commit a value that breaks a rule, the `ValidationFailed` event is raised.
+It is raised with `"blocking"` and `"highlight"`. It is not raised with `"manual"`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#event)]
 
-結果の画像の操作をしたときの出力です。
+This is the output after the action shown in the result image.
 
 [!code-text[](output/validation-basic.txt)]
 
-| `ValidationFailedEventArgs` | 意味 |
+| `ValidationFailedEventArgs` | Meaning |
 |---|---|
-| `Cell` | 編集したセル |
-| `Value` | 入力された値 |
-| `Errors` | 合わなかった条件。`Validators` に書いた文字のまま（`"min:0"` など） |
+| `Cell` | The edited cell |
+| `Value` | The entered value |
+| `Errors` | The rules that were broken, as written in `Validators` (such as `"min:0"`) |
 
-`"highlight"` では、`ValidationFailed` の後に `CellEdited` が起きます。
+With `"highlight"`, `CellEdited` is raised after `ValidationFailed`.
 
-### 自分で条件を書く
+### Write your own rules
 
-その列だけで使う条件は、`ValidatorFunctions` に関数で書きます。
-何度も使う条件は、`ValidateModule.Validators` に名前を付けて登録すると、`Validators` に名前で書けます。
+Write a rule used only by one column as a function in `ValidatorFunctions`.
+For a rule you use many times, register it with a name in `ValidateModule.Validators`, and you can write the name in `Validators`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#custom)]
 
-関数の引数は、セル、入力された値、設定の順です。条件に合えば true を返します。
-`Validators` に書いた条件では、設定に `:` の後の文字が入ります。`ValidatorFunctions` では、設定は null です。
+The arguments of the function are, in order: the cell, the entered value and the setting. Return true if the value passes.
+For a rule written in `Validators`, the setting is the text after `:`. For `ValidatorFunctions`, the setting is null.
 
-次の出力は、`table.Validate.Validate(セル, 値)` で、値が条件に合うかを調べた結果です。
-合わなかった条件の名前が返ります。`ValidatorFunctions` の関数は、`function`、`function1`、`function2` … という名前になります。
+The output below is the result of checking values with `table.Validate.Validate(cell, value)`.
+It returns the names of the rules that were broken. Functions in `ValidatorFunctions` are named `function`, `function1`, `function2` and so on.
 
 [!code-text[](output/validation-custom.txt)]
 
-### コードからチェックする
+### Check from code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ValidationExamples.cs#code)]
 
 [!code-text[](output/validation-code.txt)]
 
-| メソッドとプロパティ | 意味 |
+| Method or property | Meaning |
 |---|---|
-| `table.Validate.ValidateTable()` | すべての行のセルを調べ、合わないセルに印を付けます。合わないセルを返します |
-| `table.Validate.ValidateCell(セル)` | 1 つのセルの今の値を調べ、印を付けます。合えば true を返します |
-| `table.Validate.Validate(セル, 値)` | 値が条件に合うかを調べます。印は付けません。合わなかった条件を返します |
-| `table.Validate.InvalidCells` | 印の付いているセル |
-| `table.Validate.ClearValidation()` | すべての印を消します。セルの並びを渡すと、そのセルだけ消します |
-| `cell.IsValid` | 最後に調べたとき、条件に合ったか |
-| `cell.ValidationErrors` | 最後に調べたとき、合わなかった条件 |
+| `table.Validate.ValidateTable()` | Checks the cells of all rows and marks the invalid cells. Returns the invalid cells |
+| `table.Validate.ValidateCell(cell)` | Checks the current value of one cell and marks it. Returns true if it passes |
+| `table.Validate.Validate(cell, value)` | Checks whether a value follows the rules. Does not mark. Returns the rules that were broken |
+| `table.Validate.InvalidCells` | The marked cells |
+| `table.Validate.ClearValidation()` | Removes all marks. If you pass a list of cells, removes only those |
+| `cell.IsValid` | Whether the value passed the last check |
+| `cell.ValidationErrors` | The rules that were broken at the last check |
 
-`ValidateTable()` は、絞り込みで隠れている行も調べます。
+`ValidateTable()` also checks rows hidden by filtering.
 
-## 注意点
+## Notes
 
-- チェックするのは、エディタで入力した値だけです。
-  `cell.SetValue`、`row.Update`、貼り付け、`ItemsSource` や `DataSource` のデータの変更では調べません。
-  必要なら、変更の後に `ValidateCell` か `ValidateTable` を呼びます。
-- 値を変えずに確定したときも、条件を調べます。
-- `"float"` は「小数部分がある」という条件です。`"5"` のような整数は合いません。小数も整数も入れられるようにするには `"numeric"` を使います。
-- `"in"` は文字として比べます。数値の列（エディタが `"number"`）では、入力した値が数値になるので、`"in:1|2"` に合いません。
-- `"min"` と `"max"` は、数値にできない文字（`"abc"` など）を合わないとします。
-- `cell.ClearValidation()` は、セルの `IsValid` を true に戻しますが、`table.Validate.InvalidCells` からは消えず、赤い枠もすぐには消えません（不具合です）。
-  印を消すときは `table.Validate.ClearValidation(new[] { cell })` を使ってください。
-- `"blocking"` でエディタを取り消す（Esc キー）と、そのセルの印は消えます。
+- Only values entered in an editor are checked.
+  `cell.SetValue`, `row.Update`, pasting, and changes to the `ItemsSource` or `DataSource` data are not checked.
+  If needed, call `ValidateCell` or `ValidateTable` after the change.
+- Rules are checked even when you commit without changing the value.
+- `"float"` means "has a fractional part". Integers such as `"5"` fail. To allow both decimals and integers, use `"numeric"`.
+- `"in"` compares as text. In a number column (editor `"number"`), the entered value becomes a number, so it does not pass `"in:1|2"`.
+- `"min"` and `"max"` fail text that cannot be converted to a number (such as `"abc"`).
+- `cell.ClearValidation()` sets the cell's `IsValid` back to true, but the cell is not removed from `table.Validate.InvalidCells`, and the red border does not disappear at once (this is a bug).
+  To remove a mark, use `table.Validate.ClearValidation(new[] { cell })`.
+- If you cancel the editor (Esc key) with `"blocking"`, the mark on that cell is removed.

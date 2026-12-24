@@ -3,7 +3,7 @@ using Gridulator.Input;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>イベント: セルと見出しのクリック。</summary>
+/// <summary>Events: clicks on cells and headers.</summary>
 public sealed class EventsClick : DocExample
 {
     public override string Name => "events-click";
@@ -19,22 +19,22 @@ public sealed class EventsClick : DocExample
         // <click>
         table.CellClick += (_, e) =>
         {
-            // e.Cell はクリックしたセル。行のデータは e.Cell.Row.Data
+            // e.Cell is the clicked cell. The row data is e.Cell.Row.Data
             var product = (Product)e.Cell.Row.Data;
             var ctrl = (e.Modifiers & KeyModifiers.Control) != 0;
-            Status = $"{product.Name} の {e.Cell.Column.Title} をクリック（Ctrl: {ctrl}）";
+            Status = $"Clicked {e.Cell.Column.Title} of {product.Name} (Ctrl: {ctrl})";
         };
 
         table.CellDoubleClick += (_, e) =>
-            Status = $"{e.Cell.Value} をダブルクリック";
+            Status = $"Double-clicked {e.Cell.Value}";
 
         table.HeaderClick += (_, e) =>
-            Status = $"見出し {e.Column.Title} をクリック。並び: {e.Column.SortDirection}";
+            Status = $"Clicked header {e.Column.Title}. Sort: {e.Column.SortDirection}";
         // </click>
     }
 }
 
-/// <summary>イベント: リンクの列。</summary>
+/// <summary>Events: a link column.</summary>
 public sealed class EventsLink : DocExample
 {
     public override string Name => "events-link";
@@ -47,15 +47,15 @@ public sealed class EventsLink : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // コードをリンクとして表示する。URL は urlPrefix の後にコードを付けたもの
-                new ColumnDefinition("コード", "Code")
+                // Show the code as a link. The URL is urlPrefix followed by the code
+                new ColumnDefinition("Code", "Code")
                 {
                     Width = 80,
                     Formatter = "link",
                     FormatterParams = new ParamBag().With("urlPrefix", "https://example.com/products/"),
                 },
-                new ColumnDefinition("商品名", "Name") { Width = 150 },
-                new ColumnDefinition("分類", "Category"),
+                new ColumnDefinition("Name", "Name") { Width = 150 },
+                new ColumnDefinition("Category", "Category"),
             },
         };
         // </link>

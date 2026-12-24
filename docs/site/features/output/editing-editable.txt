@@ -1,2 +1,2 @@
-メロン（販売終了=False）: コード=不可 商品名=可 価格=可 販売終了=不可
-キャベツ（販売終了=True）: コード=不可 商品名=可 価格=不可 販売終了=不可
+Melon (Discontinued=False): Code=no Name=yes Price=yes Discontinued=no
+Cabbage (Discontinued=True): Code=no Name=yes Price=no Discontinued=no

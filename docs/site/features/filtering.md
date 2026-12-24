@@ -1,219 +1,220 @@
-# 絞り込み（フィルタ）
+# Filtering
 
-## できること
+## What you can do
 
-- 条件に合う行だけを表示します。条件に合わない行は、隠れるだけで消えません。
-- 表を作ったときの絞り込みを決められます。
-- コードから、条件を足したり、外したりできます。
-- 条件は「項目名・比べ方・値」の組で書きます。自分で書いた関数でも絞り込めます。
-- 「A または B」のような組み合わせも書けます。
-- 見出しの下に入力欄（ヘッダフィルタ）を出して、利用者に絞り込ませることができます。
+- Show only the rows that match conditions. Rows that do not match are only hidden. They are not removed.
+- Set the filter used when the table is created.
+- Add and remove conditions from code.
+- Write a condition as a set of "field, filter type, value". You can also filter with your own function.
+- Combine conditions with "A or B".
+- Show input boxes under the headers (header filters) so that users can filter.
 
-## 最小のコード
+## Minimal code
 
-表を作ったときの絞り込みは、`InitialFilter` で決めます。
+Set the filter used when the table is created with `InitialFilter`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#initial)]
 
-`FilterSpec` の 1 つ目は列の項目名（`ColumnDefinition` の 2 つ目の引数）、2 つ目は比べ方、3 つ目は比べる値です。
-比べ方の種類は、下の「[比べ方の種類](#比べ方の種類)」の表にあります。
+The first argument of `FilterSpec` is the field of the column (the second argument of `ColumnDefinition`).
+The second is the filter type, and the third is the value to compare with.
+The filter types are listed in the table in "[Filter types](#filter-types)" below.
 
-複数の条件を書くと、**すべての条件に合う行**だけが残ります（「かつ」の組み合わせ）。
+If you write more than one condition, only **rows that match all conditions** remain (an "and" combination).
 
-## 結果の画像
+## Result
 
-![分類が果物の行だけを表示した表](../images/features/filtering-initial.png)
+![A table that shows only the rows whose category is Fruit](../images/features/filtering-initial.png)
 
-## よく使う設定
+## Common settings
 
-### コードから絞り込む
+### Filter from code
 
-絞り込みの操作は、`GridTable` の `Filter` にあります。
+Filter operations are in `Filter` of `GridTable`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#code)]
 
-| メソッド | 意味 |
+| Method | Meaning |
 |---|---|
-| `SetFilter(項目名, 比べ方, 値)` | 1 つの条件で絞り込みます。それまでのコードの絞り込みは消えます |
-| `SetFilter(FilterSpec の並び)` | 複数の条件で絞り込みます。すべての条件に合う行が残ります |
-| `SetFilter(関数)` | 関数で絞り込みます（下の「[関数で絞り込む](#関数で絞り込む)」） |
-| `AddFilter(項目名, 比べ方, 値)` | 今の絞り込みに条件を足します |
-| `RemoveFilter(項目名, 比べ方, 値)` | 3 つとも同じ条件を外します |
-| `GetFilters()` | 今のコードの絞り込みを返します。`GetFilters(true)` は見出しの絞り込みも含めます |
-| `ClearFilter()` | コードの絞り込みを外します。見出しの絞り込みは残ります |
-| `ClearFilter(true)` | コードの絞り込みと、見出しの絞り込みの両方を外します |
-| `Refresh()` | 今の条件で、絞り込みをやり直します |
-| `SearchRows(項目名, 比べ方, 値)` | 表は変えずに、条件に合う行（`Row`）を返します |
-| `SearchData(項目名, 比べ方, 値)` | 表は変えずに、条件に合う行のデータを返します |
+| `SetFilter(field, type, value)` | Filters with one condition. Any earlier filter set from code is removed |
+| `SetFilter(list of FilterSpec)` | Filters with several conditions. Rows that match all conditions remain |
+| `SetFilter(function)` | Filters with a function (see "[Filter with a function](#filter-with-a-function)" below) |
+| `AddFilter(field, type, value)` | Adds a condition to the current filter |
+| `RemoveFilter(field, type, value)` | Removes the condition where all three are the same |
+| `GetFilters()` | Returns the current filter set from code. `GetFilters(true)` also includes header filters |
+| `ClearFilter()` | Removes the filter set from code. Header filters remain |
+| `ClearFilter(true)` | Removes both the filter set from code and the header filters |
+| `Refresh()` | Filters again with the current conditions |
+| `SearchRows(field, type, value)` | Returns the matching rows (`Row`) without changing the table |
+| `SearchData(field, type, value)` | Returns the data of the matching rows without changing the table |
 
-`SetFilter`、`AddFilter`、`InitialFilter` に書く値は、項目と同じ型にしなくてもかまいません。
-数値の列に文字の `"200"` を書いても、数値として比べます。
+The value you write in `SetFilter`, `AddFilter` and `InitialFilter` does not need to have the same type as the field.
+If you write the text `"200"` for a number column, it is compared as a number.
 
-### 絞り込んだことを知る
+### Know when the table is filtered
 
-絞り込むたびに、`DataFiltered` イベントが起きます。
+Each time the table is filtered, the `DataFiltered` event is raised.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#event)]
 
-上の 2 つのコードを動かしたときの出力です。
-`SearchData` では、イベントは起きません。
+This is the output when you run the two pieces of code above.
+`SearchData` does not raise the event.
 
 [!code-text[](output/filtering-code.txt)]
 
-`DataFiltered` は、次のときにも起きます。
+`DataFiltered` is also raised in these cases:
 
-- 行を足したとき（`AddRow` など）と、データを入れ替えたとき（`SetData`）
-- 条件が何も変わらなかったとき（たとえば、ない条件を `RemoveFilter` したとき）
+- When rows are added (`AddRow` and so on) and when the data is replaced (`SetData`)
+- When no condition changed (for example, when you call `RemoveFilter` for a condition that does not exist)
 
-並べ替えたときと、セルの値が変わったときには起きません。
+It is not raised when the table is sorted or when a cell value changes.
 
-### 比べ方の種類
+### Filter types
 
-比べ方は、名前（文字）で書きます。
+Write the filter type as a name (text).
 
-| 名前 | 残る行 | 例 |
+| Name | Rows that remain | Example |
 |---|---|---|
-| `"="` | 値が等しい | `("Category", "=", "果物")` |
-| `"!="` | 値が等しくない | `("Category", "!=", "果物")` |
-| `"<"` | 値より小さい | `("Price", "<", 200)` |
-| `"<="` | 値以下 | `("Price", "<=", 200)` |
-| `">"` | 値より大きい | `("Price", ">", 400)` |
-| `">="` | 値以上 | `("Price", ">=", 400)` |
-| `"like"` | 値の文字を含む。大文字と小文字は区別しません | `("Name", "like", "ん")` |
-| `"starts"` | 値の文字で始まる。大文字と小文字は区別しません | `("Code", "starts", "P-01")` |
-| `"ends"` | 値の文字で終わる。大文字と小文字は区別しません | `("Code", "ends", "0")` |
-| `"keywords"` | 空白で区切った言葉の、どれかを含む | `("Name", "keywords", "りんご バナナ")` |
-| `"in"` | 値の配列のどれかと等しい | `("Category", "in", new[] { "飲料", "菓子" })` |
-| `"regex"` | 正規表現に合う | `("Name", "regex", "^[ァ-ヶー]+$")` |
-| `"smart"` | 入力欄向けの書き方（下の説明） | `("Price", "smart", ">400")` |
-| `"smarter"` | `"smart"` を `AND` と `OR` でつないだもの | `("Name", "smarter", "りんご OR バナナ")` |
+| `"="` | The value is equal | `("Category", "=", "Fruit")` |
+| `"!="` | The value is not equal | `("Category", "!=", "Fruit")` |
+| `"<"` | Less than the value | `("Price", "<", 200)` |
+| `"<="` | Less than or equal to the value | `("Price", "<=", 200)` |
+| `">"` | Greater than the value | `("Price", ">", 400)` |
+| `">="` | Greater than or equal to the value | `("Price", ">=", 400)` |
+| `"like"` | Contains the text of the value. Not case-sensitive | `("Name", "like", "an")` |
+| `"starts"` | Starts with the text of the value. Not case-sensitive | `("Code", "starts", "P-01")` |
+| `"ends"` | Ends with the text of the value. Not case-sensitive | `("Code", "ends", "0")` |
+| `"keywords"` | Contains any of the words separated by spaces | `("Name", "keywords", "Apple Banana")` |
+| `"in"` | Equal to one of the values in the array | `("Category", "in", new[] { "Drinks", "Snacks" })` |
+| `"regex"` | Matches the regular expression | `("Name", "regex", "^[A-Za-z]+$")` |
+| `"smart"` | A syntax for input boxes (explained below) | `("Price", "smart", ">400")` |
+| `"smarter"` | `"smart"` joined with `AND` and `OR` | `("Name", "smarter", "Apple OR Banana")` |
 
-`"keywords"` には、4 つ目の引数（`ParamBag`）で次の設定を渡せます。
+For `"keywords"`, you can pass these settings in the fourth argument (`ParamBag`):
 
-- `separator`: 言葉の区切り。既定は空白です。
-- `matchAll`: true にすると、すべての言葉を含む行だけが残ります。
+- `separator`: The separator between words. The default is a space.
+- `matchAll`: If true, only rows that contain all the words remain.
 
-`"smart"` は、値の書き方で比べ方が変わります。
+With `"smart"`, the comparison depends on how you write the value.
 
-| 値 | 残る行 |
+| Value | Rows that remain |
 |---|---|
-| `.` | 値がある |
-| `!` | 値がない（null か空の文字） |
-| `<100`、`<=100`、`>100`、`>=100` | 数値として比べて、条件に合う |
-| `=果物` | 等しい |
-| `ん ご`（空白で区切る） | すべての言葉を含む |
-| それ以外 | その文字を含む（`"like"` と同じ） |
+| `.` | Have a value |
+| `!` | Have no value (null or empty text) |
+| `<100`, `<=100`, `>100`, `>=100` | Match the condition when compared as numbers |
+| `=Fruit` | Are equal |
+| `an ge` (separated by spaces) | Contain all the words |
+| Anything else | Contain the text (same as `"like"`) |
 
-`"smarter"` の `AND` と `OR` は、大文字で書いてください。左から順に組み合わせます。
+Write `AND` and `OR` of `"smarter"` in capital letters. They are combined from left to right.
 
-### 関数で絞り込む
+### Filter with a function
 
-`SetFilter` に関数を渡すと、行ごとにその関数を呼びます。
-true を返した行が残ります。
-1 つ目の引数は行のデータ、2 つ目は `SetFilter` の 2 つ目の引数に渡した設定（`ParamBag`）です。
+If you pass a function to `SetFilter`, it is called for each row.
+Rows for which it returns true remain.
+The first argument is the row data. The second is the settings (`ParamBag`) passed as the second argument of `SetFilter`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#function)]
 
-![在庫の金額が 1 万円以上の商品だけを表示した表](../images/features/filtering-function.png)
+![A table that shows only the products whose stock value is 10,000 or more](../images/features/filtering-function.png)
 
-関数の条件を、ほかの条件と並べるときは、`FilterSpec.FromFunction(関数)` で `FilterSpec` を作ります。
+To use a function condition together with other conditions, make a `FilterSpec` with `FilterSpec.FromFunction(function)`.
 
-### 「または」で組み合わせる
+### Combine with "or"
 
-`FilterSpec.Or(...)` で作った条件は、中の条件の**どれか 1 つ**に合えば満たされます。
-ほかの条件と並べると、「かつ」で組み合わさります。
+A condition made with `FilterSpec.Or(...)` is met when **any one** of the conditions inside it matches.
+When you list it with other conditions, they are combined with "and".
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#or)]
 
-![分類が菓子か在庫が 0 で、価格が 200 より安い商品を表示した表](../images/features/filtering-or.png)
+![A table that shows products that are Snacks or have stock 0, and cost less than 200](../images/features/filtering-or.png)
 
-### 比べ方を名前で登録する
+### Register a filter type by name
 
-`FilterModule.Filters` に関数を足すと、自分の比べ方を名前で使えます。
-関数の引数は、条件の値、行の値、行のデータ、設定（`ParamBag`）の順です。
+If you add a function to `FilterModule.Filters`, you can use your own filter type by name.
+The arguments of the function are, in order: the condition value, the row value, the row data and the settings (`ParamBag`).
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#register)]
 
 [!code-text[](output/filtering-register.txt)]
 
-### 見出しの入力欄で絞り込む（ヘッダフィルタ）
+### Filter with input boxes under the headers (header filters)
 
-列に `HeaderFilter` を設定すると、見出しの下に入力欄が出ます。
-利用者は、ここに入力したり、一覧から選んだりして絞り込みます。
+If you set `HeaderFilter` on a column, an input box appears under the header.
+Users type in it or choose from a list to filter.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#header)]
 
-次の画像は、分類で「果物」を選び、在庫に「10」と入力した状態です。
+The image below shows the table after choosing "Fruit" for the category and typing "10" for the stock.
 
-![見出しの下に入力欄がある表](../images/features/filtering-header.png)
+![A table with input boxes under the headers](../images/features/filtering-header.png)
 
-`HeaderFilter` に使える名前です。
+These are the names you can use for `HeaderFilter`.
 
-| 名前 | 入力欄 | 比べ方（`HeaderFilterFunc` を書かないとき） |
+| Name | Input box | Filter type (when `HeaderFilterFunc` is not set) |
 |---|---|---|
-| `"input"` | 文字の入力欄 | `"like"`（含む） |
-| `"textarea"` | 文字の入力欄 | `"like"`（含む） |
-| `"number"` | 文字の入力欄 | `"="`（等しい） |
-| `"list"` | 値の一覧から選ぶ | `"="`（等しい） |
-| `"tickCross"` | ✔（true）と ✘（false）から選ぶ | `"="`（等しい） |
+| `"input"` | Text box | `"like"` (contains) |
+| `"textarea"` | Text box | `"like"` (contains) |
+| `"number"` | Text box | `"="` (equal) |
+| `"list"` | Choose from a list of values | `"="` (equal) |
+| `"tickCross"` | Choose from ✔ (true) and ✘ (false) | `"="` (equal) |
 
-`"select"` と `"autocomplete"` は `"list"` と同じです。
-`"number"` の入力欄は、数字以外の文字も入力できます。
+`"select"` and `"autocomplete"` are the same as `"list"`.
+The `"number"` input box also accepts characters other than digits.
 
-`"list"` の一覧には、ふつうは列にある値がすべて出ます。
-一覧を決めるときは、`HeaderFilterParams` の `values` に配列を書きます。
-一覧の先頭の空の行を選ぶと、その列の絞り込みが外れます。
+The `"list"` list normally shows all the values in the column.
+To decide the list yourself, write an array in `values` of `HeaderFilterParams`.
+If you choose the empty item at the top of the list, the filter on that column is removed.
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `HeaderFilter` | 入力欄の種類（上の表） | なし（入力欄を出さない） |
-| `HeaderFilterPlaceholder` | 入力欄が空のときに出す文字 | `"filter column..."`（`TableOptions.Locale` が `"ja"` なら「絞り込み...」） |
-| `HeaderFilterParams` | 入力欄に渡す設定。`values`（一覧の値） | なし |
-| `HeaderFilterFunc` | 比べ方の名前（「[比べ方の種類](#比べ方の種類)」の表） | 上の表のとおり |
-| `HeaderFilterFunction` | 自分で書いた比べ方。`HeaderFilterFunc` より優先されます | なし |
-| `HeaderFilterFuncParams` | 比べ方に渡す設定 | なし |
-| `HeaderFilterEmptyCheck` | 入力欄の値を「空」とみなすかを決める関数。空なら、その列の絞り込みを外します | null、空の文字、false は空。`"tickCross"` では true と false 以外が空 |
+| `HeaderFilter` | The kind of input box (table above) | None (no input box) |
+| `HeaderFilterPlaceholder` | Text shown while the input box is empty | `"filter column..."` (the Japanese text when `TableOptions.Locale` is `"ja"`) |
+| `HeaderFilterParams` | Settings passed to the input box. `values` (the list values) | None |
+| `HeaderFilterFunc` | The name of the filter type (table in "[Filter types](#filter-types)") | As in the table above |
+| `HeaderFilterFunction` | Your own comparison function. It takes priority over `HeaderFilterFunc` | None |
+| `HeaderFilterFuncParams` | Settings passed to the filter type | None |
+| `HeaderFilterEmptyCheck` | A function that decides whether the input box value counts as "empty". If empty, the filter on that column is removed | null, empty text and false are empty. For `"tickCross"`, anything other than true and false is empty |
 
-利用者の操作です。
+What users do:
 
-- 入力欄をクリックすると、入力が始まります。
-- 文字の入力欄では、入力が止まってから `HeaderFilterLiveFilterDelay`（既定は 300 ミリ秒）たつと絞り込みます。
-- Enter キー、Esc キー、または入力欄の外をクリックすると、入力欄を閉じて、すぐに絞り込みます。
-- 一覧の入力欄では、選んだときにすぐ絞り込みます。
+- Click the input box to start typing.
+- In a text box, the table is filtered `HeaderFilterLiveFilterDelay` (300 milliseconds by default) after typing stops.
+- The Enter key, the Esc key, or a click outside the input box closes the input box and filters at once.
+- In a list input box, the table is filtered as soon as you choose.
 
-### 見出しの絞り込みをコードから扱う
+### Work with header filters from code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/FilteringExamples.cs#headercode)]
 
 [!code-text[](output/filtering-headercode.txt)]
 
-| メソッド | 意味 |
+| Method | Meaning |
 |---|---|
-| `SetHeaderFilterValue(列, 値)` | 入力欄に値を入れたのと同じように絞り込みます。null か空の文字で外れます |
-| `GetHeaderFilterValue(列)` | 入力欄の今の値を返します |
-| `GetHeaderFilters()` | 見出しの絞り込みを、`FilterSpec` の形で返します |
-| `ClearHeaderFilter()` | 見出しの絞り込みをすべて外します |
+| `SetHeaderFilterValue(column, value)` | Filters as if the value were typed in the input box. null or empty text removes it |
+| `GetHeaderFilterValue(column)` | Returns the current value of the input box |
+| `GetHeaderFilters()` | Returns the header filters as `FilterSpec` |
+| `ClearHeaderFilter()` | Removes all header filters |
 
-列は `table.GetColumn("項目名")` で取り出します。
+Get a column with `table.GetColumn("field")`.
 
-### 表全体の設定
+### Table settings
 
-| `TableOptions` の設定 | 意味 | 既定値 |
+| `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `InitialFilter` | 表を作ったときの絞り込み | なし |
-| `InitialHeaderFilter` | 表を作ったときの、見出しの入力欄の値。キーは項目名 | なし |
-| `HeaderFilterLiveFilterDelay` | 文字の入力欄で、入力が止まってから絞り込むまでの時間（ミリ秒） | `300` |
+| `InitialFilter` | The filter used when the table is created | None |
+| `InitialHeaderFilter` | The values of the header input boxes when the table is created. The keys are fields | None |
+| `HeaderFilterLiveFilterDelay` | In a text box, the time from when typing stops until the table is filtered (milliseconds) | `300` |
 
-## 注意点
+## Notes
 
-- 絞り込んだ後に行の値が変わっても、絞り込みはやり直しません。条件に合わなくなった行も、表示されたままです。
-  やり直すには `table.Filter.Refresh()` を呼びます。
-- `ClearFilter()` では、見出しの絞り込みは外れません。両方を外すには `ClearFilter(true)` を使います。
-- 存在しない比べ方の名前を書くと、`SetFilter` や `AddFilter` で `ArgumentException` が起きます。
-  このとき `SetFilter` では、**それまでの条件が消えるのに、表示は前の絞り込みのまま**になります（不具合です）。
-  `Refresh()` を呼ぶと、表示が条件に合います。
-- `"in"` の値には配列を書きます。`"飲料|菓子"` のような文字を書くと、どの行も残りません。
-- 存在しない項目名を書いても例外は起きません。値がないものとして比べます。
-- 見出しの入力欄の Esc キーは、入力を取り消しません。入力した値で絞り込みます。
-- `"tickCross"` の入力欄は、一覧では ✔ と ✘ ですが、選んだ後の入力欄には `true` や `false` の文字で表示されます。
-- 絞り込みは、表の中で行を隠すだけです。`ItemsSource` や `DataSource` のコレクションの中身は変わりません。
+- If a row value changes after filtering, the table is not filtered again. A row that no longer matches stays visible.
+  To filter again, call `table.Filter.Refresh()`.
+- `ClearFilter()` does not remove header filters. To remove both, use `ClearFilter(true)`.
+- If you write a filter type name that does not exist, `SetFilter` and `AddFilter` throw `ArgumentException`.
+  In this case `SetFilter` **removes the earlier conditions, but the display keeps the old filter** (this is a bug).
+  Call `Refresh()` to make the display match the conditions.
+- Write an array for the value of `"in"`. If you write text such as `"Drinks|Snacks"`, no rows remain.
+- If you write a field that does not exist, no exception is thrown. It is compared as if there were no value.
+- The Esc key in a header input box does not cancel the input. The table is filtered with the typed value.
+- The `"tickCross"` input box shows ✔ and ✘ in the list, but after you choose, the box shows the text `true` or `false`.
+- Filtering only hides rows in the table. The contents of the `ItemsSource` or `DataSource` collection do not change.
