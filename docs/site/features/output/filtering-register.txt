@@ -1,5 +1,5 @@
-もも 0
-にんじん 0
-ピーマン 0
-炭酸水 0
-ポテトチップス 0
+Peach 0
+Carrot 0
+Green pepper 0
+Sparkling water 0
+Potato chips 0

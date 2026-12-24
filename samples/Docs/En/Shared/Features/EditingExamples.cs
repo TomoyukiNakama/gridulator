@@ -2,7 +2,7 @@ using Gridulator.Data;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>編集: 列にエディタを設定する。</summary>
+/// <summary>Editing: set editors on columns.</summary>
 public sealed class EditingBasic : DocExample
 {
     public override string Name => "editing-basic";
@@ -15,23 +15,23 @@ public sealed class EditingBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
+                new ColumnDefinition("Code", "Code") { Width = 80 },
 
-                // 文字を入力する
-                new ColumnDefinition("商品名", "Name") { Width = 150, Editor = "input" },
+                // Type text
+                new ColumnDefinition("Name", "Name") { Width = 150, Editor = "input" },
 
-                // 一覧から選ぶ
-                new ColumnDefinition("分類", "Category")
+                // Choose from a list
+                new ColumnDefinition("Category", "Category")
                 {
                     Editor = "list",
-                    EditorParams = new ParamBag().With("values", new[] { "果物", "野菜", "飲料", "菓子" }),
+                    EditorParams = new ParamBag().With("values", new[] { "Fruit", "Vegetables", "Drinks", "Snacks" }),
                 },
 
-                // 数値を入力する
-                new ColumnDefinition("価格", "Price") { HozAlign = HorizontalAlign.Right, Editor = "number" },
+                // Type a number
+                new ColumnDefinition("Price", "Price") { HozAlign = HorizontalAlign.Right, Editor = "number" },
 
-                // クリックで true と false が切り替わる
-                new ColumnDefinition("販売終了", "Discontinued")
+                // A click switches between true and false
+                new ColumnDefinition("Discontinued", "Discontinued")
                 {
                     HozAlign = HorizontalAlign.Center,
                     Formatter = "tickCross",
@@ -47,7 +47,7 @@ public sealed class EditingBasic : DocExample
         table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("Name")!);
 }
 
-/// <summary>編集: エディタに渡す設定（EditorParams）。</summary>
+/// <summary>Editing: settings passed to the editor (EditorParams).</summary>
 public sealed class EditingParams : DocExample
 {
     public override string Name => "editing-params";
@@ -60,25 +60,26 @@ public sealed class EditingParams : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
-                new ColumnDefinition("商品名", "Name") { Width = 150 },
+                new ColumnDefinition("Code", "Code") { Width = 80 },
+                new ColumnDefinition("Name", "Name") { Width = 150 },
 
-                // 選べる値を、列にある値から作る
-                new ColumnDefinition("分類", "Category")
+                // Make the choices from the values in the column
+                new ColumnDefinition("Category", "Category")
                 {
                     Editor = "list",
                     EditorParams = new ParamBag().With("valuesLookup", true),
                 },
 
-                // 値と、一覧に出す文字を分ける。値は "S"、一覧には「小」と出る
-                new ColumnDefinition("サイズ", "Size")
+                // Separate the value from the text shown in the list. The value is "S", the list shows "Small"
+                new ColumnDefinition("Size", "Size")
                 {
+                    Width = 100,
                     Editor = "list",
                     EditorParams = new ParamBag().With("values", new Dictionary<string, object?>
                     {
-                        ["S"] = "小",
-                        ["M"] = "中",
-                        ["L"] = "大",
+                        ["S"] = "Small",
+                        ["M"] = "Medium",
+                        ["L"] = "Large",
                     }),
                 },
             },
@@ -98,7 +99,7 @@ public sealed class EditingParams : DocExample
         table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("Size")!);
 }
 
-/// <summary>編集: 編集できるかどうかを決める。</summary>
+/// <summary>Editing: decide whether a cell can be edited.</summary>
 public sealed class EditingEditable : DocExample
 {
     public override string Name => "editing-editable";
@@ -113,17 +114,17 @@ public sealed class EditingEditable : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                // エディタはあるが、今は編集させない
-                new ColumnDefinition("コード", "Code") { Editor = "input", Editable = false },
-                new ColumnDefinition("商品名", "Name") { Editor = "input" },
+                // The column has an editor, but editing is not allowed now
+                new ColumnDefinition("Code", "Code") { Editor = "input", Editable = false },
+                new ColumnDefinition("Name", "Name") { Editor = "input" },
 
-                // 販売終了の商品は、価格を変えられない
-                new ColumnDefinition("価格", "Price")
+                // The price of a discontinued product cannot be changed
+                new ColumnDefinition("Price", "Price")
                 {
                     Editor = "number",
                     EditableFunction = cell => !((Product)cell.Row.Data).Discontinued,
                 },
-                new ColumnDefinition("販売終了", "Discontinued") { Formatter = "tickCross" },
+                new ColumnDefinition("Discontinued", "Discontinued") { Formatter = "tickCross" },
             },
         };
         // </editable>
@@ -136,15 +137,15 @@ public sealed class EditingEditable : DocExample
         foreach (var row in table.GetRows().Skip(7).Take(2))
         {
             var p = (Product)row.Data;
-            var cells = table.GetColumns().Select(c => $"{c.Title}={(table.Edit.IsEditable(row.GetCell(c)) ? "可" : "不可")}");
-            lines.Add($"{p.Name}（販売終了={p.Discontinued}）: {string.Join(" ", cells)}");
+            var cells = table.GetColumns().Select(c => $"{c.Title}={(table.Edit.IsEditable(row.GetCell(c)) ? "yes" : "no")}");
+            lines.Add($"{p.Name} (Discontinued={p.Discontinued}): {string.Join(" ", cells)}");
         }
 
         return string.Join("\n", lines) + "\n";
     }
 }
 
-/// <summary>編集: 編集を始める操作を変える。</summary>
+/// <summary>Editing: change the action that starts editing.</summary>
 public sealed class EditingTrigger : DocExample
 {
     public override string Name => "editing-trigger";
@@ -159,7 +160,7 @@ public sealed class EditingTrigger : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // ダブルクリックで編集を始める
+            // Start editing with a double-click
             EditTriggerEvent = EditTrigger.DoubleClick,
         };
         // </trigger>
@@ -168,7 +169,7 @@ public sealed class EditingTrigger : DocExample
     }
 }
 
-/// <summary>編集: 編集のイベントと、コードからの編集。</summary>
+/// <summary>Editing: editing events, and editing from code.</summary>
 public sealed class EditingEvents : DocExample
 {
     public override string Name => "editing-events";
@@ -182,50 +183,50 @@ public sealed class EditingEvents : DocExample
         Data = ProductCatalog.Create(),
         Columns =
         {
-            new ColumnDefinition("商品名", "Name") { Editor = "input" },
-            new ColumnDefinition("価格", "Price") { Editor = "number" },
+            new ColumnDefinition("Name", "Name") { Editor = "input" },
+            new ColumnDefinition("Price", "Price") { Editor = "number" },
         },
     };
 
     public override void AfterLoad(GridTable table)
     {
         // <events>
-        // エディタが開いた
+        // The editor opened
         table.Edit.CellEditing += (_, e) => Log($"CellEditing: {e.Cell.Column.Title}");
 
-        // 編集が取り消された
+        // The edit was cancelled
         table.Edit.CellEditCancelled += (_, e) => Log($"CellEditCancelled: {e.Cell.Column.Title}");
 
-        // 値が変わった（編集でも、コードからでも）
+        // The value changed (by editing or from code)
         table.CellValueChanged += (_, e) =>
-            Log($"CellValueChanged: {e.Cell.Column.Title} {e.OldValue} → {e.NewValue}（{e.Source}）");
+            Log($"CellValueChanged: {e.Cell.Column.Title} {e.OldValue} -> {e.NewValue} ({e.Source})");
 
-        // 編集で値が変わった
-        table.CellEdited += (_, e) => Log($"CellEdited: {e.Cell.Column.Title} {e.OldValue} → {e.NewValue}");
+        // The value changed by editing
+        table.CellEdited += (_, e) => Log($"CellEdited: {e.Cell.Column.Title} {e.OldValue} -> {e.NewValue}");
         // </events>
 
         // <code>
         var row = table.GetRows()[0];
         var price = row.GetCell("Price")!;
 
-        // 編集を始めて、値を確定する（エディタで 150 と入れて Enter を押したのと同じ）
-        Log("-- 150 で確定");
+        // Start editing and commit the value (same as typing 150 in the editor and pressing Enter)
+        Log("-- Commit 150");
         table.Edit.BeginEdit(price);
         table.Edit.Commit("150");
 
-        // 編集を始めて、取り消す（Esc キーと同じ）
-        Log("-- 取り消し");
+        // Start editing and cancel (same as the Esc key)
+        Log("-- Cancel");
         table.Edit.BeginEdit(price);
         table.Edit.Cancel();
 
-        // 値を変えずに確定する
-        Log("-- 同じ値で確定");
+        // Commit without changing the value
+        Log("-- Commit the same value");
         table.Edit.BeginEdit(price);
         table.Edit.Commit("150");
 
-        // エディタを使わずに値を変える
+        // Change the value without the editor
         Log("-- SetValue");
-        row.GetCell("Name")!.SetValue("ふじりんご");
+        row.GetCell("Name")!.SetValue("Fuji apple");
         // </code>
     }
 

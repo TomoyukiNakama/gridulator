@@ -1,100 +1,100 @@
-# 元に戻す・やり直し
+# Undo and redo
 
-## できること
+## What you can do
 
-- 編集や、行の追加・削除を、元に戻せます（アンドゥ）。戻したものを、もう一度やり直せます（リドゥ）。
-- キーボードでは Ctrl+Z で元に戻し、Ctrl+Y でやり直します。
-- コードから元に戻したり、やり直したりできます。戻せる数も調べられます。
+- Undo edits and row additions and deletions. Redo what you undid.
+- On the keyboard, Ctrl+Z undoes and Ctrl+Y redoes.
+- Undo and redo from code. You can also check how many actions can be undone.
 
-この機能は、何も設定しないと使えません。`TableOptions.History` を true にします。
+This feature is off unless you turn it on. Set `TableOptions.History` to true.
 
-## 最小のコード
+## Minimal code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#options)]
 
-## 結果の画像
+## Result
 
-元に戻しても、表の見た目は編集する前と同じになるだけです。そのため、このページには画像がありません。
-代わりに、下の「[コードから元に戻す](#コードから元に戻す)」で、値と戻せる数の変わり方を出力で示します。
+After an undo, the table only looks the same as before the edit. So this page has no image.
+Instead, "[Undo from code](#undo-from-code)" below shows in an output how the values and the undo counts change.
 
-## よく使う設定
+## Common settings
 
-### キー操作
+### Keys
 
-| キー | 動き |
+| Key | Result |
 |---|---|
-| Ctrl+Z | 元に戻します |
-| Ctrl+Y | やり直します |
-| Ctrl+Shift+Z | やり直します |
+| Ctrl+Z | Undo |
+| Ctrl+Y | Redo |
+| Ctrl+Shift+Z | Redo |
 
-キー操作は、表にフォーカスがあるときに使えます。
-エディタで入力している間の Ctrl+Z は、入力欄の中の文字を戻す操作になります。表の履歴は戻りません。
+The keys work when the table has focus.
+While you are typing in an editor, Ctrl+Z undoes the typing in the input box. The table history is not undone.
 
-`TableOptions.Keybindings` を false にすると、これらのキーは使えません。コードからは使えます。
+If you set `TableOptions.Keybindings` to false, these keys do not work. You can still undo and redo from code.
 
-### コードから元に戻す
+### Undo from code
 
-元に戻す操作は、`GridTable` の `History` にあります。
+The undo operations are in `History` of `GridTable`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#code)]
 
 [!code-text[](output/history-basic.txt)]
 
-| メソッドとプロパティ | 意味 |
+| Method or property | Meaning |
 |---|---|
-| `Undo()` | 1 つ元に戻します。戻すものがないときは false を返します |
-| `Redo()` | 1 つやり直します。やり直すものがないときは false を返します |
-| `CanUndo`、`CanRedo` | 元に戻せるか、やり直せるか |
-| `UndoSize`、`RedoSize` | 元に戻せる数、やり直せる数 |
-| `Clear()` | 履歴をすべて消します |
+| `Undo()` | Undoes one action. Returns false if there is nothing to undo |
+| `Redo()` | Redoes one action. Returns false if there is nothing to redo |
+| `CanUndo`, `CanRedo` | Whether you can undo, and whether you can redo |
+| `UndoSize`, `RedoSize` | The number of actions you can undo, and redo |
+| `Clear()` | Removes the whole history |
 
-元に戻した後に新しく編集すると、やり直せる操作は消えます。
-履歴の数に上限はありません。
+If you make a new edit after an undo, the actions you could redo are removed.
+There is no limit on the size of the history.
 
-### ボタンを押せるかどうかを更新する
+### Update whether buttons can be pressed
 
-「元に戻す」「やり直し」のボタンを置くときは、次の 2 つのイベントで、ボタンを押せるかどうかを更新します。
+If you place "Undo" and "Redo" buttons, update whether they can be pressed with these two events.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#state)]
 
-- `table.DataChanged`: 編集や、行の追加・削除の後に起きます。
-- `table.History.Changed`: 元に戻したときと、やり直したときに起きます。
+- `table.DataChanged`: Raised after editing, and after adding or deleting rows.
+- `table.History.Changed`: Raised after an undo and after a redo.
 
-`DataChanged` は、元に戻したときにも起きます。ただし、そのときは `CanUndo` などがまだ前の値です。
-元に戻した後の値は、`History.Changed` で読んでください。
+`DataChanged` is also raised after an undo. But at that time, `CanUndo` and the others still have the old values.
+Read the values after an undo in `History.Changed`.
 
-### 履歴に残る操作
+### Actions kept in the history
 
-| 操作 | 履歴に残るか |
+| Action | Kept in the history |
 |---|---|
-| エディタでの編集 | 残る |
-| `cell.SetValue`、`row.Update`、`table.UpdateRow`、`table.UpdateData` | 残る |
-| 貼り付け（Ctrl+V） | 残る。ただし `TableOptions.ClipboardPasteAction` が `"replace"` のときは、`SetData` と同じで履歴が消えます |
-| `table.AddRow`、`table.AddData` での行の追加 | 残る。複数の行を足したときは、1 行ずつ戻ります |
-| `table.DeleteRow`、`row.Delete` での行の削除 | 残る |
-| `table.SetData`（データの入れ替え） | 残らない。履歴はすべて消えます |
-| `ItemsSource` や `DataSource` のコレクションへの追加・削除、項目のプロパティの変更 | 残らない |
-| 並べ替え、絞り込み、列の幅や順の変更、行の選択 | 残らない |
+| Editing in an editor | Yes |
+| `cell.SetValue`, `row.Update`, `table.UpdateRow`, `table.UpdateData` | Yes |
+| Paste (Ctrl+V) | Yes. But when `TableOptions.ClipboardPasteAction` is `"replace"`, it works like `SetData` and the history is removed |
+| Adding rows with `table.AddRow` or `table.AddData` | Yes. When you add several rows, they are undone one row at a time |
+| Deleting rows with `table.DeleteRow` or `row.Delete` | Yes |
+| `table.SetData` (replacing the data) | No. The whole history is removed |
+| Adding to or removing from the `ItemsSource` or `DataSource` collection, and changing item properties | No |
+| Sorting, filtering, changing column widths or order, selecting rows | No |
 
-消した行を元に戻すと、行は消す前の位置に戻ります。
-`ObservableCollection` などと連動しているときは、コレクションにも戻ります。
+When you undo a row deletion, the row goes back to where it was before.
+When the table is linked to an `ObservableCollection` or similar, the row also goes back into the collection.
 
-### 元に戻したときのイベント
+### Events on undo
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#events)]
 
-編集で 150 にした後、元に戻して、やり直したときの出力です。
+This is the output after editing a value to 150, then undoing and redoing.
 
 [!code-text[](output/history-events.txt)]
 
-- 元に戻したときとやり直したときは、`CellValueChanged` が起きます。`e.Source` は `CellChangeSource.History` です。
-- `CellEdited` は起きません。
-- 行の追加を元に戻すと `RowDeleted`、削除を元に戻すと `RowAdded` が起きます。
+- Undo and redo raise `CellValueChanged`. `e.Source` is `CellChangeSource.History`.
+- `CellEdited` is not raised.
+- Undoing a row addition raises `RowDeleted`, and undoing a deletion raises `RowAdded`.
 
-## 注意点
+## Notes
 
-- `TableOptions.History` の既定値は false です。false の間の操作は、後から true にしても履歴にありません。
-- 元に戻した値は、入力チェック（[入力チェック](validation.md)）をしません。
-- セルの値を元に戻しても、並べ替えと絞り込みはやり直しません。
-- 貼り付けで複数のセルや行を変えたときも、1 つずつ戻ります。まとめて 1 回では戻りません。
-- データツリー（子の行を持つ表）の、子の行の削除は履歴に残りません。
+- The default of `TableOptions.History` is false. Actions done while it is false are not in the history, even if you set it to true later.
+- Undone values are not validated ([Validation](validation.md)).
+- When you undo a cell value, the table is not sorted or filtered again.
+- When a paste changes several cells or rows, they are undone one at a time. They are not undone all at once.
+- In a data tree (a table with child rows), deleting a child row is not kept in the history.

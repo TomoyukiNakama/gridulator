@@ -1,171 +1,171 @@
-# 編集
+# Editing
 
-## できること
+## What you can do
 
-- セルの値を、表の上で書き換えられます。
-- 列ごとに、エディタ（値を入力する部品）の種類を選べます。文字の入力欄、数値の入力欄、一覧から選ぶもの、クリックで切り替えるものがあります。
-- 編集できるセルを、列ごとや、セルごとに決められます。
-- 編集を始めたとき、値が変わったとき、取り消したときに、イベントで知らせます。
-- コードから編集を始めたり、値を変えたりできます。
+- Change cell values directly in the table.
+- Choose the kind of editor (the part used to enter a value) for each column. There are text boxes, number boxes, lists to choose from, and values that switch with a click.
+- Decide which cells can be edited, per column or per cell.
+- Get events when editing starts, when a value changes, and when editing is cancelled.
+- Start editing and change values from code.
 
-入力した値のチェックは、[入力チェック](validation.md)で説明します。
+Checking entered values is explained in [Validation](validation.md).
 
-## 最小のコード
+## Minimal code
 
-列の `Editor` にエディタの名前を書くと、その列のセルを編集できます。
+Write the editor name in the column's `Editor`, and the cells of that column can be edited.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#basic)]
 
-`Editor` を書かない列は、編集できません。
+Columns without `Editor` cannot be edited.
 
-## 結果の画像
+## Result
 
-次の画像は、商品名のセルをクリックして、編集を始めた状態です。
+The image below shows the table after clicking a Name cell to start editing.
 
-![商品名を編集している表](../images/features/editing-basic.png)
+![A table where a name is being edited](../images/features/editing-basic.png)
 
-Enter キーを押すと、入力した値が行のデータ（この例では `Product` の `Name`）に入ります。
+When you press Enter, the entered value is put into the row data (in this example, `Name` of `Product`).
 
-## よく使う設定
+## Common settings
 
-### エディタの種類
+### Editor types
 
-`Editor` に使える名前です。
+These are the names you can use for `Editor`.
 
-| 名前 | 編集のしかた |
+| Name | How you edit |
 |---|---|
-| `"input"` | 1 行の文字の入力欄 |
-| `"textarea"` | 複数行の文字の入力欄。Enter キーで改行し、Ctrl+Enter で確定します |
-| `"number"` | 数値の入力欄。入力した文字を数値にして、元の値と同じ型（`int`、`decimal` など）で入れます |
-| `"list"` | 一覧から選ぶ（ドロップダウン）。選べる値は `EditorParams` で決めます |
-| `"tickCross"` | エディタは出ません。クリックするか Space キーを押すと、true と false が切り替わります |
+| `"input"` | A one-line text box |
+| `"textarea"` | A multi-line text box. Enter adds a new line, and Ctrl+Enter commits |
+| `"number"` | A number box. The entered text is converted to a number of the same type as the original value (`int`, `decimal` and so on) |
+| `"list"` | Choose from a list (drop-down). Set the choices with `EditorParams` |
+| `"tickCross"` | No editor appears. A click or the Space key switches between true and false |
 
-`"select"` と `"autocomplete"` は `"list"` と同じです。`"autocomplete"` では、一覧にない値も入力できます。
+`"select"` and `"autocomplete"` are the same as `"list"`. With `"autocomplete"`, you can also enter values that are not in the list.
 
-次の名前は**一部だけ対応**しています。
+The following names are **partly supported**.
 
-| 名前 | 今の版の動き | 未対応のこと |
+| Name | Behavior in this version | Not supported |
 |---|---|---|
-| `"date"`、`"time"`、`"datetime"` | 文字の入力欄になります | 日付を選ぶ画面は出ません。最初は `2020-02-17T00:00:00.0000000` のような形（ISO 8601）で表示されます |
-| `"star"`、`"progress"`、`"range"` | `"number"` と同じ数値の入力欄になります | 星やスライダーは出ません。範囲（最小・最大）も守りません |
+| `"date"`, `"time"`, `"datetime"` | A text box | No date picker appears. The value is first shown in a form like `2020-02-17T00:00:00.0000000` (ISO 8601) |
+| `"star"`, `"progress"`, `"range"` | The same number box as `"number"` | No stars or slider appear. The range (minimum and maximum) is not enforced |
 
-`"date"` などの入力欄に入れた文字は、列の値が `DateTime` なら、OS の地域の設定に合わせて日時に変換します。
+Text entered in a `"date"` (and similar) box is converted to a date and time using the OS regional settings, if the column value is a `DateTime`.
 
-ここにない名前を書いても、例外は起きません。文字の入力欄になります。
+If you write a name that is not listed here, no exception is thrown. You get a text box.
 
-### エディタに渡す設定（EditorParams）
+### Settings passed to the editor (EditorParams)
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#params)]
 
-次の画像は、サイズの列を編集している状態です。値は `"M"` ですが、一覧には「中」と出ます。
+The image below shows the Size column being edited. The value is `"M"`, but the list shows "Medium".
 
-![サイズを一覧から選んでいる表](../images/features/editing-params.png)
+![A table where a size is being chosen from a list](../images/features/editing-params.png)
 
-| 設定の名前 | 使うエディタ | 意味 |
+| Setting name | Editor | Meaning |
 |---|---|---|
-| `values` | `"list"` | 選べる値。配列か、値と表示する文字の辞書（`Dictionary<string, object?>`） |
-| `valuesLookup` | `"list"` | true にすると、列にある値から一覧を作ります（`values` がないとき） |
-| `freetext` | `"list"` | true にすると、一覧にない値も入力できます |
+| `values` | `"list"` | The choices. An array, or a dictionary of values and display text (`Dictionary<string, object?>`) |
+| `valuesLookup` | `"list"` | If true, the list is made from the values in the column (when there is no `values`) |
+| `freetext` | `"list"` | If true, you can also enter values that are not in the list |
 
-`"tickCross"` の `trueValue` と `falseValue`（true と false の代わりに使う値）は、**今の版では正しく動きません**（不具合です）。
-`falseValue` に切り替えると、`falseValue` ではなく `true` が入ります。
+`trueValue` and `falseValue` of `"tickCross"` (values used instead of true and false) **do not work correctly in this version** (this is a bug).
+When you switch to `falseValue`, `true` is set instead of `falseValue`.
 
-### 編集を始める操作
+### Actions that start editing
 
-| 操作 | 動き |
+| Action | Result |
 |---|---|
-| 編集できるセルをクリックする | 編集を始めます |
-| セルを選んで F2 キーか Enter キーを押す | 編集を始めます |
-| セルを選んで文字を打つ | 打った文字で値を置き換えて、編集を始めます。`"list"`、`"tickCross"`、`"star"` の列では始まりません |
-| `"tickCross"` のセルで Space キーを押す | true と false が切り替わります |
+| Click a cell that can be edited | Starts editing |
+| Select a cell and press F2 or Enter | Starts editing |
+| Select a cell and type a character | Replaces the value with the typed character and starts editing. Does not start in `"list"`, `"tickCross"` and `"star"` columns |
+| Press Space in a `"tickCross"` cell | Switches between true and false |
 
-クリックの代わりにダブルクリックで始めるには、`TableOptions.EditTriggerEvent` を変えます。
+To start with a double-click instead of a click, change `TableOptions.EditTriggerEvent`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#trigger)]
 
-| `EditTriggerEvent` の値 | 編集を始める操作 |
+| `EditTriggerEvent` value | Action that starts editing |
 |---|---|
-| `EditTrigger.Focus`（既定） | クリック |
-| `EditTrigger.Click` | クリック（今の版では `Focus` と同じです） |
-| `EditTrigger.DoubleClick` | ダブルクリック |
+| `EditTrigger.Focus` (default) | Click |
+| `EditTrigger.Click` | Click (same as `Focus` in this version) |
+| `EditTrigger.DoubleClick` | Double-click |
 
-どの値でも、F2 キー、Enter キー、文字の入力で編集を始められます。
-矢印キーでセルを移っただけでは、編集は始まりません。
+With any value, F2, Enter and typing a character start editing.
+Moving to a cell with the arrow keys does not start editing.
 
-### 編集中のキー操作
+### Keys while editing
 
-| キー | 動き |
+| Key | Result |
 |---|---|
-| Enter | 確定します。`"textarea"` では改行で、確定は Ctrl+Enter です |
-| Esc | 取り消して、元の値に戻します |
-| Tab | 確定して、右にある編集できるセルの編集を始めます。行の右端では、次の行に移ります |
-| Shift+Tab | 確定して、左にある編集できるセルの編集を始めます |
-| ↑、↓ | 確定して、上か下のセルに移ります。そのセルが編集できれば、編集を始めます。`"textarea"` と `"list"` では使えません |
+| Enter | Commits. In `"textarea"`, it adds a new line, and Ctrl+Enter commits |
+| Esc | Cancels and restores the original value |
+| Tab | Commits and starts editing the next editable cell to the right. At the right end of a row, moves to the next row |
+| Shift+Tab | Commits and starts editing the next editable cell to the left |
+| Up, Down | Commits and moves to the cell above or below. If that cell can be edited, editing starts. Not available in `"textarea"` and `"list"` |
 
-ほかのセルや見出しをクリックしたときと、エディタからフォーカスが離れたときも、確定します。
+The value is also committed when you click another cell or a header, and when focus leaves the editor.
 
-### 編集できるかどうかを決める
+### Decide whether a cell can be edited
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#editable)]
 
 [!code-text[](output/editing-editable.txt)]
 
-| `ColumnDefinition` の設定 | 意味 | 既定値 |
+| `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Editor` | エディタの名前（上の表） | なし（編集できない） |
-| `EditorParams` | エディタに渡す設定 | なし |
-| `Editable` | 編集できるか。`Editor` を書いた列だけに効きます | null（`Editor` があれば編集できる） |
-| `EditableFunction` | セルごとに、編集できるかを返す関数。`Editable` より優先されます | なし |
+| `Editor` | The editor name (table above) | None (cannot be edited) |
+| `EditorParams` | Settings passed to the editor | None |
+| `Editable` | Whether the column can be edited. Works only on columns with `Editor` | null (can be edited if there is an `Editor`) |
+| `EditableFunction` | A function that returns, for each cell, whether it can be edited. It takes priority over `Editable` | None |
 
-セルが編集できるかは、`table.Edit.IsEditable(cell)` で調べられます。
+To check whether a cell can be edited, use `table.Edit.IsEditable(cell)`.
 
-### 編集のイベント
+### Editing events
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#events)]
 
-| イベント | 起きるとき | 引数 |
+| Event | When it is raised | Arguments |
 |---|---|---|
-| `table.Edit.CellEditing` | 編集を始めたとき | `e.Cell` |
-| `table.CellValueChanged` | セルの値が変わったとき。編集のほか、コード、貼り付け、元に戻すでも起きます | `e.Cell`、`e.OldValue`、`e.NewValue`、`e.Source`（変わった理由） |
-| `table.CellEdited` | 編集で値が変わったとき | `CellValueChanged` と同じ |
-| `table.Edit.CellEditCancelled` | 編集を取り消したとき | `e.Cell` |
-| `table.ValidationFailed` | 入力した値が条件に合わなかったとき（[入力チェック](validation.md)） | `e.Cell`、`e.Value`、`e.Errors` |
+| `table.Edit.CellEditing` | When editing starts | `e.Cell` |
+| `table.CellValueChanged` | When a cell value changes. Raised by editing, and also by code, pasting and undo | `e.Cell`, `e.OldValue`, `e.NewValue`, `e.Source` (the reason for the change) |
+| `table.CellEdited` | When a value changes by editing | Same as `CellValueChanged` |
+| `table.Edit.CellEditCancelled` | When editing is cancelled | `e.Cell` |
+| `table.ValidationFailed` | When an entered value breaks a rule ([Validation](validation.md)) | `e.Cell`, `e.Value`, `e.Errors` |
 
-`e.Source` は `CellChangeSource` で、`Edit`（編集）、`Api`（コード）、`Paste`（貼り付け）、`History`（元に戻す・やり直し）のどれかです。
+`e.Source` is a `CellChangeSource`: `Edit` (editing), `Api` (code), `Paste` (pasting) or `History` (undo or redo).
 
-### コードから編集する
+### Edit from code
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EditingExamples.cs#code)]
 
-上の 2 つのコードを動かしたときの出力です。
+This is the output when you run the two pieces of code above.
 
 [!code-text[](output/editing-events.txt)]
 
-イベントの順は、`CellEditing`、`CellValueChanged`、`CellEdited` です。
-値を変えずに確定したときは、`CellEditing` の後に何も起きません。`CellEdited` も `CellEditCancelled` も起きません。
+The order of the events is `CellEditing`, `CellValueChanged`, `CellEdited`.
+When you commit without changing the value, nothing is raised after `CellEditing`. Neither `CellEdited` nor `CellEditCancelled` is raised.
 
-| メソッドとプロパティ | 意味 |
+| Method or property | Meaning |
 |---|---|
-| `table.Edit.BeginEdit(セル)` | 編集を始めて、画面にエディタを出します。編集できないセルでは false を返します |
-| `table.Edit.BeginEdit(セル, 文字)` | 文字を打って始めたのと同じように、編集を始めます |
-| `table.Edit.Commit(値)` | 編集中の値を確定します。入力チェックで止められたときは false を返します |
-| `table.Edit.Cancel()` | 編集を取り消します |
-| `table.Edit.EditingCell` | 編集中のセル。編集していないときは null |
-| `cell.SetValue(値)` | エディタを使わずに値を変えます。`CellEdited` は起きず、入力チェックもしません |
-| `cell.IsEdited` | 編集で値が変わったことがあるか。`cell.ClearEdited()` で false に戻します |
+| `table.Edit.BeginEdit(cell)` | Starts editing and shows the editor on the screen. Returns false for a cell that cannot be edited |
+| `table.Edit.BeginEdit(cell, text)` | Starts editing as if the text had been typed |
+| `table.Edit.Commit(value)` | Commits the value being edited. Returns false if validation stopped it |
+| `table.Edit.Cancel()` | Cancels editing |
+| `table.Edit.EditingCell` | The cell being edited. null when nothing is being edited |
+| `cell.SetValue(value)` | Changes the value without the editor. `CellEdited` is not raised, and no validation is done |
+| `cell.IsEdited` | Whether the value has ever been changed by editing. `cell.ClearEdited()` sets it back to false |
 
-セルは `row.GetCell("項目名")` で取り出します。
+Get a cell with `row.GetCell("field")`.
 
-## 注意点
+## Notes
 
-- **数値の列（`int` や `decimal` など）や日時の列に、変換できない文字（`abc` など）を入れて確定すると、`FormatException` が起きます**（不具合です）。
-  例外はキー操作の処理から外に出るので、アプリで処理しないとアプリが終了します。
-  数値の列には、`Validators` に `"numeric"` か `"integer"` を書いてください。値が変わる前に止められます（[入力チェック](validation.md)）。
-- 数値の列のエディタを空にして確定すると、0 が入ります（値が `int?` などの null にできる型なら null）。
-- 編集で値が変わっても、並べ替えと絞り込みはやり直しません。
-- 編集できるセルでは、1 回目のクリックでエディタが出るので、ダブルクリックしても `CellDoubleClick` は起きません。
-  `CellDoubleClick` を使うときは、`EditTriggerEvent` を `EditTrigger.DoubleClick` にします。
-- `"tickCross"` の列では、`table.Edit.BeginEdit` を呼んでもエディタは出ません。値は `cell.SetValue` で変えてください。
-- 見えていないセルの編集を `BeginEdit` で始めても、エディタは見えません。先にコントロールの `ScrollToRow` で行を表示します。
-- Delete キーでセルの値を消す操作はありません。
-- 編集した値は、行のデータ（`ItemsSource` や `DataSource` の項目）に直接入ります。
+- **If you commit text that cannot be converted (such as `abc`) in a number column (`int`, `decimal` and so on) or a date column, a `FormatException` is thrown** (this is a bug).
+  The exception escapes from the key handling, so the app ends unless the app handles it.
+  For number columns, write `"numeric"` or `"integer"` in `Validators`. This stops the value before it changes ([Validation](validation.md)).
+- If you empty the editor of a number column and commit, 0 is set (null if the value type can be null, such as `int?`).
+- When a value changes by editing, the table is not sorted or filtered again.
+- In a cell that can be edited, the editor appears on the first click, so a double-click does not raise `CellDoubleClick`.
+  To use `CellDoubleClick`, set `EditTriggerEvent` to `EditTrigger.DoubleClick`.
+- In a `"tickCross"` column, calling `table.Edit.BeginEdit` does not show an editor. Change the value with `cell.SetValue`.
+- If you start editing a cell that is not visible with `BeginEdit`, the editor is not visible. First show the row with the control's `ScrollToRow`.
+- There is no action that clears a cell value with the Delete key.
+- Edited values go directly into the row data (the items of `ItemsSource` or `DataSource`).

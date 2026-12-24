@@ -1,9 +1,9 @@
--- 編集で 150 にする
-CellValueChanged: 360 → 150（Edit）
-CellEdited: 360 → 150
--- 元に戻す
-CellValueChanged: 150 → 360（History）
+-- Edit to 150
+CellValueChanged: 360 -> 150 (Edit)
+CellEdited: 360 -> 150
+-- Undo
+CellValueChanged: 150 -> 360 (History)
 History.Changed
--- やり直す
-CellValueChanged: 360 → 150（History）
+-- Redo
+CellValueChanged: 360 -> 150 (History)
 History.Changed

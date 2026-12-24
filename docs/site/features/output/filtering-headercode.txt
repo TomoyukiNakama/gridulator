@@ -1,3 +1,3 @@
-入力欄の値: ん
-Name like ん
-外した後の件数: 26
+Input box value: an
+Name like an
+Rows after removing: 26

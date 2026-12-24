@@ -3,7 +3,7 @@ using Gridulator.Modules;
 
 namespace Gridulator.Docs.Features;
 
-/// <summary>入力チェック: 列に条件を書く。条件に合わない値ではエディタが閉じない。</summary>
+/// <summary>Validation: write rules on columns. The editor does not close with a value that breaks a rule.</summary>
 public sealed class ValidationBasic : DocExample
 {
     public override string Name => "validation-basic";
@@ -18,19 +18,19 @@ public sealed class ValidationBasic : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                new ColumnDefinition("コード", "Code") { Width = 80 },
+                new ColumnDefinition("Code", "Code") { Width = 80 },
 
-                // 空にできない。10 文字まで
-                new ColumnDefinition("商品名", "Name")
+                // Cannot be empty. Up to 10 characters
+                new ColumnDefinition("Name", "Name")
                 {
                     Width = 150,
                     Editor = "input",
                     Validators = new List<string> { "required", "maxLength:10" },
                 },
-                new ColumnDefinition("分類", "Category"),
+                new ColumnDefinition("Category", "Category"),
 
-                // 空にできない。数値で、0 以上
-                new ColumnDefinition("価格", "Price")
+                // Cannot be empty. A number, 0 or more
+                new ColumnDefinition("Price", "Price")
                 {
                     HozAlign = HorizontalAlign.Right,
                     Editor = "number",
@@ -47,13 +47,13 @@ public sealed class ValidationBasic : DocExample
         // <event>
         table.ValidationFailed += (_, e) =>
         {
-            // e.Value は入力された値、e.Errors は合わなかった条件
-            Log($"{e.Cell.Column.Title} に「{e.Value}」は入力できません: {string.Join(", ", e.Errors)}");
+            // e.Value is the entered value, e.Errors is the rules it broke
+            Log($"Cannot enter \"{e.Value}\" in {e.Cell.Column.Title}: {string.Join(", ", e.Errors)}");
         };
         // </event>
     }
 
-    // 画像のために、価格に -5 と入力して Enter キーを押した状態を作る
+    // For the image, make the state after typing -5 in Price and pressing Enter
     public override void Prepare(GridTable table)
     {
         var cell = table.GetRows(RowRange.Display)[1].GetCell("Price")!;
@@ -66,7 +66,7 @@ public sealed class ValidationBasic : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>入力チェック: 合わない値も確定して、印を付ける（highlight）。</summary>
+/// <summary>Validation: commit invalid values too, and mark them (highlight).</summary>
 public sealed class ValidationHighlight : DocExample
 {
     public override string Name => "validation-highlight";
@@ -79,7 +79,7 @@ public sealed class ValidationHighlight : DocExample
             Data = ProductCatalog.Create(),
             Columns = ProductColumns(),
 
-            // 条件に合わない値も確定し、セルに赤い枠を付ける
+            // Commit values that break a rule too, and draw a red border on the cell
             ValidationMode = "highlight",
         };
         // </highlight>
@@ -90,7 +90,7 @@ public sealed class ValidationHighlight : DocExample
         return options;
     }
 
-    // 画像のために、商品名を空にし、価格に -20 を入れた状態を作る
+    // For the image, make the state with an empty Name and -20 in Price
     public override void Prepare(GridTable table)
     {
         var rows = table.GetRows(RowRange.Display);
@@ -101,7 +101,7 @@ public sealed class ValidationHighlight : DocExample
     }
 }
 
-/// <summary>入力チェック: コードからチェックする。</summary>
+/// <summary>Validation: check from code.</summary>
 public sealed class ValidationCode : DocExample
 {
     public override string Name => "validation-code";
@@ -115,31 +115,31 @@ public sealed class ValidationCode : DocExample
         Data = ProductCatalog.Create(),
         Columns =
         {
-            new ColumnDefinition("商品名", "Name") { Validators = new List<string> { "maxLength:5" } },
-            new ColumnDefinition("在庫", "Stock") { Validators = new List<string> { "min:1" } },
+            new ColumnDefinition("Name", "Name") { Validators = new List<string> { "maxLength:12" } },
+            new ColumnDefinition("Stock", "Stock") { Validators = new List<string> { "min:1" } },
         },
     };
 
     public override void AfterLoad(GridTable table)
     {
         // <code>
-        // 表示されているすべてのセルをチェックし、合わないセルに印を付ける
+        // Check all cells and mark the invalid ones
         var invalid = table.Validate.ValidateTable();
-        Log($"合わないセル: {invalid.Count} 個");
+        Log($"Invalid cells: {invalid.Count}");
         foreach (var cell in invalid.Take(3))
         {
             var product = (Product)cell.Row.Data;
-            Log($"  {product.Name} の {cell.Column.Title}: {string.Join(", ", cell.ValidationErrors)}");
+            Log($"  {cell.Column.Title} of {product.Name}: {string.Join(", ", cell.ValidationErrors)}");
         }
 
-        // 値を入れる前に、条件に合うか調べる（印は付けない）
+        // Before setting a value, check whether it follows the rules (no mark)
         var stock = table.GetRows()[0].GetCell("Stock")!;
-        Log($"在庫に 0: [{string.Join(", ", table.Validate.Validate(stock, 0))}]");
-        Log($"在庫に 3: [{string.Join(", ", table.Validate.Validate(stock, 3))}]");
+        Log($"Stock 0: [{string.Join(", ", table.Validate.Validate(stock, 0))}]");
+        Log($"Stock 3: [{string.Join(", ", table.Validate.Validate(stock, 3))}]");
 
-        // 印をすべて消す
+        // Remove all marks
         table.Validate.ClearValidation();
-        Log($"消した後: {table.Validate.InvalidCells.Count} 個");
+        Log($"After clearing: {table.Validate.InvalidCells.Count}");
         // </code>
     }
 
@@ -148,7 +148,7 @@ public sealed class ValidationCode : DocExample
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
 
-/// <summary>入力チェック: 自分で条件を書く。</summary>
+/// <summary>Validation: write your own rules.</summary>
 public sealed class ValidationCustom : DocExample
 {
     public override string Name => "validation-custom";
@@ -160,9 +160,9 @@ public sealed class ValidationCustom : DocExample
     public override TableOptions CreateOptions()
     {
         // <custom>
-        // 名前を付けて登録すると、Validators に "multipleOf:10" のように書ける。
-        // 登録はアプリ全体で共通なので、起動時に 1 回だけ行う
-        // parameter には「:」の後の文字（"10"）が入る
+        // Register it with a name, and you can write it in Validators like "multipleOf:10".
+        // The registration is shared by the whole app, so do it once at startup.
+        // parameter gets the text after ":" ("10")
         ValidateModule.Validators["multipleOf"] = (cell, value, parameter) =>
             value is not int n || n % int.Parse((string)parameter!, CultureInfo.InvariantCulture) == 0;
 
@@ -171,17 +171,17 @@ public sealed class ValidationCustom : DocExample
             Data = ProductCatalog.Create(),
             Columns =
             {
-                new ColumnDefinition("商品名", "Name")
+                new ColumnDefinition("Name", "Name")
                 {
                     Editor = "input",
 
-                    // その列だけで使う条件は、関数で書く
+                    // Write a rule used only by this column as a function
                     ValidatorFunctions = new List<ValidatorFunc>
                     {
-                        (cell, value, parameter) => !(value as string ?? string.Empty).Contains("テスト"),
+                        (cell, value, parameter) => !(value as string ?? string.Empty).Contains("test"),
                     },
                 },
-                new ColumnDefinition("在庫", "Stock")
+                new ColumnDefinition("Stock", "Stock")
                 {
                     Editor = "number",
                     Validators = new List<string> { "multipleOf:10" },
@@ -196,9 +196,9 @@ public sealed class ValidationCustom : DocExample
     {
         var row = table.GetRows()[0];
         string Check(string field, object? value) =>
-            $"{field} に「{value}」: [{string.Join(", ", table.Validate.Validate(row.GetCell(field)!, value))}]";
-        _log.Add(Check("Name", "テスト用"));
-        _log.Add(Check("Name", "りんご"));
+            $"{field} = \"{value}\": [{string.Join(", ", table.Validate.Validate(row.GetCell(field)!, value))}]";
+        _log.Add(Check("Name", "for test"));
+        _log.Add(Check("Name", "Apple"));
         _log.Add(Check("Stock", 25));
         _log.Add(Check("Stock", 30));
     }

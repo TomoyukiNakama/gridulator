@@ -1,3 +1,3 @@
-変更の後: りんごの価格 500、行の数 25、戻せる 2 個、やり直せる 0 個、ボタン 元に戻す=True やり直し=False
-2 回戻した後: りんごの価格 360、行の数 26、戻せる 0 個、やり直せる 2 個、ボタン 元に戻す=False やり直し=True
-やり直した後: りんごの価格 500、行の数 26、戻せる 1 個、やり直せる 1 個、ボタン 元に戻す=True やり直し=True
+After changes: Apple price 500, rows 25, undo 2, redo 0, buttons Undo=True Redo=False
+After 2 undos: Apple price 360, rows 26, undo 0, redo 2, buttons Undo=False Redo=True
+After redo: Apple price 500, rows 26, undo 1, redo 1, buttons Undo=True Redo=True

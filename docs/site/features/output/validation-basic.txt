@@ -1,1 +1,1 @@
-価格 に「-5」は入力できません: min:0
+Cannot enter "-5" in Price: min:0

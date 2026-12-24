@@ -1,83 +1,83 @@
-# クリック等のイベント
+# Click and other events
 
-## できること
+## What you can do
 
-- セルのクリックとダブルクリック、見出しのクリックを、イベントで受け取れます。
-- リンクの書式（`link`）のセルがクリックされたことを受け取れます。URL を開くかどうかは、アプリで決めます。
-- 並べ替え、絞り込み、編集、行の追加や削除なども、イベントで受け取れます。
+- Get events for cell clicks, cell double-clicks and header clicks.
+- Know when a cell with the link format (`link`) is clicked. The app decides whether to open the URL.
+- Get events for sorting, filtering, editing, adding and deleting rows, and more.
 
-イベントは 2 か所にあります。
+Events are in two places.
 
-- **表（`GridTable`）のイベント**: WinForms、WPF、Avalonia のどれでも同じです。`Load` が返す `GridTable`（またはコントロールの `Table`）に登録します。
-- **コントロール（`GridControl`）のイベント**: `LinkClicked` だけです。UI ごとに書き方が少し違います。
+- **Table (`GridTable`) events**: The same in WinForms, WPF and Avalonia. Register them on the `GridTable` returned by `Load` (or the control's `Table`).
+- **Control (`GridControl`) events**: Only `LinkClicked`. The code differs a little for each UI.
 
-## 最小のコード
+## Minimal code
 
-セルと見出しのクリックを受け取ります。
-`table` は、コントロールの `Load` が返した `GridTable` です。
+Get cell and header clicks.
+`table` is the `GridTable` returned by the control's `Load`.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EventsExamples.cs#click)]
 
-`Status` は、例のクラスの文字のプロパティです。自分の画面のラベルなどに置き換えてください。
+`Status` is a text property of the example class. Replace it with a label on your own screen or similar.
 
-## 結果の画像
+## Result
 
-クリックのイベントは、マウスの操作でしか起きないので、このページの例では画像と出力を作っていません。
-リンクのセルの画像は、下の「[リンクのクリック](#リンクのクリック)」にあります。
+Click events are raised only by mouse actions, so the examples on this page do not produce images or outputs.
+An image of link cells is in "[Link clicks](#link-clicks)" below.
 
-## よく使う設定
+## Common settings
 
-### クリックのイベント
+### Click events
 
-| イベント | 起きるとき | 引数 |
+| Event | When it is raised | Arguments |
 |---|---|---|
-| `CellClick` | セルの上でマウスの左ボタンを押して、同じセルの上で離したとき | `e.Cell`（セル）、`e.Modifiers`（押していた Shift、Ctrl、Alt キー） |
-| `CellDoubleClick` | セルをダブルクリックしたとき（2 回目に押したとき） | `CellClick` と同じ |
-| `HeaderClick` | 見出しの上でマウスの左ボタンを押して、同じ見出しの上で離したとき | `e.Column`（列） |
+| `CellClick` | When the left mouse button is pressed on a cell and released on the same cell | `e.Cell` (the cell), `e.Modifiers` (the Shift, Ctrl and Alt keys held down) |
+| `CellDoubleClick` | When a cell is double-clicked (on the second press) | Same as `CellClick` |
+| `HeaderClick` | When the left mouse button is pressed on a header and released on the same header | `e.Column` (the column) |
 
-`e.Modifiers` は `KeyModifiers` の組み合わせです。`(e.Modifiers & KeyModifiers.Control) != 0` のように調べます。
+`e.Modifiers` is a combination of `KeyModifiers`. Check it like `(e.Modifiers & KeyModifiers.Control) != 0`.
 
-起きる順と、起きないときです。
+The order of the events, and when they are not raised:
 
-- ダブルクリックでは、1 回目のクリックで `CellClick`、2 回目で `CellDoubleClick` が起きます。
-- 編集できるセルをクリックすると、`CellClick` の後に編集が始まります。
-  このとき 2 回目のクリックはエディタに届くので、`CellDoubleClick` は起きません。
-  `TableOptions.EditTriggerEvent` を `EditTrigger.DoubleClick` にすると起きます（[編集](editing.md)）。
-- 並べ替えのできる見出しでは、並べ替えた後に `HeaderClick` が起きます。`e.Column.SortDirection` は新しい向きです。
-- 見出しの右端（列の幅を変える所）、見出しの下の絞り込みの入力欄、見出しをドラッグして列を動かしたときは、`HeaderClick` は起きません。
-- データツリー（子の行を持つ表）の、開閉の印をクリックしたときは、`CellClick` は起きません。
-- 編集中の値が入力チェックで止められているとき（[入力チェック](validation.md)）は、ほかのセルをクリックしても `CellClick` は起きません。
-  並べ替えのできる見出しをクリックしても、並べ替えも `HeaderClick` も起きません。
-- 右ボタンと中ボタンでは、どのイベントも起きません。
+- On a double-click, the first click raises `CellClick` and the second raises `CellDoubleClick`.
+- When you click a cell that can be edited, editing starts after `CellClick`.
+  The second click then goes to the editor, so `CellDoubleClick` is not raised.
+  It is raised if you set `TableOptions.EditTriggerEvent` to `EditTrigger.DoubleClick` ([Editing](editing.md)).
+- On a header that can be sorted, `HeaderClick` is raised after sorting. `e.Column.SortDirection` is the new direction.
+- `HeaderClick` is not raised for the right edge of a header (where you resize the column), for the filter input box under the header, or when you drag a header to move the column.
+- In a data tree (a table with child rows), clicking the expand/collapse mark does not raise `CellClick`.
+- While a value being edited is stopped by validation ([Validation](validation.md)), clicking another cell does not raise `CellClick`.
+  Clicking a header that can be sorted does not sort and does not raise `HeaderClick`.
+- The right and middle buttons do not raise any of these events.
 
-**行のクリックのイベントはありません。**
-`CellClick` の `e.Cell.Row` で、クリックした行がわかります。行のデータは `e.Cell.Row.Data` です。
+**There is no row click event.**
+Use `e.Cell.Row` of `CellClick` to know the clicked row. The row data is `e.Cell.Row.Data`.
 
-次のイベントは**未対応**です。
+The following events are **not supported**:
 
-- 右クリックしたセルを知るイベント（セルごとのコンテキストメニューは作れません）
-- マウスがセルや行の上に来たことを知るイベント
-- フォーカスのあるセルが変わったことを知るイベント
+- An event that tells which cell was right-clicked (you cannot make a context menu per cell)
+- Events that tell when the mouse moves over a cell or row
+- An event that tells when the focused cell changes
 
-### リンクのクリック
+### Link clicks
 
-列の書式を `"link"` にすると、セルの値がリンクとして表示されます。
+If you set the column format to `"link"`, the cell value is shown as a link.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/EventsExamples.cs#link)]
 
-![コードの列がリンクとして表示された表](../images/features/events-link.png)
+![A table where the Code column is shown as links](../images/features/events-link.png)
 
-| `FormatterParams` の設定 | 意味 |
+| `FormatterParams` setting | Meaning |
 |---|---|
-| `urlPrefix` | URL の前に付ける文字 |
-| `url` | URL を決める。文字か、セルから URL を作る関数（`Func<Cell, string>`） |
-| `urlField` | URL が入っている項目名 |
-| `label` | 表示する文字。文字か関数（`Func<Cell, string>`） |
-| `labelField` | 表示する文字が入っている項目名 |
+| `urlPrefix` | Text put before the URL |
+| `url` | Decides the URL. Text, or a function that makes the URL from the cell (`Func<Cell, string>`) |
+| `urlField` | The field that holds the URL |
+| `label` | The text to show. Text or a function (`Func<Cell, string>`) |
+| `labelField` | The field that holds the text to show |
 
-リンクのセルをクリックすると、コントロールの `LinkClicked` イベントが起きます。
-引数は URL の文字です。**URL は自動では開きません。**
-開くには、イベントの中で自分で開きます。
+When a link cell is clicked, the control's `LinkClicked` event is raised.
+The argument is the URL text. **The URL is not opened automatically.**
+To open it, open it yourself in the event.
 
 WinForms:
 
@@ -91,43 +91,43 @@ Avalonia:
 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Features/LinkClickedExample.cs#linkclicked)]
 
-`LinkClicked` は、`CellClick` の後に起きます。
-リンクの列が編集できるとき（`Editor` があるとき）は、クリックで編集が始まり、`LinkClicked` は起きません。
+`LinkClicked` is raised after `CellClick`.
+If the link column can be edited (it has an `Editor`), a click starts editing and `LinkClicked` is not raised.
 
-### そのほかのイベント
+### Other events
 
-表（`GridTable`）のイベントです。どの UI でも同じです。
+These are table (`GridTable`) events. They are the same in every UI.
 
-| イベント | 起きるとき | 説明のページ |
+| Event | When it is raised | Page |
 |---|---|---|
-| `DataLoaded` | `SetData` でデータを入れ替えたとき。表を作った後に `ItemsSource` や `DataSource` を変えたときも起きます | |
-| `DataChanged` | データが変わったとき（入れ替え、行の追加・削除、値の変更、元に戻す） | |
-| `RowAdded`、`RowDeleted` | 行を足したとき、消したとき | |
-| `RowUpdated` | `row.Update` などで行の値を変えたとき | |
-| `CellValueChanged` | セルの値が変わったとき | [編集](editing.md) |
-| `CellEdited` | 編集で値が変わったとき | [編集](editing.md) |
-| `ValidationFailed` | 入力した値が条件に合わなかったとき | [入力チェック](validation.md) |
-| `DataSorted` | 並べ替えたとき | [並べ替え](sorting.md) |
-| `DataFiltered` | 絞り込んだとき | [絞り込み](filtering.md) |
-| `RowSelectionChanged` | 行の選択が変わったとき | |
-| `ColumnResized`、`ColumnMoved`、`ColumnVisibilityChanged` | 列の幅、順、表示が変わったとき | |
-| `GroupVisibilityChanged` | グループを開いたとき、閉じたとき | |
-| `PageLoaded` | ページを移ったとき | |
+| `DataLoaded` | When the data is replaced with `SetData`. Also raised when you change `ItemsSource` or `DataSource` after the table is created | |
+| `DataChanged` | When the data changes (replace, add or delete rows, change values, undo) | |
+| `RowAdded`, `RowDeleted` | When a row is added or deleted | |
+| `RowUpdated` | When row values are changed with `row.Update` or similar | |
+| `CellValueChanged` | When a cell value changes | [Editing](editing.md) |
+| `CellEdited` | When a value changes by editing | [Editing](editing.md) |
+| `ValidationFailed` | When an entered value breaks a rule | [Validation](validation.md) |
+| `DataSorted` | When the table is sorted | [Sorting](sorting.md) |
+| `DataFiltered` | When the table is filtered | [Filtering](filtering.md) |
+| `RowSelectionChanged` | When the row selection changes | |
+| `ColumnResized`, `ColumnMoved`, `ColumnVisibilityChanged` | When a column's width, order or visibility changes | |
+| `GroupVisibilityChanged` | When a group is expanded or collapsed | |
+| `PageLoaded` | When you move to another page | |
 
-`GridTable` の中の機能ごとのイベントです。
+These are events of the features inside `GridTable`.
 
-| イベント | 起きるとき | 説明のページ |
+| Event | When it is raised | Page |
 |---|---|---|
-| `table.Edit.CellEditing` | 編集を始めたとき | [編集](editing.md) |
-| `table.Edit.CellEditCancelled` | 編集を取り消したとき | [編集](editing.md) |
-| `table.History.Changed` | 元に戻したとき、やり直したとき | [元に戻す・やり直し](history.md) |
-| `table.Clipboard.Copied` | 行をコピーしたとき。引数はコピーした文字 | |
-| `table.Clipboard.Pasted` | 貼り付けたとき。引数は変わった行 | |
-| `table.DataTree.RowExpanded`、`RowCollapsed` | データツリーの子の行を開いたとき、閉じたとき | |
-| `table.Localize.LocaleChanged` | 表示の言語を変えたとき | |
+| `table.Edit.CellEditing` | When editing starts | [Editing](editing.md) |
+| `table.Edit.CellEditCancelled` | When editing is cancelled | [Editing](editing.md) |
+| `table.History.Changed` | After an undo or a redo | [Undo and redo](history.md) |
+| `table.Clipboard.Copied` | When rows are copied. The argument is the copied text | |
+| `table.Clipboard.Pasted` | When data is pasted. The argument is the changed rows | |
+| `table.DataTree.RowExpanded`, `RowCollapsed` | When child rows of a data tree are expanded or collapsed | |
+| `table.Localize.LocaleChanged` | When the display language changes | |
 
-## 注意点
+## Notes
 
-- 表のイベントは、`Load` で表を作った後に登録します。`Load` をもう一度呼ぶと新しい `GridTable` ができるので、登録し直してください。
-- `Load` に渡した `Data` や、`Load` の前に設定した `ItemsSource`、`DataSource` を読み込んだときは、イベントを登録する前なので `DataLoaded` を受け取れません。
-- Ctrl+C で、選んだセルを 1 つだけコピーしたときは、`table.Clipboard.Copied` は起きません。行を選んでいるときのコピーでは起きます。
+- Register table events after the table is created with `Load`. Calling `Load` again creates a new `GridTable`, so register them again.
+- When the `Data` passed to `Load`, or the `ItemsSource` or `DataSource` set before `Load`, is loaded, your handlers are not registered yet, so you cannot receive `DataLoaded`.
+- When Ctrl+C copies a single selected cell, `table.Clipboard.Copied` is not raised. It is raised when rows are selected and copied.

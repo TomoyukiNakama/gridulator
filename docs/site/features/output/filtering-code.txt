@@ -1,7 +1,7 @@
-絞り込み: [Price < 200] / 残りは 7 件
-絞り込み: [Price < 200, Stock > 0] / 残りは 2 件
+Filtered: [Price < 200] / 7 rows remain
+Filtered: [Price < 200, Stock > 0] / 2 rows remain
 Price < 200
 Stock > 0
-絞り込み: [Price < 200] / 残りは 7 件
-絞り込み: [] / 残りは 26 件
-菓子は 5 件
+Filtered: [Price < 200] / 7 rows remain
+Filtered: [] / 26 rows remain
+Snacks: 5 rows
