@@ -58,6 +58,19 @@ public enum VerticalAlign
     Bottom,
 }
 
+/// <summary>Which rows <see cref="GridTable.GetRows"/> returns (Tabulator <c>getRows</c> range).</summary>
+public enum RowRange
+{
+    /// <summary>All data rows in load order.</summary>
+    All,
+
+    /// <summary>Rows that pass the filters, in sorted order.</summary>
+    Active,
+
+    /// <summary>Rows in display order: current page, expanded groups and tree children.</summary>
+    Display,
+}
+
 /// <summary>Where new rows are inserted (Tabulator <c>addRowPos</c>).</summary>
 public enum AddRowPosition
 {

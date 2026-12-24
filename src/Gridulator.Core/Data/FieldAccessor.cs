@@ -10,7 +10,7 @@ namespace Gridulator.Data;
 /// Supports <see cref="IDictionary{TKey,TValue}"/> with string keys, non-generic
 /// <see cref="IDictionary"/>, and plain objects (public properties and fields).
 /// </summary>
-public sealed class FieldAccessor
+internal sealed class FieldAccessor
 {
     private static readonly ConcurrentDictionary<(Type, string), MemberAccess?> MemberCache = new();
 

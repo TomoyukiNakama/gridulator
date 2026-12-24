@@ -243,7 +243,7 @@ public sealed class DataTreeModule : GridModule
     // ---------------- geometry shared by painter and controller ----------------
 
     /// <summary>Horizontal space taken before the cell content of the element column (indent, branch, control).</summary>
-    public double ContentOffset(Row row)
+    internal double ContentOffset(Row row)
     {
         if (row is null || !IsEnabled) return 0;
         var x = 0.0;
@@ -258,7 +258,7 @@ public sealed class DataTreeModule : GridModule
     }
 
     /// <summary>Where the expand/collapse control is drawn inside a cell's padded content area (empty if none).</summary>
-    public GridRect ControlRect(Row row, GridRect contentArea)
+    internal GridRect ControlRect(Row row, GridRect contentArea)
     {
         if (row is null || !IsEnabled || !HasChildren(row)) return default;
         var x = contentArea.X + ContentOffset(row) - ControlSize - ControlMargin;
@@ -266,7 +266,7 @@ public sealed class DataTreeModule : GridModule
     }
 
     /// <summary>Where the branch (└) is drawn inside a cell's padded content area (empty if none).</summary>
-    public GridRect BranchRect(Row row, GridRect contentArea)
+    internal GridRect BranchRect(Row row, GridRect contentArea)
     {
         if (row is null || !IsEnabled || row.TreeLevel == 0 || !Table.Options.DataTreeBranchElement) return default;
         var x = contentArea.X + (row.TreeLevel * Table.Options.DataTreeChildIndent);

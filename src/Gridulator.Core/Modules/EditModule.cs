@@ -5,7 +5,7 @@ using Gridulator.Data;
 namespace Gridulator.Modules;
 
 /// <summary>Kind of platform control used for an editor.</summary>
-public enum EditorKind
+internal enum EditorKind
 {
     /// <summary>Single-line text box.</summary>
     Text,
@@ -24,7 +24,7 @@ public enum EditorKind
 }
 
 /// <summary>Describes the editor a platform should show for a cell.</summary>
-public sealed class EditorRequest
+internal sealed class EditorRequest
 {
     internal EditorRequest(Cell cell, string editor, ParamBag parameters, object? initialValue)
     {
@@ -113,16 +113,19 @@ public sealed class EditModule : GridModule
     public Cell? EditingCell => Current?.Cell;
 
     /// <summary>The current editor request, or null.</summary>
-    public EditorRequest? Current { get; private set; }
+    internal EditorRequest? Current { get; private set; }
 
     /// <summary>Raised when editing starts; the platform shows an editor for <see cref="Current"/>.</summary>
-    public event EventHandler<EditorRequest>? EditStarted;
+    internal event EventHandler<EditorRequest>? EditStarted;
 
     /// <summary>Raised when editing ends (committed or cancelled); the platform removes its editor.</summary>
-    public event EventHandler<EditorRequest>? EditEnded;
+    internal event EventHandler<EditorRequest>? EditEnded;
 
-    /// <summary>Raised when an edit is cancelled (Tabulator <c>cellEditCancelled</c>).</summary>
-    public event EventHandler<EditorRequest>? EditCancelled;
+    /// <summary>A cell editor was opened (Tabulator <c>cellEditing</c>).</summary>
+    public event EventHandler<CellEventArgs>? CellEditing;
+
+    /// <summary>An edit was cancelled (Tabulator <c>cellEditCancelled</c>).</summary>
+    public event EventHandler<CellEventArgs>? CellEditCancelled;
 
     /// <summary>True if the cell can be edited (Tabulator <c>allowEdit</c>).</summary>
     public bool IsEditable(Cell cell)
@@ -148,6 +151,7 @@ public sealed class EditModule : GridModule
         var def = cell.Column.Definition;
         Current = new EditorRequest(cell, def.Editor!, def.EditorParams ?? new ParamBag(), cell.Value) { TypedText = typedText };
         EditStarted?.Invoke(this, Current);
+        CellEditing?.Invoke(this, new CellEventArgs(Current.Cell));
         Table.Invalidate(InvalidationKind.Render);
         return true;
     }
@@ -197,7 +201,7 @@ public sealed class EditModule : GridModule
         if (req is null) return;
         Current = null;
         if (Table.Options.ValidationMode == "blocking") Table.Validate.SetErrors(req.Cell, Array.Empty<string>());
-        EditCancelled?.Invoke(this, req);
+        CellEditCancelled?.Invoke(this, new CellEventArgs(req.Cell));
         EditEnded?.Invoke(this, req);
         Table.Invalidate(InvalidationKind.Render);
     }

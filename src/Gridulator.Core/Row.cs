@@ -169,10 +169,14 @@ public sealed class GroupRow : DisplayRow
     public bool IsVisible { get; internal set; } = true;
 
     /// <summary>Sub-groups.</summary>
-    public List<GroupRow> SubGroups { get; } = new();
+    public IReadOnlyList<GroupRow> SubGroups => SubGroupList;
+
+    internal List<GroupRow> SubGroupList { get; } = new();
 
     /// <summary>Direct rows (empty when the group has sub-groups).</summary>
-    public List<Row> Rows { get; } = new();
+    public IReadOnlyList<Row> Rows => RowList;
+
+    internal List<Row> RowList { get; } = new();
 
     /// <summary>All data rows in this group and its sub-groups.</summary>
     public IEnumerable<Row> AllRows => SubGroups.Count > 0 ? SubGroups.SelectMany(g => g.AllRows) : Rows;
@@ -215,7 +219,9 @@ public sealed class CalcRow : DisplayRow
     public GroupRow? Group { get; }
 
     /// <summary>Calculated values by column.</summary>
-    public Dictionary<Column, object?> Values { get; } = new();
+    public IReadOnlyDictionary<Column, object?> Values => ValueMap;
+
+    internal Dictionary<Column, object?> ValueMap { get; } = new();
 
     /// <summary>Gets the value for a column (null if not calculated).</summary>
     public object? GetValue(Column column) => Values.TryGetValue(column, out var v) ? v : null;

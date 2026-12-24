@@ -56,7 +56,7 @@ internal static class Snapshot
                 tree.GetRows()[0].TreeChildren[1].TreeCollapse();
                 break;
             case "select":
-                grid.Selection.SelectRows(grid.RowManager.DisplayRows.OfType<Row>().Take(3));
+                grid.Selection.SelectRows(grid.GetRows(RowRange.Display).Take(3));
                 grid.Filter.SetHeaderFilterValue(grid.GetColumn("name")!, "a");
                 break;
         }

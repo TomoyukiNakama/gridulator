@@ -40,7 +40,7 @@ public sealed class GridFont : IEquatable<GridFont>
 }
 
 /// <summary>Measures text; implemented by each platform.</summary>
-public interface ITextMeasurer
+internal interface ITextMeasurer
 {
     /// <summary>Width of a single line of text in DIPs.</summary>
     double MeasureWidth(string text, GridFont font);
@@ -50,7 +50,7 @@ public interface ITextMeasurer
 }
 
 /// <summary>Approximate measurer used when no platform is attached (tests, headless).</summary>
-public sealed class ApproximateTextMeasurer : ITextMeasurer
+internal sealed class ApproximateTextMeasurer : ITextMeasurer
 {
     /// <summary>Shared instance.</summary>
     public static ApproximateTextMeasurer Instance { get; } = new();

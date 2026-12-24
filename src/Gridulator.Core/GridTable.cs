@@ -69,10 +69,10 @@ public sealed class GridTable
     public TableOptions Options { get; }
 
     /// <summary>The columns.</summary>
-    public ColumnManager Columns { get; }
+    internal ColumnManager Columns { get; }
 
     /// <summary>The rows and pipelines.</summary>
-    public RowManager RowManager { get; }
+    internal RowManager RowManager { get; }
 
     /// <summary>Visual theme shared by every platform.</summary>
     public GridTheme Theme
@@ -88,7 +88,7 @@ public sealed class GridTable
     private GridTheme _theme = GridTheme.Default;
 
     /// <summary>Text measurer; set by the platform control.</summary>
-    public ITextMeasurer TextMeasurer
+    internal ITextMeasurer TextMeasurer
     {
         get => _measurer;
         set => _measurer = value ?? ApproximateTextMeasurer.Instance;
@@ -97,7 +97,7 @@ public sealed class GridTable
     private ITextMeasurer _measurer = ApproximateTextMeasurer.Instance;
 
     /// <summary>True after construction finished.</summary>
-    public bool IsBuilt { get; }
+    internal bool IsBuilt { get; }
 
     internal FieldAccessor IndexAccessor { get; }
 
@@ -154,7 +154,7 @@ public sealed class GridTable
     // ---- events ----
 
     /// <summary>Something needs to be redrawn or re-laid out.</summary>
-    public event EventHandler<InvalidatedEventArgs>? Invalidated;
+    internal event EventHandler<InvalidatedEventArgs>? Invalidated;
 
     /// <summary>Data was loaded with <see cref="SetData"/>.</summary>
     public event EventHandler? DataLoaded;
@@ -203,6 +203,21 @@ public sealed class GridTable
 
     /// <summary>The page changed.</summary>
     public event EventHandler? PageLoaded;
+
+    /// <summary>A cell was clicked (Tabulator <c>cellClick</c>).</summary>
+    public event EventHandler<Input.CellClickEventArgs>? CellClick;
+
+    /// <summary>A cell was double-clicked (Tabulator <c>cellDblClick</c>).</summary>
+    public event EventHandler<Input.CellClickEventArgs>? CellDoubleClick;
+
+    /// <summary>A column header was clicked (Tabulator <c>headerClick</c>).</summary>
+    public event EventHandler<Input.HeaderClickEventArgs>? HeaderClick;
+
+    internal void RaiseCellClick(Input.CellClickEventArgs e) => CellClick?.Invoke(this, e);
+
+    internal void RaiseCellDoubleClick(Input.CellClickEventArgs e) => CellDoubleClick?.Invoke(this, e);
+
+    internal void RaiseHeaderClick(Input.HeaderClickEventArgs e) => HeaderClick?.Invoke(this, e);
 
     // internal hooks for modules
     internal event Action? DataLoadingInternal;
@@ -410,8 +425,16 @@ public sealed class GridTable
     /// <summary>Finds a row by its index field value, using loose equality as upstream.</summary>
     public Row? GetRow(object? index) => RowManager.Rows.FirstOrDefault(r => JsValue.LooseEquals(r.Index, index));
 
-    /// <summary>All data rows in load order.</summary>
-    public IReadOnlyList<Row> GetRows() => RowManager.Rows;
+    /// <summary>
+    /// Data rows (Tabulator <c>getRows</c>): all rows in load order, the filtered and sorted rows, or the rows in
+    /// display order (current page, expanded groups and tree children). Group and calculation rows are not included.
+    /// </summary>
+    public IReadOnlyList<Row> GetRows(RowRange range = RowRange.All) => range switch
+    {
+        RowRange.Active => RowManager.ActiveRows.ToList().AsReadOnly(),
+        RowRange.Display => RowManager.DisplayRows.OfType<Row>().ToList().AsReadOnly(),
+        _ => RowManager.Rows.AsReadOnly(),
+    };
 
     /// <summary>Data objects (Tabulator <c>getData</c>). <paramref name="activeOnly"/> returns filtered/sorted data.</summary>
     public IReadOnlyList<object> GetData(bool activeOnly = false) =>
@@ -427,6 +450,22 @@ public sealed class GridTable
 
     /// <summary>Gets a column by field.</summary>
     public Column? GetColumn(string field) => Columns.FindColumn(field);
+
+    /// <summary>
+    /// Columns (Tabulator <c>getColumns</c>): leaf columns in display order, or with <paramref name="structured"/>
+    /// the top-level columns and column groups (children through <see cref="Column.Children"/>).
+    /// </summary>
+    public IReadOnlyList<Column> GetColumns(bool structured = false) => (structured ? Columns.Roots : Columns.Leaves).ToList().AsReadOnly();
+
+    /// <summary>Adds a column (Tabulator <c>addColumn</c>), at the end or next to <paramref name="relativeTo"/>.</summary>
+    public Column AddColumn(ColumnDefinition definition, Column? relativeTo = null, bool before = false) =>
+        Columns.AddColumn(definition, relativeTo, before);
+
+    /// <summary>Removes a column (Tabulator <c>deleteColumn</c>).</summary>
+    public void DeleteColumn(Column column) => Columns.DeleteColumn(column);
+
+    /// <summary>Moves a column next to another (Tabulator <c>moveColumn</c>).</summary>
+    public void MoveColumn(Column from, Column to, bool after) => Columns.MoveColumn(from, to, after);
 
     // ---- cells ----
 
@@ -463,7 +502,7 @@ public sealed class GridTable
     // ---- refresh ----
 
     /// <summary>Requests a redraw; platforms listen to <see cref="Invalidated"/>.</summary>
-    public void Invalidate(InvalidationKind kind)
+    internal void Invalidate(InvalidationKind kind)
     {
         if (_invalidateBlock > 0)
         {

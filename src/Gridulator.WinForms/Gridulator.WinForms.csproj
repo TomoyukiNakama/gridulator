@@ -10,4 +10,8 @@
   <ItemGroup>
     <ProjectReference Include="..\Gridulator.Core\Gridulator.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gridulator.WinForms.Tests" />
+  </ItemGroup>
+
 </Project>

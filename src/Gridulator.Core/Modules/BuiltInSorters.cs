@@ -7,7 +7,7 @@ using Gridulator.Data;
 namespace Gridulator.Modules;
 
 /// <summary>The built-in sorters (Tabulator <c>Sort.sorters</c>).</summary>
-public static class BuiltInSorters
+internal static class BuiltInSorters
 {
     private static readonly Regex Chunks = new(@"(\d+)|(\D+)", RegexOptions.CultureInvariant);
 
@@ -209,7 +209,7 @@ public static class BuiltInSorters
 }
 
 /// <summary>Parses dates the way Tabulator's luxon-based sorters/formatters do.</summary>
-public static class DateParsing
+internal static class DateParsing
 {
     /// <summary>
     /// Parses <paramref name="value"/> using a luxon-style format ("iso", "x" for epoch ms, or a pattern such as

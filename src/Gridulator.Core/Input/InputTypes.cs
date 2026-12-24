@@ -20,7 +20,7 @@ public enum KeyModifiers
 }
 
 /// <summary>Pointer buttons.</summary>
-public enum PointerButton
+internal enum PointerButton
 {
     /// <summary>Primary.</summary>
     Left,
@@ -33,7 +33,7 @@ public enum PointerButton
 }
 
 /// <summary>Keys the grid reacts to (platforms map their key codes to these).</summary>
-public enum GridKey
+internal enum GridKey
 {
     /// <summary>Any other key.</summary>
     None,
@@ -97,7 +97,7 @@ public enum GridKey
 }
 
 /// <summary>Mouse cursor shapes the grid asks for.</summary>
-public enum GridCursor
+internal enum GridCursor
 {
     /// <summary>Arrow.</summary>
     Default,
@@ -113,7 +113,7 @@ public enum GridCursor
 }
 
 /// <summary>How an editor was left.</summary>
-public enum EditorExit
+internal enum EditorExit
 {
     /// <summary>Focus moved elsewhere (blur) or Enter.</summary>
     Commit,
@@ -132,7 +132,7 @@ public enum EditorExit
 }
 
 /// <summary>Services the platform control provides to the controller.</summary>
-public interface IGridHost
+internal interface IGridHost
 {
     /// <summary>Sets the mouse cursor.</summary>
     void SetCursor(GridCursor cursor);

@@ -4,7 +4,7 @@ namespace Gridulator.Rendering;
 /// The drawing surface each platform implements. <see cref="GridPainter"/> draws the whole grid
 /// through this interface, so all platforms render identically. Coordinates are DIPs.
 /// </summary>
-public interface IGridCanvas : ITextMeasurer
+internal interface IGridCanvas : ITextMeasurer
 {
     /// <summary>Fills a rectangle.</summary>
     void FillRectangle(GridRect rect, GridColor color);

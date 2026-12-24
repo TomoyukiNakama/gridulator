@@ -3,7 +3,7 @@ using System.Globalization;
 namespace Gridulator.Data;
 
 /// <summary>Converts loosely typed values (e.g. editor text) to a CLR target type.</summary>
-public static class ValueConverter
+internal static class ValueConverter
 {
     /// <summary>Converts <paramref name="value"/> to <paramref name="target"/>, best effort.</summary>
     public static object? ConvertTo(object? value, Type target)

@@ -123,16 +123,16 @@ public sealed class GroupRowsModule : GridModule
                 groups.Add(group);
             }
 
-            group.Rows.Add(row);
+            group.RowList.Add(row);
         }
 
         foreach (var g in groups)
         {
             if (level + 1 < _groupFuncs.Count)
             {
-                var children = Build(g.Rows, g, level + 1);
-                g.Rows.Clear();
-                g.SubGroups.AddRange(children);
+                var children = Build(g.RowList, g, level + 1);
+                g.RowList.Clear();
+                g.SubGroupList.AddRange(children);
             }
             else
             {

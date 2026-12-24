@@ -11,7 +11,7 @@ namespace Gridulator.Input;
 /// Turns platform-neutral pointer and keyboard input into table operations. Each platform control
 /// forwards its events here, so behaviour is identical everywhere.
 /// </summary>
-public sealed class GridController
+internal sealed class GridController
 {
     private const double DragThreshold = 4;
 
@@ -51,15 +51,6 @@ public sealed class GridController
 
     /// <summary>The table.</summary>
     public GridTable Table => View.Table;
-
-    /// <summary>A cell was clicked.</summary>
-    public event EventHandler<CellClickEventArgs>? CellClick;
-
-    /// <summary>A cell was double-clicked.</summary>
-    public event EventHandler<CellClickEventArgs>? CellDoubleClick;
-
-    /// <summary>A header was clicked.</summary>
-    public event EventHandler<HeaderClickEventArgs>? HeaderClick;
 
     /// <summary>A link cell was clicked (the platform may open the URL).</summary>
     public event EventHandler<string>? LinkClicked;
@@ -120,7 +111,7 @@ public sealed class GridController
                 SetFocusedCell(cell, scroll: true);
                 if (clickCount >= 2)
                 {
-                    CellDoubleClick?.Invoke(this, new CellClickEventArgs(cell, modifiers));
+                    Table.RaiseCellDoubleClick(new CellClickEventArgs(cell, modifiers));
                     if (Table.Options.EditTriggerEvent == EditTrigger.DoubleClick) BeginEdit(cell, null);
                     _pending = Pending.None;
                     return;
@@ -289,7 +280,7 @@ public sealed class GridController
                     Table.Sort.HeaderClick(column, shift || ctrl);
                 }
 
-                HeaderClick?.Invoke(this, new HeaderClickEventArgs(column));
+                Table.RaiseHeaderClick(new HeaderClickEventArgs(column));
                 return;
 
             case Pending.Cell when hit.Cell is { } cell && cell == _pressCell:
@@ -318,7 +309,7 @@ public sealed class GridController
             Table.Selection.HandleRowClick(cell.Row, shift, ctrl);
         }
 
-        CellClick?.Invoke(this, new CellClickEventArgs(cell, modifiers));
+        Table.RaiseCellClick(new CellClickEventArgs(cell, modifiers));
 
         if (!isSelectionColumn && Table.Options.EditTriggerEvent != EditTrigger.DoubleClick && Table.Edit.IsEditable(cell))
         {

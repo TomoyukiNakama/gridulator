@@ -27,7 +27,7 @@ public partial class MainWindow : Window
     public GridTable Table { get; }
 
     private void UpdateStatus() =>
-        Status.Text = $"{Table.RowManager.ActiveRows.Count} of {Table.GetDataCount()} rows, {Table.Selection.SelectedRows.Count} selected";
+        Status.Text = $"{Table.GetDataCount(activeOnly: true)} of {Table.GetDataCount()} rows, {Table.Selection.SelectedRows.Count} selected";
 
     private static bool IsOn(object sender) => ((ToggleButton)sender).IsChecked == true;
 
@@ -46,7 +46,7 @@ public partial class MainWindow : Window
     private void OnAddRow(object sender, RoutedEventArgs e)
     {
         var row = Table.AddRow(new Dictionary<string, object?> { ["id"] = Table.GetDataCount() + 1, ["name"] = "New person", ["progress"] = 0, ["rating"] = 0, ["car"] = false }, top: true);
-        Grid.View!.ScrollToRow(row);
+        Grid.ScrollToRow(row);
     }
 
     private void OnDeleteSelected(object sender, RoutedEventArgs e)

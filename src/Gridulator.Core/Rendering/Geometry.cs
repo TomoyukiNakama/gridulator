@@ -1,7 +1,7 @@
 namespace Gridulator.Rendering;
 
 /// <summary>A point in DIPs.</summary>
-public readonly struct GridPoint : IEquatable<GridPoint>
+internal readonly struct GridPoint : IEquatable<GridPoint>
 {
     /// <summary>Creates a point.</summary>
     public GridPoint(double x, double y)
@@ -33,7 +33,7 @@ public readonly struct GridPoint : IEquatable<GridPoint>
 }
 
 /// <summary>A rectangle in DIPs.</summary>
-public readonly struct GridRect : IEquatable<GridRect>
+internal readonly struct GridRect : IEquatable<GridRect>
 {
     /// <summary>Creates a rectangle; negative sizes become zero.</summary>
     public GridRect(double x, double y, double width, double height)

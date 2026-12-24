@@ -5,7 +5,7 @@ using Gridulator.Modules;
 namespace Gridulator.Rendering;
 
 /// <summary>Paints a <see cref="GridView"/> onto an <see cref="IGridCanvas"/>. Shared by all platforms.</summary>
-public static class GridPainter
+internal static class GridPainter
 {
     private static readonly GridColor HoverOverlay = new(26, 0, 0, 0);
     private static readonly GridColor GroupBorder = GridColor.Parse("#999");

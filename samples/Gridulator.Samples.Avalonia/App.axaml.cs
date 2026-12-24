@@ -61,7 +61,7 @@ internal static class Snapshot
                 table.Theme = Rendering.GridTheme.Midnight;
                 break;
             case "select":
-                table.Selection.SelectRows(table.RowManager.DisplayRows.OfType<Row>().Take(3));
+                table.Selection.SelectRows(table.GetRows(RowRange.Display).Take(3));
                 table.Filter.SetHeaderFilterValue(table.GetColumn("name")!, "a");
                 break;
         }

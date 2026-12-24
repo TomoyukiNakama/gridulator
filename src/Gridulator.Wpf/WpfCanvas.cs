@@ -7,7 +7,7 @@ using Gridulator.Rendering;
 namespace Gridulator.Wpf;
 
 /// <summary><see cref="IGridCanvas"/> on a WPF <see cref="DrawingContext"/>. Coordinates are DIPs.</summary>
-public sealed class WpfCanvas : IGridCanvas
+internal sealed class WpfCanvas : IGridCanvas
 {
     private readonly DrawingContext _dc;
     private readonly WpfResources _resources;
@@ -154,7 +154,7 @@ public sealed class WpfCanvas : IGridCanvas
 }
 
 /// <summary>Brush, typeface, measurement and image caches for the WPF control.</summary>
-public sealed class WpfResources : ITextMeasurer
+internal sealed class WpfResources : ITextMeasurer
 {
     private readonly Dictionary<GridColor, SolidColorBrush> _brushes = new();
     private readonly Dictionary<(GridColor, double), Pen> _pens = new();

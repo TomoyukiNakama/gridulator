@@ -2,7 +2,7 @@
 namespace Gridulator;
 
 /// <summary>Holds the table's columns.</summary>
-public sealed class ColumnManager
+internal sealed class ColumnManager
 {
     private readonly GridTable _table;
     private readonly List<Column> _roots = new();

@@ -8,7 +8,7 @@ using Gridulator.Rendering;
 namespace Gridulator.Avalonia;
 
 /// <summary><see cref="IGridCanvas"/> on an Avalonia <see cref="DrawingContext"/>. Coordinates are DIPs.</summary>
-public sealed class AvaloniaCanvas : IGridCanvas
+internal sealed class AvaloniaCanvas : IGridCanvas
 {
     private readonly DrawingContext _dc;
     private readonly AvaloniaResources _resources;
@@ -147,7 +147,7 @@ public sealed class AvaloniaCanvas : IGridCanvas
 }
 
 /// <summary>Brush, typeface, measurement and image caches for the Avalonia control.</summary>
-public sealed class AvaloniaResources : ITextMeasurer
+internal sealed class AvaloniaResources : ITextMeasurer
 {
     private readonly Dictionary<GridColor, ImmutableSolidColorBrush> _brushes = new();
     private readonly Dictionary<(GridColor, double), ImmutablePen> _pens = new();

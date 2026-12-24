@@ -71,7 +71,7 @@ public sealed class ColumnCalcsModule : GridModule
 
     private static void Fill(CalcRow calc, IReadOnlyList<Row> rows)
     {
-        calc.Values.Clear();
+        calc.ValueMap.Clear();
         var data = rows.Select(r => r.Data).ToList();
         foreach (var column in rows.Count > 0 ? rows[0].Table.Columns.Leaves : Array.Empty<Column>())
         {
@@ -81,7 +81,7 @@ public sealed class ColumnCalcsModule : GridModule
             if (func is null && name is not null) Calculations.TryGetValue(name, out func);
             if (func is null || column.Accessor is null) continue;
             var values = rows.Select(r => column.GetFieldValue(r.Data)).ToList();
-            calc.Values[column] = func(values, data, (calc.IsTop ? def.TopCalcParams : def.BottomCalcParams) ?? new ParamBag());
+            calc.ValueMap[column] = func(values, data, (calc.IsTop ? def.TopCalcParams : def.BottomCalcParams) ?? new ParamBag());
         }
     }
 

@@ -28,7 +28,7 @@ public sealed class MainForm : Form
         tools.Items.Add(Button("Add row", () =>
         {
             var row = Grid.AddRow(new Dictionary<string, object?> { ["id"] = Grid.GetDataCount() + 1, ["name"] = "New person", ["progress"] = 0, ["rating"] = 0, ["car"] = false }, top: true);
-            _grid.View!.ScrollToRow(row);
+            _grid.ScrollToRow(row);
         }));
         tools.Items.Add(Button("Delete selected", () =>
         {
@@ -62,7 +62,7 @@ public sealed class MainForm : Form
     public GridControl GridControl => _grid;
 
     private void UpdateStatus() =>
-        _status.Text = $"{Grid.RowManager.ActiveRows.Count} of {Grid.GetDataCount()} rows, {Grid.Selection.SelectedRows.Count} selected";
+        _status.Text = $"{Grid.GetDataCount(activeOnly: true)} of {Grid.GetDataCount()} rows, {Grid.Selection.SelectedRows.Count} selected";
 
     private static ToolStripButton Toggle(string text, Action<bool> apply)
     {

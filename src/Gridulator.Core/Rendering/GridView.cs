@@ -23,7 +23,7 @@ public enum ScrollPosition
 }
 
 /// <summary>Part of the grid under a point.</summary>
-public enum HitArea
+internal enum HitArea
 {
     /// <summary>Outside anything interactive.</summary>
     None,
@@ -57,7 +57,7 @@ public enum HitArea
 }
 
 /// <summary>Result of <see cref="GridView.HitTest"/>.</summary>
-public sealed class HitTestResult
+internal sealed class HitTestResult
 {
     internal HitTestResult(HitArea area) => Area = area;
 
@@ -87,7 +87,7 @@ public sealed class HitTestResult
 }
 
 /// <summary>A pagination button in the footer.</summary>
-public sealed class FooterButton
+internal sealed class FooterButton
 {
     internal FooterButton(string text, int page, bool enabled, bool active, string? tooltip)
     {
@@ -118,7 +118,7 @@ public sealed class FooterButton
 }
 
 /// <summary>An in-progress column drag shown by the painter.</summary>
-public sealed class ColumnDragFeedback
+internal sealed class ColumnDragFeedback
 {
     /// <summary>The column being moved or resized.</summary>
     public Column Column { get; internal set; } = null!;
@@ -137,7 +137,7 @@ public sealed class ColumnDragFeedback
 /// View state of a grid: viewport, scroll offsets, metrics, virtualization and hit testing.
 /// Platform controls own one, feed it size/scroll/measurer, and paint it with <see cref="GridPainter"/>.
 /// </summary>
-public sealed class GridView
+internal sealed class GridView
 {
     private readonly Dictionary<DisplayRow, int> _rowIndex = new();
     private IReadOnlyList<DisplayRow> _rows = Array.Empty<DisplayRow>();

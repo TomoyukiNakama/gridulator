@@ -9,7 +9,7 @@ namespace Gridulator.WinForms;
 /// <see cref="IGridCanvas"/> on a GDI+ <see cref="Graphics"/>. Coordinates are DIPs (1/96 inch);
 /// the caller applies the DPI scale as a world transform.
 /// </summary>
-public sealed class GdiCanvas : IGridCanvas
+internal sealed class GdiCanvas : IGridCanvas
 {
     private readonly Graphics _g;
     private readonly Stack<GraphicsState> _clips = new();
@@ -173,7 +173,7 @@ public sealed class GdiCanvas : IGridCanvas
 }
 
 /// <summary>Font, measurement and image caches shared by a control's canvases.</summary>
-public sealed class GdiResources : ITextMeasurer, IDisposable
+internal sealed class GdiResources : ITextMeasurer, IDisposable
 {
     private readonly Dictionary<(GridFont, bool), Font> _fonts = new();
     private readonly Dictionary<string, Image?> _images = new(StringComparer.OrdinalIgnoreCase);

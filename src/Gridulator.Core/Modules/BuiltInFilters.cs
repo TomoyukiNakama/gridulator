@@ -6,7 +6,7 @@ using Gridulator.Data;
 namespace Gridulator.Modules;
 
 /// <summary>The built-in filters (Tabulator <c>Filter.filters</c>).</summary>
-public static class BuiltInFilters
+internal static class BuiltInFilters
 {
     private static readonly Regex AndOr = new(@"\s+(AND|OR)\s+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     private static readonly Regex Whitespace = new(@"\s+", RegexOptions.CultureInvariant);

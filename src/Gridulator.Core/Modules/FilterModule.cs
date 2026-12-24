@@ -151,14 +151,14 @@ public sealed class FilterModule : GridModule
     public static bool HasHeaderFilter(Column column) => column?.Definition.HeaderFilter is not null && column.Field is not null;
 
     /// <summary>Kind of platform control for a column's header filter.</summary>
-    public static EditorKind HeaderFilterKind(Column column) =>
+    internal static EditorKind HeaderFilterKind(Column column) =>
         column is null ? EditorKind.Text : EditorRequest.KindOf(column.Definition.HeaderFilter);
 
     /// <summary>
     /// Choices for list / tickCross header filters. Lists use <c>headerFilterParams.values</c>, else the column's distinct values.
     /// The first entry is always "no filter" (null).
     /// </summary>
-    public static IReadOnlyList<KeyValuePair<object?, string>> HeaderFilterListValues(Column column)
+    internal static IReadOnlyList<KeyValuePair<object?, string>> HeaderFilterListValues(Column column)
     {
         if (column is null) throw new ArgumentNullException(nameof(column));
         var list = new List<KeyValuePair<object?, string>> { new(null, string.Empty) };

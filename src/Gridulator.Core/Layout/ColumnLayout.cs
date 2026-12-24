@@ -5,7 +5,7 @@ using Gridulator.Rendering;
 namespace Gridulator.Layout;
 
 /// <summary>Computes column widths for the table's <see cref="LayoutMode"/>.</summary>
-public static class ColumnLayout
+internal static class ColumnLayout
 {
     /// <summary>Rows sampled when sizing columns to their data (upstream measures the rendered rows).</summary>
     public const int SampleRows = 200;

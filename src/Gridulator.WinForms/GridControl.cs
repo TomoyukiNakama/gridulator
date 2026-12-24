@@ -62,12 +62,26 @@ public class GridControl : Control, IGridHost
     /// <summary>The view (scroll position, focus, hit testing).</summary>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public GridView? View => _view;
+    internal GridView? View => _view;
 
     /// <summary>The input controller.</summary>
     [Browsable(false)]
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public GridController? Controller => _controller;
+    internal GridController? Controller => _controller;
+
+    /// <summary>Scrolls a row into view (Tabulator <c>scrollToRow</c>).</summary>
+    public void ScrollToRow(Row row, ScrollPosition position = ScrollPosition.Nearest)
+    {
+        if (row is null) throw new ArgumentNullException(nameof(row));
+        _view?.ScrollToRow(row, position);
+    }
+
+    /// <summary>Scrolls a column into view (Tabulator <c>scrollToColumn</c>).</summary>
+    public void ScrollToColumn(Column column)
+    {
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        _view?.ScrollToColumn(column);
+    }
 
     /// <summary>A link cell was clicked. The URL is not opened automatically.</summary>
     public event EventHandler<string>? LinkClicked;
@@ -91,7 +105,6 @@ public class GridControl : Control, IGridHost
         {
             _table.Edit.EditStarted -= OnEditStarted;
             _table.Edit.EditEnded -= OnEditFinished;
-            _table.Edit.EditCancelled -= OnEditFinished;
         }
 
         if (_view is not null)
@@ -114,7 +127,6 @@ public class GridControl : Control, IGridHost
             _controller.LinkClicked += OnLinkClicked;
             table.Edit.EditStarted += OnEditStarted;
             table.Edit.EditEnded += OnEditFinished;
-            table.Edit.EditCancelled += OnEditFinished;
             UpdateLayout();
         }
 
@@ -387,7 +399,7 @@ public class GridControl : Control, IGridHost
     }
 
     /// <summary>Maps a WinForms key code to a grid key.</summary>
-    public static GridKey MapKey(Keys key) => key switch
+    internal static GridKey MapKey(Keys key) => key switch
     {
         Keys.Up => GridKey.Up,
         Keys.Down => GridKey.Down,

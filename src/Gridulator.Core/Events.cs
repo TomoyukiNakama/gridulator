@@ -2,7 +2,7 @@ namespace Gridulator;
 
 /// <summary>What needs refreshing after a table change.</summary>
 [Flags]
-public enum InvalidationKind
+internal enum InvalidationKind
 {
     /// <summary>Nothing.</summary>
     None = 0,
@@ -21,7 +21,7 @@ public enum InvalidationKind
 }
 
 /// <summary>Arguments for <see cref="GridTable.Invalidated"/>.</summary>
-public sealed class InvalidatedEventArgs : EventArgs
+internal sealed class InvalidatedEventArgs : EventArgs
 {
     /// <summary>Creates the arguments.</summary>
     public InvalidatedEventArgs(InvalidationKind kind) => Kind = kind;
@@ -48,6 +48,16 @@ public sealed class ColumnEventArgs : EventArgs
 
     /// <summary>The column.</summary>
     public Column Column { get; }
+}
+
+/// <summary>Arguments that refer to a cell.</summary>
+public sealed class CellEventArgs : EventArgs
+{
+    /// <summary>Creates the arguments.</summary>
+    public CellEventArgs(Cell cell) => Cell = cell;
+
+    /// <summary>The cell.</summary>
+    public Cell Cell { get; }
 }
 
 /// <summary>Arguments for a cell value change.</summary>

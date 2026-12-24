@@ -2,13 +2,13 @@
 namespace Gridulator;
 
 /// <summary>A data pipeline stage: filters/reorders data rows (e.g. filter = 10, sort = 20).</summary>
-public delegate List<Row>? DataPipelineHandler(List<Row> rows);
+internal delegate List<Row>? DataPipelineHandler(List<Row> rows);
 
 /// <summary>A display pipeline stage: turns rows into display rows (e.g. group = 20, page = 50).</summary>
-public delegate List<DisplayRow>? DisplayPipelineHandler(List<DisplayRow> rows);
+internal delegate List<DisplayRow>? DisplayPipelineHandler(List<DisplayRow> rows);
 
 /// <summary>Where a pipeline refresh starts (Tabulator <c>refreshActiveData</c> stages).</summary>
-public enum PipelineStage
+internal enum PipelineStage
 {
     /// <summary>Rerun everything.</summary>
     All,
@@ -27,7 +27,7 @@ public enum PipelineStage
 }
 
 /// <summary>Holds the table's rows and runs the data and display pipelines.</summary>
-public sealed class RowManager
+internal sealed class RowManager
 {
     private readonly GridTable _table;
     private readonly List<(DataPipelineHandler Handler, int Priority)> _dataPipeline = new();

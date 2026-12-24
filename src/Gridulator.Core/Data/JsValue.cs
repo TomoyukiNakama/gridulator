@@ -10,7 +10,7 @@ namespace Gridulator.Data;
 /// (truthiness, <c>Number()</c> coercion, <c>==</c> and relational comparison),
 /// so ported logic behaves the same way for the common cases.
 /// </summary>
-public static class JsValue
+internal static class JsValue
 {
     private static readonly DateTime Epoch = new(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
