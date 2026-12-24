@@ -444,6 +444,10 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         {
             if (_editorRequest != request || _committing) return;
             if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true }) return;
+
+            // Focus left the window (another application was activated): keep editing, as WinForms' Leave does.
+            // WPF gives the editor its focus back when the window is activated again.
+            if (Keyboard.FocusedElement is null) return;
             CommitEditor(EditorExit.Commit);
         }));
         AddChild(editor);
@@ -654,6 +658,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         StyleEditor(editor);
         editor.LostKeyboardFocus += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
         {
+            if (Keyboard.FocusedElement is null) return; // another application was activated
             if (_filterEditor == editor && !editor.IsKeyboardFocusWithin && editor is not ComboBox { IsDropDownOpen: true }) CloseHeaderFilter(apply: true);
         }));
         _filterEditor = editor;

@@ -17,6 +17,16 @@ public class TableOptions
     /// <summary>Generate columns from the first data row when no columns are defined (<c>autoColumns</c>).</summary>
     public bool AutoColumns { get; set; }
 
+    /// <summary>
+    /// Follow the data's change notifications (Tabulator <c>reactiveData</c>; default true here, false upstream).
+    /// Items added to, removed from or moved in an <see cref="System.Collections.Specialized.INotifyCollectionChanged"/>
+    /// or <see cref="System.ComponentModel.IBindingList"/> appear in the grid, item property changes
+    /// (<see cref="System.ComponentModel.INotifyPropertyChanged"/>) are redrawn, and rows added, deleted or edited in
+    /// the grid are written back to such a collection. Change the collection's items (add, remove, move) on the UI
+    /// thread only; property changes may come from any thread.
+    /// </summary>
+    public bool ReactiveData { get; set; } = true;
+
     /// <summary>Initial data (<c>data</c>). Items may be dictionaries or plain objects.</summary>
     public IEnumerable? Data { get; set; }
 

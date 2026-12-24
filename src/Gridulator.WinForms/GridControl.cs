@@ -1,3 +1,4 @@
+using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
 using System.Runtime.InteropServices;
@@ -48,7 +49,44 @@ public class GridControl : Control, IGridHost
         _vScroll.ValueChanged += (_, _) => OnScrollBar();
         _hScroll.ValueChanged += (_, _) => OnScrollBar();
         _filterTimer.Tick += (_, _) => ApplyHeaderFilter();
+
+        // The UI thread and its synchronization context (installed by the first control created on the thread).
+        _uiThread = Environment.CurrentManagedThreadId;
+        _uiContext = SynchronizationContext.Current;
     }
+
+    private readonly int _uiThread;
+    private readonly SynchronizationContext? _uiContext;
+    private object? _dataSource;
+
+    /// <summary>
+    /// The rows to show: a list, a <c>BindingList</c>, a <c>BindingSource</c>, a <c>DataTable</c> or <c>DataView</c>
+    /// (anything <see cref="IListSource"/> or <see cref="IEnumerable"/>). A collection with change notification is followed
+    /// as it changes and receives the grid's edits (<see cref="TableOptions.ReactiveData"/>). Without a
+    /// <see cref="Table"/>, one is created with columns generated from the items (<see cref="TableOptions.AutoColumns"/>).
+    /// Change the collection on the UI thread.
+    /// </summary>
+    [DefaultValue(null)]
+    [Category("Data")]
+    [AttributeProvider(typeof(IListSource))]
+    public object? DataSource
+    {
+        get => _dataSource;
+        set
+        {
+            if (ReferenceEquals(value, _dataSource)) return;
+            if (value is not null && value is not IListSource && value is not IEnumerable)
+            {
+                throw new ArgumentException("DataSource must be an IListSource (DataTable, DataSet) or an IEnumerable.", nameof(value));
+            }
+
+            _dataSource = value;
+            if (Table is { } table) table.SetData(ResolveDataSource());
+            else if (value is not null) Table = new GridTable(new TableOptions { AutoColumns = true });
+        }
+    }
+
+    private IEnumerable? ResolveDataSource() => _dataSource is IListSource source ? source.GetList() : _dataSource as IEnumerable;
 
     /// <summary>The table shown by this control. Assign one, or call <see cref="Load"/>.</summary>
     [Browsable(false)]
@@ -103,6 +141,8 @@ public class GridControl : Control, IGridHost
         CloseHeaderFilter(apply: false);
         if (_table is not null)
         {
+            // A table that is no longer shown (or a disposed control) must not be kept alive by the data source's events.
+            _table.ReactiveData.Suspend();
             _table.Edit.EditStarted -= OnEditStarted;
             _table.Edit.EditEnded -= OnEditFinished;
         }
@@ -120,6 +160,12 @@ public class GridControl : Control, IGridHost
         _controller = null;
         if (table is not null)
         {
+            var uiThread = _uiThread;
+            var context = _uiContext;
+            table.ReactiveData.IsUiThread = () => Environment.CurrentManagedThreadId == uiThread;
+            table.ReactiveData.PostToUi = context is null ? null : action => context.Post(_ => action(), null);
+            if (ResolveDataSource() is { } items) table.SetData(items);
+            table.ReactiveData.Resume();
             _view = new GridView(table) { Measurer = _resources, HasFocus = Focused };
             _controller = new GridController(_view, this);
             _view.RenderRequested += OnRenderRequested;

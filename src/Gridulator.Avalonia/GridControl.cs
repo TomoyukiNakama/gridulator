@@ -1,3 +1,4 @@
+using System.Collections;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
@@ -9,6 +10,8 @@ using Avalonia.Layout;
 using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Gridulator.Avalonia.Primitives;
 using Gridulator.Input;
 using Gridulator.Rendering;
@@ -39,13 +42,18 @@ public class GridControl : TemplatedControl
     public static readonly StyledProperty<GridTable?> TableProperty =
         AvaloniaProperty.Register<GridControl, GridTable?>(nameof(Table));
 
+    /// <summary>Identifies the <see cref="ItemsSource"/> property.</summary>
+    public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
+        AvaloniaProperty.Register<GridControl, IEnumerable?>(nameof(ItemsSource));
+
     private GridSurface? _surface;
     private bool _themeResolvedHere;
     private bool _settingTheme;
 
     static GridControl()
     {
-        TableProperty.Changed.AddClassHandler<GridControl>((c, e) => c.OnTableChanged(e.NewValue as GridTable));
+        TableProperty.Changed.AddClassHandler<GridControl>((c, e) => c.OnTableChanged(e.OldValue as GridTable, e.NewValue as GridTable));
+        ItemsSourceProperty.Changed.AddClassHandler<GridControl>((c, e) => c.OnItemsSourceChanged(e.NewValue as IEnumerable));
 
         // Keyboard focus lives on the surface; Focus() on the control forwards it there (see OnGotFocus).
         FocusableProperty.OverrideDefaultValue<GridControl>(true);
@@ -73,6 +81,18 @@ public class GridControl : TemplatedControl
         set => SetValue(TableProperty, value);
     }
 
+    /// <summary>
+    /// The rows to show, typically bound to a view model's collection. An <c>ObservableCollection</c> or
+    /// <c>BindingList</c> is followed as it changes and receives the grid's edits (<see cref="TableOptions.ReactiveData"/>).
+    /// Without a <see cref="Table"/>, one is created with columns generated from the items
+    /// (<see cref="TableOptions.AutoColumns"/>). Change the collection on the UI thread.
+    /// </summary>
+    public IEnumerable? ItemsSource
+    {
+        get => GetValue(ItemsSourceProperty);
+        set => SetValue(ItemsSourceProperty, value);
+    }
+
     /// <summary>A link cell was clicked. The URL is not opened automatically.</summary>
     public event EventHandler<string>? LinkClicked;
 
@@ -85,7 +105,7 @@ public class GridControl : TemplatedControl
     /// <summary>The input controller.</summary>
     internal GridController? Controller => _surface?.Controller;
 
-    /// <summary>Creates a table from options and shows it.</summary>
+    /// <summary>Creates a table from options and shows it. A set <see cref="ItemsSource"/> replaces <see cref="TableOptions.Data"/>.</summary>
     public GridTable Load(TableOptions options)
     {
         var table = new GridTable(options);
@@ -171,9 +191,39 @@ public class GridControl : TemplatedControl
         if (e is not null && ReferenceEquals(e.Source, this)) _surface?.Focus();
     }
 
-    private void OnTableChanged(GridTable? table)
+    private void OnTableChanged(GridTable? oldTable, GridTable? table)
     {
+        // A table that is no longer shown must not be kept alive by the data source's events.
+        oldTable?.ReactiveData.Suspend();
+        if (table is not null)
+        {
+            table.ReactiveData.PostToUi = action => Dispatcher.UIThread.Post(action);
+            table.ReactiveData.IsUiThread = Dispatcher.UIThread.CheckAccess;
+            if (ItemsSource is { } items) table.SetData(items);
+            if (!this.IsAttachedToVisualTree()) table.ReactiveData.Suspend();
+        }
+
         if (_surface is not null) _surface.Table = table;
+    }
+
+    private void OnItemsSourceChanged(IEnumerable? items)
+    {
+        if (Table is { } table) table.SetData(items);
+        else if (items is not null) Table = new GridTable(new TableOptions { AutoColumns = true });
+    }
+
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        Table?.ReactiveData.Resume();
+    }
+
+    /// <inheritdoc />
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        Table?.ReactiveData.Suspend();
     }
 
     private void OnLinkClicked(object? sender, string url) => LinkClicked?.Invoke(this, url);

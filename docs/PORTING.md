@@ -59,7 +59,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Page | `page` | 0 | ✅ | PageModule | ローカルのみ。カウンタ rows/pages |
 | Popup | `popup` | 0 | ⬜ |  | 未着手（Menu/Tooltip の前提） |
 | Print | `print` | 0 | ➖ |  | 移植しない |
-| ReactiveData | `reactiveData` | 0 | ⬜ |  | 未着手（INotifyCollectionChanged で別設計の候補） |
+| ReactiveData | `reactiveData` | 0 | ✅ | ReactiveDataModule (internal) | 配列の差し替えではなく INotifyCollectionChanged / IBindingList / INotifyPropertyChanged を購読。既定 true（上流 false）。グリッドでの行追加・削除・編集を通知付きコレクションへ書き戻す（上流は行の追加・削除を書き戻さない）。構造変更は UI スレッドのみ（他スレッドは例外）、項目のプロパティ変更は UI スレッドへ送ってまとめる。データツリーの子配列の監視（watchTreeChildren）は未移植。各コントロールの ItemsSource（WPF/Avalonia）/ DataSource（WinForms） |
 | ResizeColumns | `resizeColumns` | 0 | ✅ | GridController | ドラッグ、ダブルクリックで自動幅 |
 | ResizeRows | `resizeRows` | 0 | ⬜ |  |  |
 | ResizeTable | `resizeTable` | 0 | ✅ | 各 GridControl | サイズ変更で再レイアウト |

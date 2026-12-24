@@ -442,6 +442,9 @@ public sealed class GridSurface : Control, IGridHost
         return editor;
     }
 
+    /// <summary>True when nothing in this window has focus (the window was deactivated), as opposed to focus moving on.</summary>
+    private bool FocusLeftWindow() => TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is null;
+
     private void OnEditStarted(object? sender, EditorRequest request)
     {
         CloseEditor();
@@ -454,6 +457,7 @@ public sealed class GridSurface : Control, IGridHost
         {
             if (_editorRequest != request || _committing) return;
             if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true }) return;
+            if (FocusLeftWindow()) return; // another application was activated: keep editing
             CommitEditor(EditorExit.Commit);
         });
         AddChild(editor);
@@ -652,6 +656,7 @@ public sealed class GridSurface : Control, IGridHost
 
         editor.LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
         {
+            if (FocusLeftWindow()) return;
             if (_filterEditor == editor && !editor.IsKeyboardFocusWithin && editor is not ComboBox { IsDropDownOpen: true }) CloseHeaderFilter(apply: true);
         });
         _filterEditor = editor;

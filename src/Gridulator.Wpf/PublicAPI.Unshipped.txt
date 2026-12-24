@@ -15,3 +15,6 @@ Gridulator.Wpf.Primitives.GridSurface.GridSurface() -> void
 override Gridulator.Wpf.GridControl.OnApplyTemplate() -> void
 override Gridulator.Wpf.GridControl.OnGotKeyboardFocus(System.Windows.Input.KeyboardFocusChangedEventArgs! e) -> void
 static readonly Gridulator.Wpf.GridControl.TableProperty -> System.Windows.DependencyProperty!
+static readonly Gridulator.Wpf.GridControl.ItemsSourceProperty -> System.Windows.DependencyProperty!
+Gridulator.Wpf.GridControl.ItemsSource.get -> System.Collections.IEnumerable?
+Gridulator.Wpf.GridControl.ItemsSource.set -> void

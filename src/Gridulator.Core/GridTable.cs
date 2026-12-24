@@ -1,5 +1,6 @@
 // Ported from Tabulator (MIT) src/js/core/Tabulator.js and RowManager.js (data API).
 using System.Collections;
+using System.ComponentModel;
 using Gridulator.Data;
 using Gridulator.Modules;
 using Gridulator.Rendering;
@@ -41,6 +42,7 @@ public sealed class GridTable
         Calcs = Add(new ColumnCalcsModule(this));
         Clipboard = Add(new ClipboardModule(this));
         Export = Add(new ExportModule(this));
+        ReactiveData = Add(new ReactiveDataModule(this));
 
         _invalidateBlock++;
         try
@@ -151,6 +153,9 @@ public sealed class GridTable
     /// <summary>CSV/JSON export.</summary>
     public ExportModule Export { get; }
 
+    /// <summary>Follows the source collection's change notifications (<see cref="TableOptions.ReactiveData"/>).</summary>
+    internal ReactiveDataModule ReactiveData { get; }
+
     // ---- events ----
 
     /// <summary>Something needs to be redrawn or re-laid out.</summary>
@@ -231,16 +236,25 @@ public sealed class GridTable
     public void SetData(IEnumerable? data)
     {
         DataLoadingInternal?.Invoke();
+        ReactiveData.Flush();
         foreach (var r in RowManager.Rows) r.IsDeleted = true;
         RowManager.Rows.Clear();
+        ReactiveData.OnDataLoading(data);
         var items = data?.Cast<object?>().Where(x => x is not null).Cast<object>().ToList() ?? new List<object>();
 
-        if (Options.AutoColumns && Columns.Leaves.Count == 0 && items.Count > 0)
+        if (Options.AutoColumns && Columns.Leaves.Count == 0)
         {
-            Columns.SetColumns(ColumnManager.GenerateAutoColumns(items[0]));
+            if (items.Count > 0) Columns.SetColumns(ColumnManager.GenerateAutoColumns(items[0]));
+            else if (data is ITypedList typed) Columns.SetColumns(ColumnManager.GenerateAutoColumns(typed.GetItemProperties(null)));
         }
 
-        foreach (var item in items) RowManager.Rows.Add(CreateRow(item));
+        foreach (var item in items)
+        {
+            var row = CreateRow(item);
+            RowManager.Rows.Add(row);
+            ReactiveData.OnRowAdded(row, fromGrid: false);
+        }
+
         RowManager.ResetPipelineCache();
         RowManager.RefreshActiveData();
         Invalidate(Options.LayoutColumnsOnNewData ? InvalidationKind.ColumnLayout | InvalidationKind.Layout : InvalidationKind.Rows);
@@ -288,6 +302,7 @@ public sealed class GridTable
             rows.Add(row);
         }
 
+        ReactiveData.OnRowAdded(row, fromGrid: true);
         RowManager.RefreshActiveData();
         if (recordHistory) RowAddedInternal?.Invoke(row);
         RowAdded?.Invoke(this, new RowEventArgs(row));
@@ -337,7 +352,7 @@ public sealed class GridTable
             }
             else
             {
-                new FieldAccessor(kv.Key, Options.NestedFieldSeparator).SetValue(row.Data, value);
+                using (ReactiveData.Block()) new FieldAccessor(kv.Key, Options.NestedFieldSeparator).SetValue(row.Data, value);
             }
         }
 
@@ -376,8 +391,16 @@ public sealed class GridTable
         var isTreeChild = row.TreeParent is not null;
         if (recordHistory && !isTreeChild) RowDeletingInternal?.Invoke(row);
         Selection.OnRowDeleted(row);
-        if (isTreeChild) DataTree.RemoveChild(row);
-        else RowManager.Rows.Remove(row);
+        if (isTreeChild)
+        {
+            DataTree.RemoveChild(row);
+        }
+        else
+        {
+            RowManager.Rows.Remove(row);
+            ReactiveData.OnRowRemoved(row, fromGrid: true);
+        }
+
         row.IsDeleted = true;
         RowManager.RefreshActiveData();
         RowDeleted?.Invoke(this, new RowEventArgs(row));
@@ -429,19 +452,39 @@ public sealed class GridTable
     /// Data rows (Tabulator <c>getRows</c>): all rows in load order, the filtered and sorted rows, or the rows in
     /// display order (current page, expanded groups and tree children). Group and calculation rows are not included.
     /// </summary>
-    public IReadOnlyList<Row> GetRows(RowRange range = RowRange.All) => range switch
+    public IReadOnlyList<Row> GetRows(RowRange range = RowRange.All)
     {
-        RowRange.Active => RowManager.ActiveRows.ToList().AsReadOnly(),
-        RowRange.Display => RowManager.DisplayRows.OfType<Row>().ToList().AsReadOnly(),
-        _ => RowManager.Rows.AsReadOnly(),
-    };
+        ReactiveData.Flush();
+        return range switch
+        {
+            RowRange.Active => RowManager.ActiveRows.ToList().AsReadOnly(),
+            RowRange.Display => RowManager.DisplayRows.OfType<Row>().ToList().AsReadOnly(),
+            _ => RowManager.Rows.AsReadOnly(),
+        };
+    }
 
     /// <summary>Data objects (Tabulator <c>getData</c>). <paramref name="activeOnly"/> returns filtered/sorted data.</summary>
-    public IReadOnlyList<object> GetData(bool activeOnly = false) =>
-        (activeOnly ? RowManager.ActiveRows : RowManager.Rows).Select(r => r.Data).ToList();
+    public IReadOnlyList<object> GetData(bool activeOnly = false)
+    {
+        ReactiveData.Flush();
+        return (activeOnly ? RowManager.ActiveRows : RowManager.Rows).Select(r => r.Data).ToList();
+    }
 
     /// <summary>Row count (all, or after filtering).</summary>
-    public int GetDataCount(bool activeOnly = false) => activeOnly ? RowManager.ActiveRows.Count : RowManager.Rows.Count;
+    public int GetDataCount(bool activeOnly = false)
+    {
+        ReactiveData.Flush();
+        return activeOnly ? RowManager.ActiveRows.Count : RowManager.Rows.Count;
+    }
+
+    /// <summary>A source item changed (reactive data): like <see cref="UpdateRow"/> after the values were written.</summary>
+    internal void OnRowRefreshedFromSource(Row row)
+    {
+        Calcs.Recalculate();
+        RowUpdated?.Invoke(this, new RowEventArgs(row));
+        DataChanged?.Invoke(this, EventArgs.Empty);
+        Invalidate(InvalidationKind.Render);
+    }
 
     // ---- columns ----
 

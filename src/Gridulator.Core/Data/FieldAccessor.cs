@@ -1,6 +1,7 @@
 // Ported from Tabulator (MIT) src/js/core/column/Column.js (getFieldValue / setFieldValue, nested fields).
 using System.Collections;
 using System.Collections.Concurrent;
+using System.ComponentModel;
 using System.Reflection;
 
 namespace Gridulator.Data;
@@ -8,7 +9,8 @@ namespace Gridulator.Data;
 /// <summary>
 /// Reads and writes a (possibly nested) field on a row's data object.
 /// Supports <see cref="IDictionary{TKey,TValue}"/> with string keys, non-generic
-/// <see cref="IDictionary"/>, and plain objects (public properties and fields).
+/// <see cref="IDictionary"/>, <see cref="ICustomTypeDescriptor"/> items such as DataRowView (through their property
+/// descriptors), and plain objects (public properties and fields).
 /// </summary>
 internal sealed class FieldAccessor
 {
@@ -88,6 +90,12 @@ internal sealed class FieldAccessor
                 if (nd.Contains(name)) { value = nd[name]; return true; }
                 value = null;
                 return false;
+            case ICustomTypeDescriptor:
+                var descriptor = FindDescriptor(target, name);
+                if (descriptor is null) { value = null; return false; }
+                value = descriptor.GetValue(target);
+                if (value is DBNull) value = null;
+                return true;
         }
 
         var member = GetMember(target.GetType(), name);
@@ -106,11 +114,28 @@ internal sealed class FieldAccessor
             case IDictionary nd:
                 nd[name] = value;
                 return;
+            case ICustomTypeDescriptor:
+                var descriptor = FindDescriptor(target, name)
+                    ?? throw new InvalidOperationException($"Item '{target.GetType().Name}' has no property '{name}'.");
+                if (descriptor.IsReadOnly) throw new InvalidOperationException($"Property '{name}' is read-only.");
+                // A DataTable stores "no value" as DBNull, not as the column type's default.
+                var converted = value is null && target is System.Data.DataRowView ? DBNull.Value : ValueConverter.ConvertTo(value, descriptor.PropertyType);
+                descriptor.SetValue(target, converted);
+
+                // A DataRowView starts an edit on the first write; end it so the DataTable gets the value.
+                if (target is System.Data.DataRowView { IsEdit: true } rowView) rowView.EndEdit();
+                return;
         }
 
         var member = GetMember(target.GetType(), name)
             ?? throw new InvalidOperationException($"Type '{target.GetType().Name}' has no writable member '{name}'.");
         member.Set(target, value);
+    }
+
+    private static PropertyDescriptor? FindDescriptor(object target, string name)
+    {
+        var properties = TypeDescriptor.GetProperties(target);
+        return properties.Find(name, ignoreCase: false) ?? properties.Find(name, ignoreCase: true);
     }
 
     private static MemberAccess? GetMember(Type type, string name) =>

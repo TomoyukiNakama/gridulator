@@ -1,4 +1,6 @@
 // Ported from Tabulator (MIT) src/js/core/ColumnManager.js and modules/FrozenColumns/FrozenColumns.js
+using System.ComponentModel;
+
 namespace Gridulator;
 
 /// <summary>Holds the table's columns.</summary>
@@ -178,6 +180,9 @@ internal sealed class ColumnManager
             case IReadOnlyDictionary<string, object?> rd:
                 foreach (var kv in rd) defs.Add(AutoDef(kv.Key, kv.Value?.GetType()));
                 break;
+            case ICustomTypeDescriptor:
+                // DataRowView and other descriptor-based items: the descriptor's properties, not the CLR ones.
+                return GenerateAutoColumns(TypeDescriptor.GetProperties(sample));
             default:
                 foreach (var p in sample.GetType().GetProperties().Where(p => p.CanRead && p.GetIndexParameters().Length == 0))
                     defs.Add(AutoDef(p.Name, p.PropertyType));
@@ -186,6 +191,11 @@ internal sealed class ColumnManager
 
         return defs;
     }
+
+    /// <summary>Columns from property descriptors (ITypedList, e.g. an empty DataView).</summary>
+    internal static List<ColumnDefinition> GenerateAutoColumns(PropertyDescriptorCollection properties) =>
+        properties.Cast<PropertyDescriptor>().Where(p => !typeof(System.Collections.IList).IsAssignableFrom(p.PropertyType) || p.PropertyType == typeof(string))
+            .Select(p => AutoDef(p.Name, p.PropertyType)).ToList();
 
     private static ColumnDefinition AutoDef(string name, Type? type)
     {

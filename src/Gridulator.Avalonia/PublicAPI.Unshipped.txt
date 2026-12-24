@@ -19,3 +19,8 @@ override Gridulator.Avalonia.GridControl.OnPropertyChanged(Avalonia.AvaloniaProp
 override Gridulator.Avalonia.Primitives.GridSurface.Render(Avalonia.Media.DrawingContext! context) -> void
 static Gridulator.Avalonia.GridControl.DefaultTheme.get -> Avalonia.Styling.ControlTheme!
 static readonly Gridulator.Avalonia.GridControl.TableProperty -> Avalonia.StyledProperty<Gridulator.GridTable?>!
+override Gridulator.Avalonia.GridControl.OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+override Gridulator.Avalonia.GridControl.OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs! e) -> void
+static readonly Gridulator.Avalonia.GridControl.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
+Gridulator.Avalonia.GridControl.ItemsSource.get -> System.Collections.IEnumerable?
+Gridulator.Avalonia.GridControl.ItemsSource.set -> void

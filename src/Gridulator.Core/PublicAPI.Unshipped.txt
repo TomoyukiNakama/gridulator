@@ -911,3 +911,5 @@ virtual Gridulator.MutatorFunc.Invoke(object? value, object! data, string! type,
 virtual Gridulator.RowFilterFunc.Invoke(object! rowData, Gridulator.Data.ParamBag! parameters) -> bool
 virtual Gridulator.SorterFunc.Invoke(object? a, object? b, Gridulator.Row! aRow, Gridulator.Row! bRow, Gridulator.Column! column, Gridulator.SortDirection dir, Gridulator.Data.ParamBag! parameters) -> int
 virtual Gridulator.ValidatorFunc.Invoke(Gridulator.Cell! cell, object? value, object? parameter) -> bool
+Gridulator.TableOptions.ReactiveData.get -> bool
+Gridulator.TableOptions.ReactiveData.set -> void

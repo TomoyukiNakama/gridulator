@@ -101,7 +101,9 @@ public sealed class Column
     internal void SetFieldValue(object data, object? value)
     {
         if (Accessor is null) throw new InvalidOperationException($"Column '{Title}' has no field.");
-        Accessor.SetValue(data, value);
+
+        // The grid's own write must not come back as a change notification (upstream cell-value-save-before/after).
+        using (Table.ReactiveData.Block()) Accessor.SetValue(data, value);
     }
 
     /// <summary>All leaf columns under this column (itself if a leaf).</summary>

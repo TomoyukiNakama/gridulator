@@ -22,3 +22,5 @@ override Gridulator.WinForms.GridControl.OnMouseUp(System.Windows.Forms.MouseEve
 override Gridulator.WinForms.GridControl.OnMouseWheel(System.Windows.Forms.MouseEventArgs! e) -> void
 override Gridulator.WinForms.GridControl.OnPaint(System.Windows.Forms.PaintEventArgs! e) -> void
 override Gridulator.WinForms.GridControl.OnSizeChanged(System.EventArgs! e) -> void
+Gridulator.WinForms.GridControl.DataSource.get -> object?
+Gridulator.WinForms.GridControl.DataSource.set -> void

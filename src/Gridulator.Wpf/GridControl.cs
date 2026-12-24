@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -32,7 +33,12 @@ public class GridControl : Control
     /// <summary>Identifies the <see cref="Table"/> property.</summary>
     public static readonly DependencyProperty TableProperty = DependencyProperty.Register(
         nameof(Table), typeof(GridTable), typeof(GridControl),
-        new FrameworkPropertyMetadata(null, (d, e) => ((GridControl)d).OnTableChanged((GridTable?)e.NewValue)));
+        new FrameworkPropertyMetadata(null, (d, e) => ((GridControl)d).OnTableChanged((GridTable?)e.OldValue, (GridTable?)e.NewValue)));
+
+    /// <summary>Identifies the <see cref="ItemsSource"/> property.</summary>
+    public static readonly DependencyProperty ItemsSourceProperty = DependencyProperty.Register(
+        nameof(ItemsSource), typeof(IEnumerable), typeof(GridControl),
+        new FrameworkPropertyMetadata(null, (d, e) => ((GridControl)d).OnItemsSourceChanged((IEnumerable?)e.NewValue)));
 
     private GridSurface? _surface;
 
@@ -44,11 +50,31 @@ public class GridControl : Control
         KeyboardNavigation.IsTabStopProperty.OverrideMetadata(typeof(GridControl), new FrameworkPropertyMetadata(false));
     }
 
+    /// <summary>Creates the control.</summary>
+    public GridControl()
+    {
+        // Data source events are followed only while the control is in a window (see OnTableChanged).
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
     /// <summary>The table shown by this control.</summary>
     public GridTable? Table
     {
         get => (GridTable?)GetValue(TableProperty);
         set => SetValue(TableProperty, value);
+    }
+
+    /// <summary>
+    /// The rows to show, typically bound to a view model's collection. An <c>ObservableCollection</c>,
+    /// <c>BindingList</c> or <c>DataView</c> is followed as it changes and receives the grid's edits
+    /// (<see cref="TableOptions.ReactiveData"/>). Without a <see cref="Table"/>, one is created with columns generated
+    /// from the items (<see cref="TableOptions.AutoColumns"/>). Change the collection on the UI thread.
+    /// </summary>
+    public IEnumerable? ItemsSource
+    {
+        get => (IEnumerable?)GetValue(ItemsSourceProperty);
+        set => SetValue(ItemsSourceProperty, value);
     }
 
     /// <summary>A link cell was clicked. The URL is not opened automatically.</summary>
@@ -63,7 +89,7 @@ public class GridControl : Control
     /// <summary>The input controller.</summary>
     internal GridController? Controller => _surface?.Controller;
 
-    /// <summary>Creates a table from options and shows it.</summary>
+    /// <summary>Creates a table from options and shows it. A set <see cref="ItemsSource"/> replaces <see cref="TableOptions.Data"/>.</summary>
     public GridTable Load(TableOptions options)
     {
         var table = new GridTable(options);
@@ -103,10 +129,31 @@ public class GridControl : Control
         _surface.Table = Table;
     }
 
-    private void OnTableChanged(GridTable? table)
+    private void OnTableChanged(GridTable? oldTable, GridTable? table)
     {
+        // A table that is no longer shown must not be kept alive by the data source's events.
+        oldTable?.ReactiveData.Suspend();
+        if (table is not null)
+        {
+            var dispatcher = Dispatcher;
+            table.ReactiveData.PostToUi = action => dispatcher.BeginInvoke(action);
+            table.ReactiveData.IsUiThread = dispatcher.CheckAccess;
+            if (ItemsSource is { } items) table.SetData(items);
+            if (!IsLoaded) table.ReactiveData.Suspend();
+        }
+
         if (_surface is not null) _surface.Table = table;
     }
+
+    private void OnItemsSourceChanged(IEnumerable? items)
+    {
+        if (Table is { } table) table.SetData(items);
+        else if (items is not null) Table = new GridTable(new TableOptions { AutoColumns = true });
+    }
+
+    private void OnLoaded(object sender, RoutedEventArgs e) => Table?.ReactiveData.Resume();
+
+    private void OnUnloaded(object sender, RoutedEventArgs e) => Table?.ReactiveData.Suspend();
 
     private void OnLinkClicked(object? sender, string url) => LinkClicked?.Invoke(this, url);
 
