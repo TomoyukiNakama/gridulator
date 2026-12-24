@@ -1,0 +1,11 @@
+-- 150 で確定
+CellEditing: 価格
+CellValueChanged: 価格 360 → 150（Edit）
+CellEdited: 価格 360 → 150
+-- 取り消し
+CellEditing: 価格
+CellEditCancelled: 価格
+-- 同じ値で確定
+CellEditing: 価格
+-- SetValue
+CellValueChanged: 商品名 りんご → ふじりんご（Api）

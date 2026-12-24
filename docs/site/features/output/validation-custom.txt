@@ -1,0 +1,4 @@
+Name に「テスト用」: [function]
+Name に「りんご」: []
+Stock に「25」: [multipleOf:10]
+Stock に「30」: []
