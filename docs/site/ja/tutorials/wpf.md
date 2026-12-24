@@ -46,7 +46,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 
 商品を表すクラスを作ります。
 値が変わったことを表に知らせるため、`INotifyPropertyChanged` を実装します。
-これは手順 6 の「データと連動させる」で使います。表示するだけなら、普通のプロパティでもかまいません。
+これは手順 7 の「データと連動させる」で使います。表示するだけなら、普通のプロパティでもかまいません。
 
 [!code-csharp[](../../../../samples/Docs/Shared/Product.cs#product)]
 
@@ -250,4 +250,4 @@ XAML では、コードから呼べるようにコントロールに名前を付
 
 - [WinForms のチュートリアル](winforms.md)
 - [Avalonia のチュートリアル](avalonia.md)
-- 機能ごとの説明と逆引きは作成中です。
+- 機能ごとの説明は[機能ガイド](../features/index.md)にあります。

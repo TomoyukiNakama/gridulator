@@ -85,7 +85,7 @@
 | Locale | 今の言語の名前。英語のときは `"default"` |
 | LocaleChanged | `SetLocale` で言語を切り替えたときに起きるイベント |
 | `Text(キー)` | 今の言語の文言 |
-| Culture | 今の言語に合う `CultureInfo`。英語（`"default"`）のときと、名前に合うカルチャがないときは `null` |
+| Culture | 今の言語に合う `CultureInfo`。英語（`"default"`）のときと、.NET がその名前のカルチャを作れないときは `null`。.NET 8 以降では、`"xx"` のように実在しないが形の正しい名前でもカルチャが作られ、`null` にならないことがある |
 
 `Culture` は、文字の列の並べ替えで `SorterParams` の `locale` を `true` にしたときに、比べ方の言語として使います（[並べ替え](sorting.md)）。
 

@@ -258,4 +258,4 @@ When you change data from another thread, these rules apply:
 
 - [WPF tutorial](wpf.md)
 - [WinForms tutorial](winforms.md)
-- Feature-by-feature guides and a task index are being written.
+- The [feature guide](../features/index.md) explains each feature.

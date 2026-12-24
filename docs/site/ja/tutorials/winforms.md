@@ -247,4 +247,4 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 
 - [WPF のチュートリアル](wpf.md)
 - [Avalonia のチュートリアル](avalonia.md)
-- 機能ごとの説明と逆引きは作成中です。
+- 機能ごとの説明は[機能ガイド](../features/index.md)にあります。

@@ -250,4 +250,4 @@ When you change data from another thread, these rules apply:
 
 - [WinForms tutorial](winforms.md)
 - [Avalonia tutorial](avalonia.md)
-- Feature-by-feature guides and a task index are being written.
+- The [feature guide](../features/index.md) explains each feature.

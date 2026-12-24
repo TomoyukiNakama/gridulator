@@ -86,7 +86,7 @@ Use `Localize` on `GridTable`. When you switch, the grid's text changes right aw
 | `Locale` | The current language name. `"default"` for English |
 | `LocaleChanged` | Event raised when `SetLocale` switches the language |
 | `Text(key)` | The text of the key in the current language |
-| `Culture` | The `CultureInfo` that matches the current language. `null` for English (`"default"`) and when no culture matches the name |
+| `Culture` | The `CultureInfo` that matches the current language. `null` for English (`"default"`) and when .NET cannot make a culture from the name. On .NET 8 and later, an unknown but well-formed name such as `"xx"` can still make a culture, so it is not `null` |
 
 `Culture` is used as the comparison language when you sort a text column with `locale` set to `true` in `SorterParams` (see [Sorting](sorting.md)).
 
