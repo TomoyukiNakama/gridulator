@@ -159,7 +159,9 @@ P-001	77
   そうでないときは、貼り付けた行をすべて足します。
 - `"update"` で足す行は、1 行ずつ足します。`AddRowPos` が `Top` のときは、逆の順で先頭に並びます。
 - `"replace"` は、`SetData` と同じように表のデータを入れ替えます。
-  `ItemsSource` などのコレクションと連動しているときは、連動が切れます。コレクションの中身は変わりません。
+  表が変えられるコレクション（読み取り専用でない `ObservableCollection`、`BindingList`、`BindingSource`、`DataView`）を追いかけているときは、そのコレクションの項目を貼り付けた行に入れ替えます。連動はそのまま続きます。
+  それ以外のデータでは、コレクションを変えません。表は貼り付けた行を出し、`ItemsSource`（WinForms では `DataSource`）もそれに変わります。
+  [データ連動](binding.md#コードからデータを入れ替える) を見てください。
 - セルの範囲（四角い範囲）を選んでコピーする機能は、未対応です。コピーできるのは、行か 1 つのセルです。
 - `ClipboardCopyRowRange` と `ClipboardPasteAction` に、表にない名前を書いても例外は起きません。
   `ClipboardCopyRowRange` は `"active"`、`ClipboardPasteAction` は `"insert"` として動きます。

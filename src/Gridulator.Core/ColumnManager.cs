@@ -36,6 +36,7 @@ internal sealed class ColumnManager
 
     private Column Create(ColumnDefinition def, Column? parent)
     {
+        GridWarnings.CheckColumn(def);
         var col = new Column(_table, def, parent);
         if (def.Columns is { Count: > 0 })
         {

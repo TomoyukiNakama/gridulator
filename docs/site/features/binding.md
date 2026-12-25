@@ -110,6 +110,8 @@ These operations in the table are also reflected in the collection.
 | Cell edits, `UpdateRow`, paste | The value goes into the item's property |
 | `AddRow`, `AddData`, pasting rows | Adds an item, at the position that matches the order of the table rows |
 | `DeleteRow` | Removes the item |
+| `ClearData` | Removes all items (see [Replacing the data from code](#replacing-the-data-from-code)) |
+| Paste with `ClipboardPasteAction = "replace"` | Removes all items and adds the pasted rows |
 | Undo and redo (`History`) | Reflected in the same way as the operations above |
 
 Cell values are written directly to the item object.
@@ -118,7 +120,25 @@ So cell edits go into the item whatever collection you passed (even `List<T>`).
 You can pass `AddRow` data of a different type from the collection's items (for example, a `Dictionary` for a collection of `Product`).
 In that case the row is added only to the table, not to the collection.
 
-### DataTable and DataView
+### Replacing the data from code
+
+The table has methods that replace all of its rows: `SetData`, `ReplaceData` and `ClearData`.
+While the table follows a collection, they work as follows.
+
+| Method | The collection | What the table follows afterwards | `ItemsSource` (`DataSource` in WinForms) |
+|---|---|---|---|
+| `SetData(newData)`, `ReplaceData(newData)` | Not changed | `newData` | Changes to `newData` |
+| `ClearData()` | Emptied | The same collection | Does not change |
+| Paste with `ClipboardPasteAction = "replace"` | Emptied, then the pasted rows are added | The same collection | Does not change |
+
+- `ClearData` and the `"replace"` paste change the collection only when the table can change it: an `ObservableCollection`, `BindingList`, `BindingSource` or `DataView` that is not read-only, with `ReactiveData` on.
+  For any other data (for example, `List<T>`, an array or a `ReadOnlyObservableCollection`), the collection is not changed. The table lets go of it, as with `SetData(null)` (or `SetData` with the pasted rows), and `ItemsSource` changes to match.
+- `ItemsSource` always names the data that the table shows.
+  In WPF and Avalonia it is changed with `SetCurrentValue`, so a binding on `ItemsSource` stays in place.
+  When the view model's property later gets a new collection, the table shows that collection again.
+- `ItemsSource` changes only when you set `ItemsSource` yourself. If you only use `Table` (or `Load`), `ItemsSource` stays `null`.
+- To show different data and keep the view model in step, change the view model's collection (or its property), not the table.
+
 
 Pass a `DataTable` through a `DataView`.
 
@@ -200,9 +220,9 @@ This is the output after adding 1 item to the collection and then deleting 1 row
 - Always add to and remove from the collection on the UI thread. Doing it on another thread throws an exception.
 - When item values change, the sort and filter are not run again. To re-sort, set the sort again from code.
 - `List<T>` and arrays stay as they were when the table was created. Items added later do not appear in the table.
-- When you call `SetData`, `ReplaceData` or `ClearData` from code, the table switches to the new data and stops following the previous collection.
-  The collection's contents do not change. To empty the collection, call the collection's `Clear`.
-  (See also [Adding, deleting and updating rows](rows.md).)
+- When you call `SetData` or `ReplaceData` from code, the table switches to the new data and stops following the previous collection. `ItemsSource` (`DataSource` in WinForms) changes to the new data.
+  `ClearData` empties a collection that the table can change, and keeps following it.
+  (See [Replacing the data from code](#replacing-the-data-from-code) and [Adding, deleting and updating rows](rows.md).)
 - When you set another collection to `ItemsSource` (`DataSource` in WinForms), the table switches to that collection.
 - Changes to item values appear in the table only for classes that implement `INotifyPropertyChanged` (or for `DataView`).
 - If you set something to the WinForms `DataSource` that is neither a list nor a list source (`IListSource`), an `ArgumentException` is thrown.

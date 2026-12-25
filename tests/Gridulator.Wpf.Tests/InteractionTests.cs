@@ -224,4 +224,36 @@ public class InteractionTests
         f.Key(Key.Down);
         Assert.Same(f.View.Rows.OfType<Row>().ElementAt(2), f.Grid.FocusedCell!.Row);
     });
+    [Fact]
+    public void Press_on_the_editor_opened_by_a_click_raises_CellDoubleClick() => Sta(() =>
+    {
+        // Upstream the dblclick of an editable cell bubbles from the editor input to the cell, so cellDblClick and
+        // rowDblClick fire although the first click opened the editor.
+        using var f = new Fixture();
+        var log = new List<string>();
+        f.Grid.Table!.CellDoubleClick += (_, e) => log.Add("cell:" + e.Cell.Field);
+        f.Grid.Table.RowDoubleClick += (_, e) => log.Add("row");
+        var r = f.View.GetCellRect(f.View.Rows.OfType<Row>().First().GetCell("col")!);
+        f.Grid.Controller!.PointerDown(r.X + 5, r.Y + (r.Height / 2), Input.PointerButton.Left, Input.KeyModifiers.None, 1);
+        f.Grid.Controller.PointerUp(r.X + 5, r.Y + (r.Height / 2), Input.PointerButton.Left, Input.KeyModifiers.None);
+        Fixture.Flush();
+        var box = Assert.IsType<TextBox>(f.Editor);
+
+        box.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = Mouse.PreviewMouseDownEvent });
+        Fixture.Flush();
+
+        Assert.Equal(new[] { "cell:col", "row" }, log);
+        Assert.Same(box, f.Editor);
+    });
+
+    [Fact]
+    public void Tab_on_the_grid_opens_the_editor_with_the_focus_trigger() => Sta(() =>
+    {
+        // Upstream editTriggerEvent "focus" (the default) edits a cell when it gets focus, also by Tab.
+        using var f = new Fixture();
+        f.Grid.Controller!.SetFocusedCell(f.View.Rows.OfType<Row>().First().GetCell("rating")!, scroll: true);
+        f.Key(Key.Tab);
+        Assert.Equal("col", f.View.FocusedCell!.Column.Field);
+        Assert.IsType<TextBox>(f.Editor);
+    });
 }

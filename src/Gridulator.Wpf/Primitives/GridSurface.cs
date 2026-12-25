@@ -466,6 +466,13 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         var editor = StyleEditor(CreateEditor(request));
         _editor = editor;
         editor.PreviewKeyDown += OnEditorKeyDown;
+
+        // A press on the editor can be the second click of a double click on the cell (CellDoubleClick): the
+        // controller uses the click count, or the time since the click that opened the editor.
+        editor.PreviewMouseLeftButtonDown += (_, e) =>
+        {
+            if (_editorRequest == request) _controller?.EditorPointerDown(e.ClickCount, Mods(), NativeMethods.GetDoubleClickTime());
+        };
         editor.LostKeyboardFocus += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
         {
             if (_editorRequest != request || _committing) return;

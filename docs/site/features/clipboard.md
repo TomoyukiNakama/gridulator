@@ -159,7 +159,9 @@ The names you can use for `ClipboardCopyRowRange`:
   Otherwise, every pasted row is added.
 - Rows that `"update"` adds are added one at a time. With `AddRowPos` set to `Top`, they are at the top in reverse order.
 - `"replace"` replaces the table data in the same way as `SetData`.
-  When the table is bound to a collection through `ItemsSource` or similar, the binding is broken. The collection's contents do not change.
+  When the table follows a collection that it can change (an `ObservableCollection`, `BindingList`, `BindingSource` or `DataView` that is not read-only), the pasted rows replace the items of that collection, and the binding keeps working.
+  For other data, the collection is not changed. The table shows the pasted rows instead, and `ItemsSource` (`DataSource` in WinForms) changes to them.
+  See [Data binding](binding.md#replacing-the-data-from-code).
 - Selecting and copying a block of cells (a rectangular range) is not supported. You can copy rows or one cell.
 - If you write a name that does not exist for `ClipboardCopyRowRange` or `ClipboardPasteAction`, no exception is thrown.
   `ClipboardCopyRowRange` works as `"active"`, and `ClipboardPasteAction` as `"insert"`.

@@ -43,7 +43,7 @@ The button text changes with the display language (see [Localization](localizati
 | `PaginationSize` | Number of rows per page | `10` |
 | `PaginationInitialPage` | The page shown first. If it is larger than the number of pages, the last page is shown | `1` |
 | `PaginationButtonCount` | The maximum number of number buttons. They are placed so that the current page is in the middle | `5` |
-| `PaginationCounter` | Text shown at the bottom left of the grid. `"rows"` shows "Showing 9-16 of 26 rows", `"pages"` shows "Showing 2 of 4 pages" | `null` (not shown) |
+| `PaginationCounter` | Text shown at the bottom left of the grid. `"rows"` shows "Showing 9-16 of 26 rows", `"pages"` shows "Showing 2 of 4 pages". Any other name shows nothing and writes a warning with `System.Diagnostics.Trace` | `null` (not shown) |
 | `PaginationSizeSelector` | The choices for the number of rows per page that the user can pick from (see below) | `null` (not shown) |
 
 ### Letting the user choose the number of rows per page

@@ -1,6 +1,6 @@
-using System.Globalization;
 using Gridulator.Data;
 using Gridulator.Modules;
+using Gridulator.Rendering;
 
 namespace Gridulator.Docs.Features;
 
@@ -88,17 +88,49 @@ public sealed class CalculationsFunction : DocExample
             Columns = ProductColumns(),
         };
 
-        // 価格: 合計を「¥」付き、3 桁区切りの文字にする
+        // 価格: 在庫の金額（価格 × 在庫）を、行のデータから計算する
         options.Columns[3].BottomCalcFunction = (values, data, parameters) =>
-            "¥" + values.Cast<decimal>().Sum().ToString("#,0", CultureInfo.InvariantCulture);
+            data.Cast<Product>().Sum(p => p.Price * p.Stock);
+
+        // 結果を「¥」付きで表示する（「集計の結果の表示を整える」を参照）
+        options.Columns[3].BottomCalcFormatter = "money";
+        options.Columns[3].BottomCalcFormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0);
 
         // 在庫: 在庫が 0 の商品の数を数える
         options.Columns[4].BottomCalcFunction = (values, data, parameters) =>
             $"在庫切れ {values.Count(v => (int)v! == 0)}";
-
-        // 列の幅は集計の文字を考えずに決まるので、入るように広げる
-        options.Columns[4].Width = 110;
         // </function>
+        return options;
+    }
+}
+
+/// <summary>集計行: 集計の結果の表示を整える。</summary>
+public sealed class CalculationsFormatter : DocExample
+{
+    public override string Name => "calculations-formatter";
+
+    public override int Width => 500;
+
+    public override TableOptions CreateOptions()
+    {
+        // <formatter>
+        var columns = ProductColumns();
+
+        // 価格: 価格を「¥」付きで表示する
+        columns[3].Formatter = "money";
+        columns[3].FormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0);
+
+        // 合計も「¥」付きにする。集計行は Formatter を使わないので、下の集計行に設定する
+        columns[3].BottomCalc = "sum";
+        columns[3].BottomCalcFormatter = "money";
+        columns[3].BottomCalcFormatterParams = new ParamBag().With("symbol", "¥").With("precision", 0);
+
+        // 在庫: 表示の形を関数で書く
+        columns[4].BottomCalc = "sum";
+        columns[4].BottomCalcFormatterFunction = (cell, parameters) => CellContent.FromText($"{cell.Value} 個");
+
+        var options = new TableOptions { Data = ProductCatalog.Create(), Columns = columns };
+        // </formatter>
         return options;
     }
 }

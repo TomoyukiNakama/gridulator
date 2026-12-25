@@ -45,6 +45,42 @@ public class BindingTests
         Assert.Equal(new object[] { "B-2" }, grid.Table!.GetRows().Select(r => r.GetValue("Code")));
     }
 
+    [Fact]
+    public void ClearData_empties_the_bound_table_and_keeps_DataSource()
+    {
+        // Issue #46: ClearData used to switch the grid to no data and silently stop following the DataTable.
+        var dt = Products();
+        using var grid = new GridControl { DataSource = dt };
+        grid.Table!.ClearData();
+        Assert.Empty(dt.DefaultView);
+        Assert.Same(dt, grid.DataSource);
+        dt.Rows.Add("C-3", 30m);
+        Application.DoEvents();
+        Assert.Equal(1, grid.Table.GetDataCount());
+    }
+
+    [Fact]
+    public void SetData_switches_DataSource()
+    {
+        var dt = Products();
+        using var grid = new GridControl { DataSource = dt };
+        var other = new BindingList<Item> { new() { Name = "x" } };
+        grid.Table!.SetData(other);
+        Assert.Same(other, grid.DataSource);
+        grid.Table.SetData(dt.DefaultView); // the DataTable's own list: DataSource names the list now
+        Assert.Same(dt.DefaultView, grid.DataSource);
+    }
+
+    [Fact]
+    public void ClearData_on_a_plain_list_clears_DataSource()
+    {
+        var list = new List<Item> { new() { Name = "x" } };
+        using var grid = new GridControl { DataSource = list };
+        grid.Table!.ClearData();
+        Assert.Single(list); // a list without change notification is never changed by the grid
+        Assert.Null(grid.DataSource);
+    }
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static WeakReference CreateAndDispose(BindingList<Item> items)
     {

@@ -75,7 +75,9 @@ public sealed class ValidateModule : GridModule
             foreach (var spec in list)
             {
                 var (type, param) = Parse(spec);
-                if (!Validators.TryGetValue(type, out var func)) throw new InvalidOperationException($"No such validator: '{type}'.");
+                // Upstream _buildValidator: an unknown validator is warned about (GridWarnings, when the column is
+                // created) and ignored.
+                if (!Validators.TryGetValue(type, out var func)) continue;
                 if (!func(cell, value, param)) failed.Add(spec);
             }
         }
@@ -131,6 +133,9 @@ public sealed class ValidateModule : GridModule
         if (errors.Count > 0) _invalid.Add(cell);
         else _invalid.Remove(cell);
     }
+
+    /// <summary>The validator name in a spec such as "min:5".</summary>
+    internal static string ValidatorType(string spec) => Parse(spec).Type;
 
     private static (string Type, object? Param) Parse(string spec)
     {

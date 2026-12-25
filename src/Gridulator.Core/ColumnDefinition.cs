@@ -196,6 +196,30 @@ public class ColumnDefinition
     /// <summary>Bottom calculation parameters (<c>bottomCalcParams</c>).</summary>
     public ParamBag? BottomCalcParams { get; set; }
 
+    /// <summary>
+    /// Formatter name for this column's cell in top calc rows, e.g. "money" (<c>topCalcFormatter</c>). Like upstream,
+    /// calc rows do not use <see cref="Formatter"/>: without a calc formatter the value is shown as plain text.
+    /// </summary>
+    public string? TopCalcFormatter { get; set; }
+
+    /// <summary>Custom formatter for top calc rows; takes precedence over <see cref="TopCalcFormatter"/>.</summary>
+    public FormatterFunc? TopCalcFormatterFunction { get; set; }
+
+    /// <summary>Parameters for the top calc formatter (<c>topCalcFormatterParams</c>).</summary>
+    public ParamBag? TopCalcFormatterParams { get; set; }
+
+    /// <summary>
+    /// Formatter name for this column's cell in bottom calc rows, e.g. "money" (<c>bottomCalcFormatter</c>). Like
+    /// upstream, calc rows do not use <see cref="Formatter"/>: without a calc formatter the value is shown as plain text.
+    /// </summary>
+    public string? BottomCalcFormatter { get; set; }
+
+    /// <summary>Custom formatter for bottom calc rows; takes precedence over <see cref="BottomCalcFormatter"/>.</summary>
+    public FormatterFunc? BottomCalcFormatterFunction { get; set; }
+
+    /// <summary>Parameters for the bottom calc formatter (<c>bottomCalcFormatterParams</c>).</summary>
+    public ParamBag? BottomCalcFormatterParams { get; set; }
+
     // ---- mutate / access ----
 
     /// <summary>Transforms values as data enters the table (<c>mutator</c>).</summary>

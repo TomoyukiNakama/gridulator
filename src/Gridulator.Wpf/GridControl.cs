@@ -71,6 +71,12 @@ public class GridControl : Control
     /// (<see cref="TableOptions.ReactiveData"/>). Without a <see cref="Table"/>, one is created with columns generated
     /// from the items (<see cref="TableOptions.AutoColumns"/>). Change the collection on the UI thread.
     /// </summary>
+    /// <remarks>
+    /// <see cref="GridTable.SetData"/> and <see cref="GridTable.ReplaceData"/> switch this property to the collection
+    /// they are given (with SetCurrentValue, so a binding on it stays). <see cref="GridTable.ClearData"/> and the
+    /// "replace" paste empty or refill a collection the grid can change, keeping this property; for any other
+    /// collection they switch this property to null or to the pasted rows.
+    /// </remarks>
     public IEnumerable? ItemsSource
     {
         get => (IEnumerable?)GetValue(ItemsSourceProperty);
@@ -83,7 +89,8 @@ public class GridControl : Control
     /// <summary>
     /// The focused cell: the keyboard navigation target drawn with a focus outline, or null. Setting it moves the
     /// focus and scrolls the cell into view (an open editor on another cell is committed first; if validation blocks
-    /// that, the focus stays). Changes raise <see cref="GridTable.FocusedCellChanged"/>.
+    /// that, the focus stays). With <see cref="EditTrigger.Focus"/> (the default <see cref="TableOptions.EditTriggerEvent"/>),
+    /// moving the focus to an editable cell starts editing it. Changes raise <see cref="GridTable.FocusedCellChanged"/>.
     /// </summary>
     /// <exception cref="ArgumentException">The cell is not displayed by this grid.</exception>
     public Cell? FocusedCell
@@ -168,8 +175,10 @@ public class GridControl : Control
     {
         // A table that is no longer shown must not be kept alive by the data source's events.
         oldTable?.ReactiveData.Suspend();
+        if (oldTable is not null) oldTable.DataSourceChangedInternal -= OnTableDataSourceChanged;
         if (table is not null)
         {
+            table.DataSourceChangedInternal += OnTableDataSourceChanged;
             var dispatcher = Dispatcher;
             table.ReactiveData.PostToUi = action => dispatcher.BeginInvoke(action);
             table.ReactiveData.IsUiThread = dispatcher.CheckAccess;
@@ -182,8 +191,33 @@ public class GridControl : Control
 
     private void OnItemsSourceChanged(IEnumerable? items)
     {
+        if (_syncingItemsSource) return;
+        _itemsSourceInUse = items is not null;
         if (Table is { } table) table.SetData(items);
         else if (items is not null) Table = new GridTable(new TableOptions { AutoColumns = true });
+    }
+
+    // True once ItemsSource was given a collection (and until it is set to null by the application).
+    private bool _itemsSourceInUse;
+    private bool _syncingItemsSource;
+
+    /// <summary>
+    /// The table switched to another collection (SetData, ReplaceData, or ClearData on a collection it cannot
+    /// change): ItemsSource follows, so it never names a collection the grid no longer shows. SetCurrentValue keeps
+    /// a binding on ItemsSource in place.
+    /// </summary>
+    private void OnTableDataSourceChanged(IEnumerable? data)
+    {
+        if (!_itemsSourceInUse || ReferenceEquals(ItemsSource, data)) return;
+        _syncingItemsSource = true;
+        try
+        {
+            SetCurrentValue(ItemsSourceProperty, data);
+        }
+        finally
+        {
+            _syncingItemsSource = false;
+        }
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e) => Table?.ReactiveData.Resume();

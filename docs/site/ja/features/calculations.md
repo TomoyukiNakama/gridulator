@@ -5,6 +5,7 @@
 - 列の値の合計、平均、最大などを、集計行（集計の結果を出す行）に出します。
 - 集計行は、表の上（見出しのすぐ下）と表の下に出せます。どちらも、縦にスクロールしても動きません。
 - 集計の方法を、関数で自分で書けます。
+- 集計の結果の表示を、金額の形などに整えられます。
 - グループ化した表では、グループごとにも集計します。
 - 絞り込みや編集で値が変わると、計算し直します。
 
@@ -60,7 +61,7 @@
 
 [!code-csharp[](../../../../samples/Docs/Shared/Features/CalculationsExamples.cs#function)]
 
-![価格の合計を円の形で、在庫が 0 の商品の数を出した表](../images/features/calculations-function.png)
+![在庫の金額を円の形で、在庫が 0 の商品の数を出した表](../images/features/calculations-function.png)
 
 | `CalcFunc` の引数 | 意味 |
 |---|---|
@@ -68,7 +69,22 @@
 | `data` | 集計する行のデータ |
 | `parameters` | `TopCalcParams`、`BottomCalcParams` に書いた設定 |
 
-返した値は、そのまま文字にして集計行に出ます。
+返した値は、文字にして集計行に出ます。集計の書式を設定したときは、それを通して出ます（次の節）。
+
+### 集計の結果の表示を整える
+
+集計行は、列の `Formatter` を使いません。集計の書式がなければ、値をそのまま文字にして出します（`"money"` の列でも `2340.5` は `2340.5` のまま）。
+表示を整えるには、`TopCalcFormatter`、`BottomCalcFormatter` を設定します。`Formatter` と同じ名前が使えます（[表示の書式](formatters.md)）。設定は `TopCalcFormatterParams`、`BottomCalcFormatterParams` に書きます。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/CalculationsExamples.cs#formatter)]
+
+![価格とその合計を円の形で、在庫の合計に「個」を付けて出した表](../images/features/calculations-formatter.png)
+
+- `TopCalcFormatterFunction`、`BottomCalcFormatterFunction` には、書式の関数（`FormatterFunc`）を書きます。名前より優先されます。
+- 関数には集計行のセルが渡ります。`cell.Value` が集計の値、`cell.CalcRow` が集計行です。普通のセルでは `cell.CalcRow` が `null` なので、1 つの関数で見分けられます。
+- 書式が変えるのは表示だけです。`CalcRow.GetValue` は計算した値を返します。
+- 集計のない列のセルにも、書式を使います。そのときの値は `null` です。
+- 文字は、集計行のほかの文字と同じく太字です。
 
 ### 名前を付けて登録する
 
@@ -132,6 +148,12 @@
 | `BottomCalc` | 下の集計行の集計の名前 | なし |
 | `BottomCalcFunction` | 下の集計行の集計の関数。`BottomCalc` より優先されます | なし |
 | `BottomCalcParams` | 下の集計行の集計に渡す設定 | なし |
+| `TopCalcFormatter` | 上の集計行の書式の名前（`"money"` など） | なし（そのまま文字にする） |
+| `TopCalcFormatterFunction` | 上の集計行の書式の関数。`TopCalcFormatter` より優先されます | なし |
+| `TopCalcFormatterParams` | 上の集計行の書式に渡す設定 | なし |
+| `BottomCalcFormatter` | 下の集計行の書式の名前 | なし（そのまま文字にする） |
+| `BottomCalcFormatterFunction` | 下の集計行の書式の関数。`BottomCalcFormatter` より優先されます | なし |
+| `BottomCalcFormatterParams` | 下の集計行の書式に渡す設定 | なし |
 
 集計行の背景の色は、`GridTable.Theme` の `CalcBackground` で変えられます。
 
@@ -139,9 +161,10 @@
 
 - 表の上と下の集計は、絞り込んだ後に残っているすべての行で計算します。ページ分けしているときも、今のページだけでなく、すべてのページの行で計算します。
 - 値は、編集したとき、`UpdateRow` などで変えたとき、データの項目のプロパティが変わったときに計算し直します。
-- 集計行の値には、列の `Formatter` を使いません。値をそのまま文字にして出します。形を整えたいときは、集計の関数で文字にして返してください。
-- 列の幅は、集計行の文字を考えずに決まります。集計の文字が切れるときは、列の `Width` を広げてください。
+- 集計行の値には、列の `Formatter` を使いません。表示を整えるには `TopCalcFormatter`、`BottomCalcFormatter` を使います。
+- FitData 系のレイアウトでは、列の幅は集計行の文字（太字、書式を通した後）にも合わせます。ほかのレイアウトや `Width` を決めた列で文字が切れるときは、列を広げてください。
 - 存在しない集計の名前を書くと、その欄は空になります。例外は起きません。
+  列を作るときに、`System.Diagnostics.Trace` で警告を書きます。Visual Studio のデバッガーの出力ウィンドウで見られます。
 - 何段にもグループ化したときは、一番内側のグループにだけ集計行が出ます。
 - 閉じたグループの集計行は出ません。
 - [ツリー表示](data-tree.md)の子の行は、集計に入りません。

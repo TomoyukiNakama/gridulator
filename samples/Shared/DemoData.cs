@@ -106,6 +106,10 @@ public static class DemoData
                     FormatterParams = new ParamBag().With("symbol", "$").With("thousand", ",").With("precision", 2),
                     BottomCalc = "sum",
                     BottomCalcParams = new ParamBag().With("precision", 2),
+
+                    // Calc rows do not use Formatter (as upstream): format the total with the same money settings.
+                    BottomCalcFormatter = "money",
+                    BottomCalcFormatterParams = new ParamBag().With("symbol", "$").With("thousand", ",").With("precision", 2),
                 },
             },
         };

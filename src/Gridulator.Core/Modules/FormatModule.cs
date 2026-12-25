@@ -64,6 +64,26 @@ public sealed class FormatModule : GridModule
         return Formatters["plaintext"](cell, p);
     }
 
+    /// <summary>
+    /// Formats a column's cell in a calc row. Upstream ColumnCalcs.generateRow gives each calc cell the column's
+    /// <c>topCalcFormatter</c>/<c>bottomCalcFormatter</c> (with <c>*CalcFormatterParams</c>) and otherwise the
+    /// "plaintext" formatter: the column's own <see cref="ColumnDefinition.Formatter"/> is never used for calc rows.
+    /// Every column's cell is formatted, also columns without a calculation (their value is null).
+    /// </summary>
+    public CellContent FormatCalc(CalcRow calc, Column column)
+    {
+        if (calc is null) throw new ArgumentNullException(nameof(calc));
+        if (column is null) throw new ArgumentNullException(nameof(column));
+        var def = column.Definition;
+        var cell = calc.GetCell(column);
+        var custom = calc.IsTop ? def.TopCalcFormatterFunction : def.BottomCalcFormatterFunction;
+        var name = calc.IsTop ? def.TopCalcFormatter : def.BottomCalcFormatter;
+        var p = (calc.IsTop ? def.TopCalcFormatterParams : def.BottomCalcFormatterParams) ?? ParamBag.Empty;
+        if (custom is not null) return custom(cell, p);
+        if (name is not null && Formatters.TryGetValue(name, out var f)) return f(cell, p);
+        return Formatters["plaintext"](cell, ParamBag.Empty);
+    }
+
     /// <summary>Formatted text of a cell (used for fitData measuring, clipboard "formatted" mode, tooltips).</summary>
     public string FormatText(Cell cell) => Format(cell).PlainText;
 

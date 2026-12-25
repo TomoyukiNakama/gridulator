@@ -42,6 +42,12 @@ public sealed class PageModule : GridModule
     {
         Size = Table.Options.PaginationSize;
         Page = Math.Max(1, Table.Options.PaginationInitialPage);
+
+        // Upstream initializeCounter: an unknown counter name is warned about and no counter is shown.
+        if (Table.Options.PaginationCounter is { } counter && counter != "rows" && counter != "pages")
+        {
+            GridWarnings.Warn($"No such page counter found: '{counter}' (PaginationCounter). No counter is shown.");
+        }
     }
 
     private bool _initialLoad = true;

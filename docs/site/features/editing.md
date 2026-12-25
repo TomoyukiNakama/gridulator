@@ -51,7 +51,8 @@ The following names are **partly supported**.
 
 Text entered in a `"date"` (and similar) box is converted to a date and time using the OS regional settings, if the column value is a `DateTime`.
 
-If you write a name that is not listed here, no exception is thrown. You get a text box.
+If you write a name that is not listed here, no exception is thrown, but the column cannot be edited.
+A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
 
 ### Settings passed to the editor (EditorParams)
 
@@ -82,6 +83,7 @@ To show nothing for `null` in the cell, set `allowEmpty` to true in `FormatterPa
 | Action | Result |
 |---|---|
 | Click a cell that can be edited | Starts editing |
+| Move to a cell that can be edited with Tab or Shift+Tab, or set the control's `FocusedCell` | Starts editing (only with the default `EditTrigger.Focus`) |
 | Select a cell and press F2 or Enter | Starts editing |
 | Select a cell and type a character | Replaces the value with the typed character and starts editing. Does not start in `"list"`, `"tickCross"` and `"star"` columns |
 | Press Space in a `"tickCross"` cell | Switches between true and false (or `trueValue` and `falseValue`). With `tristate`, also goes through the empty state |
@@ -92,12 +94,13 @@ To start with a double-click instead of a click, change `TableOptions.EditTrigge
 
 | `EditTriggerEvent` value | Action that starts editing |
 |---|---|
-| `EditTrigger.Focus` (default) | Click |
-| `EditTrigger.Click` | Click (same as `Focus` in this version) |
+| `EditTrigger.Focus` (default) | The cell gets the focus: a click, Tab or Shift+Tab, or setting the control's `FocusedCell` from code |
+| `EditTrigger.Click` | Click only |
 | `EditTrigger.DoubleClick` | Double-click |
 
 With any value, F2, Enter and typing a character start editing.
-Moving to a cell with the arrow keys does not start editing.
+Moving to a cell with the arrow keys, Page Up/Down or Home/End does not start editing.
+With `EditTrigger.Focus`, moving to a `"tickCross"` cell does not change its value. Click it, or press Space, F2 or Enter.
 
 ### Keys while editing
 
@@ -170,8 +173,9 @@ Get a cell with `row.GetCell("field")`.
   This happens whatever `ValidationMode` is, because the value cannot be kept. Correct the text, or press Esc to cancel.
 - If you empty the editor of a number column and commit, 0 is set (null if the value type can be null, such as `int?`).
 - When a value changes by editing, the table is not sorted or filtered again.
-- In a cell that can be edited, the editor appears on the first click, so a double-click does not raise `CellDoubleClick`.
-  To use `CellDoubleClick`, set `EditTriggerEvent` to `EditTrigger.DoubleClick`.
+- In a cell that can be edited, the editor appears on the first click and the second click lands on the editor.
+  A double-click still raises `CellDoubleClick` and `RowDoubleClick`, and the editor stays open.
+  A double-click inside an open editor (for example, to select a word) also raises them.
 - In a `"tickCross"` column, calling `table.Edit.BeginEdit` does not show an editor. Change the value with `cell.SetValue`.
 - If you start editing a cell that is not visible with `BeginEdit`, the editor is not visible. First show the row with the control's `ScrollToRow`.
 - There is no action that clears a cell value with the Delete key.

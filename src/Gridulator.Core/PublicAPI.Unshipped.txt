@@ -1102,3 +1102,17 @@ Gridulator.TableOptions.RowDblClickPopupFunction.get -> System.Func<Gridulator.G
 Gridulator.TableOptions.RowDblClickPopupFunction.set -> void
 override Gridulator.GridComponent.ToString() -> string!
 static Gridulator.GridMenuItem.CreateSeparator() -> Gridulator.GridMenuItem!
+Gridulator.Cell.CalcRow.get -> Gridulator.CalcRow?
+Gridulator.ColumnDefinition.BottomCalcFormatter.get -> string?
+Gridulator.ColumnDefinition.BottomCalcFormatter.set -> void
+Gridulator.ColumnDefinition.BottomCalcFormatterFunction.get -> Gridulator.FormatterFunc?
+Gridulator.ColumnDefinition.BottomCalcFormatterFunction.set -> void
+Gridulator.ColumnDefinition.BottomCalcFormatterParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.BottomCalcFormatterParams.set -> void
+Gridulator.ColumnDefinition.TopCalcFormatter.get -> string?
+Gridulator.ColumnDefinition.TopCalcFormatter.set -> void
+Gridulator.ColumnDefinition.TopCalcFormatterFunction.get -> Gridulator.FormatterFunc?
+Gridulator.ColumnDefinition.TopCalcFormatterFunction.set -> void
+Gridulator.ColumnDefinition.TopCalcFormatterParams.get -> Gridulator.Data.ParamBag?
+Gridulator.ColumnDefinition.TopCalcFormatterParams.set -> void
+Gridulator.Modules.FormatModule.FormatCalc(Gridulator.CalcRow! calc, Gridulator.Column! column) -> Gridulator.Rendering.CellContent!

@@ -290,4 +290,35 @@ public class InteractionTests
         f.Click(f.CellPoint(3, "name"));
         Assert.Same(f.View.Rows.OfType<Row>().ElementAt(3), f.Grid.FocusedCell!.Row);
     });
+    [Fact]
+    public void Double_click_on_an_editable_cell_raises_CellDoubleClick() => Ui(() =>
+    {
+        // Upstream the dblclick of an editable cell bubbles from the editor input to the cell, so cellDblClick and
+        // rowDblClick fire although the first click opened the editor.
+        using var f = new Fixture();
+        var log = new List<string>();
+        f.Table.CellDoubleClick += (_, e) => log.Add("cell:" + e.Cell.Field);
+        f.Table.RowDoubleClick += (_, e) => log.Add("row");
+        var p = f.CellPoint(0, "col");
+        f.Click(p);
+        var editor = f.Editor;
+        Assert.NotNull(editor);
+
+        f.Click(p); // lands on the editor
+        Assert.Equal(new[] { "cell:col", "row" }, log);
+        Assert.Same(editor, f.Editor);
+    });
+
+    [Fact]
+    public void Tab_on_the_grid_opens_the_editor_with_the_focus_trigger() => Ui(() =>
+    {
+        // Upstream editTriggerEvent "focus" (the default) edits a cell when it gets focus, also by Tab.
+        using var f = new Fixture();
+        f.Click(f.CellPoint(0, "col"));
+        f.Key(Key.Escape);
+        Assert.Null(f.Editor);
+        f.Key(Key.Tab);
+        Assert.Equal("dob", f.View.FocusedCell!.Column.Field);
+        Assert.NotNull(f.Editor);
+    });
 }

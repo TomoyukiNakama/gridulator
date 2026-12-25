@@ -45,8 +45,8 @@
 
 - ダブルクリックでは、1 回目のクリックで `CellClick`、2 回目で `CellDoubleClick` が起きます。
 - 編集できるセルをクリックすると、`CellClick` の後に編集が始まります。
-  このとき 2 回目のクリックはエディタに届くので、`CellDoubleClick` は起きません。
-  `TableOptions.EditTriggerEvent` を `EditTrigger.DoubleClick` にすると起きます（[編集](editing.md)）。
+  ダブルクリックの 2 回目のクリックはエディタに届きますが、`CellDoubleClick` は起きます。エディタは開いたままです。
+  開いているエディタの中でダブルクリックしても、`CellDoubleClick` が起きます（[編集](editing.md)）。
 - 並べ替えのできる見出しでは、並べ替えた後に `HeaderClick` が起きます。`e.Column.SortDirection` は新しい向きです。
 - 見出しの右端（列の幅を変える所）、見出しの下の絞り込みの入力欄、見出しをドラッグして列を動かしたときは、`HeaderClick` は起きません。
 - データツリー（子の行を持つ表）の、開閉の印をクリックしたときは、`CellClick` は起きません。
@@ -70,7 +70,7 @@
 | `RowMouseLeave` | マウスが行から離れたとき、コントロールの外に出たとき | `e.Row`（行） |
 
 - `RowClick` と `RowDoubleClick` は、`CellClick` と `CellDoubleClick` と同じときに起きます（上の一覧を見てください）。
-  たとえば、1 回目のクリックで編集が始まったときは、`RowDoubleClick` は起きません。
+  たとえば、1 回目のクリックで編集が始まったときも、`RowDoubleClick` は起きます。
 - 行の、最後の列より右の部分はセルではありません。クリックしてもクリックのイベントは起きず、マウスを動かすと `RowMouseLeave` が起きます。
 - マウスの下の行が消されたときは、その行の `RowMouseLeave` は起きません。
 
@@ -134,6 +134,7 @@ Avalonia:
 [!code-csharp[](../../../../samples/Docs/Gridulator.Docs.WinForms/Features/MouseExample.cs#focus)]
 
 - `FocusedCell` を設定すると、そのセルが見える所までスクロールします。キーボードのフォーカスはコントロールに移りません。
+- 既定の `EditTriggerEvent`（`EditTrigger.Focus`）では、編集できる別のセルを `FocusedCell` に設定すると、そのセルの編集が始まり、エディタにキーボードのフォーカスが移ります（[編集](editing.md)）。
 - ほかのセルを編集中なら、先に編集を確定します。入力チェックで止められたとき（[入力チェック](validation.md)）は、フォーカスは移りません。
 - 表示されていないセル（絞り込みで外れた行や別のページの行、隠した列、別の表のセル）を設定すると、`ArgumentException` が起きます。
 - `null` を設定すると、フォーカスがなくなります。

@@ -185,7 +185,9 @@ public sealed class ClipboardModule : GridModule
                     affected.AddRange(Table.UpdateOrAddDataInternal(rowsData, skipConversionErrors: true));
                     break;
                 case "replace":
-                    Table.SetData(rowsData.Select(Table.CreateDataObject).ToList());
+                    // Upstream pasteActions.replace: table.setData(data). While bound to a collection the grid can
+                    // change, the pasted rows replace its items instead, so the binding keeps working.
+                    Table.SetRows(rowsData.Select(Table.CreateDataObject).ToList());
                     affected.AddRange(Table.RowManager.Rows);
                     break;
                 default: // insert: upstream pasteActions.insert is table.addData(data) -> position follows AddRowPos

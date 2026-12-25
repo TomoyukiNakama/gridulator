@@ -40,6 +40,14 @@ public sealed class Cell
     /// <summary>Field of the column.</summary>
     public string? Field => Column.Field;
 
+    /// <summary>
+    /// The calc row when this cell is a cell of a calculation row, passed to calc formatters
+    /// (<see cref="ColumnDefinition.TopCalcFormatter"/>, <see cref="ColumnDefinition.BottomCalcFormatter"/>); null for a
+    /// data cell. A calc cell's <see cref="Row"/> is a stand-in row that is not in the table: its
+    /// <see cref="Gridulator.Row.Data"/> holds the calc values by field (upstream <c>CalcComponent.getData()</c>).
+    /// </summary>
+    public CalcRow? CalcRow { get; internal set; }
+
     /// <summary>Sets the value programmatically (Tabulator <c>cell.setValue</c>).</summary>
     public void SetValue(object? value) => Table.SetCellValue(this, value, CellChangeSource.Api);
 

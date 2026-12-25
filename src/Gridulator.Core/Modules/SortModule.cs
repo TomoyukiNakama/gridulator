@@ -203,12 +203,9 @@ public sealed class SortModule : GridModule
     {
         if (column.Definition.SorterFunction is { } custom) return custom;
         if (_resolved.TryGetValue(column, out var cached)) return cached;
-        SorterFunc sorter;
-        if (column.Definition.Sorter is { } name)
-        {
-            if (!Sorters.TryGetValue(name, out sorter!)) throw new InvalidOperationException($"No such sorter: '{name}'.");
-        }
-        else
+        // Upstream initializeColumn: an unknown sorter name is warned about (GridWarnings, when the column is created)
+        // and left unset, so sortList guesses one from the data (findSorter).
+        if (column.Definition.Sorter is not { } name || !Sorters.TryGetValue(name, out var sorter))
         {
             sorter = Sorters[GuessSorter(column, Table.RowManager.ActiveRows.Count > 0 ? Table.RowManager.ActiveRows[0] : rows.FirstOrDefault())];
         }

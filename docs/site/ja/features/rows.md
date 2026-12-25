@@ -81,7 +81,7 @@
 | `DeleteRow(行)`、`Row.Delete()` | 1 行消します |
 | `SetData(データ)` | 今の行をすべて消し、渡したデータで作り直します。表は先頭までスクロールし、ページ分けは 1 ページ目に戻ります |
 | `ReplaceData(データ)` | `SetData` と同じです。ただし、スクロール位置と今のページはそのままです |
-| `ClearData()` | すべての行を消します（`SetData(null)` と同じ） |
+| `ClearData()` | すべての行を消します。表が変えられるコレクションを追いかけているときは、コレクションも空にします（下を見てください） |
 
 `ReplaceData` は、データベースなどからデータを時々読み直すときに便利です。使う人は、見ていた場所を見失いません。
 
@@ -154,9 +154,10 @@ WinForms、WPF、Avalonia のどれでも、書き方は同じです。
 
 [!code-text[](output/rows-writeback.txt)]
 
-`ClearData`、`SetData`、`ReplaceData` は、コレクションを変えません。
-表は新しいデータ（`ClearData` では空）に切り替わり、それまでのコレクションを追いかけなくなります。
+`SetData` と `ReplaceData` は、コレクションを変えません。
+表は新しいデータに切り替わり、それまでのコレクションを追いかけなくなります。
 新しいデータが `ObservableCollection` などのときは、それからはそのコレクションを追いかけます。
+`ClearData` は、表が変えられるコレクション（読み取り専用でない `ObservableCollection`、`BindingList`、`DataView`）なら、コレクションを空にして、そのまま追いかけます。
 `UpdateOrAddData` で足した行は、`AddRow` と同じくコレクションにも入ります。
 詳しくは [データ連動](binding.md) を見てください。
 

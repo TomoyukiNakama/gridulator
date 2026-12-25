@@ -121,20 +121,27 @@ internal static class ColumnLayout
         }
 
         // Upstream ColumnCalcs.generateRow pushes the calc cells into column.cells too, so fitToData measures them.
-        // They are bold (.tabulator-calcs { font-weight: bold }), as GridPainter draws them.
+        // They are bold (.tabulator-calcs { font-weight: bold }) and use the calc formatter, as GridPainter draws them.
         var calcFont = theme.CellFont.With(bold: true);
         foreach (var calc in new[] { table.Calcs.TopRow, table.Calcs.BottomRow })
         {
-            if (calc?.GetValue(column) is { } v) max = Math.Max(max, measurer.MeasureWidth(Data.JsValue.ToDisplayString(v), calcFont));
+            if (calc is not null) max = Math.Max(max, ContentWidth(table.Format.FormatCalc(calc, column), theme, measurer, calcFont));
         }
 
         return max + (2 * theme.CellPaddingX) + 1;
     }
 
     /// <summary>Natural width of formatted content.</summary>
-    public static double ContentWidth(CellContent content, GridTheme theme, ITextMeasurer measurer) => content switch
+    public static double ContentWidth(CellContent content, GridTheme theme, ITextMeasurer measurer)
     {
-        TextContent t when !t.Wrap => measurer.MeasureWidth(t.Text, theme.CellFont.With(bold: t.Bold ? true : null, italic: t.Italic ? true : null)),
+        if (theme is null) throw new ArgumentNullException(nameof(theme));
+        return ContentWidth(content, theme, measurer, theme.CellFont);
+    }
+
+    // baseFont: the cell font (bold for calc rows); text content may add bold or italic to it.
+    private static double ContentWidth(CellContent content, GridTheme theme, ITextMeasurer measurer, GridFont baseFont) => content switch
+    {
+        TextContent t when !t.Wrap => measurer.MeasureWidth(t.Text, baseFont.With(bold: t.Bold ? true : null, italic: t.Italic ? true : null)),
         TextContent => 100,
         StarContent s => s.Stars * 16,
         ProgressContent => 60,

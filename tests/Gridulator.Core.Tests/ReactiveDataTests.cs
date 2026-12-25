@@ -435,6 +435,155 @@ public class ReactiveDataTests
         Assert.Equal(new[] { "a", "b" }, Names(table, RowRange.Display)); // not pumped yet
     }
 
+    // ------------------------------------------------------------ replacing the data while bound (issue #46)
+    // Upstream reactiveData: setData(array) watches the new array and clearData is setData([]), so the old array is
+    // dropped. In .NET a binding that silently stops showing its collection is worse, so ClearData and the "replace"
+    // paste change a collection the grid can change, and SetData/ReplaceData switch to (and watch) the new data.
+
+    [Fact]
+    public void ClearData_empties_an_observable_source_and_keeps_watching_it()
+    {
+        var people = People("a", "b");
+        var table = Table(people);
+        table.ClearData();
+        Assert.Empty(people);
+        Assert.Empty(table.GetRows());
+
+        people.Add(new Person { Name = "c" }); // still bound
+        Assert.Equal(new[] { "c" }, Names(table));
+        table.AddRow(new Person { Name = "d" });
+        Assert.Equal(new[] { "c", "d" }, people.Select(p => p.Name));
+    }
+
+    [Fact]
+    public void ClearData_also_removes_rows_that_exist_only_in_the_grid()
+    {
+        var people = People("a");
+        var table = Table(people);
+        table.AddRow(new Dictionary<string, object?> { ["Name"] = "grid only" }); // not a Person: not written back
+        Assert.Equal(2, table.GetDataCount());
+        table.ClearData();
+        Assert.Empty(people);
+        Assert.Equal(0, table.GetDataCount());
+    }
+
+    [Fact]
+    public void ClearData_stops_watching_the_old_items()
+    {
+        var people = People("a");
+        var old = people[0];
+        var table = Table(people);
+        table.ClearData();
+        Assert.Equal(0, old.Subscribers);
+    }
+
+    [Fact]
+    public void ClearData_lets_go_of_a_collection_it_cannot_change()
+    {
+        // A read-only view (and a plain list, and any list with ReactiveData off) is never changed by the grid:
+        // ClearData switches the table to no data, like upstream setData([]).
+        var people = People("a", "b");
+        var table = Table(new ReadOnlyObservableCollection<Person>(people));
+        table.ClearData();
+        Assert.Equal(2, people.Count);
+        Assert.Empty(table.GetRows());
+        people.Add(new Person { Name = "c" });
+        Assert.Empty(table.GetRows()); // no longer watched
+
+        var off = People("a");
+        var table2 = Table(off, o => o.ReactiveData = false);
+        table2.ClearData();
+        Assert.Single(off);
+    }
+
+    [Fact]
+    public void ClearData_empties_a_BindingList_and_a_DataView()
+    {
+        var list = new BindingList<Person>(People("a", "b").ToList());
+        var table = Table(list);
+        table.ClearData();
+        Assert.Empty(list);
+        list.Add(new Person { Name = "c" });
+        Assert.Equal(new[] { "c" }, Names(table));
+
+        var dt = Products();
+        var table2 = new GridTable(new TableOptions { Data = dt.DefaultView, AutoColumns = true });
+        table2.ClearData();
+        Assert.Empty(dt.DefaultView);
+        dt.Rows.Add("C-3", 1m, 1);
+        Assert.Equal(1, table2.GetDataCount());
+    }
+
+    [Fact]
+    public void ClearData_resets_like_SetData()
+    {
+        var table = Table(People("a"), o => o.SelectableRows = true);
+        var loaded = 0;
+        table.DataLoaded += (_, _) => loaded++;
+        table.GetRows()[0].Select();
+        table.ClearData();
+        Assert.Equal(1, loaded);
+        Assert.Empty(table.Selection.SelectedRows);
+        Assert.Equal(0, table.History.UndoSize);
+    }
+
+    [Fact]
+    public void Replace_paste_replaces_the_items_of_a_bound_collection()
+    {
+        var people = People("a", "b");
+        var table = Table(people, o => o.ClipboardPasteAction = "replace");
+        var rows = table.Clipboard.Paste("Name\tAge\nx\t1\ny\t2");
+        Assert.Equal(2, rows.Count);
+        Assert.Equal(new[] { "x", "y" }, people.Select(p => p.Name));
+        Assert.Equal(new[] { "x", "y" }, Names(table));
+        Assert.Same(people[0], table.GetRows()[0].Data);
+
+        people.RemoveAt(0); // still bound
+        Assert.Equal(new[] { "y" }, Names(table));
+    }
+
+    [Fact]
+    public void Replace_paste_into_a_DataView_adds_rows_to_the_table()
+    {
+        var dt = Products();
+        var table = new GridTable(new TableOptions { Data = dt.DefaultView, AutoColumns = true, ClipboardPasteAction = "replace" });
+        table.Clipboard.Paste("Code\tPrice\tStock\nX-1\t5\t2");
+        Assert.Equal(new object[] { "X-1" }, dt.DefaultView.Cast<DataRowView>().Select(r => r["Code"]));
+        Assert.IsType<DataRowView>(table.GetRows()[0].Data);
+        dt.Rows.Add("Y-2", 1m, 1);
+        Assert.Equal(2, table.GetDataCount());
+    }
+
+    [Fact]
+    public void SetData_and_ReplaceData_switch_to_the_new_collection_and_watch_it()
+    {
+        var first = People("a");
+        var table = Table(first);
+        var second = People("b");
+        table.ReplaceData(second);
+        Assert.Single(first); // the previous collection is not changed
+        second.Add(new Person { Name = "c" });
+        Assert.Equal(new[] { "b", "c" }, Names(table));
+        first.Add(new Person { Name = "x" });
+        Assert.Equal(new[] { "b", "c" }, Names(table));
+    }
+
+    [Fact]
+    public void Table_reports_the_new_source_to_its_control()
+    {
+        var table = Table(People("a"));
+        var reported = new List<System.Collections.IEnumerable?>();
+        table.DataSourceChangedInternal += reported.Add;
+        var second = People("b");
+        table.SetData(second);
+        table.ClearData(); // written into "second": no switch
+        table.SetData(new ReadOnlyObservableCollection<Person>(second));
+        table.ClearData(); // read-only: switches to no data
+        Assert.Equal(3, reported.Count);
+        Assert.Same(second, reported[0]);
+        Assert.Null(reported[2]);
+    }
+
     // ------------------------------------------------------------ lifetime
 
     [Fact]

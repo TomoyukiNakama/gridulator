@@ -71,6 +71,21 @@ internal sealed class EditorRequest
         _ => EditorKind.Text,
     };
 
+    // Upstream Edit.editors (defaults/editors.js), plus the older "select" and "autocomplete" names that Gridulator
+    // also accepts as list editors. "adaptable" edits as text.
+    private static readonly HashSet<string> EditorNames = new(StringComparer.Ordinal)
+    {
+        "input", "textarea", "number", "range", "date", "time", "datetime", "list", "star", "progress", "tickCross",
+        "adaptable", "select", "autocomplete",
+    };
+
+    /// <summary>
+    /// True for an editor name Gridulator knows. An unknown <see cref="ColumnDefinition.Editor"/> leaves the column
+    /// not editable and an unknown <see cref="ColumnDefinition.HeaderFilter"/> gives no header filter (upstream
+    /// <c>lookupEditor</c> warns and returns no editor).
+    /// </summary>
+    public static bool IsKnownEditor(string? editor) => editor is not null && EditorNames.Contains(editor);
+
     /// <summary>Options for list editors and list header filters: <c>values</c> (array or map) or <c>valuesLookup</c>.</summary>
     public static IReadOnlyList<KeyValuePair<object?, string>> GetListValues(ParamBag? parameters, Column column, bool lookupByDefault = false)
     {
@@ -132,7 +147,7 @@ public sealed class EditModule : GridModule
     {
         if (cell is null) throw new ArgumentNullException(nameof(cell));
         var def = cell.Column.Definition;
-        if (def.Editor is null || cell.Column.Field is null) return false;
+        if (!EditorRequest.IsKnownEditor(def.Editor) || cell.Column.Field is null) return false;
         if (def.EditableFunction is { } f) return f(cell);
         return def.Editable ?? true;
     }

@@ -84,13 +84,16 @@ public enum AddRowPosition
 /// <summary>What starts editing a cell (Tabulator <c>editTriggerEvent</c>).</summary>
 public enum EditTrigger
 {
-    /// <summary>Editing starts when the cell gets focus (single click).</summary>
+    /// <summary>
+    /// Editing starts when the cell gets focus: a click, Tab / Shift+Tab, or setting the control's <c>FocusedCell</c>
+    /// (upstream <c>"focus"</c>, the default). The arrow keys, Page Up/Down and Home/End move the focus without editing.
+    /// </summary>
     Focus,
 
-    /// <summary>Editing starts on click.</summary>
+    /// <summary>Editing starts on a click only (upstream <c>"click"</c>). Moving the focus by keys or code does not edit.</summary>
     Click,
 
-    /// <summary>Editing starts on double click.</summary>
+    /// <summary>Editing starts on a double click (upstream <c>"dblclick"</c>).</summary>
     DoubleClick,
 }
 

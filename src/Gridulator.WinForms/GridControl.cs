@@ -61,6 +61,7 @@ public class GridControl : Control, IGridHost
     private readonly int _uiThread;
     private readonly SynchronizationContext? _uiContext;
     private object? _dataSource;
+    private bool _dataSourceInUse; // DataSource was given a collection (and not set to null by the application since)
 
     /// <summary>
     /// The rows to show: a list, a <c>BindingList</c>, a <c>BindingSource</c>, a <c>DataTable</c> or <c>DataView</c>
@@ -69,6 +70,12 @@ public class GridControl : Control, IGridHost
     /// <see cref="Table"/>, one is created with columns generated from the items (<see cref="TableOptions.AutoColumns"/>).
     /// Change the collection on the UI thread.
     /// </summary>
+    /// <remarks>
+    /// <see cref="GridTable.SetData"/> and <see cref="GridTable.ReplaceData"/> switch this property to the collection
+    /// they are given. <see cref="GridTable.ClearData"/> and the "replace" paste empty or refill a collection the grid
+    /// can change (keeping this property); for any other collection they switch this property to null or to the
+    /// pasted rows.
+    /// </remarks>
     [DefaultValue(null)]
     [Category("Data")]
     [AttributeProvider(typeof(IListSource))]
@@ -84,12 +91,23 @@ public class GridControl : Control, IGridHost
             }
 
             _dataSource = value;
+            _dataSourceInUse = value is not null;
             if (Table is { } table) table.SetData(ResolveDataSource());
             else if (value is not null) Table = new GridTable(new TableOptions { AutoColumns = true });
         }
     }
 
     private IEnumerable? ResolveDataSource() => _dataSource is IListSource source ? source.GetList() : _dataSource as IEnumerable;
+
+    /// <summary>
+    /// The table switched to another collection (SetData, ReplaceData, or ClearData on a collection it cannot
+    /// change): DataSource follows, so it never names a collection the grid no longer shows.
+    /// </summary>
+    private void OnTableDataSourceChanged(IEnumerable? data)
+    {
+        if (!_dataSourceInUse || ReferenceEquals(ResolveDataSource(), data)) return;
+        _dataSource = data;
+    }
 
     /// <summary>The table shown by this control. Assign one, or call <see cref="Load"/>.</summary>
     [Browsable(false)]
@@ -130,7 +148,8 @@ public class GridControl : Control, IGridHost
     /// <summary>
     /// The focused cell: the keyboard navigation target drawn with a focus outline, or null. Setting it moves the
     /// focus and scrolls the cell into view (an open editor on another cell is committed first; if validation blocks
-    /// that, the focus stays). Changes raise <see cref="GridTable.FocusedCellChanged"/>.
+    /// that, the focus stays). With <see cref="EditTrigger.Focus"/> (the default <see cref="TableOptions.EditTriggerEvent"/>),
+    /// moving the focus to an editable cell starts editing it. Changes raise <see cref="GridTable.FocusedCellChanged"/>.
     /// </summary>
     /// <exception cref="ArgumentException">The cell is not displayed by this grid.</exception>
     [Browsable(false)]
@@ -179,6 +198,7 @@ public class GridControl : Control, IGridHost
         {
             // A table that is no longer shown (or a disposed control) must not be kept alive by the data source's events.
             _table.ReactiveData.Suspend();
+            _table.DataSourceChangedInternal -= OnTableDataSourceChanged;
             _table.Edit.EditStarted -= OnEditStarted;
             _table.Edit.EditEnded -= OnEditFinished;
         }
@@ -201,6 +221,7 @@ public class GridControl : Control, IGridHost
             var context = _uiContext;
             table.ReactiveData.IsUiThread = () => Environment.CurrentManagedThreadId == uiThread;
             table.ReactiveData.PostToUi = context is null ? null : action => context.Post(_ => action(), null);
+            table.DataSourceChangedInternal += OnTableDataSourceChanged;
             if (ResolveDataSource() is { } items) table.SetData(items);
             table.ReactiveData.Resume();
             _view = new GridView(table) { Measurer = _resources, HasFocus = Focused };
@@ -578,6 +599,20 @@ public class GridControl : Control, IGridHost
             if (e.KeyCode is Keys.Tab or Keys.Enter or Keys.Escape or Keys.Up or Keys.Down) e.IsInputKey = true;
         };
         _editor.KeyDown += OnEditorKeyDown;
+
+        // A press on the editor can be the second click of a double click on the cell (CellDoubleClick). Windows does
+        // not count presses on different windows together, so the controller also checks the time since the click
+        // that opened the editor; a double click inside the editor arrives as MouseDoubleClick.
+        _editor.MouseDown += (_, e) =>
+        {
+            if (_editorRequest == request && e.Button == MouseButtons.Left)
+                _controller?.EditorPointerDown(e.Clicks, Mods(), SystemInformation.DoubleClickTime);
+        };
+        _editor.MouseDoubleClick += (_, e) =>
+        {
+            if (_editorRequest == request && e.Button == MouseButtons.Left)
+                _controller?.EditorPointerDown(2, Mods(), SystemInformation.DoubleClickTime);
+        };
         _editor.Leave += (_, _) =>
         {
             if (_editorRequest == request && !_committing) CommitEditor(EditorExit.Commit);

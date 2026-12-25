@@ -120,7 +120,8 @@ Write it for ascending order. For descending order, Gridulator reverses it.
 ## Notes
 
 - When sorting by several columns, `InitialSort`, `SetSort` and `GetSorters` all give **priority to later entries**.
-- If you write a `Sorter` name that does not exist, an `InvalidOperationException` is thrown when sorting.
+- If you write a `Sorter` name that does not exist, no exception is thrown. The column is sorted as if `Sorter` were not set (the sorter is chosen from the first row's value).
+  A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
 - If a row value changes after sorting, the table is not sorted again. The row is redrawn where it is.
 - Sorting only changes the order of rows in the table. The order of the `ItemsSource` or `DataSource` collection does not change.
 - Clicking a header sorts only when you click outside the area for changing the column width (the right edge of the header).

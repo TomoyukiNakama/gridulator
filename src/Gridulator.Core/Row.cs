@@ -217,11 +217,16 @@ public sealed class GroupRow : DisplayRow
 /// <summary>A row of column calculation results.</summary>
 public sealed class CalcRow : DisplayRow
 {
-    internal CalcRow(bool isTop, GroupRow? group)
+    private Row? _dataRow;
+
+    internal CalcRow(GridTable table, bool isTop, GroupRow? group)
     {
+        Table = table;
         IsTop = isTop;
         Group = group;
     }
+
+    internal GridTable Table { get; }
 
     /// <inheritdoc />
     public override DisplayRowKind Kind => DisplayRowKind.Calc;
@@ -239,4 +244,19 @@ public sealed class CalcRow : DisplayRow
 
     /// <summary>Gets the value for a column (null if not calculated).</summary>
     public object? GetValue(Column column) => Values.TryGetValue(column, out var v) ? v : null;
+
+    /// <summary>
+    /// Upstream ColumnCalcs.generateRow builds a Row of type "calc" whose data holds the calc values by field
+    /// (generateRowData) and gives it a cell per column. Here a stand-in <see cref="Row"/> (not in the table) carries that
+    /// data, so calc formatters get an ordinary <see cref="Cell"/> whose <see cref="Cell.Value"/> is the calc value.
+    /// </summary>
+    internal Row DataRow => _dataRow ??= new Row(Table, new Dictionary<string, object?>(StringComparer.Ordinal));
+
+    /// <summary>The cell of a column in this calc row (see <see cref="Cell.CalcRow"/>).</summary>
+    internal Cell GetCell(Column column)
+    {
+        var cell = DataRow.GetCell(column);
+        cell.CalcRow = this;
+        return cell;
+    }
 }

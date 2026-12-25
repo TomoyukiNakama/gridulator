@@ -52,6 +52,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - 開く前に、開いているエディタを確定する。検証で確定できなければ開かない。
   - `DblClickPopup` はダブルクリックで開く（上流はクリックで開く誤りがある）。
 - **クリックのイベント:** エディタを開くクリックでも `CellClick` と `RowClick` は起きる。
+- **`EditTrigger.Focus`:** クリック、Tab/Shift+Tab、`FocusedCell` の設定で編集を始める。矢印キー・Page Up/Down・Home/End でセルを移っても編集しない（上流ではこれらのキーはフォーカスを動かさない）。マウスでは離したときに開く（上流は押したとき）。tickCross のセルはフォーカスが移っても切り替えない。
+- **エディタの上のダブルクリック:** `CellDoubleClick` と `RowDoubleClick` は起きるが、ダブルクリックのメニューとポップアップは開かない（上流は開く）。
 - **tickCross の編集:** エディタを出さないので、上流の「エディタの中で Enter を押す」ときの癖は移していない。Enter と F2 も、クリックと同じように値を 1 つ進める。
 
 ### データとイベントの違い
@@ -63,8 +65,17 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - 既定でオン（上流はオフ）。
   - グリッドでの行の追加と削除を、元のコレクションにも反映する（上流は反映しない）。
   - コレクションの構造は UI スレッドからしか変えられない（ほかのスレッドからだと例外）。
+  - `ClearData` と `"replace"` の貼り付けは、表が変えられるコレクション（読み取り専用でない `ObservableCollection`、`BindingList`、`BindingSource`、`DataView`）なら、その中身を空にする・入れ替える。追いかけるのは同じコレクションのまま（上流は新しい配列に切り替える）。それ以外のデータでは上流と同じく切り替える。
+  - `SetData`・`ReplaceData` などで表が別のデータに切り替わると、コントロールの `ItemsSource`（WPF/Avalonia は `SetCurrentValue` なのでバインディングは残る）と `DataSource` もそのデータに変わる。`ItemsSource`/`DataSource` を使っていないときは変えない。
 - **クリップボードに入れる列:** 上流の `clipboard` 列オプションの代わりに、`Download != false` で表示中の列を使う。`Download = true` でも、隠した列は入れない。
 - **書き出しの見出し:** `TitleDownload` は CSV の見出しにだけ効く。上流の JSON も実際には常に field 名を使う。
+
+### 存在しない名前
+
+- 設定に書いた名前（`Formatter`、`Sorter`、`Editor`、`HeaderFilter`、`HeaderFilterFunc`、`Validators`、`TopCalc`/`BottomCalc`、`TopCalcFormatter`/`BottomCalcFormatter`、`PaginationCounter`、`InitialFilter` の比べ方）が存在しないときは、上流と同じく例外にせず、上流と同じ既定に戻す（書式は plaintext、並べ替えはデータから選ぶ、編集できない、ヘッダフィルタなし、ヘッダフィルタの比べ方は既定、その検証・集計・条件は使わない、件数は出さない）。
+- 上流の `console.warn` の代わりに `Trace.TraceWarning` で警告を書く。列を作るとき（`PaginationCounter` は表を作るとき）に 1 回だけ。関数（`FormatterFunction` など）があって名前を使わないときは書かない。
+- メソッドの引数の名前（`SetFilter`、`AddFilter`、`SearchRows` の比べ方）は `ArgumentException`（上流は警告して無視）。コードの書き間違いはその場で分かるようにする。
+- `Editor` と `HeaderFilter` は上流の名前に加えて、古い `"select"` と `"autocomplete"` も受ける（`"list"` と同じ）。
 
 ### 表示とレイアウトの違い
 
@@ -98,7 +109,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 - **イベント:** セル・見出しにマウスが乗ったときのイベント、`headerContext`/`headerDblClick` のイベント、グループのイベント、タッチ（tap、tapHold）、`pageSizeChanged`
 - **ページ分け:** `paginationAddRow`
-- **書き出し:** `download` の関数形
+- **書き出し:** `download` の関数形。計算の行（上流は既定で CSV・JSON・クリップボードに生の値で入れる。Gridulator は入れない）
 - **ポップアップ:** コードから開く（`component.popup()`）、表示する位置の指定、`onRendered`
 - **メニューの項目:** アイコン、チェック、ショートカットの表示
 - **データツリー:** `dataTreeSelectPropagate`、`dataTreeChildColumnCalcs`、独自の展開アイコン、子の配列の監視（`watchTreeChildren`）
@@ -121,3 +132,6 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - 行ごとに貼り付ける動作で値が 1 つだけのときは、何もしない。
 - **固定した行と絞り込み:** 固定した行は、絞り込みで隠れる行でも出したまま。ページ分けとグループ化では数えない。計算の行には含める。
 - **見出しのチェックボックス:** 1 行でも選択していれば解除し、1 行も選択していなければ全部選ぶ。
+- **計算の行の表示:** 列の `Formatter` は使わない。`TopCalcFormatter`/`BottomCalcFormatter` がなければ値をそのまま文字にする。
+- **編集できるセルのダブルクリック:** 1 回目のクリックでエディタが開いても、`CellDoubleClick` と `RowDoubleClick` が起きる（上流では dblclick がエディタからセルに伝わる）。
+- **`EditTrigger.Focus` と `Click` の違い:** `Focus` はフォーカスが移ったとき（Tab など）にも編集を始め、`Click` はクリックのときだけ。

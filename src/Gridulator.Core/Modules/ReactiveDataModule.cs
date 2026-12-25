@@ -99,6 +99,40 @@ internal sealed class ReactiveDataModule : GridModule
         Subscribe();
     }
 
+    /// <summary>
+    /// True when the watched collection can be emptied and refilled by the grid, so <see cref="GridTable.ClearData"/>
+    /// and the "replace" paste change the collection instead of switching the table to a new one (a .NET binding
+    /// would otherwise silently stop showing the bound collection). Upstream always switches (<c>setData([])</c>).
+    /// </summary>
+    internal bool CanReplaceSourceItems =>
+        WritableSource is { IsFixedSize: false } && _source is not IBindingList { AllowRemove: false };
+
+    /// <summary>
+    /// Removes every item from the watched collection and forgets its rows; the collection stays watched. The caller
+    /// then adds the new rows with <see cref="OnRowAdded"/> (<c>fromGrid: true</c>), which writes them to the collection.
+    /// </summary>
+    internal void ClearSource()
+    {
+        if (WritableSource is not { } list) return;
+        using (Block())
+        {
+            try
+            {
+                list.Clear();
+            }
+            catch (Exception ex) when (ex is NotSupportedException or ArgumentException)
+            {
+                // A view that only removes items one by one (DataView: IList.Clear throws ArgumentException).
+                for (var i = list.Count - 1; i >= 0; i--) list.RemoveAt(i);
+            }
+        }
+
+        foreach (var item in _watchedItems) item.PropertyChanged -= OnItemPropertyChanged;
+        _watchedItems.Clear();
+        _rows.Clear();
+        lock (_pendingLock) _pendingItems.Clear();
+    }
+
     private void Subscribe()
     {
         if (_subscribed || _suspended || _source is null) return;

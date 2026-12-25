@@ -126,6 +126,7 @@ If you register a formatter with the same name as a built-in one, it replaces th
 
 - HTML cannot be used. Formatters that return HTML (such as Tabulator formatters) do not work as they are. Rewrite them to return `CellContent`.
 - Writing a `Formatter` name that does not exist does not cause an error. The display is the same as `"plaintext"`.
+  A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
 - Wrapping with `"textarea"` and others does not change the row height automatically. Only the part that fits in the current row height is visible. To make rows taller, set `TableOptions.RowHeight`.
 - `"image"` supports only paths to files on the PC. URLs such as `http://` are not supported. When the image cannot be read, the path text is shown in gray.
 - In `outputFormat` of `"datetime"`, `a` is replaced with AM/PM (`tt` in .NET). To show the letter `a`, put it in `'` quotes, like `'a'`.

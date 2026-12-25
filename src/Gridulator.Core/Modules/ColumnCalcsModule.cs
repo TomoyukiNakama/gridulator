@@ -64,7 +64,7 @@ public sealed class ColumnCalcsModule : GridModule
 
     internal CalcRow GenerateRow(bool top, IReadOnlyList<Row> rows, GroupRow? group)
     {
-        var calc = new CalcRow(top, group);
+        var calc = new CalcRow(Table, top, group);
         Fill(calc, rows);
         return calc;
     }
@@ -72,6 +72,10 @@ public sealed class ColumnCalcsModule : GridModule
     private static void Fill(CalcRow calc, IReadOnlyList<Row> rows)
     {
         calc.ValueMap.Clear();
+
+        // Upstream generateRowData: the calc row's data holds each result at the column's field (setFieldValue).
+        var rowData = new Dictionary<string, object?>(StringComparer.Ordinal);
+        calc.DataRow.Data = rowData;
         var data = rows.Select(r => r.Data).ToList();
         foreach (var column in rows.Count > 0 ? rows[0].Table.Columns.Leaves : Array.Empty<Column>())
         {
@@ -81,7 +85,9 @@ public sealed class ColumnCalcsModule : GridModule
             if (func is null && name is not null) Calculations.TryGetValue(name, out func);
             if (func is null || column.Accessor is null) continue;
             var values = rows.Select(r => column.GetFieldValue(r.Data)).ToList();
-            calc.ValueMap[column] = func(values, data, (calc.IsTop ? def.TopCalcParams : def.BottomCalcParams) ?? new ParamBag());
+            var result = func(values, data, (calc.IsTop ? def.TopCalcParams : def.BottomCalcParams) ?? new ParamBag());
+            calc.ValueMap[column] = result;
+            column.Accessor.SetValue(rowData, result);
         }
     }
 

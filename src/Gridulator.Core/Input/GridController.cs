@@ -32,6 +32,9 @@ internal sealed class GridController
     private Row? _dragSelectLast;
     private Column? _moveTarget;
     private bool _moveAfter;
+    private Cell? _clickEditCell;
+    private int _clickEditTick;
+    private int? _doubleClickTick;
 
     /// <summary>Creates a controller for a view.</summary>
     public GridController(GridView view, IGridHost host)
@@ -60,6 +63,9 @@ internal sealed class GridController
 
     /// <summary>A link cell was clicked (the platform may open the URL).</summary>
     public event EventHandler<string>? LinkClicked;
+
+    /// <summary>Milliseconds clock used to tell a double click on a just-opened editor (tests replace it).</summary>
+    internal Func<int> Clock { get; set; } = () => Environment.TickCount;
 
     // ---------------- pointer ----------------
 
@@ -141,8 +147,7 @@ internal sealed class GridController
                 SetFocusedCell(cell, scroll: true);
                 if (clickCount >= 2)
                 {
-                    Table.RaiseCellDoubleClick(new CellClickEventArgs(cell, modifiers));
-                    Table.RaiseRowDoubleClick(new RowClickEventArgs(cell.Row, cell, modifiers));
+                    RaiseDoubleClick(cell, modifiers);
                     _pending = Pending.None;
 
                     // Differs from Tabulator: a double-click menu or popup replaces the editor a double click would open.
@@ -500,11 +505,50 @@ internal sealed class GridController
 
         if (!isSelectionColumn && Table.Options.EditTriggerEvent != EditTrigger.DoubleClick && Table.Edit.IsEditable(cell))
         {
-            BeginEdit(cell, null);
+            if (BeginEdit(cell, null) && Table.Edit.EditingCell == cell)
+            {
+                // The editor now covers the cell: a second click lands on it (see EditorPointerDown).
+                _clickEditCell = cell;
+                _clickEditTick = Clock();
+            }
+
             return;
         }
 
         if (Table.Format.Format(cell) is TextContent { Url: { } url }) LinkClicked?.Invoke(this, url);
+    }
+
+    private void RaiseDoubleClick(Cell cell, KeyModifiers modifiers)
+    {
+        _doubleClickTick = Clock();
+        Table.RaiseCellDoubleClick(new CellClickEventArgs(cell, modifiers));
+        Table.RaiseRowDoubleClick(new RowClickEventArgs(cell.Row, cell, modifiers));
+    }
+
+    /// <summary>
+    /// The left button was pressed on the open cell editor. <paramref name="clickCount"/> is the platform's click count
+    /// for the press (2 for the second press of a double click inside the editor); <paramref name="doubleClickTime"/> is
+    /// the system double-click time in milliseconds.
+    /// <para>
+    /// Upstream the editor is an input inside the cell element. Its click, mousedown and mouseup listeners stop
+    /// propagation, but dblclick bubbles to the cell, so cellDblClick and rowDblClick fire for a double click on an
+    /// editable cell even though the first click opened the editor (and for a double click inside an open editor).
+    /// Here the editor is a separate control that receives the second press, so the platform reports it: it counts as
+    /// the second click of a double click when the platform says so, or when it comes within the double-click time after
+    /// the click that opened this editor (the platform may not count presses on different controls together).
+    /// </para>
+    /// </summary>
+    internal void EditorPointerDown(int clickCount, KeyModifiers modifiers, int doubleClickTime)
+    {
+        var cell = Table.Edit.EditingCell;
+        var now = Clock();
+        var afterOpeningClick = _clickEditCell is not null && _clickEditCell == cell && unchecked(now - _clickEditTick) <= doubleClickTime;
+        _clickEditCell = null;
+        if (cell is null || !(clickCount == 2 || (clickCount <= 1 && afterOpeningClick))) return;
+
+        // A double click raises the events once (the platform may report the same press again as a double click).
+        if (_doubleClickTick is { } last && unchecked(now - last) <= doubleClickTime) return;
+        RaiseDoubleClick(cell, modifiers);
     }
 
     // ---------------- menus and popups ----------------
@@ -649,7 +693,9 @@ internal sealed class GridController
                 MoveFocus(1, 0);
                 return true;
             case GridKey.Tab:
-                return MoveFocusLinear(shift ? -1 : 1, editableOnly: false) is not null;
+                if (MoveFocusLinear(shift ? -1 : 1, editableOnly: false) is not { } tabbed) return false;
+                EditOnFocus(tabbed);
+                return true;
             case GridKey.PageUp:
                 MoveFocus(0, -PageRows());
                 return true;
@@ -843,8 +889,25 @@ internal sealed class GridController
         if (cell is not null && (cell.Table != Table || cell.Row.IsDeleted || !View.IsRowShown(cell.Row) || !Table.Columns.VisibleLeaves.Contains(cell.Column)))
             throw new ArgumentException("The cell is not displayed by this grid.", nameof(cell));
         if (Table.Edit.EditingCell is { } editing && editing != cell && !_host.CommitActiveEditor()) return false;
+        var moved = View.FocusedCell != cell;
         SetFocusedCell(cell, scroll: true);
+        if (moved && cell is not null) EditOnFocus(cell);
         return true;
+    }
+
+    /// <summary>
+    /// Upstream <c>editTriggerEvent: "focus"</c> also binds the cell element's focus event: the editor opens whenever the
+    /// cell gets focus (a click, the browser's Tab, or code focusing the element), while "click" opens it only on a click.
+    /// Here the focus moves to a cell by Tab / Shift+Tab or by <see cref="FocusCell"/> (the controls' FocusedCell). The
+    /// arrow keys, Page Up/Down and Home/End move the focus without editing in every mode (upstream they do not move
+    /// the focus at all; opening an editor there would trap the keys). tickCross cells are not toggled by focus: they
+    /// have no editor here, and toggling is reserved for a click, Enter, F2 or Space.
+    /// </summary>
+    private void EditOnFocus(Cell cell)
+    {
+        if (Table.Options.EditTriggerEvent != EditTrigger.Focus || Table.Edit.EditingCell == cell) return;
+        if (cell.Column.Definition.Editor == "tickCross" || cell.Column.Definition.Formatter == "rowSelection") return;
+        if (Table.Edit.IsEditable(cell)) BeginEdit(cell, null);
     }
 
     // Keyboard navigation order: the frozen rows (top to bottom), then the data rows of the body.

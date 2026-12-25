@@ -471,6 +471,14 @@ public sealed class GridSurface : Control, IGridHost
         var editor = CreateEditor(request);
         _editor = editor;
         editor.AddHandler(KeyDownEvent, OnEditorKeyDown, RoutingStrategies.Tunnel);
+
+        // A press on the editor can be the second click of a double click on the cell (CellDoubleClick): the
+        // controller uses the click count, or the time since the click that opened the editor.
+        editor.AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            if (_editorRequest != request || !e.GetCurrentPoint(editor).Properties.IsLeftButtonPressed) return;
+            _controller?.EditorPointerDown(e.ClickCount, Mods(e.KeyModifiers), DoubleClickTime(e.Pointer.Type));
+        }, RoutingStrategies.Tunnel, handledEventsToo: true);
         editor.LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
         {
             if (_editorRequest != request || _committing) return;
@@ -494,6 +502,9 @@ public sealed class GridSurface : Control, IGridHost
             });
         }
     }
+
+    private int DoubleClickTime(PointerType type) =>
+        Application.Current?.PlatformSettings is { } settings ? (int)settings.GetDoubleTapTime(type).TotalMilliseconds : 500;
 
     private Control CreateEditor(EditorRequest request)
     {

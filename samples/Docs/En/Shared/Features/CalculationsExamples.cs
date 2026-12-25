@@ -1,6 +1,6 @@
-using System.Globalization;
 using Gridulator.Data;
 using Gridulator.Modules;
+using Gridulator.Rendering;
 
 namespace Gridulator.Docs.Features;
 
@@ -88,17 +88,49 @@ public sealed class CalculationsFunction : DocExample
             Columns = ProductColumns(),
         };
 
-        // Price: format the total as text with "$" and thousands separators
+        // Price: the value of the stock (price x stock), calculated from the data of the rows
         options.Columns[3].BottomCalcFunction = (values, data, parameters) =>
-            "$" + values.Cast<decimal>().Sum().ToString("#,0", CultureInfo.InvariantCulture);
+            data.Cast<Product>().Sum(p => p.Price * p.Stock);
+
+        // Show the result as a dollar amount (see "Formatting calculation results")
+        options.Columns[3].BottomCalcFormatter = "money";
+        options.Columns[3].BottomCalcFormatterParams = new ParamBag().With("symbol", "$").With("precision", 0);
 
         // Stock: count the products with 0 stock
         options.Columns[4].BottomCalcFunction = (values, data, parameters) =>
             $"Out of stock {values.Count(v => (int)v! == 0)}";
-
-        // The column width ignores the calculation text, so make it wide enough
-        options.Columns[4].Width = 130;
         // </function>
+        return options;
+    }
+}
+
+/// <summary>Calculation rows: format the calculation results.</summary>
+public sealed class CalculationsFormatter : DocExample
+{
+    public override string Name => "calculations-formatter";
+
+    public override int Width => 500;
+
+    public override TableOptions CreateOptions()
+    {
+        // <formatter>
+        var columns = ProductColumns();
+
+        // Price: show the prices in dollars
+        columns[3].Formatter = "money";
+        columns[3].FormatterParams = new ParamBag().With("symbol", "$").With("precision", 0);
+
+        // Show the total in dollars too. Calculation rows do not use Formatter, so set it for the bottom row
+        columns[3].BottomCalc = "sum";
+        columns[3].BottomCalcFormatter = "money";
+        columns[3].BottomCalcFormatterParams = new ParamBag().With("symbol", "$").With("precision", 0);
+
+        // Stock: write your own formatter as a function
+        columns[4].BottomCalc = "sum";
+        columns[4].BottomCalcFormatterFunction = (cell, parameters) => CellContent.FromText($"{cell.Value} items");
+
+        var options = new TableOptions { Data = ProductCatalog.Create(), Columns = columns };
+        // </formatter>
         return options;
     }
 }

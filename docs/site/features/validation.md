@@ -52,7 +52,8 @@ Rules other than `required` are not checked when the value is empty (null or emp
 | `"regex:regular expression"` | Matches the regular expression |
 | `"unique"` | No other row has the same value in the same column |
 
-If you write a name that does not exist, `InvalidOperationException` is thrown when that rule is checked (when an edit is committed, in `ValidateTable`, and so on).
+If you write a name that does not exist, no exception is thrown. That rule is skipped, and the other rules are still checked.
+A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
 
 ### What happens when a value breaks a rule (ValidationMode)
 

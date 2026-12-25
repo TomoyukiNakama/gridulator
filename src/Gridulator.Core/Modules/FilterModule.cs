@@ -24,7 +24,15 @@ public sealed class FilterModule : GridModule
     /// <inheritdoc />
     internal override void Initialize()
     {
-        if (Table.Options.InitialFilter is { } initial) _filters.AddRange(initial);
+        // Upstream setFilter (initialFilter) warns about an unknown filter type and skips that filter. Option values
+        // follow upstream; the SetFilter/AddFilter methods throw instead (see Validate).
+        if (Table.Options.InitialFilter is { } initial)
+        {
+            foreach (var f in initial)
+            {
+                if (WithoutUnknownTypes(f) is { } valid) _filters.Add(valid);
+            }
+        }
         if (Table.Options.InitialHeaderFilter is { } headers)
         {
             foreach (var kv in headers)
@@ -98,6 +106,25 @@ public sealed class FilterModule : GridModule
             throw new ArgumentException($"No such filter type: '{f.Type}'.", nameof(f));
     }
 
+    /// <summary>
+    /// The filter without the parts whose type is unknown (each is warned about), or null if nothing is left
+    /// (upstream <c>findFilter</c> / <c>findSubFilters</c>).
+    /// </summary>
+    private static FilterSpec? WithoutUnknownTypes(FilterSpec? f)
+    {
+        if (f is null) return null;
+        if (f.AnyOf is { } anyOf)
+        {
+            var valid = anyOf.Select(WithoutUnknownTypes).Where(x => x is not null).Cast<FilterSpec>().ToList();
+            if (valid.Count == anyOf.Count) return f;
+            return valid.Count == 0 ? null : FilterSpec.Or(valid.ToArray());
+        }
+
+        if (f.Function is not null || (f.Type is not null && Filters.ContainsKey(f.Type))) return f;
+        GridWarnings.Warn($"No such filter type found: '{f.Type}' (InitialFilter, field '{f.Field}'). The filter is ignored.");
+        return null;
+    }
+
     /// <summary>Removes matching field filters (Tabulator <c>removeFilter</c>).</summary>
     public void RemoveFilter(string field, string type, object? value)
     {
@@ -155,7 +182,9 @@ public sealed class FilterModule : GridModule
     public object? GetHeaderFilterValue(Column column) => column?.HeaderFilterValue;
 
     /// <summary>True if the column has a header filter editor.</summary>
-    public static bool HasHeaderFilter(Column column) => column?.Definition.HeaderFilter is not null && column.Field is not null;
+    /// <remarks>An unknown editor name gives no header filter (upstream warns and builds none).</remarks>
+    public static bool HasHeaderFilter(Column column) =>
+        column is not null && EditorRequest.IsKnownEditor(column.Definition.HeaderFilter) && column.Field is not null;
 
     /// <summary>Kind of platform control for a column's header filter.</summary>
     internal static EditorKind HeaderFilterKind(Column column) =>
@@ -195,7 +224,8 @@ public sealed class FilterModule : GridModule
     private string HeaderFilterType(Column column)
     {
         var def = column.Definition;
-        if (def.HeaderFilterFunc is { } name) return name;
+        // An unknown name is warned about when the column is created and the default type is used (upstream).
+        if (def.HeaderFilterFunc is { } name && Filters.ContainsKey(name)) return name;
         // Text inputs filter partially ("like"), every other editor matches exactly ("=").
         return def.HeaderFilter is "input" or "textarea" ? "like" : "=";
     }

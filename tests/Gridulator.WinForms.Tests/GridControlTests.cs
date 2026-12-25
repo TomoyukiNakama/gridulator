@@ -322,4 +322,26 @@ public class GridControlTests
 
         Assert.Equal(new[] { "context:True", "click:True" }, log);
     }
+    [Fact]
+    public void Press_on_the_editor_opened_by_a_click_raises_CellDoubleClick()
+    {
+        // Upstream the dblclick of an editable cell bubbles from the editor input to the cell, so cellDblClick and
+        // rowDblClick fire although the first click opened the editor. Windows does not count the press on the editor
+        // window together with the click on the grid, so the time since the opening click decides.
+        using var control = new ClickingGrid { Size = new Size(900, 500) };
+        control.Load(DemoData.CreateOptions(20));
+        var view = control.View!;
+        var col = control.Table!.GetColumn("col")!;
+        var log = new List<string>();
+        control.Table.CellDoubleClick += (_, e) => log.Add("cell:" + e.Cell.Field);
+        control.Table.RowDoubleClick += (_, e) => log.Add("row");
+        control.ClickAt(MouseButtons.Left, ClientPoint(control, view.GetColumnViewX(col) + 5, view.GetRowViewTop(0) + 3));
+        var box = control.Controls.OfType<TextBox>().Single();
+
+        box.GetType().GetMethod("OnMouseDown", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .Invoke(box, new object[] { new MouseEventArgs(MouseButtons.Left, 1, 2, 2, 0) });
+
+        Assert.Equal(new[] { "cell:col", "row" }, log);
+        Assert.Same(box, control.Controls.OfType<TextBox>().Single());
+    }
 }

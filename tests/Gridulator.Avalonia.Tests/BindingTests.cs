@@ -114,6 +114,55 @@ public class BindingTests
         window.Close();
     });
 
+    public sealed class ViewModel
+    {
+        public ObservableCollection<Product> Items { get; set; } = Products();
+    }
+
+    [Fact]
+    public void ClearData_empties_the_bound_collection_and_keeps_the_binding() => Ui(() =>
+    {
+        // Issue #46: ClearData used to switch the grid to no data and silently stop following the view model.
+        var vm = new ViewModel();
+        var grid = new GridControl { DataContext = vm };
+        grid.Bind(GridControl.ItemsSourceProperty, new global::Avalonia.Data.Binding(nameof(ViewModel.Items)));
+        var window = new Window { Content = grid };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        grid.Table!.ClearData();
+        Assert.Empty(vm.Items);
+        Assert.Same(vm.Items, grid.ItemsSource);
+        vm.Items.Add(new Product { Name = "Cherry" });
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(1, grid.Table.GetDataCount());
+        window.Close();
+    });
+
+    [Fact]
+    public void SetData_switches_ItemsSource_and_keeps_the_binding() => Ui(() =>
+    {
+        var vm = new ViewModel();
+        var grid = new GridControl { DataContext = vm };
+        grid.Bind(GridControl.ItemsSourceProperty, new global::Avalonia.Data.Binding(nameof(ViewModel.Items)));
+        var window = new Window { Content = grid };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+
+        var other = new ObservableCollection<Product> { new() { Name = "Other" } };
+        grid.Table!.SetData(other);
+        Assert.Same(other, grid.ItemsSource);
+        other.Add(new Product { Name = "More" });
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(2, grid.Table.GetDataCount());
+
+        // The binding still works: a new collection from the view model is shown again.
+        grid.DataContext = new ViewModel();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(new object[] { "Apple", "Banana" }, grid.Table.GetRows().Select(r => r.GetValue("Name")));
+        window.Close();
+    });
+
     private static int CollectionSubscribers<T>(ObservableCollection<T> collection) =>
         (typeof(ObservableCollection<T>).GetField("CollectionChanged", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
             .GetValue(collection) as Delegate)?.GetInvocationList().Length ?? 0;

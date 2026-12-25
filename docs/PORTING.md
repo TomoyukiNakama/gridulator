@@ -36,7 +36,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Accessor | `accessor` | 0 | ✅ | MutatorModule.GetAccessedData |  |
 | Ajax | `ajax` | 0 | ➖ |  | 移植しない（HttpClient で別設計） |
 | Clipboard | `clipboard` | 0 | ✅ | ClipboardModule | コピー/貼り付け（insert/update/replace/range）。Ctrl+C/V |
-| ColumnCalcs | `columnCalcs` | 0 | ✅ | ColumnCalcsModule | 表・グループの top/bottom |
+| ColumnCalcs | `columnCalcs` | 0 | ✅ | ColumnCalcsModule | 表・グループの top/bottom。topCalcFormatter/bottomCalcFormatter（+Params、名前か関数）は FormatModule.FormatCalc で CellContent に。未設定なら plaintext（列の Formatter は使わない。上流と同じ） |
 | Comms | `comms` | 0 | ➖ |  | 内部用。不要 |
 | DataTree | `dataTree` | 0 | ✅ | DataTreeModule | display priority 30。展開/折りたたみ、子の sort/filter、addTreeChild、子の削除。未: dataTreeSelectPropagate, dataTreeChildColumnCalcs, 独自の展開アイコン |
 | Download | `download` | 0 | 🟨 | ExportModule | CSV / JSON 文字列のみ。xlsx/pdf なし |
@@ -76,7 +76,8 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 ## 上流との差・Gridulator 独自の動き（不具合修正で決めたもの）
 
 - **Sort**: `Sorter` 未指定のとき `DateTime`/`DateTimeOffset` は "datetime"、`TimeSpan` は "number" と推測する。"number" sorter は日時をエポックミリ秒、`TimeSpan` を総ミリ秒で比べる。AutoColumns も同じ sorter を付ける（上流は JS Date を "string"）。Luxon → .NET の日時書式の変換で、引用符・エスケープの中の文字は変えない。
-- **Edit**: 項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で `ValidationFailed`（`ValidationMode` に関係なくエディタを開いたまま。上流は型がない）。tickCross の `trueValue`/`falseValue` は上流 `tickCross.js` と同じ。`tristate` はクリック／Space 1 回を上流の change 1 回とみなし、チェックあり → なし → `indeterminateValue`（既定 null）→ あり と回る。null・""・`indeterminateValue` は空から始まる（C# に undefined がないので null は常に空）。上流の「エディタ内で Enter」（チェックありが空になる等）の癖は移さない（Gridulator はエディタを出さず、Enter/F2 も 1 回分進める）。
+- **Edit**: 項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で `ValidationFailed`（`ValidationMode` に関係なくエディタを開いたまま。上流は型がない）。tickCross の `trueValue`/`falseValue` は上流 `tickCross.js` と同じ。`tristate` はクリック／Space 1 回を上流の change 1 回とみなし、チェックあり → なし → `indeterminateValue`（既定 null）→ あり と回る。null・""・`indeterminateValue` は空から始まる（C# に undefined がないので null は常に空）。上流の「エディタ内で Enter」（チェックありが空になる等）の癖は移さない（Gridulator はエディタを出さず、Enter/F2 も 1 回分進める）。`EditTrigger.Focus`（上流 "focus"）はクリックに加え、Tab/Shift+Tab とコードからの `FocusCell`（コントロールの `FocusedCell`）でフォーカスが別の編集できるセルに移ったときにも編集を始める（上流はセル要素の focus イベント）。`Click` はクリックだけ。差: 矢印・Page・Home/End キーでの移動（上流はフォーカスを動かさない）では編集しない。マウスはどちらも離したときに開く（上流 "focus" は mousedown のフォーカスで開く）。tickCross はフォーカスでは切り替えない。エディタの上の 2 回目の押下（WinForms はウィンドウが違うとダブルクリックにならないので、開いたクリックからダブルクリック時間内かで判定）とエディタ内のダブルクリックで `CellDoubleClick`/`RowDoubleClick` を起こす（上流は dblclick がエディタからセルへ伝わる）。差: そのときダブルクリックのメニュー・ポップアップは開かない。
+- **ColumnCalcs**: 集計行のセルは `TopCalcFormatter`/`BottomCalcFormatter`（`*Function`、`*Params`）で整える。未設定なら "plaintext" で、列の `Formatter` は使わない（上流 `generateRow` と同じ）。集計のない列のセルにも書式を使う（値は null）。書式の関数には `Cell.CalcRow` が設定されたセル（行は表にない代わりの行で、`Data` は field ごとの集計値）を渡す。列幅の測定も書式を通した太字の文字。書き出し・クリップボードには集計行を入れない（上流は既定で生の値の行を入れる。未移植）。
 - **Clipboard**: 貼り付けで値を項目の型に変換できないときは、そのセル／項目を飛ばす（range/update: 変えない、insert/replace: 新しいオブジェクトの初期値）。項目の setter の例外は呼び出し元へ。行単位の貼り付けも引用符を読む（上流は \n/\t で分けるだけだが、上流のコピーは引用符を付けない）。1 セルの Ctrl+C でも `Copied`。行単位の動作で値が 1 つだけなら何もしない（上流と同じ）。
 - **Filter**: `SetFilter`/`AddFilter` は状態を変える前に種類を確かめる。`DataFiltered` は絞り込みの段が動くたびに起きる（上流と同じ）。ヘッダフィルタの文字入力で Esc を押すと、開いたときの値に戻す（上流の cancel は何もしない）。tickCross のヘッダフィルタは ✔/✘ で表示。
 - **Validate**: `Cell.ClearValidation` は `ValidateModule.ClearValidation(cell)` と同じ。
@@ -85,6 +86,8 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 - **DataTree**: 子の項目を作り直すときは宣言型のコレクション（`T[]`、インターフェースは `List<T>`、それ以外は具象型）。
 - **SelectRow**: 見出しのチェックボックスは 1 行でも選択があれば解除、なければ全選択（上流と同じ）。
 - **Download**: `ToJson` は CSV と同じ列（上流 `Export.columnVisCheck`）。`ColumnDefinition.Download` は `bool?`: null = 表示中かつ field あり、true = 隠していても書き出す（field がなくても CSV は空の値、JSON はキーなし）、false = 書き出さない。関数形（`download: function`）は未移植。`TitleDownload` は CSV の見出しだけに効く（上流 json は `getTitleDownload()` を見るが Column.titleDownload が定義から設定されないので常に field）。クリップボードは上流の `clipboard` 列オプションの代わりに `Download != false` と表示中の列を使う（true でも隠した列は入れない）。
+- **存在しない名前**（#15）: 設定の名前（formatter、sorter、editor、headerFilter、headerFilterFunc、validator、topCalc/bottomCalc、paginationCounter、initialFilter の type）は上流どおり既定に戻す（plaintext、`findSorter`、編集不可、ヘッダフィルタなし、既定の比べ方、無視、件数なし）。`console.warn` の代わりに `Trace.TraceWarning`（`GridWarnings`、列を作るときに 1 回）。以前は sorter・validator・headerFilterFunc が使うときに例外、未知の editor は文字入力欄だった。`SetFilter`/`AddFilter`/`SearchRows` の引数は `ArgumentException` のまま。
+- **ReactiveData とデータの入れ替え**（#46）: `ClearData` と `"replace"` の貼り付けは、書き戻せるコレクション（`ReactiveDataModule.CanReplaceSourceItems`）なら中身を空にする・入れ替えて同じコレクションを追い続ける（上流は `setData([])` で切り替え）。`SetData`/`ReplaceData` は上流どおり新しいデータに切り替え、各コントロールの `ItemsSource`（`SetCurrentValue`）/`DataSource` も合わせる（利用者が設定していたときだけ）。
 - **Persistence**: 今の表示状態を保存する（上流 `column.visible`）。未確定の幅（0）は保存しない。
 - **Column.Show**: 幅のない列は次のレイアウトで幅を決める（上流 `reinitializeWidth`）。
 - **ReactiveData**: UI スレッド以外からの変更の例外メッセージは英語（ほかの例外と同じ）。

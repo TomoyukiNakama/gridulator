@@ -81,7 +81,7 @@ New product A is at the end, so it is not in this image.
 | `DeleteRow(row)`, `Row.Delete()` | Deletes one row |
 | `SetData(data)` | Deletes all current rows and rebuilds the table from the data you pass. The table scrolls back to the top, and pagination goes back to page 1 |
 | `ReplaceData(data)` | Same as `SetData`, but the scroll position and the current page stay where they are |
-| `ClearData()` | Deletes all rows (same as `SetData(null)`) |
+| `ClearData()` | Deletes all rows. While the table follows a collection that it can change, the collection is emptied (see below) |
 
 `ReplaceData` is useful when you reload the data from time to time, for example from a database, and the user should not lose their place.
 
@@ -154,9 +154,10 @@ the results of `AddRow` and `DeleteRow` also go into the collection.
 
 [!code-text[](output/rows-writeback.txt)]
 
-`ClearData`, `SetData` and `ReplaceData` do not change the collection.
-The table switches to the new data (empty for `ClearData`) and stops following the previous collection.
+`SetData` and `ReplaceData` do not change the collection.
+The table switches to the new data and stops following the previous collection.
 If the new data is an `ObservableCollection` or similar, the table follows that one from then on.
+`ClearData` empties the collection and keeps following it, if the table can change it (an `ObservableCollection`, `BindingList` or `DataView` that is not read-only).
 Rows added by `UpdateOrAddData` go into the collection, as with `AddRow`.
 For details, see [Data binding](binding.md).
 

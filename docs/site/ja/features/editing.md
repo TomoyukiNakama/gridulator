@@ -51,7 +51,8 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 `"date"` などの入力欄に入れた文字は、列の値が `DateTime` なら、OS の地域の設定に合わせて日時に変換します。
 
-ここにない名前を書いても、例外は起きません。文字の入力欄になります。
+ここにない名前を書いても、例外は起きません。ただし、その列は編集できません。
+列を作るときに、`System.Diagnostics.Trace` で警告を書きます。Visual Studio のデバッガーの出力ウィンドウで見られます。
 
 ### エディタに渡す設定（EditorParams）
 
@@ -82,6 +83,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | 操作 | 動き |
 |---|---|
 | 編集できるセルをクリックする | 編集を始めます |
+| Tab キーか Shift+Tab キーで編集できるセルに移る、またはコントロールの `FocusedCell` を設定する | 編集を始めます（既定の `EditTrigger.Focus` のときだけ） |
 | セルを選んで F2 キーか Enter キーを押す | 編集を始めます |
 | セルを選んで文字を打つ | 打った文字で値を置き換えて、編集を始めます。`"list"`、`"tickCross"`、`"star"` の列では始まりません |
 | `"tickCross"` のセルで Space キーを押す | true と false（または `trueValue` と `falseValue`）が切り替わります。`tristate` では空の状態も通ります |
@@ -92,12 +94,13 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 | `EditTriggerEvent` の値 | 編集を始める操作 |
 |---|---|
-| `EditTrigger.Focus`（既定） | クリック |
-| `EditTrigger.Click` | クリック（今の版では `Focus` と同じです） |
+| `EditTrigger.Focus`（既定） | セルにフォーカスが移ったとき: クリック、Tab キーか Shift+Tab キー、コードからのコントロールの `FocusedCell` の設定 |
+| `EditTrigger.Click` | クリックだけ |
 | `EditTrigger.DoubleClick` | ダブルクリック |
 
 どの値でも、F2 キー、Enter キー、文字の入力で編集を始められます。
-矢印キーでセルを移っただけでは、編集は始まりません。
+矢印キー、Page Up/Page Down キー、Home/End キーでセルを移っただけでは、編集は始まりません。
+`EditTrigger.Focus` でも、`"tickCross"` のセルに移っただけでは値は変わりません。クリックするか、Space キー、F2 キー、Enter キーを押します。
 
 ### 編集中のキー操作
 
@@ -170,8 +173,9 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
   値を保てないので、`ValidationMode` が何でもこうなります。文字を直すか、Esc でキャンセルしてください。
 - 数値の列のエディタを空にして確定すると、0 が入ります（値が `int?` などの null にできる型なら null）。
 - 編集で値が変わっても、並べ替えと絞り込みはやり直しません。
-- 編集できるセルでは、1 回目のクリックでエディタが出るので、ダブルクリックしても `CellDoubleClick` は起きません。
-  `CellDoubleClick` を使うときは、`EditTriggerEvent` を `EditTrigger.DoubleClick` にします。
+- 編集できるセルでは、1 回目のクリックでエディタが出て、2 回目のクリックはエディタに届きます。
+  それでもダブルクリックすると `CellDoubleClick` と `RowDoubleClick` が起きます。エディタは開いたままです。
+  開いているエディタの中でのダブルクリック（単語を選ぶときなど）でも起きます。
 - `"tickCross"` の列では、`table.Edit.BeginEdit` を呼んでもエディタは出ません。値は `cell.SetValue` で変えてください。
 - 見えていないセルの編集を `BeginEdit` で始めても、エディタは見えません。先にコントロールの `ScrollToRow` で行を表示します。
 - Delete キーでセルの値を消す操作はありません。

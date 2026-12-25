@@ -43,7 +43,7 @@
 | `PaginationSize` | 1 ページの行数 | `10` |
 | `PaginationInitialPage` | 最初に表示するページ。ページ数より大きいときは、最後のページになります | `1` |
 | `PaginationButtonCount` | 数字のボタンをいくつまで出すか。今のページが真ん中に来るように出します | `5` |
-| `PaginationCounter` | 表の下の左側に出す文字。`"rows"` は「Showing 9-16 of 26 rows」、`"pages"` は「Showing 2 of 4 pages」の形です | `null`（出さない） |
+| `PaginationCounter` | 表の下の左側に出す文字。`"rows"` は「Showing 9-16 of 26 rows」、`"pages"` は「Showing 2 of 4 pages」の形です。ほかの名前では何も出さず、`System.Diagnostics.Trace` で警告を書きます | `null`（出さない） |
 | `PaginationSizeSelector` | 利用者が選べる、1 ページの行数の選択肢（下を見てください） | `null`（出さない） |
 
 ### 1 ページの行数を利用者が選ぶ

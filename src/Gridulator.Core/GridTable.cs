@@ -301,6 +301,13 @@ public sealed class GridTable
     // internal hooks for modules
     internal event Action? DataLoadingInternal;
 
+    /// <summary>
+    /// <see cref="SetData"/>, <see cref="ReplaceData"/> or <see cref="ClearData"/> made the table show (and, with
+    /// <see cref="TableOptions.ReactiveData"/>, watch) another collection. Controls keep their ItemsSource/DataSource
+    /// in step with it. Not raised when the rows were written into the watched collection.
+    /// </summary>
+    internal event Action<IEnumerable?>? DataSourceChangedInternal;
+
     /// <summary>Raised by <see cref="SetData"/> (not <see cref="ReplaceData"/>): views scroll back to the top left.</summary>
     internal event Action? ScrollResetInternal;
     internal event Action<Row>? RowDeletingInternal;
@@ -316,6 +323,12 @@ public sealed class GridTable
     /// </summary>
     /// <param name="data">The new rows (dictionaries or objects); null clears the table. With
     /// <see cref="TableOptions.ReactiveData"/>, the table watches this collection from now on instead of the previous one.</param>
+    /// <remarks>
+    /// The previous collection is not changed. A control showing this table through its <c>ItemsSource</c>
+    /// (WPF, Avalonia) or <c>DataSource</c> (WinForms) switches that property to <paramref name="data"/> too, so it
+    /// always names the collection the grid shows; a WPF or Avalonia binding on it stays in place. To keep a bound
+    /// collection, change the collection itself, or call <see cref="ClearData"/>, which empties it.
+    /// </remarks>
     public void SetData(IEnumerable? data) => LoadData(data, replace: false);
 
     /// <summary>
@@ -325,7 +338,8 @@ public sealed class GridTable
     /// </summary>
     /// <param name="data">The new rows (dictionaries or objects); null clears the table. With
     /// <see cref="TableOptions.ReactiveData"/>, the table watches this collection from now on instead of the previous
-    /// one, as with <see cref="SetData"/>; the previous collection is not changed.</param>
+    /// one, as with <see cref="SetData"/>; the previous collection is not changed, and a control's <c>ItemsSource</c>
+    /// or <c>DataSource</c> switches to <paramref name="data"/>.</param>
     /// <remarks>
     /// Rows are not matched by <see cref="TableOptions.Index"/>: every row is created again, so the selection and the
     /// undo history are cleared, as with <see cref="SetData"/>. To change some rows and keep the others, use
@@ -336,14 +350,17 @@ public sealed class GridTable
     // Upstream DataLoader.load(data, params, config, replace, silent): replaceData passes replace = true, which renders
     // in position (RowManager.setData(data, renderInPosition) skips resetScroll, and Page.restOnRenderBefore skips the
     // reset to page 1) and columnsChanged = false (no autoColumns generation).
-    private void LoadData(IEnumerable? data, bool replace)
+    // intoSource: the rows replace the items of the watched collection, which stays watched (ClearData and the
+    // "replace" paste while bound, see ReactiveDataModule.CanReplaceSourceItems). Otherwise data becomes the source.
+    private void LoadData(IEnumerable? data, bool replace, bool intoSource = false)
     {
         DataLoadingInternal?.Invoke();
         ReactiveData.Flush();
         foreach (var r in RowManager.Rows) r.IsDeleted = true;
         RowManager.Rows.Clear();
         FrozenRows.Clear();
-        ReactiveData.OnDataLoading(data);
+        if (intoSource) ReactiveData.ClearSource();
+        else ReactiveData.OnDataLoading(data);
         var items = data?.Cast<object?>().Where(x => x is not null).Cast<object>().ToList() ?? new List<object>();
 
         if (!replace && Options.AutoColumns && Columns.Leaves.Count == 0)
@@ -358,7 +375,7 @@ public sealed class GridTable
         {
             var row = CreateRow(item);
             RowManager.Rows.Add(row);
-            ReactiveData.OnRowAdded(row, fromGrid: false);
+            ReactiveData.OnRowAdded(row, fromGrid: intoSource);
         }
 
         RowManager.ResetPipelineCache();
@@ -366,12 +383,34 @@ public sealed class GridTable
         FrozenRows.InitializeRows();
         if (!replace) ScrollResetInternal?.Invoke();
         Invalidate(Options.LayoutColumnsOnNewData ? InvalidationKind.ColumnLayout | InvalidationKind.Layout : InvalidationKind.Rows);
+        if (!intoSource) DataSourceChangedInternal?.Invoke(data);
         if (IsBuilt || DataLoaded is not null) DataLoaded?.Invoke(this, EventArgs.Empty);
         DataChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>Removes all rows (Tabulator <c>clearData</c>).</summary>
-    public void ClearData() => SetData(null);
+    /// <summary>
+    /// Removes all rows (Tabulator <c>clearData</c>). As with <see cref="SetData"/>, the table scrolls back to the top
+    /// left and returns to the first page.
+    /// </summary>
+    /// <remarks>
+    /// When the table watches a collection it can change (<see cref="TableOptions.ReactiveData"/> with an
+    /// <c>ObservableCollection</c>, <c>BindingList</c>, <c>BindingSource</c> or <c>DataView</c> that is not read-only),
+    /// the collection is emptied and stays watched, so a bound <c>ItemsSource</c> or <c>DataSource</c> keeps working.
+    /// Otherwise the table lets go of the collection without changing it, as <c>SetData(null)</c> does, and a
+    /// control's <c>ItemsSource</c> or <c>DataSource</c> becomes null. (Upstream always switches to a new empty array.)
+    /// </remarks>
+    public void ClearData() => SetRows(Array.Empty<object>());
+
+    /// <summary>
+    /// Replaces all rows like <see cref="SetData"/>, but writes them into the watched collection when it can be
+    /// changed (see <see cref="ClearData"/>) instead of switching to a new one. Used by the "replace" paste.
+    /// </summary>
+    internal void SetRows(IReadOnlyCollection<object> items)
+    {
+        ReactiveData.Flush();
+        if (ReactiveData.CanReplaceSourceItems) LoadData(items, replace: false, intoSource: true);
+        else LoadData(items.Count == 0 ? null : items, replace: false);
+    }
 
     internal Row CreateRow(object data)
     {

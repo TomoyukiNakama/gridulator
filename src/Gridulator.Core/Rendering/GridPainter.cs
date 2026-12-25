@@ -231,12 +231,12 @@ internal static class GridPainter
         {
             canvas.PushClip(clip);
             if (column.Frozen != FrozenSide.None) canvas.FillRectangle(cellRect, theme.CalcBackground);
-            var value = calc.GetValue(column);
-            if (value is not null)
-            {
-                canvas.DrawText(JsValue.ToDisplayString(value), theme.CellFont.With(bold: true), theme.RowText,
-                    Inner(view, cellRect), column.HozAlign, VerticalAlign.Middle);
-            }
+
+            // Upstream calc cells go through the formatter (topCalcFormatter/bottomCalcFormatter, else "plaintext")
+            // and are bold (.tabulator-calcs { font-weight: bold }).
+            var content = view.Table.Format.FormatCalc(calc, column);
+            if (content.Background is { } bg) canvas.FillRectangle(new GridRect(cellRect.X, cellRect.Y, cellRect.Width - 1, cellRect.Height), bg);
+            PaintContent(canvas, view, content, cellRect, column, theme.RowText, theme.CellFont.With(bold: true), VerticalAlign.Middle);
 
             canvas.FillRectangle(new GridRect(cellRect.Right - 1, cellRect.Y, 1, cellRect.Height), theme.RowBorder);
             canvas.PopClip();
@@ -264,15 +264,21 @@ internal static class GridPainter
         if (canvas is null) throw new ArgumentNullException(nameof(canvas));
         if (view is null) throw new ArgumentNullException(nameof(view));
         if (column is null) throw new ArgumentNullException(nameof(column));
+        PaintContent(canvas, view, content, cellRect, column, textColor, view.Theme.CellFont, column.Definition.VertAlign);
+    }
+
+    // baseFont: the cell font (bold for calc rows); text content may add bold or italic to it.
+    private static void PaintContent(IGridCanvas canvas, GridView view, CellContent content, GridRect cellRect, Column column, GridColor textColor,
+        GridFont baseFont, VerticalAlign vAlign)
+    {
         var theme = view.Theme;
         var inner = Inner(view, cellRect);
         var align = column.HozAlign;
-        var vAlign = column.Definition.VertAlign;
         switch (content)
         {
             case TextContent t:
                 if (t.Text.Length == 0) return;
-                var font = theme.CellFont.With(bold: t.Bold ? true : null, italic: t.Italic ? true : null);
+                var font = baseFont.With(bold: t.Bold ? true : null, italic: t.Italic ? true : null);
                 canvas.DrawText(t.Text, font, t.Foreground ?? textColor, inner, align, vAlign, t.Wrap, t.Underline);
                 break;
             case TickCrossContent tc:
@@ -285,7 +291,7 @@ internal static class GridPainter
                 var bar = new GridRect(inner.X, inner.Y, inner.Width * Math.Max(0, Math.Min(1, p.Fraction)), inner.Height);
                 canvas.FillRectangle(bar, p.Color);
                 if (!string.IsNullOrEmpty(p.Legend))
-                    canvas.DrawText(p.Legend!, theme.CellFont, p.LegendColor ?? textColor, inner, p.LegendAlign, VerticalAlign.Middle);
+                    canvas.DrawText(p.Legend!, baseFont, p.LegendColor ?? textColor, inner, p.LegendAlign, VerticalAlign.Middle);
                 break;
             case StarContent s:
                 var total = s.Stars * 16;

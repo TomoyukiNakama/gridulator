@@ -52,7 +52,8 @@
 | `"regex:正規表現"` | 正規表現に合う |
 | `"unique"` | ほかの行の同じ列に、同じ値がない |
 
-存在しない名前を書くと、その条件で調べるとき（編集の確定や `ValidateTable` など）に `InvalidOperationException` が起きます。
+存在しない名前を書いても、例外は起きません。その条件は飛ばし、ほかの条件は調べます。
+列を作るときに、`System.Diagnostics.Trace` で警告を書きます。Visual Studio のデバッガーの出力ウィンドウで見られます。
 
 ### 条件に合わないときの動き（ValidationMode）
 

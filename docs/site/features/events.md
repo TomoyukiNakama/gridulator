@@ -45,8 +45,8 @@ The order of the events, and when they are not raised:
 
 - On a double-click, the first click raises `CellClick` and the second raises `CellDoubleClick`.
 - When you click a cell that can be edited, editing starts after `CellClick`.
-  The second click then goes to the editor, so `CellDoubleClick` is not raised.
-  It is raised if you set `TableOptions.EditTriggerEvent` to `EditTrigger.DoubleClick` ([Editing](editing.md)).
+  The second click of a double-click lands on the editor, and it still raises `CellDoubleClick`. The editor stays open.
+  A double-click inside an open editor also raises `CellDoubleClick` ([Editing](editing.md)).
 - On a header that can be sorted, `HeaderClick` is raised after sorting. `e.Column.SortDirection` is the new direction.
 - `HeaderClick` is not raised for the right edge of a header (where you resize the column), for the filter input box under the header, or when you drag a header to move the column.
 - In a data tree (a table with child rows), clicking the expand/collapse mark does not raise `CellClick`.
@@ -70,7 +70,7 @@ Row events tell you which row the mouse is on. They are raised for data rows onl
 | `RowMouseLeave` | When the mouse moves off a row, or leaves the control | `e.Row` (the row) |
 
 - `RowClick` and `RowDoubleClick` are raised in the same cases as `CellClick` and `CellDoubleClick` (see the list above).
-  For example, `RowDoubleClick` is not raised when the first click starts editing.
+  For example, `RowDoubleClick` is also raised when the first click starts editing.
 - The part of a row to the right of the last column is not a cell. Clicking it raises no click event, and moving the mouse there raises `RowMouseLeave`.
 - When the row under the mouse is deleted, `RowMouseLeave` is not raised for it.
 
@@ -134,6 +134,7 @@ Read and set the focused cell with the control's `FocusedCell`. The code is the 
 [!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Features/MouseExample.cs#focus)]
 
 - Setting `FocusedCell` scrolls the cell into view. It does not move the keyboard focus to the control.
+- With the default `EditTriggerEvent` (`EditTrigger.Focus`), setting `FocusedCell` to another cell that can be edited starts editing it, and the editor gets the keyboard focus ([Editing](editing.md)).
 - If another cell is being edited, the edit is finished first. If validation stops it ([Validation](validation.md)), the focus does not move.
 - A cell that is not shown (a row filtered out or on another page, a hidden column, or a cell of another table) throws `ArgumentException`.
 - Set `null` to remove the focus.

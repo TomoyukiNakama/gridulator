@@ -215,6 +215,10 @@ Get a column with `table.GetColumn("field")`.
 - `ClearFilter()` does not remove header filters. To remove both, use `ClearFilter(true)`.
 - If you write a filter type name that does not exist, `SetFilter` and `AddFilter` throw `ArgumentException`.
   The current conditions and the display do not change.
+- Names in settings do not throw. A warning is written with `System.Diagnostics.Trace` (you can see it in the Output window of the Visual Studio debugger).
+  - An unknown `HeaderFilter` name gives no input box.
+  - An unknown `HeaderFilterFunc` name uses the filter type from the table in [header filters](#filter-with-input-boxes-under-the-headers-header-filters).
+  - A condition in `InitialFilter` with an unknown filter type is left out.
 - Write an array for the value of `"in"`. If you write text such as `"Drinks|Snacks"`, no rows remain.
 - If you write a field that does not exist, no exception is thrown. It is compared as if there were no value.
 - Filtering only hides rows in the table. The contents of the `ItemsSource` or `DataSource` collection do not change.

@@ -196,6 +196,60 @@ public class BindingTests
         host.Dispose();
     });
 
+    public sealed class ViewModel
+    {
+        public ObservableCollection<Product> Items { get; set; } = Products();
+    }
+
+    [Fact]
+    public void ClearData_empties_the_bound_collection_and_keeps_the_binding() => Sta(() =>
+    {
+        // Issue #46: ClearData used to switch the grid to no data and silently stop following the view model.
+        var vm = new ViewModel();
+        var grid = new GridControl { DataContext = vm };
+        grid.SetBinding(GridControl.ItemsSourceProperty, new System.Windows.Data.Binding(nameof(ViewModel.Items)));
+        using var host = Host(grid);
+
+        grid.Table!.ClearData();
+        Assert.Empty(vm.Items);
+        Assert.Same(vm.Items, grid.ItemsSource);
+        vm.Items.Add(new Product { Name = "Cherry" });
+        Flush();
+        Assert.Equal(1, grid.Table.GetDataCount());
+    });
+
+    [Fact]
+    public void SetData_switches_ItemsSource_and_keeps_the_binding() => Sta(() =>
+    {
+        var vm = new ViewModel();
+        var grid = new GridControl { DataContext = vm };
+        grid.SetBinding(GridControl.ItemsSourceProperty, new System.Windows.Data.Binding(nameof(ViewModel.Items)));
+        using var host = Host(grid);
+
+        var other = new ObservableCollection<Product> { new() { Name = "Other" } };
+        grid.Table!.SetData(other);
+        Assert.Same(other, grid.ItemsSource); // ItemsSource names what the grid shows
+        Assert.NotNull(System.Windows.Data.BindingOperations.GetBindingExpression(grid, GridControl.ItemsSourceProperty));
+        other.Add(new Product { Name = "More" });
+        Flush();
+        Assert.Equal(2, grid.Table.GetDataCount());
+
+        // The binding still works: a new collection from the view model is shown again.
+        grid.DataContext = new ViewModel();
+        Flush();
+        Assert.Equal(new object[] { "Apple", "Banana" }, grid.Table.GetRows().Select(r => r.GetValue("Name")));
+    });
+
+    [Fact]
+    public void ItemsSource_is_left_alone_when_the_table_is_used_without_it() => Sta(() =>
+    {
+        var grid = new GridControl();
+        grid.Load(new TableOptions { AutoColumns = true });
+        using var host = Host(grid);
+        grid.Table!.SetData(Products());
+        Assert.Null(grid.ItemsSource);
+    });
+
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static WeakReference ShowAndRemove(ObservableCollection<Product> products, Border root)
     {
