@@ -158,7 +158,8 @@ public sealed class EditModule : GridModule
 
     /// <summary>
     /// Commits a value from the editor (Tabulator editor <c>success</c>). Returns false if blocking
-    /// validation failed; the editor should then stay open.
+    /// validation failed, or if the value cannot be converted to the type of the cell's field (error
+    /// <see cref="TypeError"/>, whatever <see cref="TableOptions.ValidationMode"/> is); the editor should then stay open.
     /// </summary>
     public bool Commit(object? editorValue)
     {
@@ -186,9 +187,27 @@ public sealed class EditModule : GridModule
         if (!JsValue.LooseEquals(cell.Value, value) || cell.Value?.GetType() != value?.GetType())
         {
             if (!(cell.Value is null && value is string s && s.Length == 0))
-                Table.SetCellValue(cell, value, CellChangeSource.Edit);
+            {
+                try
+                {
+                    Table.SetCellValue(cell, value, CellChangeSource.Edit);
+                }
+                catch (ValueConversionException)
+                {
+                    // The text cannot be stored in the field's type (e.g. "abc" for an int property). Upstream has
+                    // no typed fields; treat it like a blocking validation failure whatever ValidationMode is,
+                    // because the value cannot be kept.
+                    Current = req;
+                    var errors = new[] { TypeError };
+                    Table.Validate.SetErrors(cell, errors);
+                    Table.RaiseValidationFailed(new ValidationFailedEventArgs(cell, value, errors));
+                    Table.Invalidate(InvalidationKind.Render);
+                    return false;
+                }
+            }
         }
 
+        ClearTypeError(cell);
         EditEnded?.Invoke(this, req);
         Table.Invalidate(InvalidationKind.Render);
         return true;
@@ -201,9 +220,20 @@ public sealed class EditModule : GridModule
         if (req is null) return;
         Current = null;
         if (Table.Options.ValidationMode == "blocking") Table.Validate.SetErrors(req.Cell, Array.Empty<string>());
+        else ClearTypeError(req.Cell);
         CellEditCancelled?.Invoke(this, new CellEventArgs(req.Cell));
         EditEnded?.Invoke(this, req);
         Table.Invalidate(InvalidationKind.Render);
+    }
+
+    /// <summary>
+    /// The validation error reported when an edited value cannot be converted to the type of the cell's field.
+    /// </summary>
+    public const string TypeError = "type";
+
+    private void ClearTypeError(Cell cell)
+    {
+        if (cell.ValidationErrors is { Count: 1 } e && e[0] == TypeError) Table.Validate.SetErrors(cell, Array.Empty<string>());
     }
 
     /// <summary>Converts editor output to the value type the upstream editor would produce.</summary>

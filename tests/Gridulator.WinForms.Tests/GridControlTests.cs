@@ -162,6 +162,39 @@ public class GridControlTests
         Assert.Equal("あい", control.Controls.OfType<TextBox>().Single().Text);
     }
 
+    public sealed class StockItem
+    {
+        public int Stock { get; set; } = 10;
+    }
+
+    [Fact]
+    public void Unconvertible_text_keeps_the_editor_open_instead_of_throwing()
+    {
+        // "abc" cannot be stored in an int property: the commit is refused and the TextBox stays.
+        using var control = new GridControl { Size = new Size(400, 200) };
+        control.Load(new TableOptions
+        {
+            Data = new List<StockItem> { new() },
+            Columns = new List<ColumnDefinition> { new("Stock", "Stock") { Editor = "number" } },
+        });
+        var cell = control.Table!.GetRows()[0].GetCell("Stock")!;
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        var host = (IGridHost)control;
+
+        control.Controls.OfType<TextBox>().Single().Text = "abc";
+        Assert.False(host.CommitActiveEditor());
+        Assert.Single(control.Controls.OfType<TextBox>());
+        Assert.Equal(10, cell.Value);
+        Assert.False(cell.IsValid);
+
+        control.Controls.OfType<TextBox>().Single().Text = "25";
+        Assert.True(host.CommitActiveEditor());
+        Assert.DoesNotContain(control.Controls.OfType<TextBox>(), t => t.Visible);
+        Assert.Null(control.Table.Edit.EditingCell);
+        Assert.Equal(25, cell.Value);
+        Assert.True(cell.IsValid);
+    }
+
     [Fact]
     public void Scrollbars_follow_view()
     {

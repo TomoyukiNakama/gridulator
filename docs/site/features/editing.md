@@ -158,9 +158,9 @@ Get a cell with `row.GetCell("field")`.
 
 ## Notes
 
-- **If you commit text that cannot be converted (such as `abc`) in a number column (`int`, `decimal` and so on) or a date column, a `FormatException` is thrown** (this is a bug).
-  The exception escapes from the key handling, so the app ends unless the app handles it.
-  For number columns, write `"numeric"` or `"integer"` in `Validators`. This stops the value before it changes ([Validation](validation.md)).
+- If you commit text that cannot be stored in the field's type (such as `abc` for an `int`, `decimal` or `DateTime` property, or a `DataTable` column of that type), the value is not set.
+  The editor stays open, the cell is marked as invalid, and `ValidationFailed` is raised with the error `"type"` (`EditModule.TypeError`).
+  This happens whatever `ValidationMode` is, because the value cannot be kept. Correct the text, or press Esc to cancel.
 - If you empty the editor of a number column and commit, 0 is set (null if the value type can be null, such as `int?`).
 - When a value changes by editing, the table is not sorted or filtered again.
 - In a cell that can be edited, the editor appears on the first click, so a double-click does not raise `CellDoubleClick`.

@@ -129,6 +129,7 @@
 
 ## 注意点
 
+- 自分で書いた規則のほかに、編集した文字を項目の型に変換できないとき（`int` のプロパティに `abc` など）は、エラー `"type"` が付きます。`ValidationMode` が `"highlight"` や `"manual"` でも、エディタは開いたままになります（[編集](editing.md)）。
 - チェックするのは、エディタで入力した値だけです。
   `cell.SetValue`、`row.Update`、貼り付け、`ItemsSource` や `DataSource` のデータの変更では調べません。
   必要なら、変更の後に `ValidateCell` か `ValidateTable` を呼びます。

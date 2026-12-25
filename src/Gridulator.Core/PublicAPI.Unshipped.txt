@@ -913,3 +913,4 @@ virtual Gridulator.SorterFunc.Invoke(object? a, object? b, Gridulator.Row! aRow,
 virtual Gridulator.ValidatorFunc.Invoke(Gridulator.Cell! cell, object? value, object? parameter) -> bool
 Gridulator.TableOptions.ReactiveData.get -> bool
 Gridulator.TableOptions.ReactiveData.set -> void
+const Gridulator.Modules.EditModule.TypeError = "type" -> string!

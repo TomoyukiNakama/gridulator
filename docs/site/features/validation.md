@@ -129,6 +129,7 @@ It returns the names of the rules that were broken. Functions in `ValidatorFunct
 
 ## Notes
 
+- Besides the rules you write, the error `"type"` appears when edited text cannot be converted to the type of the field (such as `abc` for an `int` property). It always keeps the editor open, even when `ValidationMode` is `"highlight"` or `"manual"` ([Editing](editing.md)).
 - Only values entered in an editor are checked.
   `cell.SetValue`, `row.Update`, pasting, and changes to the `ItemsSource` or `DataSource` data are not checked.
   If needed, call `ValidateCell` or `ValidateTable` after the change.

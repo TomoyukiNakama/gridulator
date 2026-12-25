@@ -59,8 +59,34 @@ internal static class ValueConverter
         return Convert.ChangeType(value, t, CultureInfo.InvariantCulture);
     }
 
+    /// <summary>
+    /// Converts a value that is about to be written to a data field. Conversion failures are reported as
+    /// <see cref="ValueConversionException"/> so that callers can tell them apart from exceptions thrown by the
+    /// field's own setter.
+    /// </summary>
+    public static object? ConvertForField(object? value, Type target)
+    {
+        try
+        {
+            return ConvertTo(value, target);
+        }
+        catch (Exception ex) when (ex is FormatException || ex is InvalidCastException || ex is OverflowException || ex is ArgumentException)
+        {
+            throw new ValueConversionException(value, target, ex);
+        }
+    }
+
     /// <summary>True for CLR numeric types.</summary>
     public static bool IsNumericType(Type t) => t == typeof(byte) || t == typeof(sbyte) || t == typeof(short)
         || t == typeof(ushort) || t == typeof(int) || t == typeof(uint) || t == typeof(long) || t == typeof(ulong)
         || t == typeof(float) || t == typeof(double) || t == typeof(decimal);
+}
+
+/// <summary>A value could not be converted to the type of the data field it was written to.</summary>
+internal sealed class ValueConversionException : FormatException
+{
+    public ValueConversionException(object? value, Type target, Exception inner)
+        : base($"'{value}' cannot be converted to {target.Name}.", inner)
+    {
+    }
 }

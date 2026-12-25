@@ -119,7 +119,7 @@ internal sealed class FieldAccessor
                     ?? throw new InvalidOperationException($"Item '{target.GetType().Name}' has no property '{name}'.");
                 if (descriptor.IsReadOnly) throw new InvalidOperationException($"Property '{name}' is read-only.");
                 // A DataTable stores "no value" as DBNull, not as the column type's default.
-                var converted = value is null && target is System.Data.DataRowView ? DBNull.Value : ValueConverter.ConvertTo(value, descriptor.PropertyType);
+                var converted = value is null && target is System.Data.DataRowView ? DBNull.Value : ValueConverter.ConvertForField(value, descriptor.PropertyType);
                 descriptor.SetValue(target, converted);
 
                 // A DataRowView starts an edit on the first write; end it so the DataTable gets the value.
@@ -167,7 +167,7 @@ internal sealed class FieldAccessor
 
         public void Set(object target, object? value)
         {
-            var converted = ValueConverter.ConvertTo(value, MemberType);
+            var converted = ValueConverter.ConvertForField(value, MemberType);
             if (_property is not null)
             {
                 if (!_property.CanWrite) throw new InvalidOperationException($"Property '{_property.Name}' is read-only.");
