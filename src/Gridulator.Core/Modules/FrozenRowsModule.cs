@@ -37,6 +37,14 @@ public sealed class FrozenRowsModule : GridModule
     private bool HasOption =>
         Table.Options.FrozenRows > 0 || Table.Options.FrozenRowsValues is not null || Table.Options.FrozenRowsFunction is not null;
 
+    /// <summary>
+    /// The data rows in the order the keyboard walks them: the frozen rows first, then the display data rows
+    /// (Gridulator-specific; upstream frozen rows are not part of any row order used for navigation or ranges).
+    /// Used by keyboard navigation, the "range" paste action and Shift+click ranges.
+    /// </summary>
+    internal List<Row> RowsInNavigationOrder() =>
+        _rows.Concat(Table.RowManager.DisplayRows.OfType<Row>()).ToList();
+
     /// <summary>True if the row is frozen (Tabulator <c>row.isFrozen()</c>).</summary>
     internal bool IsRowFrozen(Row row) => _rows.Contains(row);
 

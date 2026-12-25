@@ -158,7 +158,7 @@ These are the names you can use for `HeaderFilter`.
 | `"textarea"` | Text box | `"like"` (contains) |
 | `"number"` | Text box | `"="` (equal) |
 | `"list"` | Choose from a list of values | `"="` (equal) |
-| `"tickCross"` | Choose from ✔ (true) and ✘ (false) | `"="` (equal) |
+| `"tickCross"` | Choose from ✔ (true) and ✘ (false). The empty choice at the top removes the filter | `"="` (equal) |
 
 `"select"` and `"autocomplete"` are the same as `"list"`.
 The `"number"` input box also accepts characters other than digits.

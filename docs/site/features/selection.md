@@ -39,7 +39,7 @@ With `"click"` (close to the file list in File Explorer):
 |---|---|
 | Click a row | Selects only that row. Other rows are deselected |
 | Click while holding Ctrl | Toggles that row |
-| Click while holding Shift | Selects the rows from the row you clicked before to this row. Other rows are deselected |
+| Click while holding Shift | Selects the rows from the row you clicked before to this row. Other rows are deselected. With [frozen rows](frozen-rows.md), the frozen rows come first, then the scrolling rows |
 
 In both modes, these keys work:
 

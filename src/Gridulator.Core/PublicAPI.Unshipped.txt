@@ -86,7 +86,7 @@ Gridulator.ColumnDefinition.ColumnDefinition() -> void
 Gridulator.ColumnDefinition.ColumnDefinition(string! title, string? field = null) -> void
 Gridulator.ColumnDefinition.Columns.get -> System.Collections.Generic.IList<Gridulator.ColumnDefinition!>?
 Gridulator.ColumnDefinition.Columns.set -> void
-Gridulator.ColumnDefinition.Download.get -> bool
+Gridulator.ColumnDefinition.Download.get -> bool?
 Gridulator.ColumnDefinition.Download.set -> void
 Gridulator.ColumnDefinition.Editable.get -> bool?
 Gridulator.ColumnDefinition.Editable.set -> void
@@ -156,6 +156,8 @@ Gridulator.ColumnDefinition.Tag.get -> object?
 Gridulator.ColumnDefinition.Tag.set -> void
 Gridulator.ColumnDefinition.Title.get -> string?
 Gridulator.ColumnDefinition.Title.set -> void
+Gridulator.ColumnDefinition.TitleDownload.get -> string?
+Gridulator.ColumnDefinition.TitleDownload.set -> void
 Gridulator.ColumnDefinition.Tooltip.get -> System.Func<Gridulator.Cell!, string?>?
 Gridulator.ColumnDefinition.Tooltip.set -> void
 Gridulator.ColumnDefinition.TopCalc.get -> string?

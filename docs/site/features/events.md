@@ -187,7 +187,7 @@ These are table (`GridTable`) events. They are the same in every UI.
 
 | Event | When it is raised | Page |
 |---|---|---|
-| `DataLoaded` | When the data is replaced with `SetData`. Also raised when you change `ItemsSource` or `DataSource` after the table is created | |
+| `DataLoaded` | When the data is replaced with `SetData` or `ReplaceData`. Also raised when you change `ItemsSource` or `DataSource` after the table is created | |
 | `DataChanged` | When the data changes (replace, add or delete rows, change values, undo) | |
 | `RowAdded`, `RowDeleted` | When a row is added or deleted | |
 | `RowUpdated` | When row values are changed with `row.Update` or similar | |

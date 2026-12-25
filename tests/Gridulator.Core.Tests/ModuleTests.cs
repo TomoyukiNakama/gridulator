@@ -124,6 +124,96 @@ public class CalcTests
     }
 }
 
+// Tabulator GroupRows.setGroupBy(groups): when grouping is turned off and columnCalcs === true, it calls
+// columnCalcs.reinitializeCalcs(), which puts the table-level top/bottom calc rows back (configureGroupSetup removed
+// them while grouped: removeCalcs() unless columnCalcs is "table" or "both"). Gridulator's ColumnCalcsMode.Group is
+// upstream's columnCalcs: true (table rows only while not grouped); Both = "both" and Table = "table" never remove them.
+public class CalcGroupToggleTests
+{
+    private static GridTable Table(ColumnCalcsMode mode) => TestData.PeopleTable(o =>
+    {
+        o.ColumnCalcs = mode;
+        o.Columns[1].TopCalc = "sum";
+        o.Columns[1].BottomCalc = "max";
+    });
+
+    [Fact]
+    public void Group_mode_like_upstream_true_removes_table_calcs_while_grouped_and_restores_them_after_SetGroupBy()
+    {
+        var t = Table(ColumnCalcsMode.Group);
+        var age = t.GetColumn("age")!;
+        Assert.Equal(196d, t.Calcs.TopRow!.GetValue(age));
+
+        t.Groups.SetGroupBy("rating");
+        Assert.Null(t.Calcs.TopRow);
+        Assert.Null(t.Calcs.BottomRow);
+        Assert.NotNull(t.Groups.Groups[0].TopCalc);
+
+        t.Groups.SetGroupBy(); // reinitializeCalcs
+        Assert.Equal(196d, t.Calcs.TopRow!.GetValue(age));
+        Assert.Equal(125d, t.Calcs.BottomRow!.GetValue(age));
+        Assert.Empty(t.Groups.Groups);
+        Assert.DoesNotContain(t.RowManager.DisplayRows, r => r is CalcRow);
+    }
+
+    [Fact]
+    public void Group_mode_restores_table_calcs_when_grouping_by_functions_is_cleared()
+    {
+        var t = TestData.PeopleTable(o =>
+        {
+            o.ColumnCalcs = ColumnCalcsMode.Group;
+            o.Columns[1].BottomCalc = "sum";
+            o.GroupByFunctions = new List<Func<object, object?>> { d => ((IDictionary<string, object?>)d)["rating"] };
+        });
+        Assert.Null(t.Calcs.BottomRow);
+        t.Groups.SetGroupBy(Array.Empty<Func<object, object?>>());
+        Assert.Equal(196d, t.Calcs.BottomRow!.GetValue(t.GetColumn("age")!));
+    }
+
+    [Fact]
+    public void Toggling_grouping_repeatedly_does_not_stack_calc_rows()
+    {
+        // Upstream issue #4540: toggling grouping added a blank line above the table each time.
+        var t = Table(ColumnCalcsMode.Group);
+        var v = new GridView(t);
+        v.SetViewport(800, 400);
+        var height = v.TopCalcHeight;
+        Assert.True(height > 0);
+        for (var i = 0; i < 2; i++)
+        {
+            t.Groups.SetGroupBy("rating");
+            v.SetViewport(800, 400);
+            Assert.Equal(0, v.TopCalcHeight);
+            t.Groups.SetGroupBy();
+            v.SetViewport(800, 400);
+            Assert.Equal(height, v.TopCalcHeight);
+        }
+    }
+
+    [Theory]
+    [InlineData(ColumnCalcsMode.Both)]
+    [InlineData(ColumnCalcsMode.Table)]
+    public void Both_and_table_keep_table_calcs_while_grouped_and_after_SetGroupBy(ColumnCalcsMode mode)
+    {
+        var t = Table(mode);
+        t.Groups.SetGroupBy("rating");
+        Assert.NotNull(t.Calcs.TopRow);
+        Assert.Equal(mode == ColumnCalcsMode.Both, t.Groups.Groups[0].TopCalc is not null);
+        t.Groups.SetGroupBy();
+        Assert.Equal(196d, t.Calcs.TopRow!.GetValue(t.GetColumn("age")!));
+    }
+
+    [Fact]
+    public void Edits_after_ungrouping_update_restored_table_calcs()
+    {
+        var t = Table(ColumnCalcsMode.Group);
+        t.Groups.SetGroupBy("rating");
+        t.Groups.SetGroupBy();
+        t.GetRow(1)!.GetCell("age")!.SetValue(13);
+        Assert.Equal(197d, t.Calcs.TopRow!.GetValue(t.GetColumn("age")!));
+    }
+}
+
 public class SelectionTests
 {
     [Fact]

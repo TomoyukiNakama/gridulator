@@ -76,12 +76,14 @@ Numbers and true / false become JSON numbers and booleans. Dates become text (in
 
 | `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Download` | Whether to export the column to CSV and JSON. Also applies to clipboard copies | `true` |
+| `Download` | Whether to export the column to CSV and JSON. `null`: export it when it is shown and has a field name. `true`: always export it, even when it is hidden. `false`: never export it. Clipboard copies also leave out `false` columns | `null` |
+| `TitleDownload` | The header text of the column in CSV, used instead of `Title`. JSON keys stay the field names | `null` (use `Title`) |
 | `Accessor` | A function that changes the exported value. Its third argument `type` is `"download"` for CSV and JSON, and `"clipboard"` for the clipboard | None |
 | `AccessorParams` | Settings passed as the fourth argument of `Accessor` | None |
 
-- Hidden columns (`Visible = false` or `Column.Hide()`) are not exported to CSV or JSON.
-- Columns without a field name are not exported.
+- Hidden columns (`Visible = false` or `Column.Hide()`) are not exported to CSV or JSON, unless the column has `Download = true`.
+- Columns without a field name are not exported, unless the column has `Download = true`. Then CSV has an empty value for it and JSON has no key for it.
+- `Download = true` does not add a hidden column to clipboard copies.
 - Without an `Accessor`, dates are in the form `2020-02-17T00:00:00.0000000`. To use the same form as the table shows, turn them into text with an `Accessor`, as in the example above.
 
 ## Notes

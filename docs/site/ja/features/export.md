@@ -76,12 +76,14 @@ Gridulator が作るのは文字だけです。ファイルへの保存は、ア
 
 | `ColumnDefinition` の設定 | 意味 | 既定値 |
 |---|---|---|
-| `Download` | CSV と JSON に書き出すか。クリップボードのコピーにも効きます | `true` |
+| `Download` | CSV と JSON に書き出すか。`null` は、表示していて項目名がある列だけ書き出します。`true` は、隠していても必ず書き出します。`false` は書き出しません。クリップボードのコピーでも `false` の列は除きます | `null` |
+| `TitleDownload` | CSV の見出しに `Title` の代わりに使う文字。JSON のキーは項目名のままです | `null`（`Title` を使う） |
 | `Accessor` | 書き出す値を変える関数。3 つ目の引数 `type` は、CSV と JSON では `"download"`、クリップボードでは `"clipboard"` です | なし |
 | `AccessorParams` | `Accessor` の 4 つ目の引数に渡す設定 | なし |
 
-- 隠している列（`Visible = false` や `Column.Hide()`）は、CSV にも JSON にも書き出しません。
-- 項目名のない列は、書き出しません。
+- 隠している列（`Visible = false` や `Column.Hide()`）は、CSV にも JSON にも書き出しません。ただし `Download = true` の列は書き出します。
+- 項目名のない列は、書き出しません。ただし `Download = true` の列は書き出します。そのとき CSV の値は空になり、JSON にはキーを出しません。
+- `Download = true` にしても、隠している列はクリップボードのコピーには入りません。
 - `Accessor` を書かないと、日時は `2020-02-17T00:00:00.0000000` の形になります。表の表示と同じ形にしたいときは、上の例のように `Accessor` で文字にします。
 
 ## 注意点

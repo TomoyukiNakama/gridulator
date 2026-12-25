@@ -125,3 +125,78 @@ public class ShowColumnWidthTests
         if (layout == LayoutMode.FitData) Assert.Equal(name, t.GetColumn("name")!.Width); // other widths are not recomputed
     }
 }
+
+// Tabulator src/js/modules/Export/Export.js columnVisCheck (colVisProp "download"): a column definition
+// download: true or false decides by itself; otherwise the column must be visible and have a field.
+// processColumnGroup uses definition.titleDownload || definition.title for the header. The json downloader keys by
+// column.getTitleDownload() || field, but Column.titleDownload is never set from the definition, so the key is the field.
+public class DownloadColumnOptionTests
+{
+    [Fact]
+    public void Download_true_includes_a_hidden_column_in_csv_and_json()
+    {
+        var t = TestData.PeopleTable(o =>
+        {
+            o.Columns[3].Visible = false; // dob
+            o.Columns[3].Download = true;
+            o.Columns[4].Visible = false; // rating: hidden, Download not set -> left out
+        });
+        t.Filter.SetFilter("id", "=", 1);
+        Assert.Equal("\"Name\",\"Age\",\"Color\",\"DOB\"\n\"Oli Bob\",\"12\",\"red\",\"14/05/1982\"", t.Export.ToCsv());
+        Assert.Equal("[{\"name\":\"Oli Bob\",\"age\":12,\"col\":\"red\",\"dob\":\"14/05/1982\"}]", t.Export.ToJson(indent: false));
+    }
+
+    [Fact]
+    public void Download_true_column_hidden_at_run_time_stays_in_place()
+    {
+        var t = TestData.PeopleTable(o => o.Columns[1].Download = true); // age
+        t.Filter.SetFilter("id", "=", 1);
+        t.GetColumn("age")!.Hide();
+        Assert.StartsWith("\"Name\",\"Age\",\"Color\"", t.Export.ToCsv());
+    }
+
+    [Fact]
+    public void Download_false_excludes_a_visible_column_and_null_follows_visibility()
+    {
+        var t = TestData.PeopleTable(o => o.Columns[0].Download = false);
+        Assert.Null(t.GetColumn("age")!.Definition.Download); // default: decided by visibility and field
+        Assert.StartsWith("\"Age\",\"Color\",\"DOB\",\"Rating\"\n", t.Export.ToCsv());
+    }
+
+    [Fact]
+    public void TitleDownload_replaces_the_csv_header_but_not_the_json_key()
+    {
+        var t = TestData.PeopleTable(o => o.Columns[1].TitleDownload = "Age (years)");
+        t.Filter.SetFilter("id", "=", 1);
+        Assert.StartsWith("\"Name\",\"Age (years)\",\"Color\"", t.Export.ToCsv());
+        Assert.Contains("\"age\":12", t.Export.ToJson(indent: false));
+    }
+
+    [Fact]
+    public void Download_true_column_without_field_writes_empty_csv_values_and_no_json_key()
+    {
+        // Upstream columnVisCheck returns true without looking at the field; getFieldValue gives undefined -> "".
+        var t = TestData.PeopleTable(o =>
+        {
+            o.Columns = new List<ColumnDefinition> { new("Name", "name"), new("Note", null) { Download = true } };
+        });
+        t.Filter.SetFilter("id", "=", 1);
+        Assert.Equal("\"Name\",\"Note\"\n\"Oli Bob\",\"\"", t.Export.ToCsv());
+        Assert.Equal("[{\"name\":\"Oli Bob\"}]", t.Export.ToJson(indent: false));
+    }
+
+    [Fact]
+    public void Clipboard_copy_still_uses_only_visible_columns()
+    {
+        // Gridulator's clipboard reuses Download (upstream has a separate "clipboard" option): false leaves a column
+        // out, but true does not add a hidden one.
+        var t = TestData.PeopleTable(o =>
+        {
+            o.Columns[3].Visible = false;
+            o.Columns[3].Download = true;
+            o.Columns[2].Download = false;
+        });
+        var text = t.Clipboard.ToText(new[] { t.GetRow(1)! }, includeHeader: true);
+        Assert.Equal("Name\tAge\tRating\nOli Bob\t12\t5", text);
+    }
+}

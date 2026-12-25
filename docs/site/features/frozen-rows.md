@@ -82,6 +82,9 @@ A string does not match a number (`"5"` does not match `5`).
 - **Sorting, filtering and pagination**: once a row is frozen, it stays at the top. Sorting does not move it, a filter does not hide it, and it is not counted on any page.
 - **Calculations**: frozen rows are still included in column calculations, if they pass the filters.
 - **Clicks and keys**: you can click, select and edit cells of frozen rows like other rows. The arrow keys move between the frozen rows and the scrolling rows.
+- **Row order for ranges**: the arrow keys, Shift+click with `SelectableRowsRangeMode = "click"`, and pasting with `ClipboardPasteAction = "range"` all use the same order: the frozen rows from top to bottom, then the scrolling rows.
+  For example, Shift+click from a frozen row to a scrolling row selects the frozen rows below the first one, and the scrolling rows down to the clicked row. A paste that starts in a frozen row continues into the scrolling rows.
+- **Column widths**: when column widths fit the values, the values in frozen rows are measured too (see [Column width and layout](layout.md)).
 
 ## Notes
 
@@ -91,5 +94,3 @@ A string does not match a number (`"5"` does not match `5`).
   Rows that you froze with `Row.Freeze()` are not frozen again.
 - `table.GetRows(RowRange.Display)` does not include frozen rows.
 - Frozen rows do not scroll vertically. If the frozen rows are taller than the table, the rows that do not fit are not shown, and there is no space left for the scrolling rows.
-- Shift+click on a frozen row selects only that row. It does not select a range between a frozen row and a scrolling row.
-- Pasting with `ClipboardPasteAction = "range"` does nothing when the focused cell is in a frozen row.

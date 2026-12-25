@@ -63,8 +63,9 @@ When a column width changes later, the control width follows it.
 
 The image for `FitColumns` is the one under "Result" above.
 
-With `FitData`, `FitDataFill`, `FitDataStretch` and `FitDataTable`, when the width fits the header and values, the values of the first 200 rows in display order are measured.
+With `FitData`, `FitDataFill`, `FitDataStretch` and `FitDataTable`, when the width fits the header and values, the values of the first 200 rows are measured: the [frozen rows](frozen-rows.md), then the other rows in display order.
 Values are measured as the text after [formatters](formatters.md) are applied.
+The values in the [calculation rows](calculations.md) are measured too, in bold as they are drawn.
 
 ### Width settings for each column
 
@@ -97,7 +98,7 @@ With `FitColumns`, columns with `Width` keep that width. The remaining width is 
 ### Changing the width as a user
 
 When you put the mouse on the right edge of a header, the cursor changes to a left-right arrow. Drag there to change the column width.
-Double-click the same place to return to a width that fits the header and values. For a column with `Width`, it returns to the `Width` width.
+Double-click the same place to fit the column to its header and values. This also applies to a column with `Width` (in pixels or a percentage) or `MaxInitialWidth`: they are ignored, and the column keeps the fitted width afterwards, even when the table width changes.
 
 For a column whose width should not change, write `ColumnDefinition.Resizable = false`.
 To prevent it for all columns of the table, set `TableOptions.ResizableColumns = false`.

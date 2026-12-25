@@ -187,7 +187,7 @@ Avalonia:
 
 | イベント | 起きるとき | 説明のページ |
 |---|---|---|
-| `DataLoaded` | `SetData` でデータを入れ替えたとき。表を作った後に `ItemsSource` や `DataSource` を変えたときも起きます | |
+| `DataLoaded` | `SetData` か `ReplaceData` でデータを入れ替えたとき。表を作った後に `ItemsSource` や `DataSource` を変えたときも起きます | |
 | `DataChanged` | データが変わったとき（入れ替え、行の追加・削除、値の変更、元に戻す） | |
 | `RowAdded`、`RowDeleted` | 行を足したとき、消したとき | |
 | `RowUpdated` | `row.Update` などで行の値を変えたとき | |

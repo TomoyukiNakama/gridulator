@@ -310,3 +310,103 @@ public class HistoryFixTests
         Assert.False(t.History.CanUndo);
     }
 }
+
+/// <summary>
+/// tickCross editor <c>tristate</c> (Edit/defaults/editors/tickCross.js). Upstream starts the checkbox indeterminate
+/// when the value is undefined, <c>indeterminateValue</c> (default null) or <c>""</c>. Its change handler then cycles
+/// checked → unchecked → indeterminate (returns <c>indeterminateValue</c>) → checked. Gridulator commits one step per
+/// click / Space, like one upstream change event.
+/// </summary>
+public class TickCrossTristateTests
+{
+    private static (GridTable T, GridController C) Setup(object? value, ParamBag? p, bool history = false)
+    {
+        var t = new GridTable(new TableOptions
+        {
+            History = history,
+            Data = new[] { TestData.Row(("id", 1), ("ok", value)) },
+            Columns = new List<ColumnDefinition> { new("OK", "ok") { Width = 80, Editor = "tickCross", Formatter = "tickCross", EditorParams = p } },
+        });
+        var v = new GridView(t);
+        v.SetViewport(400, 300);
+        v.FocusedCell = t.GetRow(1)!.GetCell("ok");
+        return (t, new GridController(v, new FakeHost()));
+    }
+
+    private static object? Press(GridTable t, GridController c)
+    {
+        c.KeyDown(GridKey.Space, KeyModifiers.None);
+        return t.GetRow(1)!.GetValue("ok");
+    }
+
+    [Fact]
+    public void Tristate_cycles_true_false_null_true()
+    {
+        var (t, c) = Setup(true, new ParamBag { ["tristate"] = true });
+        Assert.Equal(false, Press(t, c));
+        Assert.Null(Press(t, c));
+        Assert.Equal(true, Press(t, c));
+        Assert.Equal(false, Press(t, c));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")] // upstream: value === "" starts indeterminate too
+    public void Tristate_indeterminate_start_goes_to_checked(object? start)
+    {
+        var (t, c) = Setup(start, new ParamBag { ["tristate"] = true });
+        Assert.Equal(true, Press(t, c));
+    }
+
+    [Fact]
+    public void Tristate_uses_indeterminateValue_and_trueValue_falseValue()
+    {
+        var p = new ParamBag { ["tristate"] = true, ["indeterminateValue"] = "?", ["trueValue"] = "Y", ["falseValue"] = "N" };
+        var (t, c) = Setup("Y", p);
+        Assert.Equal("N", Press(t, c));
+        Assert.Equal("?", Press(t, c));
+        Assert.Equal("Y", Press(t, c));
+    }
+
+    [Fact]
+    public void Without_tristate_null_toggles_to_true_and_never_back_to_null()
+    {
+        // Upstream: no tristate -> a plain checkbox; null is unchecked.
+        var (t, c) = Setup(null, null);
+        Assert.Equal(true, Press(t, c));
+        Assert.Equal(false, Press(t, c));
+        Assert.Equal(true, Press(t, c));
+    }
+
+    [Fact]
+    public void Tristate_null_shows_empty_with_allowEmpty_formatter()
+    {
+        // Upstream tickCross formatter: allowEmpty shows nothing (aria-checked "mixed") for null / "" / undefined.
+        var p = new ParamBag { ["tristate"] = true };
+        var (t, c) = Setup(false, p);
+        t.GetColumn("ok")!.Definition.FormatterParams = new ParamBag { ["allowEmpty"] = true };
+        Press(t, c);
+        var content = (TickCrossContent)t.Format.Format(t.GetRow(1)!.GetCell("ok")!);
+        Assert.Null(content.Value);
+    }
+
+    [Fact]
+    public void Tristate_commit_from_edit_api_keeps_indeterminate_value()
+    {
+        var (t, _) = Setup(true, new ParamBag { ["tristate"] = true, ["falseValue"] = 0 });
+        var cell = t.GetRow(1)!.GetCell("ok")!;
+        Assert.True(t.Edit.BeginEdit(cell));
+        Assert.True(t.Edit.Commit(null));
+        Assert.Null(cell.Value); // not mapped to falseValue
+    }
+
+    [Fact]
+    public void Tristate_step_can_be_undone()
+    {
+        var (t, c) = Setup(false, new ParamBag { ["tristate"] = true }, history: true);
+        Press(t, c);
+        Assert.Null(t.GetRow(1)!.GetValue("ok"));
+        t.History.Undo();
+        Assert.Equal(false, t.GetRow(1)!.GetValue("ok"));
+    }
+}

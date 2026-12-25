@@ -123,13 +123,17 @@ public enum FrozenSide
 /// <summary>Where column calculations are shown (Tabulator <c>columnCalcs</c>).</summary>
 public enum ColumnCalcsMode
 {
-    /// <summary>Table and group level ("true"/"both").</summary>
+    /// <summary>Table and group level, also while grouped (<c>"both"</c>).</summary>
     Both,
 
-    /// <summary>Only at table level.</summary>
+    /// <summary>Only at table level (<c>"table"</c>).</summary>
     Table,
 
-    /// <summary>Only in groups.</summary>
+    /// <summary>
+    /// In groups while the table is grouped, at table level while it is not (upstream <c>columnCalcs: true</c>):
+    /// turning grouping off with <see cref="Modules.GroupRowsModule.SetGroupBy()"/> brings the table-level rows back
+    /// (upstream <c>reinitializeCalcs</c>).
+    /// </summary>
     Group,
 
     /// <summary>Disabled.</summary>

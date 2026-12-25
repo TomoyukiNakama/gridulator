@@ -61,7 +61,7 @@
 
 - 操作が履歴に入ったとき（編集、行の追加・削除など）
 - 元に戻したときと、やり直したとき
-- 履歴が消えたとき（`Clear()`、`SetData`）
+- 履歴が消えたとき（`Clear()`、`SetData`、`ReplaceData`）
 
 ハンドラの中では、`CanUndo`、`CanRedo`、`UndoSize`、`RedoSize` はもう新しい値です。
 元に戻すときややり直すときに起きる `DataChanged` や `CellValueChanged` のハンドラの中でも、新しい値です。
@@ -75,7 +75,7 @@
 | 貼り付け（Ctrl+V） | 残る。ただし `TableOptions.ClipboardPasteAction` が `"replace"` のときは、`SetData` と同じで履歴が消えます |
 | `table.AddRow`、`table.AddData` での行の追加 | 残る。複数の行を足したときは、1 行ずつ戻ります |
 | `table.DeleteRow`、`row.Delete` での行の削除 | 残る |
-| `table.SetData`（データの入れ替え） | 残らない。履歴はすべて消えます |
+| `table.SetData` か `table.ReplaceData`（データの入れ替え） | 残らない。履歴はすべて消えます |
 | `ItemsSource` や `DataSource` のコレクションへの追加・削除、項目のプロパティの変更 | 残らない |
 | 並べ替え、絞り込み、列の幅や順の変更、行の選択 | 残らない |
 

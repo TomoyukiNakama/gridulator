@@ -267,6 +267,9 @@ public sealed class EditModule : GridModule
         var falseSet = p.ContainsKey("falseValue");
         if (trueSet && SameValue(value, p["trueValue"])) return p["trueValue"];
         if (falseSet && SameValue(value, p["falseValue"])) return p["falseValue"];
+
+        // tristate: the indeterminate state is stored as indeterminateValue (default null), not mapped to false.
+        if (p.GetBool("tristate") && SameValue(value, TickCrossIndeterminateValue(p))) return TickCrossIndeterminateValue(p);
         var isChecked = value is bool b ? b : JsValue.IsTruthy(value);
         if (isChecked && trueSet) return p["trueValue"];
         if (!isChecked && falseSet) return p["falseValue"];
@@ -281,6 +284,32 @@ public sealed class EditModule : GridModule
     {
         if (p is not null && p.ContainsKey("trueValue")) return SameValue(value, p["trueValue"]);
         return value is true or "true" or "True" || (JsValue.IsNumber(value) && JsValue.ToNumber(value) == 1);
+    }
+
+    // Upstream tickCross editor: indetermValue = editorParams.indeterminateValue, or null when not given.
+    private static object? TickCrossIndeterminateValue(ParamBag p) =>
+        p.TryGetValue("indeterminateValue", out var v) ? v : null;
+
+    /// <summary>
+    /// Whether a tickCross editor with <c>tristate</c> starts in the indeterminate state (upstream: value is undefined,
+    /// <c>indeterminateValue</c> or <c>""</c>). C# has no undefined, so null always counts.
+    /// </summary>
+    internal static bool IsTickCrossIndeterminate(ParamBag? p, object? value) =>
+        p is not null && p.GetBool("tristate")
+        && (value is null || value is "" || SameValue(value, TickCrossIndeterminateValue(p)));
+
+    /// <summary>
+    /// The value one click (or Space) on a tickCross editor commits, before <c>trueValue</c> / <c>falseValue</c> mapping.
+    /// Without <c>tristate</c> the box flips. With <c>tristate</c> upstream's change handler cycles
+    /// checked → unchecked → indeterminate → checked: an unchecked box that the browser checks becomes indeterminate
+    /// (returns <c>indeterminateValue</c>), an indeterminate box that the browser checks returns the checked value.
+    /// </summary>
+    internal static object? NextTickCrossValue(ParamBag? p, object? value)
+    {
+        if (IsTickCrossIndeterminate(p, value)) return true;
+        var isChecked = IsTickCrossChecked(p, value);
+        if (p is not null && p.GetBool("tristate") && !isChecked) return TickCrossIndeterminateValue(p);
+        return !isChecked;
     }
 
     private static bool SameValue(object? a, object? b) =>

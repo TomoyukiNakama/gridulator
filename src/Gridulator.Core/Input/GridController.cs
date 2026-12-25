@@ -94,10 +94,13 @@ internal sealed class GridController
             case HitArea.ColumnResizeHandle:
                 if (clickCount >= 2)
                 {
-                    // Double-click on a resize handle fits the column to its data (ResizeColumns).
+                    // Double-click on a resize handle (ResizeColumns dblclick): column.reinitializeWidth(true) fits the
+                    // column to its header and data, ignoring its Width (pixel or percentage) and MaxInitialWidth, and
+                    // fixes that width. columnResized is raised only when the width changed.
                     var c = hit.Column!;
-                    c.WidthFixed = false;
-                    Table.Columns.SetWidth(c, ColumnLayout.InitialWidth(Table, c, View.PercentBaseWidth, View.Measurer));
+                    var fit = ColumnLayout.InitialWidth(Table, c, View.PercentBaseWidth, View.Measurer, force: true);
+                    if (fit != c.Width) Table.Columns.SetWidth(c, fit);
+                    else c.WidthFixed = true;
                     return;
                 }
 
@@ -733,8 +736,9 @@ internal sealed class GridController
         if (cell.Column.Definition.Editor == "tickCross")
         {
             if (!Table.Edit.BeginEdit(cell)) return false;
-            // Upstream tickCross editor: flip the checkbox; EditModule maps the state to trueValue / falseValue.
-            var next = !EditModule.IsTickCrossChecked(cell.Column.Definition.EditorParams, cell.Value);
+            // Upstream tickCross editor: flip the checkbox (tristate: checked -> unchecked -> indeterminate -> checked);
+            // EditModule maps the state to trueValue / falseValue.
+            var next = EditModule.NextTickCrossValue(cell.Column.Definition.EditorParams, cell.Value);
             Table.Edit.Commit(next);
             return true;
         }

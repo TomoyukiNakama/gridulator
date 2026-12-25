@@ -63,8 +63,9 @@
 
 `FitColumns` の画像は、上の「結果の画像」です。
 
-`FitData`、`FitDataFill`、`FitDataStretch`、`FitDataTable` で、見出しと値の幅に合わせるときは、表示の順で先頭から 200 行の値を測ります。
+`FitData`、`FitDataFill`、`FitDataStretch`、`FitDataTable` で、見出しと値の幅に合わせるときは、先頭から 200 行の値を測ります。[固定した行](frozen-rows.md)が先で、その後はほかの行を表示の順に測ります。
 値は、[表示の書式](formatters.md) を通した後の文字で測ります。
+[計算行](calculations.md)の値も、描くときと同じ太字で測ります。
 
 ### 列ごとの幅の設定
 
@@ -97,7 +98,7 @@
 ### 利用者が幅を変える
 
 見出しの右端にマウスを置くと、カーソルが左右の矢印に変わります。そこをドラッグすると、列の幅が変わります。
-同じ所をダブルクリックすると、見出しと値に合わせた幅に戻ります。`Width` を書いた列では、`Width` の幅に戻ります。
+同じ所をダブルクリックすると、見出しと値に合わせた幅にします。`Width`（ピクセルでも割合でも）や `MaxInitialWidth` を書いた列でも同じで、それらは使いません。その後は、表の幅が変わってもその幅のままです。
 
 幅を変えさせない列には、`ColumnDefinition.Resizable = false` を書きます。
 表のすべての列で変えさせないときは、`TableOptions.ResizableColumns = false` にします。

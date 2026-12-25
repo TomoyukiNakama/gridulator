@@ -61,7 +61,7 @@ If you place "Undo" and "Redo" buttons, update whether they can be pressed in th
 
 - When an action is added to the history (editing, adding or deleting rows, and so on)
 - After an undo and after a redo
-- When the history is removed (`Clear()`, `SetData`)
+- When the history is removed (`Clear()`, `SetData`, `ReplaceData`)
 
 In the handler, `CanUndo`, `CanRedo`, `UndoSize` and `RedoSize` already have the new values.
 They also have the new values in `DataChanged` and `CellValueChanged` handlers that run during an undo or a redo.
@@ -75,7 +75,7 @@ They also have the new values in `DataChanged` and `CellValueChanged` handlers t
 | Paste (Ctrl+V) | Yes. But when `TableOptions.ClipboardPasteAction` is `"replace"`, it works like `SetData` and the history is removed |
 | Adding rows with `table.AddRow` or `table.AddData` | Yes. When you add several rows, they are undone one row at a time |
 | Deleting rows with `table.DeleteRow` or `row.Delete` | Yes |
-| `table.SetData` (replacing the data) | No. The whole history is removed |
+| `table.SetData` or `table.ReplaceData` (replacing the data) | No. The whole history is removed |
 | Adding to or removing from the `ItemsSource` or `DataSource` collection, and changing item properties | No |
 | Sorting, filtering, changing column widths or order, selecting rows | No |
 

@@ -395,4 +395,133 @@ public class FrozenRowsTests
         Assert.True(c.CommitEditor("Changed", EditorExit.Commit));
         Assert.Equal("Changed", cell.Value);
     }
+
+    // ---- ranges across frozen and body rows (keyboard order: frozen rows, then display rows) ----
+
+    private static List<object?> Names(GridTable t, params int[] ids) => ids.Select(id => t.GetRow(id)!.GetValue("name")).ToList();
+
+    [Fact]
+    public void Range_paste_from_a_frozen_cell_continues_into_the_body_in_keyboard_order()
+    {
+        // Differs from Tabulator: its "range" paste action (SelectRange extension) starts at the active range, which only
+        // covers display rows, so it can never start in a frozen row. Here it starts at the focused cell and walks the
+        // frozen rows, then the display rows, the same order as the arrow keys.
+        var t = TestData.PeopleTable(o => o.ClipboardPasteAction = "range");
+        t.GetRow(3)!.Freeze();
+        t.GetRow(5)!.Freeze();
+
+        var rows = t.Clipboard.Paste("A\nB\nC", t.GetRow(5)!.GetCell("name"));
+
+        Assert.Equal(new object?[] { 5, 1, 2 }, rows.Select(r => r.Index).ToList());
+        Assert.Equal(new object?[] { "Christine Lobowski", "A", "B", "C", "Brendon Philips" }, Names(t, 3, 5, 1, 2, 4));
+    }
+
+    [Fact]
+    public void Range_paste_from_a_frozen_cell_stays_in_the_frozen_rows_when_the_text_is_short()
+    {
+        var t = TestData.PeopleTable(o => o.ClipboardPasteAction = "range");
+        t.GetRow(3)!.Freeze();
+        t.GetRow(5)!.Freeze();
+        var errors = 0;
+        t.Clipboard.PasteError += (_, _) => errors++;
+
+        var rows = t.Clipboard.Paste("A\t1\nB\t2", t.GetRow(3)!.GetCell("name"));
+
+        Assert.Equal(0, errors);
+        Assert.Equal(new object?[] { 3, 5 }, rows.Select(r => r.Index).ToList());
+        Assert.Equal(new object?[] { "A", "B", "Oli Bob" }, Names(t, 3, 5, 1));
+        Assert.Equal("1", t.GetRow(3)!.GetValue("age")?.ToString());
+    }
+
+    [Fact]
+    public void Range_paste_from_the_body_does_not_wrap_into_the_frozen_rows()
+    {
+        var t = TestData.PeopleTable(o => o.ClipboardPasteAction = "range");
+        t.GetRow(1)!.Freeze();
+
+        var rows = t.Clipboard.Paste("A\nB\nC", t.GetRow(4)!.GetCell("name"));
+
+        // Display rows: 2, 3, 4, 5. Starting at 4 there are two rows left; the frozen row 1 is not touched.
+        Assert.Equal(new object?[] { 4, 5 }, rows.Select(r => r.Index).ToList());
+        Assert.Equal("Oli Bob", t.GetRow(1)!.GetValue("name"));
+    }
+
+    [Fact]
+    public void Range_paste_through_the_controller_uses_the_focused_frozen_cell()
+    {
+        var (t, v, c) = Setup(o =>
+        {
+            o.Clipboard = true;
+            o.ClipboardPasteAction = "range";
+        });
+        t.GetRow(4)!.Freeze();
+        v.Update();
+        c.FocusCell(t.GetRow(4)!.GetCell("name")!);
+
+        c.PasteText("X\nY");
+
+        Assert.Equal(new object?[] { "X", "Y" }, Names(t, 4, 1));
+    }
+
+    [Fact]
+    public void Shift_click_from_a_frozen_row_to_a_body_row_selects_the_rows_between_in_keyboard_order()
+    {
+        // Upstream handleComplexRowClick slices getDisplayRows() between getDisplayRowIndex(lastClicked) and
+        // getDisplayRowIndex(row). A frozen row is not a display row (the index is false, which slice treats as 0), so
+        // upstream selects from the first display row to the clicked row and leaves the frozen row out.
+        // Gridulator uses the keyboard order instead: frozen rows (3, 5), then the display rows (1, 2, 4).
+        var t = TestData.PeopleTable(o =>
+        {
+            o.SelectableRows = true;
+            o.SelectableRowsRangeMode = "click";
+        });
+        t.GetRow(3)!.Freeze();
+        t.GetRow(5)!.Freeze();
+
+        t.Selection.HandleRowClick(t.GetRow(5)!, shift: false, ctrl: false);
+        t.Selection.HandleRowClick(t.GetRow(2)!, shift: true, ctrl: false);
+
+        Assert.Equal(new object?[] { 5, 1, 2 }, t.Selection.SelectedRows.Select(r => r.Index).ToList());
+    }
+
+    [Fact]
+    public void Shift_click_from_a_body_row_back_to_a_frozen_row_selects_the_rows_between()
+    {
+        var t = TestData.PeopleTable(o =>
+        {
+            o.SelectableRows = true;
+            o.SelectableRowsRangeMode = "click";
+        });
+        t.GetRow(3)!.Freeze();
+        t.GetRow(5)!.Freeze();
+
+        t.Selection.HandleRowClick(t.GetRow(2)!, shift: false, ctrl: false);
+        t.Selection.HandleRowClick(t.GetRow(3)!, shift: true, ctrl: false);
+
+        Assert.Equal(new object?[] { 3, 5, 1, 2 }, t.Selection.SelectedRows.Select(r => r.Index).ToList());
+
+        // Ctrl+Shift toggles the range except the last clicked row (as upstream, a plain Shift+click does not move it):
+        // from row 2 back to the frozen row 5 the range is 5, 1, 2, so 5 and 1 are deselected.
+        t.Selection.HandleRowClick(t.GetRow(5)!, shift: true, ctrl: true);
+        Assert.Equal(new object?[] { 3, 2 }, t.Selection.SelectedRows.Select(r => r.Index).ToList());
+    }
+
+    [Fact]
+    public void Shift_click_between_two_frozen_rows_selects_only_frozen_rows()
+    {
+        var t = TestData.PeopleTable(o =>
+        {
+            o.SelectableRows = true;
+            o.SelectableRowsRangeMode = "click";
+        });
+        t.GetRow(4)!.Freeze();
+        t.GetRow(1)!.Freeze();
+        t.GetRow(2)!.Freeze();
+
+        t.Selection.HandleRowClick(t.GetRow(4)!, shift: false, ctrl: false);
+        t.Selection.HandleRowClick(t.GetRow(2)!, shift: true, ctrl: false);
+
+        // Frozen rows keep the order they were frozen in: 4, 1, 2.
+        Assert.Equal(new object?[] { 4, 1, 2 }, t.Selection.SelectedRows.Select(r => r.Index).ToList());
+    }
 }

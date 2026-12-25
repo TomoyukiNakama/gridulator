@@ -103,7 +103,7 @@ The `TopCalc` row is shown just below the group header, and the `BottomCalc` row
 |---|---|---|
 | `Both` (default) | Shown | Shown |
 | `Table` | Shown | Not shown |
-| `Group` | Shown only when the grid is not grouped | Shown |
+| `Group` | Shown only when the grid is not grouped. They come back when you turn grouping off with `SetGroupBy()` | Shown |
 | `None` | Not shown | Not shown |
 
 ### Reading calculation values from code

@@ -86,6 +86,7 @@ Here is a `"range"` example. It writes from the price cell of Apple.
 - Only the range of visible rows and columns is written. Anything outside is dropped. No rows are added.
 - Values are converted to the type of the cell's current value. Values that cannot be converted skip that cell.
 - When you paste with `"range"` from code, pass the top-left cell (`Cell`) as the second argument of `Paste`. Without it, nothing happens.
+- The start cell can be in a [frozen row](frozen-rows.md). The rows are written in the order the arrow keys move: the frozen rows from top to bottom, then the scrolling rows. A paste that starts in a scrolling row does not write into the frozen rows.
 
 ### Making the copy text from code
 
@@ -116,7 +117,7 @@ The names you can use for `ClipboardCopyRowRange`:
 ### Format of the copy text
 
 - Columns are separated by tabs and rows by line breaks (`\n`). There is no line break after the last row.
-- The columns copied are the visible columns that have a field name and whose `ColumnDefinition.Download` is `true`.
+- The columns copied are the visible columns that have a field name and whose `ColumnDefinition.Download` is not `false`.
 - The headers are the column titles (`Title`).
 - Values are the values before the display format (`Formatter`) is applied. Dates look like `2020-02-17T00:00:00.0000000`.
   To change the format, use the column's `Accessor`. Its second argument `type` is `"clipboard"` for copying (see the example in [Export](export.md)).

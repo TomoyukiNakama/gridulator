@@ -38,7 +38,7 @@ These are the names you can use for `Editor`.
 | `"textarea"` | A multi-line text box. Enter adds a new line, and Ctrl+Enter commits |
 | `"number"` | A number box. The entered text is converted to a number of the same type as the original value (`int`, `decimal` and so on) |
 | `"list"` | Choose from a list (drop-down). Set the choices with `EditorParams` |
-| `"tickCross"` | No editor appears. A click or the Space key switches between true and false |
+| `"tickCross"` | No editor appears. A click or the Space key switches between true and false (with `tristate`, also an empty state) |
 
 `"select"` and `"autocomplete"` are the same as `"list"`. With `"autocomplete"`, you can also enter values that are not in the list.
 
@@ -72,6 +72,11 @@ For example, with `trueValue` `"Y"` and `falseValue` `"N"`, the cell switches be
 The cell counts as checked only when its value is `trueValue`.
 If you set only one of them, the other state uses true or false.
 
+With `tristate` set to true, `"tickCross"` has a third, empty state. A click or the Space key goes from checked to unchecked, from unchecked to empty, and from empty to checked.
+The empty state is stored as `indeterminateValue` (default `null`).
+A cell starts in the empty state when its value is `null`, an empty string or `indeterminateValue`.
+To show nothing for `null` in the cell, set `allowEmpty` to true in `FormatterParams`.
+
 ### Actions that start editing
 
 | Action | Result |
@@ -79,7 +84,7 @@ If you set only one of them, the other state uses true or false.
 | Click a cell that can be edited | Starts editing |
 | Select a cell and press F2 or Enter | Starts editing |
 | Select a cell and type a character | Replaces the value with the typed character and starts editing. Does not start in `"list"`, `"tickCross"` and `"star"` columns |
-| Press Space in a `"tickCross"` cell | Switches between true and false (or `trueValue` and `falseValue`) |
+| Press Space in a `"tickCross"` cell | Switches between true and false (or `trueValue` and `falseValue`). With `tristate`, also goes through the empty state |
 
 To start with a double-click instead of a click, change `TableOptions.EditTriggerEvent`.
 

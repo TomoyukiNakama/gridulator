@@ -69,19 +69,28 @@ internal static class ColumnLayout
     }
 
     /// <summary>Width from the definition, or measured from header and data (Tabulator <c>reinitializeWidth</c>).</summary>
-    public static double InitialWidth(GridTable table, Column column, double tableWidth, ITextMeasurer measurer)
+    /// <param name="table">The table.</param>
+    /// <param name="column">The column.</param>
+    /// <param name="tableWidth">The width percentage widths are taken of.</param>
+    /// <param name="measurer">Measures header and cell text.</param>
+    /// <param name="force">
+    /// Tabulator <c>reinitializeWidth(true)</c> (double-click on a resize handle): ignore the definition's width
+    /// (pixel or percentage) and <see cref="ColumnDefinition.MaxInitialWidth"/>, and fit the column to its header and data.
+    /// </param>
+    public static double InitialWidth(GridTable table, Column column, double tableWidth, ITextMeasurer measurer, bool force = false)
     {
         if (table is null) throw new ArgumentNullException(nameof(table));
         if (column is null) throw new ArgumentNullException(nameof(column));
         double width;
-        if (column.Definition.Width is { } w)
+        if (column.Definition.Width is { } w && !force)
         {
             width = w.Resolve(tableWidth);
         }
         else
         {
             width = Math.Max(HeaderWidth(table, column, measurer), DataWidth(table, column, measurer));
-            if (column.Definition.MaxInitialWidth is { } mi && width > mi) width = mi;
+            // Upstream fitToData applies maxInitialWidth only when not forced.
+            if (!force && column.Definition.MaxInitialWidth is { } mi && width > mi) width = mi;
         }
 
         return ColumnManager.Clamp(column, Math.Ceiling(width));
@@ -103,16 +112,20 @@ internal static class ColumnLayout
     {
         var theme = table.Theme;
         double max = 0;
-        var rows = table.RowManager.DisplayRows.OfType<Row>().Take(SampleRows);
+        // Upstream Column.fitToData measures column.cells: the rendered rows, including the frozen rows.
+        var rows = table.FrozenRows.Rows.Concat(table.RowManager.DisplayRows.OfType<Row>()).Take(SampleRows);
         foreach (var row in rows)
         {
             var content = table.Format.Format(row.GetCell(column));
             max = Math.Max(max, ContentWidth(content, theme, measurer));
         }
 
+        // Upstream ColumnCalcs.generateRow pushes the calc cells into column.cells too, so fitToData measures them.
+        // They are bold (.tabulator-calcs { font-weight: bold }), as GridPainter draws them.
+        var calcFont = theme.CellFont.With(bold: true);
         foreach (var calc in new[] { table.Calcs.TopRow, table.Calcs.BottomRow })
         {
-            if (calc?.GetValue(column) is { } v) max = Math.Max(max, measurer.MeasureWidth(Data.JsValue.ToDisplayString(v), theme.CellFont));
+            if (calc?.GetValue(column) is { } v) max = Math.Max(max, measurer.MeasureWidth(Data.JsValue.ToDisplayString(v), calcFont));
         }
 
         return max + (2 * theme.CellPaddingX) + 1;

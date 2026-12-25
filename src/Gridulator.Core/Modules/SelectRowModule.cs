@@ -159,14 +159,18 @@ public sealed class SelectRowModule : GridModule
         if (shift)
         {
             _lastClicked ??= row;
-            var display = Table.RowManager.DisplayRows;
-            var a = IndexOf(display, _lastClicked);
-            var b = IndexOf(display, row);
+            // Upstream slices getDisplayRows() between the two rows' display indexes. Frozen rows are not display
+            // rows there (getDisplayRowIndex returns false, which slice treats as 0), so a range that touches a frozen
+            // row runs from the first display row and leaves the frozen row out. Gridulator uses the keyboard order
+            // instead: the frozen rows, then the display data rows (group header rows are skipped, as upstream
+            // selectRows ignores them).
+            var rows = Table.FrozenRows.RowsInNavigationOrder();
+            var a = rows.IndexOf(_lastClicked);
+            var b = rows.IndexOf(row);
             if (a < 0) a = b;
             var from = Math.Min(a, b);
             var to = Math.Max(a, b);
-            // A frozen row is not among the display rows: Shift+click on it selects just that row.
-            var range = b < 0 ? new List<Row> { row } : display.Skip(from).Take(to - from + 1).OfType<Row>().ToList();
+            var range = b < 0 ? new List<Row> { row } : rows.Skip(from).Take(to - from + 1).ToList();
             if (ctrl)
             {
                 foreach (var r in range)
@@ -202,16 +206,6 @@ public sealed class SelectRowModule : GridModule
             Select(row);
             _lastClicked = row;
         }
-    }
-
-    private static int IndexOf(IReadOnlyList<DisplayRow> rows, DisplayRow? row)
-    {
-        for (var i = 0; i < rows.Count; i++)
-        {
-            if (rows[i] == row) return i;
-        }
-
-        return -1;
     }
 
     /// <summary>Shift+mouse down in "drag" mode starts a drag selection.</summary>

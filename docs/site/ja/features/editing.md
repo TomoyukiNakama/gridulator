@@ -38,7 +38,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | `"textarea"` | 複数行の文字の入力欄。Enter キーで改行し、Ctrl+Enter で確定します |
 | `"number"` | 数値の入力欄。入力した文字を数値にして、元の値と同じ型（`int`、`decimal` など）で入れます |
 | `"list"` | 一覧から選ぶ（ドロップダウン）。選べる値は `EditorParams` で決めます |
-| `"tickCross"` | エディタは出ません。クリックするか Space キーを押すと、true と false が切り替わります |
+| `"tickCross"` | エディタは出ません。クリックするか Space キーを押すと、true と false が切り替わります（`tristate` では空の状態も入ります） |
 
 `"select"` と `"autocomplete"` は `"list"` と同じです。`"autocomplete"` では、一覧にない値も入力できます。
 
@@ -72,6 +72,11 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 値が `trueValue` のときだけ、チェックありとみなします。
 片方だけ渡したときは、もう片方の状態は true か false になります。
 
+`tristate` を true にすると、`"tickCross"` に 3 つ目の「空」の状態ができます。クリックか Space キーで、チェックあり → チェックなし → 空 → チェックあり の順に変わります。
+空の状態は `indeterminateValue`（既定は `null`）として保存します。
+値が `null`、空の文字、`indeterminateValue` のセルは、空の状態から始まります。
+`null` のセルに何も出さないときは、`FormatterParams` の `allowEmpty` を true にします。
+
 ### 編集を始める操作
 
 | 操作 | 動き |
@@ -79,7 +84,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | 編集できるセルをクリックする | 編集を始めます |
 | セルを選んで F2 キーか Enter キーを押す | 編集を始めます |
 | セルを選んで文字を打つ | 打った文字で値を置き換えて、編集を始めます。`"list"`、`"tickCross"`、`"star"` の列では始まりません |
-| `"tickCross"` のセルで Space キーを押す | true と false（または `trueValue` と `falseValue`）が切り替わります |
+| `"tickCross"` のセルで Space キーを押す | true と false（または `trueValue` と `falseValue`）が切り替わります。`tristate` では空の状態も通ります |
 
 クリックの代わりにダブルクリックで始めるには、`TableOptions.EditTriggerEvent` を変えます。
 

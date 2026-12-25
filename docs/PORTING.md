@@ -74,7 +74,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 ## 上流との差・Gridulator 独自の動き（不具合修正で決めたもの）
 
 - **Sort**: `Sorter` 未指定のとき `DateTime`/`DateTimeOffset` は "datetime"、`TimeSpan` は "number" と推測する。"number" sorter は日時をエポックミリ秒、`TimeSpan` を総ミリ秒で比べる。AutoColumns も同じ sorter を付ける（上流は JS Date を "string"）。Luxon → .NET の日時書式の変換で、引用符・エスケープの中の文字は変えない。
-- **Edit**: 項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で `ValidationFailed`（`ValidationMode` に関係なくエディタを開いたまま。上流は型がない）。tickCross の `trueValue`/`falseValue` は上流 `tickCross.js` と同じ（`tristate`/`indeterminateValue` は未移植）。
+- **Edit**: 項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で `ValidationFailed`（`ValidationMode` に関係なくエディタを開いたまま。上流は型がない）。tickCross の `trueValue`/`falseValue` は上流 `tickCross.js` と同じ。`tristate` はクリック／Space 1 回を上流の change 1 回とみなし、チェックあり → なし → `indeterminateValue`（既定 null）→ あり と回る。null・""・`indeterminateValue` は空から始まる（C# に undefined がないので null は常に空）。上流の「エディタ内で Enter」（チェックありが空になる等）の癖は移さない（Gridulator はエディタを出さず、Enter/F2 も 1 回分進める）。
 - **Clipboard**: 貼り付けで値を項目の型に変換できないときは、そのセル／項目を飛ばす（range/update: 変えない、insert/replace: 新しいオブジェクトの初期値）。項目の setter の例外は呼び出し元へ。行単位の貼り付けも引用符を読む（上流は \n/\t で分けるだけだが、上流のコピーは引用符を付けない）。1 セルの Ctrl+C でも `Copied`。行単位の動作で値が 1 つだけなら何もしない（上流と同じ）。
 - **Filter**: `SetFilter`/`AddFilter` は状態を変える前に種類を確かめる。`DataFiltered` は絞り込みの段が動くたびに起きる（上流と同じ）。ヘッダフィルタの文字入力で Esc を押すと、開いたときの値に戻す（上流の cancel は何もしない）。tickCross のヘッダフィルタは ✔/✘ で表示。
 - **Validate**: `Cell.ClearValidation` は `ValidateModule.ClearValidation(cell)` と同じ。
@@ -82,7 +82,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 - **Rows**: `GetRows(All)` はコピーを返す（上流も新しい配列）。`GetRow(null)` は null（上流は false）。`AddData(top)` は表を入力順に保ち、戻り値も入力順（上流は逆順で返すが、呼び出し元の配列も逆にするので対応は保たれる。C# は呼び出し元を変えない）。
 - **DataTree**: 子の項目を作り直すときは宣言型のコレクション（`T[]`、インターフェースは `List<T>`、それ以外は具象型）。
 - **SelectRow**: 見出しのチェックボックスは 1 行でも選択があれば解除、なければ全選択（上流と同じ）。
-- **Download**: `ToJson` は CSV と同じ列（表示中・field あり・`Download = true`。上流の json downloader と同じ）。
+- **Download**: `ToJson` は CSV と同じ列（上流 `Export.columnVisCheck`）。`ColumnDefinition.Download` は `bool?`: null = 表示中かつ field あり、true = 隠していても書き出す（field がなくても CSV は空の値、JSON はキーなし）、false = 書き出さない。関数形（`download: function`）は未移植。`TitleDownload` は CSV の見出しだけに効く（上流 json は `getTitleDownload()` を見るが Column.titleDownload が定義から設定されないので常に field）。クリップボードは上流の `clipboard` 列オプションの代わりに `Download != false` と表示中の列を使う（true でも隠した列は入れない）。
 - **Persistence**: 今の表示状態を保存する（上流 `column.visible`）。未確定の幅（0）は保存しない。
 - **Column.Show**: 幅のない列は次のレイアウトで幅を決める（上流 `reinitializeWidth`）。
 - **ReactiveData**: UI スレッド以外からの変更の例外メッセージは英語（ほかの例外と同じ）。
@@ -93,9 +93,12 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 - **Gridulator 独自の API**: `GridControl.GetCellAt/GetRowAt/GetColumnAt`、`GridTable.FocusedCellChanged` と `GridControl.FocusedCell`（get/set）、`GridTable.ColumnAdded/ColumnDeleted`（上流にない）。
 - **Layout**: fitDataTable は最後の列で表を終え、列の幅の合計を求める幅にする（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` + `AutoSize`）。割合の幅はスクロールバーを含むコントロールの幅が基準（fitColumns は除いた幅）。fitDataFill/fitDataTable は幅が変わると割合の幅を再計算。差: 利用者が変えた幅は表の幅の変更で戻さない。fitDataStretch は利用者が幅を変えた後、次のレイアウトで最後の列を伸ばす／隙間がなければデータの幅に戻す（上流と同じ）。
 - **Page**: `PaginationSizeSelector`（Core で描く一覧。0 = All、空 = 1〜4 倍）。`SetPageSize` → 1 ページ目 + `PageLoaded`。`SetData`・`SetGroupBy` → 1 ページ目（`PageLoaded` なし）。並べ替え・絞り込みは今のページのまま（上流どおり）。未移植: `pageSizeChanged` イベント、`paginationAddRow`。
-- **GroupRows**: 列グループの見出しは `HeaderHozAlign` に従う（既定は左。上流 `_buildGroupHeader`）。`SetGroupBy()`（引数なし）でグループ化をやめる。上流の `reinitializeCalcs` は未移植。
+- **GroupRows**: 列グループの見出しは `HeaderHozAlign` に従う（既定は左。上流 `_buildGroupHeader`）。`SetGroupBy()`（引数なし）でグループ化をやめる。表の集計行は `RefreshData` のたびに `ColumnCalcs` とグループ化の有無から作り直すので、上流の `reinitializeCalcs`（`columnCalcs: true` で解除時に表の集計行を戻す）と同じ結果になる。対応: `ColumnCalcsMode.Group` = 上流 `true`、`Both` = `"both"`、`Table` = `"table"`。差: 既定は `Both`（上流の既定 `true` はグループ化中に表の集計行を消す）。上流の `"group"`（グループ化していなくても表の集計行を出さない）に当たる値はない。
 - **HeaderFilter**: 文字・リスト・tickCross のヘッダフィルタで Esc を押すと、開いたときの値に戻す（Gridulator 独自。上流の cancel は何もしない）。
 - **AutoColumns（Gridulator 独自）**: `DateTime`/`DateTimeOffset` の列は `yyyy-MM-dd`（時刻があれば `yyyy-MM-dd HH:mm:ss`）で表示。クリップボードと書き出しは元の値。
+- **FrozenRows と範囲**: 矢印キー・"range" 貼り付け・Shift+クリック（`SelectableRowsRangeMode = "click"`）は同じ行の順番（固定行 → 表示行。`FrozenRowsModule.RowsInNavigationOrder`）。上流: range 貼り付けは SelectRange の activeRange（表示行だけ）から始まり `activeRows` を進むので固定行からは始められない。Shift+クリックは `getDisplayRowIndex` が固定行で false（slice で 0 扱い）なので、先頭の表示行からになり固定行は入らない。
+- **ResizeColumns**: ハンドルのダブルクリックは上流どおり `reinitializeWidth(true)`。`Width`（px・%）と `MaxInitialWidth` を無視してデータに合わせ、固定幅にする（以前は `Width` に戻していた）。幅が変わったときだけ `ColumnResized`。
+- **列幅の測定（fitData 系）**: 上流 `fitToData` は `column.cells` を測り、計算行のセル（`ColumnCalcs.generateRow` が push する）と固定行も入る。計算行は太字（`.tabulator-calcs`）で測る（以前は通常の太さで測り、FitDataTable で Salary の合計が切れていた）。固定行も測る。
 
 ## 移植しない／置き換えるもの
 

@@ -27,7 +27,7 @@ public sealed class ClipboardModule : GridModule
     /// <summary>
     /// Raised with the pasted text when it cannot be pasted and nothing changes (Tabulator <c>clipboardPasteError</c>):
     /// a single value with the "insert", "update" or "replace" action, or the "range" action without a focused cell
-    /// that is displayed.
+    /// that is displayed (in the body or in a frozen row).
     /// </summary>
     public event EventHandler<string>? PasteError;
 
@@ -56,7 +56,7 @@ public sealed class ClipboardModule : GridModule
     public string ToText(IEnumerable<Row> rows, bool includeHeader)
     {
         if (rows is null) throw new ArgumentNullException(nameof(rows));
-        var columns = Table.Columns.VisibleLeaves.Where(c => c.Definition.Download && c.Field is not null).ToList();
+        var columns = Table.Columns.VisibleLeaves.Where(c => c.Definition.Download != false && c.Field is not null).ToList();
         var sb = new StringBuilder();
         if (includeHeader) sb.Append(string.Join("\t", columns.Select(c => Escape(c.Title)))).Append('\n');
         foreach (var row in rows)
@@ -163,7 +163,9 @@ public sealed class ClipboardModule : GridModule
 
     // Mirrors the parsers' failure cases: upstream "table" returns false for a single value, "range" without a start cell.
     private bool CanParse(string text, string action, Cell? focusedCell) => action == "range"
-        ? focusedCell is not null && Table.RowManager.DisplayRows.Contains(focusedCell.Row) && Table.Columns.VisibleLeaves.Contains(focusedCell.Column)
+        ? focusedCell is not null
+            && (Table.RowManager.DisplayRows.Contains(focusedCell.Row) || Table.FrozenRows.IsRowFrozen(focusedCell.Row))
+            && Table.Columns.VisibleLeaves.Contains(focusedCell.Column)
         : ParseTable(text) is not null;
 
     private IReadOnlyList<Row> PasteRows(string text, string action)
@@ -203,7 +205,10 @@ public sealed class ClipboardModule : GridModule
     {
         if (start is null) return Array.Empty<Row>();
         var grid = ParseTsv(text);
-        var display = Table.RowManager.DisplayRows.OfType<Row>().ToList();
+        // Upstream pasteActions.range (SelectRange extension) starts at the active range's first cell and walks
+        // rowManager.activeRows; a range can only cover display rows, so it never starts in a frozen row. Gridulator
+        // starts at the focused cell and walks the rows in keyboard order: frozen rows first, then the display rows.
+        var display = Table.FrozenRows.RowsInNavigationOrder();
         var columns = Table.Columns.VisibleLeaves.ToList();
         var r0 = display.IndexOf(start.Row);
         var c0 = columns.IndexOf(start.Column);

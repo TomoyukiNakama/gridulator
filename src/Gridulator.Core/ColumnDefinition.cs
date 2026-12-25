@@ -65,8 +65,19 @@ public class ColumnDefinition
     /// <summary>Freeze the column (<c>frozen</c>). Columns before the first non-frozen column freeze left, after it right.</summary>
     public bool Frozen { get; set; }
 
-    /// <summary>Exclude from clipboard/download when false (<c>download</c> / <c>clipboard</c>).</summary>
-    public bool Download { get; set; } = true;
+    /// <summary>
+    /// Whether the column is written to downloads (<see cref="Modules.ExportModule.ToCsv"/> / <see cref="Modules.ExportModule.ToJson"/>)
+    /// (<c>download</c>). Null (default): only when the column is visible and has a field. True: always, even when
+    /// hidden (upstream <c>Export.columnVisCheck</c>). False: never. Clipboard copies use it too, but only for visible
+    /// columns with a field: false leaves the column out, true does not add a hidden column.
+    /// </summary>
+    public bool? Download { get; set; }
+
+    /// <summary>
+    /// Header text used for the column in CSV downloads instead of <see cref="Title"/> (<c>titleDownload</c>).
+    /// Null = use the title. JSON keys stay the field name, as upstream.
+    /// </summary>
+    public string? TitleDownload { get; set; }
 
     /// <summary>
     /// Cell tooltip (<c>tooltip</c> function form). Use <see cref="ValueTooltip"/> for upstream's <c>tooltip: true</c>
