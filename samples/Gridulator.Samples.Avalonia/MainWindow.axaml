@@ -9,6 +9,8 @@
             <ToggleButton Content="Pagination" IsCheckedChanged="OnPaging" />
             <ToggleButton Content="Midnight theme" IsCheckedChanged="OnTheme" />
             <ToggleButton Content="日本語" IsCheckedChanged="OnLocale" />
+            <ToggleButton Content="Freeze top rows" IsCheckedChanged="OnFreeze" />
+            <ToggleButton Content="Fit to data" IsCheckedChanged="OnFitData" />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />
             <Button Content="Undo" Click="OnUndo" />

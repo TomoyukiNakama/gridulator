@@ -43,7 +43,8 @@ public class InteractionTests
         public Point CellPoint(int displayRow, string field) =>
             new(View.GetColumnViewX(Col(field)) + 10, View.BodyRect.Y + (displayRow * View.RowHeight) + (View.RowHeight / 2));
 
-        public Point HeaderPoint(string field) => new(View.GetColumnViewX(Col(field)) + 10, View.HeaderRowHeight / 2);
+        // The middle of the header: the left of the title can hold the header menu button.
+        public Point HeaderPoint(string field) => new(View.GetColumnViewX(Col(field)) + (Col(field).Width / 2), View.HeaderRowHeight / 2);
 
         public void Click(Point p, RawInputModifiers mods = RawInputModifiers.None)
         {

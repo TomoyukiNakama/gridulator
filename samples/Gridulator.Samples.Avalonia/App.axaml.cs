@@ -57,6 +57,13 @@ internal static class Snapshot
             case "page":
                 table.Pages.SetEnabled(true);
                 break;
+            case "frozen":
+                table.Pages.SetEnabled(true);
+                DemoData.SetTopRowsFrozen(table, true);
+                break;
+            case "fitdata":
+                DemoData.SetFitDataTable(table, true);
+                break;
             case "midnight":
                 table.Theme = Rendering.GridTheme.Midnight;
                 break;

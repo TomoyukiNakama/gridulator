@@ -61,52 +61,113 @@ public static class DemoData
             MovableColumns = true,
             PaginationSize = 20,
             PaginationCounter = "rows",
+            PaginationSizeSelector = new List<int> { 10, 20, 50, 100, 0 }, // 0 = "All"
+            RowContextMenu = CreateRowMenu(),
             InitialSort = new List<SortSpec> { new("name", SortDirection.Asc) },
             Columns = new List<ColumnDefinition>
             {
                 new() { Formatter = "rowSelection", Width = 40, HozAlign = HorizontalAlign.Center, HeaderSort = false, Frozen = true, Resizable = false },
                 new("Name", "name")
                 {
-                    Width = 180, Frozen = true, Editor = "input", HeaderFilter = "input", Tooltip = ColumnDefinition.ValueTooltip,
+                    HeaderMenu = HeaderMenu, Width = 180, Frozen = true, Editor = "input", HeaderFilter = "input", Tooltip = ColumnDefinition.ValueTooltip,
                     Validators = new List<string> { "required" },
                 },
                 new("Progress", "progress")
                 {
-                    Formatter = "progress", Sorter = "number", Editor = "number", HozAlign = HorizontalAlign.Left,
+                    HeaderMenu = HeaderMenu, Formatter = "progress", Sorter = "number", Editor = "number", HozAlign = HorizontalAlign.Left,
                     FormatterParams = new ParamBag().With("color", new[] { "#e74c3c", "#f39c12", "#2ecc71" }),
                     Validators = new List<string> { "min:0", "max:100" },
                     BottomCalc = "avg",
                 },
                 new("Gender", "gender")
                 {
-                    Editor = "list", HeaderFilter = "list",
+                    HeaderMenu = HeaderMenu, Editor = "list", HeaderFilter = "list",
                     EditorParams = new ParamBag().With("values", new[] { "male", "female" }),
                 },
                 new("Rating", "rating")
                 {
-                    Formatter = "star", HozAlign = HorizontalAlign.Center, Editor = "number", Width = 110, HeaderTooltip = "Rating out of 5",
+                    HeaderMenu = HeaderMenu, Formatter = "star", HozAlign = HorizontalAlign.Center, Editor = "number", Width = 110, HeaderTooltip = "Rating out of 5",
                     Validators = new List<string> { "min:0", "max:5", "integer" },
                 },
-                new("Favourite Color", "col") { Editor = "input", HeaderFilter = "input" },
+                new("Favourite Color", "col") { HeaderMenu = HeaderMenu, Editor = "input", HeaderFilter = "input" },
                 new("Date Of Birth", "dob")
                 {
-                    Sorter = "date", HozAlign = HorizontalAlign.Center, Editor = "input",
+                    HeaderMenu = HeaderMenu, Sorter = "date", HozAlign = HorizontalAlign.Center, Editor = "input",
                     SorterParams = new ParamBag().With("format", "dd/MM/yyyy"),
                 },
                 new("Driver", "car")
                 {
-                    Formatter = "tickCross", Editor = "tickCross", HeaderFilter = "tickCross",
+                    HeaderMenu = HeaderMenu, Formatter = "tickCross", Editor = "tickCross", HeaderFilter = "tickCross",
                     HozAlign = HorizontalAlign.Center, Width = 80,
                 },
                 new("Salary", "salary")
                 {
-                    Formatter = "money", Sorter = "number", HozAlign = HorizontalAlign.Right, Editor = "number",
+                    HeaderMenu = HeaderMenu, Formatter = "money", Sorter = "number", HozAlign = HorizontalAlign.Right, Editor = "number",
                     FormatterParams = new ParamBag().With("symbol", "$").With("thousand", ",").With("precision", 2),
                     BottomCalc = "sum",
                     BottomCalcParams = new ParamBag().With("precision", 2),
                 },
             },
         };
+    }
+
+    private static readonly IList<GridMenuItem> HeaderMenu = new List<GridMenuItem>
+    {
+        new("Sort ascending", c => c.Table.Sort.SetSort(c.Column!.Field!, SortDirection.Asc)),
+        new("Sort descending", c => c.Table.Sort.SetSort(c.Column!.Field!, SortDirection.Desc)),
+        GridMenuItem.CreateSeparator(),
+        new("Hide column", c => c.Column!.Hide()),
+        new("Show all columns", c =>
+        {
+            foreach (var column in c.Table.GetColumns()) column.Show();
+        })
+        {
+            DisabledFunction = c => c.Table.GetColumns().All(column => column.Visible),
+        },
+    };
+
+    /// <summary>The right-click menu of the rows.</summary>
+    private static IList<GridMenuItem> CreateRowMenu() => new List<GridMenuItem>
+    {
+        new() { LabelFunction = c => c.Row!.IsFrozen ? "Unfreeze row" : "Freeze row", Action = c => ToggleFrozen(c.Row!) },
+        new() { LabelFunction = c => c.Row!.IsSelected ? "Deselect row" : "Select row", Action = c => c.Row!.ToggleSelect() },
+        GridMenuItem.CreateSeparator(),
+        new("Delete row", c => c.Row!.Delete()),
+    };
+
+    private static void ToggleFrozen(Row row)
+    {
+        if (row.IsFrozen) row.Unfreeze();
+        else row.Freeze();
+    }
+
+    /// <summary>Freezes the first <paramref name="count"/> rows shown, or unfreezes all frozen rows.</summary>
+    public static void SetTopRowsFrozen(GridTable table, bool frozen, int count = 3)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        foreach (var row in table.FrozenRows.Rows.ToList()) row.Unfreeze();
+        if (frozen)
+        {
+            foreach (var row in table.GetRows(RowRange.Display).Take(count).ToList()) row.Freeze();
+        }
+    }
+
+    /// <summary>Switches between the demo layout (fit the columns to the width) and <see cref="LayoutMode.FitDataTable"/>.</summary>
+    public static void SetFitDataTable(GridTable table, bool on)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        table.Options.Layout = on ? LayoutMode.FitDataTable : LayoutMode.FitColumns;
+        table.Redraw(force: true);
+    }
+
+    /// <summary>Text for the status bar: the row count, the selection, the focused cell and the last clicked row.</summary>
+    public static string Describe(GridTable table, Row? clicked, Cell? focused)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        var text = $"{table.GetDataCount(activeOnly: true)} of {table.GetDataCount()} rows, {table.Selection.SelectedRows.Count} selected";
+        if (focused is not null) text += $" | Focus: {focused.Column.Title} of row {focused.Row.GetValue("id")}";
+        if (clicked is not null) text += $" | Clicked: {clicked.GetValue("name")}";
+        return text;
     }
 
     /// <summary>A small organisation chart for the data tree demo (<c>dataTree</c>).</summary>

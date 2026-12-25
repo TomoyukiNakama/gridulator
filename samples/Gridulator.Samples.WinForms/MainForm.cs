@@ -24,6 +24,14 @@ public sealed class MainForm : Form
         tools.Items.Add(Toggle("Pagination", on => Grid.Pages.SetEnabled(on)));
         tools.Items.Add(Toggle("Midnight theme", on => Grid.Theme = on ? GridTheme.Midnight : GridTheme.Default));
         tools.Items.Add(Toggle("日本語", on => Grid.Localize.SetLocale(on ? "ja" : "default")));
+        tools.Items.Add(Toggle("Freeze top rows", on => DemoData.SetTopRowsFrozen(Grid, on)));
+        tools.Items.Add(Toggle("Fit to data", on =>
+        {
+            // FitDataTable: the grid ends at the last column; with AutoSize, the control takes only the width of the columns.
+            DemoData.SetFitDataTable(Grid, on);
+            _grid.Dock = on ? DockStyle.Left : DockStyle.Fill;
+            _grid.AutoSize = on;
+        }));
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Add row", () =>
         {
@@ -48,6 +56,8 @@ public sealed class MainForm : Form
 
         Grid.DataFiltered += (_, _) => UpdateStatus();
         Grid.RowSelectionChanged += (_, _) => UpdateStatus();
+        Grid.RowClick += (_, e) => { _clicked = e.Row; UpdateStatus(); };
+        Grid.FocusedCellChanged += (_, e) => { _focused = e.NewCell; UpdateStatus(); };
         Grid.CellEdited += (_, e) => _status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
         Grid.ValidationFailed += (_, e) => _status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";
         _grid.LinkClicked += (_, url) =>
@@ -61,8 +71,10 @@ public sealed class MainForm : Form
 
     public GridControl GridControl => _grid;
 
-    private void UpdateStatus() =>
-        _status.Text = $"{Grid.GetDataCount(activeOnly: true)} of {Grid.GetDataCount()} rows, {Grid.Selection.SelectedRows.Count} selected";
+    private Row? _clicked;
+    private Cell? _focused;
+
+    private void UpdateStatus() => _status.Text = DemoData.Describe(Grid, _clicked, _focused);
 
     private static ToolStripButton Toggle(string text, Action<bool> apply)
     {

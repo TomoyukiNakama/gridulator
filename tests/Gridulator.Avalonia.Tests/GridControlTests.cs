@@ -74,7 +74,7 @@ public class GridControlTests
         var (window, grid) = Create();
         var view = grid.View!;
         var age = grid.Table!.GetColumn("progress")!;
-        var p = new Point(view.GetColumnViewX(age) + 10, 8);
+        var p = new Point(view.GetColumnViewX(age) + (age.Width / 2), 8); // the middle: the left of the title can hold the header menu button
         window.MouseDown(p, MouseButton.Left);
         window.MouseUp(p, MouseButton.Left);
         Dispatcher.UIThread.RunJobs();
@@ -141,7 +141,8 @@ public class GridControlTests
         window.MouseMove(new Point(view.GetColumnViewX(name) + 10, view.BodyRect.Y + 5));
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(view.Rows.OfType<Row>().First().GetValue("name"), ToolTip.GetTip(grid.Surface!));
-        window.MouseMove(new Point(view.GetColumnViewX(grid.Table.GetColumn("rating")!) + 10, 8));
+        var rating = grid.Table.GetColumn("rating")!;
+        window.MouseMove(new Point(view.GetColumnViewX(rating) + (rating.Width / 2), 8));
         Assert.Equal("Rating out of 5", ToolTip.GetTip(grid.Surface!));
         window.Close();
     });
