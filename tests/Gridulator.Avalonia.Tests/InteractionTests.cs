@@ -146,6 +146,45 @@ public class InteractionTests
     });
 
     [Fact]
+    public void Esc_in_header_filter_box_restores_the_previous_filter() => Ui(() =>
+    {
+        // Gridulator: Esc discards the typed text and restores the value from before the box opened
+        // (upstream's header filter cancel() is a no-op; the browser's search box clears itself on Esc).
+        using var f = new Fixture();
+        var col = f.Col("col");
+        f.Table.Filter.SetHeaderFilterValue(col, "red");
+        var before = f.Table.GetRows(RowRange.Active).Count;
+        var r = f.View.GetHeaderFilterRect(col);
+        f.Click(new Point(r.X + 5, r.Y + (r.Height / 2)));
+        Assert.NotNull(f.Editor);
+        f.Type("pink");
+        f.Key(Key.Escape);
+        Assert.Null(f.Editor);
+        Assert.Equal("red", col.HeaderFilterValue);
+        Assert.Equal(before, f.Table.GetRows(RowRange.Active).Count);
+    });
+
+    [Fact]
+    public void Esc_in_list_header_filter_restores_the_previous_filter() => Ui(() =>
+    {
+        // Gridulator: Esc in the list header filter restores the value from before the box opened, even after a
+        // selection in the list was applied (same as the text header filter).
+        using var f = new Fixture();
+        var col = f.Col("gender");
+        f.Table.Filter.SetHeaderFilterValue(col, "male");
+        var before = f.Table.GetRows(RowRange.Active).Count;
+        var r = f.View.GetHeaderFilterRect(col);
+        f.Click(new Point(r.X + 5, r.Y + (r.Height / 2)));
+        var combo = f.Grid.GetVisualDescendants().OfType<ComboBox>().Single();
+        combo.SelectedItem = combo.Items.OfType<ComboBoxItem>().Single(i => Equals(i.Tag, "female"));
+        Assert.Equal("female", col.HeaderFilterValue); // a selection applies at once
+        f.Key(Key.Escape);
+        Assert.Empty(f.Grid.GetVisualDescendants().OfType<ComboBox>());
+        Assert.Equal("male", col.HeaderFilterValue);
+        Assert.Equal(before, f.Table.GetRows(RowRange.Active).Count);
+    });
+
+    [Fact]
     public void List_editor_offers_the_values() => Ui(() =>
     {
         using var f = new Fixture();
@@ -206,5 +245,48 @@ public class InteractionTests
         Dispatcher.UIThread.RunJobs();
         Assert.True(f.Grid.Surface!.IsFocused);
         Assert.True(f.View.HasFocus);
+    });
+
+    [Fact]
+    public void Row_events_come_from_real_pointer_input() => Ui(() =>
+    {
+        using var f = new Fixture();
+        var row = f.View.Rows.OfType<Row>().ElementAt(2);
+        var log = new List<string>();
+        f.Table.RowMouseEnter += (_, e) => log.Add("enter:" + (e.Row == row));
+        f.Table.RowClick += (_, e) => log.Add("click:" + (e.Row == row));
+        f.Table.RowContextMenu += (_, e) => log.Add("context:" + (e.Row == row) + ":" + e.Cell.Field);
+
+        // Right click first: the left click opens the editor over the cell.
+        var p = f.CellPoint(2, "name");
+        f.Window.MouseMove(p);
+        f.Window.MouseDown(p, MouseButton.Right);
+        f.Window.MouseUp(p, MouseButton.Right);
+        f.Click(p);
+
+        Assert.Equal(new[] { "enter:True", "context:True:name", "click:True" }, log);
+    });
+
+    [Fact]
+    public void Hit_testing_and_FocusedCell_are_public() => Ui(() =>
+    {
+        using var f = new Fixture();
+        var row = f.View.Rows.OfType<Row>().ElementAt(1);
+        var surface = f.Grid.Surface!;
+        var point = surface.TranslatePoint(f.CellPoint(1, "name"), f.Grid)!.Value;
+        Assert.Same(row.GetCell("name"), f.Grid.GetCellAt(point));
+        Assert.Same(row, f.Grid.GetRowAt(point));
+        Assert.Same(f.Col("name"), f.Grid.GetColumnAt(point));
+        var header = surface.TranslatePoint(f.HeaderPoint("name"), f.Grid)!.Value;
+        Assert.Same(f.Col("name"), f.Grid.GetColumnAt(header));
+        Assert.Null(f.Grid.GetRowAt(header));
+
+        Cell? changed = null;
+        f.Table.FocusedCellChanged += (_, e) => changed = e.NewCell;
+        f.Grid.FocusedCell = row.GetCell("name");
+        Assert.Same(row.GetCell("name"), f.Grid.FocusedCell);
+        Assert.Same(row.GetCell("name"), changed);
+        f.Click(f.CellPoint(3, "name"));
+        Assert.Same(f.View.Rows.OfType<Row>().ElementAt(3), f.Grid.FocusedCell!.Row);
     });
 }

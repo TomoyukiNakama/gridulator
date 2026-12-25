@@ -52,4 +52,4 @@ All columns in the group are frozen on the same side.
 - `Frozen` written on a column inside a column group is not used. Whether it is frozen is decided by `Frozen` of the top-level column (the group).
 - Hidden columns (`Visible = false`) are not counted when deciding left or right.
 - A user's drag cannot move a column across the border between frozen and non-frozen columns.
-- Frozen rows (always showing the top rows) are not supported.
+- To always show rows at the top, see [Frozen rows](frozen-rows.md).

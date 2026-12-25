@@ -51,20 +51,26 @@ public sealed class GroupRowsModule : GridModule
         }
     }
 
+    /// <summary>Stops grouping (Tabulator <c>setGroupBy(false)</c>). Same as passing an empty array of field names.</summary>
+    /// <remarks>This overload exists so that a call without arguments is not ambiguous between the two <c>params</c> overloads.</remarks>
+    public void SetGroupBy() => SetGroupBy(Array.Empty<string>());
+
     /// <summary>Changes the grouping fields (Tabulator <c>setGroupBy</c>); empty to disable.</summary>
     public void SetGroupBy(params string[] fields)
     {
         Table.Options.GroupBy = fields;
         Table.Options.GroupByFunctions = null;
         Configure(null, fields);
+        Table.Pages.GoToFirstPageSilently(); // upstream refreshData() is not in position: Page reset() to page 1
         Table.RowManager.RefreshActiveData(DisplayHandler);
     }
 
-    /// <summary>Changes the grouping functions.</summary>
+    /// <summary>Changes the grouping functions (Tabulator <c>setGroupBy</c> with functions); empty to disable.</summary>
     public void SetGroupBy(params Func<object, object?>[] functions)
     {
         Table.Options.GroupByFunctions = functions;
         Configure(functions, null);
+        Table.Pages.GoToFirstPageSilently(); // upstream refreshData() is not in position: Page reset() to page 1
         Table.RowManager.RefreshActiveData(DisplayHandler);
     }
 

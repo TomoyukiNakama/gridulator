@@ -5,7 +5,7 @@
 Work with the table's rows from code.
 
 - Add rows. You can add them at the end, at the start, or next to another row.
-- Change row values, one row at a time or several at once.
+- Change row values, one row at a time or several at once. You can also update the rows that exist and add the rest in one call.
 - Delete rows. You can also replace all the data or empty the table.
 - Get rows and data. You can choose all rows, the rows after filtering, or the rows in display order.
 - Scroll until an added row is visible.
@@ -25,6 +25,7 @@ Add rows.
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#add)]
 
 - `top: true` adds at the start, `top: false` adds at the end. If you leave it out, `TableOptions.AddRowPos` decides.
+- `AddData` keeps the order you pass the rows in, also with `top: true`. It returns the added rows in the same order.
 - When you pass a row to `relativeTo`, the new row goes next to it. If it is added at the start (`top: true`, or no `top` and `AddRowPos` is `Top`), it goes before that row; otherwise after it.
 - `GetRow(value)` returns the row whose `Index` field has that value. It returns `null` if there is none.
 
@@ -50,6 +51,23 @@ New product A is at the end, so it is not in this image.
   Ones that are not found are ignored. It returns the list of rows it changed.
 - To change just one cell, you can also use `Cell.SetValue(value)` (`row.GetCell("Price")!.SetValue(500)`).
 
+### Updating rows that exist and adding the rest
+
+`UpdateOrAddData` works like `UpdateData`, but it adds the items that match no row as new rows.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#upsert)]
+
+[!code-text[](output/rows-replace.txt)]
+
+- It finds each row by the `Index` field, as `UpdateData` does. An item without the `Index` field is always added.
+- A new row is created with the same class as the current rows (here `Product`), in the same way as `CreateDataObject`.
+  Text values are converted to the property type (`"150"` becomes the `decimal` 150).
+  A value that cannot be converted is skipped, and the property keeps the value a new object starts with.
+  In a row that is updated, such a value throws an exception, as with `UpdateRow`.
+- New rows go where `TableOptions.AddRowPos` says (the end by default).
+  Each new row is added on its own. So with `AddRowPosition.Top`, the new rows are at the top in reverse order.
+- It returns the updated and added rows, in the order of the items you pass.
+
 ### Deleting and replacing
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#delete)]
@@ -61,8 +79,19 @@ New product A is at the end, so it is not in this image.
 | Method | Meaning |
 |---|---|
 | `DeleteRow(row)`, `Row.Delete()` | Deletes one row |
-| `SetData(data)` | Deletes all current rows and rebuilds the table from the data you pass |
+| `SetData(data)` | Deletes all current rows and rebuilds the table from the data you pass. The table scrolls back to the top, and pagination goes back to page 1 |
+| `ReplaceData(data)` | Same as `SetData`, but the scroll position and the current page stay where they are |
 | `ClearData()` | Deletes all rows (same as `SetData(null)`) |
+
+`ReplaceData` is useful when you reload the data from time to time, for example from a database, and the user should not lose their place.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RowsExamples.cs#replacedata)]
+
+- With both `SetData` and `ReplaceData`, the current sort, filters and grouping apply to the new rows.
+- Both create every row again. Rows are not matched by `Index`, so the row selection and the undo history are cleared.
+  To keep the other rows, use `UpdateData` or `UpdateOrAddData`.
+- If the current page no longer exists after `ReplaceData` (there are fewer rows), the last page is shown.
+- With `TableOptions.AutoColumns = true`, `SetData` creates the columns when the table has none. `ReplaceData` never creates columns.
 
 ### Getting rows and data
 
@@ -108,11 +137,11 @@ This is the output after adding a row, changing its value and deleting it.
 
 | Event | Raised when |
 |---|---|
-| `RowAdded` | A row is added (`AddRow`, `AddData`, paste, an add to the collection) |
-| `RowUpdated` | Values are changed with `UpdateRow`, `UpdateData` or `Row.Update`. Also raised when an item value in a bound collection changes |
+| `RowAdded` | A row is added (`AddRow`, `AddData`, `UpdateOrAddData`, paste, an add to the collection) |
+| `RowUpdated` | Values are changed with `UpdateRow`, `UpdateData`, `UpdateOrAddData` or `Row.Update`. Also raised when an item value in a bound collection changes |
 | `RowDeleted` | A row is deleted |
 | `DataChanged` | The data changes in any way (load, add, update, delete, edit) |
-| `DataLoaded` | Data is loaded with `SetData` or `ClearData` |
+| `DataLoaded` | Data is loaded with `SetData`, `ReplaceData` or `ClearData` |
 | `CellValueChanged` | A cell value changes through `Cell.SetValue`, editing, or a range paste (`ClipboardPasteAction = "range"`). Not raised by `UpdateRow` |
 
 ### Changes in a bound collection
@@ -125,26 +154,25 @@ the results of `AddRow` and `DeleteRow` also go into the collection.
 
 [!code-text[](output/rows-writeback.txt)]
 
-`ClearData` and `SetData` do not change the collection.
+`ClearData`, `SetData` and `ReplaceData` do not change the collection.
 The table switches to the new data (empty for `ClearData`) and stops following the previous collection.
+If the new data is an `ObservableCollection` or similar, the table follows that one from then on.
+Rows added by `UpdateOrAddData` go into the collection, as with `AddRow`.
 For details, see [Data binding](binding.md).
 
 ### Table settings
 
 | `TableOptions` setting | Meaning | Default |
 |---|---|---|
-| `Index` | The name of the field that identifies a row. Used by `GetRow`, `UpdateData` and the `"update"` paste action | `"id"` |
-| `AddRowPos` | Where rows are added when you leave out `top` (`AddRowPosition.Bottom` or `Top`) | `AddRowPosition.Bottom` |
+| `Index` | The name of the field that identifies a row. Used by `GetRow`, `UpdateData`, `UpdateOrAddData` and the `"update"` paste action | `"id"` |
+| `AddRowPos` | Where rows are added when you leave out `top` (`AddRowPosition.Bottom` or `Top`). Also used by `UpdateOrAddData` and paste | `AddRowPosition.Bottom` |
 
 ## Notes
 
 - The default `Index` is `"id"`. If your data has no field named `id`, set `Index`.
-  If you do not, every row's `Index` is `null`, and `GetRow` and `UpdateData` cannot tell rows apart.
-- **The list that `GetRows()` (`RowRange.All`) returns is the table's own internal list.**
-  If you delete rows while looping over this list with `foreach`, an `InvalidOperationException` is thrown (this is a bug).
-  Copy it with `GetRows().ToList()` before looping. `RowRange.Active` and `RowRange.Display` return copies, so they do not have this problem.
+  If you do not, every row's `Index` is `null`, and `GetRow` and `UpdateData` cannot find rows.
+  `GetRow(null)` always returns `null`.
+- `GetRows()` returns a copy of the list for every `RowRange`. You can delete rows while you loop over it with `foreach`.
 - When the table is sorted or filtered, added rows also follow that sort and filter.
   Adding with `top: true` does not always put the row at the top of the screen.
-- Changing values with `UpdateRow` does not run the sort and filter again.
-- `UpdateOrAddData` (update if present, add if not) and `ReplaceData` (replace the data while keeping the sort and so on) are not supported.
-  Use the return value of `UpdateData` to find what was not updated, and add it with `AddData`.
+- Changing values with `UpdateRow`, `UpdateData` or `UpdateOrAddData` does not run the sort and filter again.

@@ -41,8 +41,7 @@ public sealed class HistoryBasic : DocExample
             RedoEnabled = table.History.CanRedo;
         }
 
-        table.DataChanged += (_, _) => UpdateButtons();     // after editing, adding or deleting rows
-        table.History.Changed += (_, _) => UpdateButtons(); // after undo or redo
+        table.History.Changed += (_, _) => UpdateButtons(); // whenever the history changes
         // </state>
 
         // <code>

@@ -56,11 +56,13 @@
 | pagination\|counter\|of | of | / | 同上 |
 | pagination\|counter\|rows | rows | 行 | 同上 |
 | pagination\|counter\|pages | pages | ページ | 同上 |
+| pagination\|page_size | Page Size | 表示件数 | 1 ページの行数を選ぶ一覧の名前（`PaginationSizeSelector`） |
+| pagination\|all | All | すべて | その一覧の選択肢 0（すべての行を 1 ページに出す） |
 | headerFilters\|default | filter column... | 絞り込み... | 見出しの絞り込みの欄の、空のときの薄い文字 |
 
 見出しの絞り込みの薄い文字は、列の `HeaderFilterPlaceholder` を書いたときは、そちらを使います。
 
-この他に `data|loading`、`data|error`、`pagination|page_size`、`pagination|all` のキーもありますが、今の版では画面に出ません。
+この他に `data|loading`、`data|error` のキーもありますが、今の版では画面に出ません。
 
 ### 文言を自分で決める
 
@@ -93,4 +95,3 @@
 
 - `Locale` を書かないと、パソコンの言語が日本語でも英語になります。日本語にするときは、必ず `Locale = "ja"` を書いてください。
 - 表示言語は、数値や日付の表示の形を変えません。
-- 1 ページの行数を選ぶ欄（`pagination|page_size` などを使う所）は、まだありません（[ページ分け](pagination.md)）。

@@ -113,10 +113,9 @@ If you change your app after saving and add or remove columns, the saved string 
 - If you pass a broken string, or one not made by `Save`, a `FormatException` is thrown.
   When it is in `InitialState`, it is thrown in `Load` (when the `GridTable` is created). When you read it from a file, catch the exception and create the table without the saved string.
 - Column widths are saved as numbers, even widths that were set automatically. After restoring, columns are fixed at those widths.
+- A width that is not decided yet is not saved. This happens when the table has never been drawn (such as a `GridTable` created without a control), or for a column that has never been shown.
+  When you restore, such a column keeps the width in its `ColumnDefinition`, or gets a width from the layout.
 - Filters set with a function (`SetFilter(function)`) and grouping by a function are not saved.
 - Filter values are saved as JSON values (text, numbers, true / false, null). Dates become text.
 - Row selection, scroll position, and values being edited are not saved.
-- **If a column that was hidden at first (`ColumnDefinition.Visible = false`) is shown with `Column.Show()` and then saved, it is saved as hidden (this is a bug).**
-- **If you call `Save` on a table that has never been drawn (such as a `GridTable` created without a control), column widths are saved as 0 (this is a bug).**
-  When you restore with this string, the columns get the narrowest width. Save after the table has been shown.
-  The widths of hidden columns can also be 0.
+- Visibility is saved as it is now. A column with `ColumnDefinition.Visible = false` that was shown with `Column.Show()` is saved as visible.

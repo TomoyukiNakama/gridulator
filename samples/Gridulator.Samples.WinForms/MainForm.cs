@@ -20,7 +20,7 @@ public sealed class MainForm : Form
         Grid = _grid.Load(DemoData.CreateOptions());
 
         var tools = new ToolStrip { GripStyle = ToolStripGripStyle.Hidden };
-        tools.Items.Add(Toggle("Group by gender", on => { if (on) Grid.Groups.SetGroupBy("gender"); else Grid.Groups.SetGroupBy(Array.Empty<string>()); }));
+        tools.Items.Add(Toggle("Group by gender", on => { if (on) Grid.Groups.SetGroupBy("gender"); else Grid.Groups.SetGroupBy(); }));
         tools.Items.Add(Toggle("Pagination", on => Grid.Pages.SetEnabled(on)));
         tools.Items.Add(Toggle("Midnight theme", on => Grid.Theme = on ? GridTheme.Midnight : GridTheme.Default));
         tools.Items.Add(Toggle("日本語", on => Grid.Localize.SetLocale(on ? "ja" : "default")));

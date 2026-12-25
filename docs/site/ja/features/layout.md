@@ -35,7 +35,7 @@
 | `FitDataFill` | `FitData` と同じ幅です。行の背景と線は、表の右端まで描きます |
 | `FitDataStretch` | `FitData` と同じ幅で、最後の列だけを広げて、表の幅に合わせます |
 | `FitColumns` | すべての列の幅を合わせて、表の幅にちょうど収めます |
-| `FitDataTable` | **未対応**です。今の版では `FitData` と同じ動きをします（表の幅は列に合わせて縮みません） |
+| `FitDataTable` | `FitData` と同じ幅です。表は最後の列の右端で終わります（下を見てください） |
 
 `FitData`:
 
@@ -49,13 +49,21 @@
 
 ![FitDataStretch の表。最後の価格の列が右端まで広がる](../images/features/layout-fitdatastretch.png)
 
-`FitDataTable`（`FitData` と同じ表になります）:
+`FitDataTable`:
 
-![FitDataTable の表。FitData と同じ](../images/features/layout-fitdatatable.png)
+![FitDataTable の表。見出し、行、枠は最後の列で終わり、右は空いている](../images/features/layout-fitdatatable.png)
+
+`FitDataTable` では、最後の列までしか描きません。コントロールは自分で大きさを変えられないので、右の所は空いたままになります。
+コントロールそのものを列の幅まで狭くしたいときは、親が、コントロールの求める幅を与えるようにします。
+
+- WPF と Avalonia: `GridControl` に `HorizontalAlignment="Left"`（または `Center`、`Right`）を書きます。コントロールは、列の幅の合計を求めます。縦のスクロールバーが出ているときは、その幅も足します。
+- WinForms: `GridControl` に `AutoSize = true` を設定します（`Dock = DockStyle.Fill` は使いません）。幅が列に合わせて変わり、高さは設定したままです。
+
+後で列の幅が変わると、コントロールの幅もそれに合わせて変わります。
 
 `FitColumns` の画像は、上の「結果の画像」です。
 
-`FitData`、`FitDataFill`、`FitDataStretch` で、見出しと値の幅に合わせるときは、表示の順で先頭から 200 行の値を測ります。
+`FitData`、`FitDataFill`、`FitDataStretch`、`FitDataTable` で、見出しと値の幅に合わせるときは、表示の順で先頭から 200 行の値を測ります。
 値は、[表示の書式](formatters.md) を通した後の文字で測ります。
 
 ### 列ごとの幅の設定
@@ -68,7 +76,7 @@
 
 | `ColumnDefinition` の設定 | 意味 | 既定値 |
 |---|---|---|
-| `Width` | 列の幅。数値は DIP（画面の拡大率が 100% のときの 1 ピクセルを 1 とする長さ）、`"20%"` のような文字は表の幅に対する割合です | なし（レイアウトで決める） |
+| `Width` | 列の幅。数値は DIP（画面の拡大率が 100% のときの 1 ピクセルを 1 とする長さ）、`"20%"` のような文字はコントロールの幅に対する割合です（注意点を見てください） | なし（レイアウトで決める） |
 | `MinWidth` | 幅の最小値。ドラッグでもこれより狭くなりません | `40` |
 | `MaxWidth` | 幅の最大値。ドラッグでもこれより広くなりません | なし |
 | `MaxInitialWidth` | 見出しと値に合わせて幅を決めるときの最大値。利用者は、これより広げられます | なし |
@@ -95,7 +103,8 @@
 表のすべての列で変えさせないときは、`TableOptions.ResizableColumns = false` にします。
 
 利用者が幅を変えた列は、その後に表の幅が変わっても、その幅のままです。
-ただし、`FitDataStretch` の最後の列は、表の幅に合わせて広がります。
+`FitDataStretch` の最後の列だけは違います。表の幅が変わるまでは、利用者が変えた幅のままです。
+表の幅が変わると、もう一度広がって表を埋めます。ほかの列で表がもう埋まっているときは、値に合う幅に戻ります。
 
 ### 利用者が列を動かす
 
@@ -145,12 +154,15 @@
 | `ColumnMoved` | 列を動かしたとき |
 | `ColumnResized` | 列の幅を変えたとき。ドラッグ中は、マウスを動かすたびに起きます |
 | `ColumnVisibilityChanged` | 列を隠したとき、表示したとき |
+| `ColumnAdded` | `AddColumn` で列を足したとき |
+| `ColumnDeleted` | `DeleteColumn` で列を消したとき。表にない列を渡したときは起きません |
 
 ## 注意点
 
-- `AddColumn` と `DeleteColumn` では、イベントは起きません。
+- `SetColumns` では、`ColumnAdded` も `ColumnDeleted` も起きません。
 - `MoveColumn` で動かせるのは、同じ親を持つ列どうしです（同じ列グループの中の列どうし、または一番上の段の列どうし）。親が違うと `InvalidOperationException` が起きます。
 - 利用者のドラッグでは、[固定した列](frozen.md) と固定していない列の間を越えて動かせません。
 - 列グループの幅は、子の列の幅の合計です。列グループの幅は、直接は変えられません。
-- `"20%"` のような割合の幅は、最初に列の幅を決めたときの表の幅で計算します。`FitColumns` 以外では、その後に表の幅が変わっても、列の幅は変わりません。
-- `FitDataTable` は未対応です。指定しても、エラーにはならず `FitData` と同じ動きになります。
+- `"20%"` のような割合の幅は、縦のスクロールバーも含めた、コントロール全体の幅に対する割合です。`FitColumns` のときだけ、スクロールバーを除いた幅に対する割合です。
+- `FitDataFill`、`FitDataTable`、`FitColumns` では、表の幅が変わると、割合の幅を計算し直します。`FitData` と `FitDataStretch` では、最初に列の幅を決めたときに計算し、その後に表の幅が変わっても変わりません。
+- `FitDataTable` の割合の幅は、列の幅の合計ではなく、コントロールの幅に対する割合です。

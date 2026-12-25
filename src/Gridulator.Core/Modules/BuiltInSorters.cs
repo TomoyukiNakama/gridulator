@@ -21,27 +21,32 @@ internal static class BuiltInSorters
 
     private static int Sign(double d) => d > 0 ? 1 : d < 0 ? -1 : 0;
 
-    /// <summary>Numeric sort; supports <c>thousandSeparator</c>, <c>decimalSeparator</c>, <c>alignEmptyValues</c>.</summary>
+    /// <summary>
+    /// Numeric sort; supports <c>thousandSeparator</c>, <c>decimalSeparator</c>, <c>alignEmptyValues</c>.
+    /// Gridulator addition: DateTime/DateTimeOffset compare by epoch milliseconds and TimeSpan by total
+    /// milliseconds, instead of parsing the leading number of their text (which would compare only the year
+    /// or the day count).
+    /// </summary>
     public static int Number(object? a, object? b, Row aRow, Row bRow, Column column, SortDirection dir, ParamBag p)
     {
-        var sa = JsValue.ToJsString(a);
-        var sb = JsValue.ToJsString(b);
         var thousand = p.GetString("thousandSeparator");
         var dec = p.GetString("decimalSeparator");
-        if (!string.IsNullOrEmpty(thousand))
+        double ToSortNumber(object? v)
         {
-            sa = sa.Replace(thousand, string.Empty);
-            sb = sb.Replace(thousand, string.Empty);
+            switch (v)
+            {
+                case System.DateTime or DateTimeOffset: return JsValue.ToNumber(v);
+                case TimeSpan ts: return ts.TotalMilliseconds;
+            }
+
+            var s = JsValue.ToJsString(v);
+            if (!string.IsNullOrEmpty(thousand)) s = s.Replace(thousand, string.Empty);
+            if (!string.IsNullOrEmpty(dec)) s = s.Replace(dec, ".");
+            return JsValue.ParseFloat(s);
         }
 
-        if (!string.IsNullOrEmpty(dec))
-        {
-            sa = sa.Replace(dec, ".");
-            sb = sb.Replace(dec, ".");
-        }
-
-        var na = JsValue.ParseFloat(sa);
-        var nb = JsValue.ParseFloat(sb);
+        var na = ToSortNumber(a);
+        var nb = ToSortNumber(b);
         int emptyAlign;
         if (double.IsNaN(na)) emptyAlign = double.IsNaN(nb) ? 0 : -1;
         else if (double.IsNaN(nb)) emptyAlign = 1;
@@ -251,6 +256,49 @@ internal static class DateParsing
         _ => value.ToString(ToDotNetFormat(format), CultureInfo.InvariantCulture),
     };
 
-    /// <summary>Maps luxon tokens that differ from .NET ("a" meridiem, "S" ms) to .NET equivalents.</summary>
-    internal static string ToDotNetFormat(string luxon) => luxon.Replace("a", "tt").Replace("SSS", "fff");
+    /// <summary>
+    /// Maps luxon tokens that differ from .NET ("a" meridiem, "SSS" ms) to .NET equivalents.
+    /// Text in single or double quotes and a character after a backslash are literals in .NET formats,
+    /// so they are copied unchanged (luxon quotes literals with single quotes too).
+    /// </summary>
+    internal static string ToDotNetFormat(string luxon)
+    {
+        var sb = new System.Text.StringBuilder(luxon.Length + 4);
+        var i = 0;
+        while (i < luxon.Length)
+        {
+            var c = luxon[i];
+            if (c == '\\')
+            {
+                sb.Append(c);
+                if (i + 1 < luxon.Length) sb.Append(luxon[i + 1]);
+                i += 2;
+            }
+            else if (c == '\'' || c == '"')
+            {
+                var end = luxon.IndexOf(c, i + 1);
+                if (end < 0) end = luxon.Length - 1;
+                sb.Append(luxon, i, end - i + 1);
+                i = end + 1;
+            }
+            else if (c == 'a')
+            {
+                // A run of "a" is one meridiem token.
+                while (i < luxon.Length && luxon[i] == 'a') i++;
+                sb.Append("tt");
+            }
+            else if (c == 'S' && string.CompareOrdinal(luxon, i, "SSS", 0, 3) == 0)
+            {
+                sb.Append("fff");
+                i += 3;
+            }
+            else
+            {
+                sb.Append(c);
+                i++;
+            }
+        }
+
+        return sb.ToString();
+    }
 }

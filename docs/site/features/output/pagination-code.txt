@@ -2,5 +2,5 @@ Page 3 of 4 (first row: Barley tea)
 Moved to page 10: False
 Page 2 of 4 (first row: Cabbage)
 Page 3 of 4 (first row: Barley tea)
-Page 3 of 6 (first row: Onion)
+Page 1 of 6 (first row: Apple)
 Page 4 of 6 (first row: Green tea)

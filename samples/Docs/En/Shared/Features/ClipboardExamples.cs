@@ -93,7 +93,9 @@ public sealed class ClipboardPaste : DocExample
                    "N-001\tNew product A\tFruit\t120\n" +
                    "N-002\tNew product B\tVegetables\t80";
 
-        // ClipboardPasteAction defaults to "insert". It adds rows at the top of the table
+        // ClipboardPasteAction defaults to "insert". It adds rows where AddRowPos says.
+        // AddRowPos defaults to Bottom (the end of the table). Here the rows go to the top
+        table.Options.AddRowPos = AddRowPosition.Top;
         IReadOnlyList<Row> rows = table.Clipboard.Paste(text);
         // </paste>
 
@@ -134,4 +136,30 @@ public sealed class ClipboardRange : DocExample
         table.Clipboard.Paste("1000\t1\n2000\t2", start);
         // </range>
     }
+}
+
+/// <summary>Clipboard: knowing when text cannot be pasted.</summary>
+public sealed class ClipboardPasteError : DocExample
+{
+    public override string Name => "clipboard-paste-error";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override void AfterLoad(GridTable table)
+    {
+        // <pasteerror>
+        table.Clipboard.PasteError += (_, text) => Log($"Could not paste: {text}");
+
+        // With the default "insert", a single value (no tabs or line breaks) cannot be pasted
+        table.Clipboard.Paste("Apple");
+        // </pasteerror>
+    }
+
+    private readonly List<string> _log = new();
+
+    private void Log(string text) => _log.Add(text);
+
+    public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }

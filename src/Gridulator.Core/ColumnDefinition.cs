@@ -38,7 +38,7 @@ public class ColumnDefinition
     /// <summary>Vertical alignment of cells (<c>vertAlign</c>).</summary>
     public VerticalAlign VertAlign { get; set; } = VerticalAlign.Middle;
 
-    /// <summary>Horizontal alignment of the header title (<c>headerHozAlign</c>).</summary>
+    /// <summary>Horizontal alignment of the header title (<c>headerHozAlign</c>). Also applies to the title of a column group.</summary>
     public HorizontalAlign HeaderHozAlign { get; set; } = HorizontalAlign.Left;
 
     /// <summary>Fixed width in pixels or percent (<c>width</c>).</summary>
@@ -203,6 +203,138 @@ public class ColumnDefinition
 
     /// <summary>Whether this column can be dragged to a new position when the table allows it.</summary>
     public bool Movable { get; set; } = true;
+
+    // ---- menu ----
+
+    /// <summary>Menu shown when the menu button drawn in the column header is clicked (<c>headerMenu</c>). The items' actions receive the column (<see cref="GridComponentKind.Column"/>).</summary>
+    public IList<GridMenuItem>? HeaderMenu { get; set; }
+
+    /// <summary>Builds the menu for the menu button drawn in the column header is clicked (<c>headerMenu: function(e, component)</c>); takes precedence over <see cref="HeaderMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? HeaderMenuFunction { get; set; }
+
+    /// <summary>Menu shown when the column header is right-clicked (<c>headerContextMenu</c>). The items' actions receive the column (<see cref="GridComponentKind.Column"/>).</summary>
+    public IList<GridMenuItem>? HeaderContextMenu { get; set; }
+
+    /// <summary>Builds the menu for the column header is right-clicked (<c>headerContextMenu: function(e, component)</c>); takes precedence over <see cref="HeaderContextMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? HeaderContextMenuFunction { get; set; }
+
+    /// <summary>Menu shown when the column header is clicked (<c>headerClickMenu</c>). The items' actions receive the column (<see cref="GridComponentKind.Column"/>).</summary>
+    public IList<GridMenuItem>? HeaderClickMenu { get; set; }
+
+    /// <summary>Builds the menu for the column header is clicked (<c>headerClickMenu: function(e, component)</c>); takes precedence over <see cref="HeaderClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? HeaderClickMenuFunction { get; set; }
+
+    /// <summary>Menu shown when the column header is double-clicked (<c>headerDblClickMenu</c>). The items' actions receive the column (<see cref="GridComponentKind.Column"/>).</summary>
+    public IList<GridMenuItem>? HeaderDblClickMenu { get; set; }
+
+    /// <summary>Builds the menu for the column header is double-clicked (<c>headerDblClickMenu: function(e, component)</c>); takes precedence over <see cref="HeaderDblClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? HeaderDblClickMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a cell of the column is right-clicked (<c>contextMenu</c>). The items' actions receive the cell (<see cref="GridComponentKind.Cell"/>).</summary>
+    public IList<GridMenuItem>? ContextMenu { get; set; }
+
+    /// <summary>Builds the menu for a cell of the column is right-clicked (<c>contextMenu: function(e, component)</c>); takes precedence over <see cref="ContextMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? ContextMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a cell of the column is clicked (<c>clickMenu</c>). The items' actions receive the cell (<see cref="GridComponentKind.Cell"/>).</summary>
+    public IList<GridMenuItem>? ClickMenu { get; set; }
+
+    /// <summary>Builds the menu for a cell of the column is clicked (<c>clickMenu: function(e, component)</c>); takes precedence over <see cref="ClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? ClickMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a cell of the column is double-clicked (<c>dblClickMenu</c>). The items' actions receive the cell (<see cref="GridComponentKind.Cell"/>).</summary>
+    public IList<GridMenuItem>? DblClickMenu { get; set; }
+
+    /// <summary>Builds the menu for a cell of the column is double-clicked (<c>dblClickMenu: function(e, component)</c>); takes precedence over <see cref="DblClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? DblClickMenuFunction { get; set; }
+
+    /// <summary>
+    /// Text of the button drawn in the header when <see cref="HeaderMenu"/> or <see cref="HeaderPopup"/> is set
+    /// (<c>headerMenuIcon</c>). Null draws a vertical ellipsis (upstream <c>&amp;vellip;</c>).
+    /// </summary>
+    public string? HeaderMenuIcon { get; set; }
+
+    // ---- popup ----
+
+    /// <summary>Text shown in a popup when the menu button drawn in the column header is clicked (<c>headerPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? HeaderPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for the menu button drawn in the column header is clicked (<c>headerPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="HeaderPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the column (<see cref="GridComponentKind.Column"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? HeaderPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when the column header is right-clicked (<c>headerContextPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? HeaderContextPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for the column header is right-clicked (<c>headerContextPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="HeaderContextPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the column (<see cref="GridComponentKind.Column"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? HeaderContextPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when the column header is clicked (<c>headerClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? HeaderClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for the column header is clicked (<c>headerClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="HeaderClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the column (<see cref="GridComponentKind.Column"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? HeaderClickPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when the column header is double-clicked (<c>headerDblClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? HeaderDblClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for the column header is double-clicked (<c>headerDblClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="HeaderDblClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the column (<see cref="GridComponentKind.Column"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? HeaderDblClickPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a cell of the column is right-clicked (<c>contextPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? ContextPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a cell of the column is right-clicked (<c>contextPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="ContextPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the cell (<see cref="GridComponentKind.Cell"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? ContextPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a cell of the column is clicked (<c>clickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? ClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a cell of the column is clicked (<c>clickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="ClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the cell (<see cref="GridComponentKind.Cell"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? ClickPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a cell of the column is double-clicked (<c>dblClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? DblClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a cell of the column is double-clicked (<c>dblClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="DblClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the cell (<see cref="GridComponentKind.Cell"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? DblClickPopupFunction { get; set; }
+
+    /// <summary>Text of the header button when only <see cref="HeaderPopup"/> is set (<c>headerPopupIcon</c>). Null draws a vertical ellipsis.</summary>
+    public string? HeaderPopupIcon { get; set; }
 
     /// <summary>Creates a shallow copy.</summary>
     public ColumnDefinition Clone()

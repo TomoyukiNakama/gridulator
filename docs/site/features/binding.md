@@ -200,7 +200,7 @@ This is the output after adding 1 item to the collection and then deleting 1 row
 - Always add to and remove from the collection on the UI thread. Doing it on another thread throws an exception.
 - When item values change, the sort and filter are not run again. To re-sort, set the sort again from code.
 - `List<T>` and arrays stay as they were when the table was created. Items added later do not appear in the table.
-- When you call `SetData` or `ClearData` from code, the table switches to the new data and stops following the previous collection.
+- When you call `SetData`, `ReplaceData` or `ClearData` from code, the table switches to the new data and stops following the previous collection.
   The collection's contents do not change. To empty the collection, call the collection's `Clear`.
   (See also [Adding, deleting and updating rows](rows.md).)
 - When you set another collection to `ItemsSource` (`DataSource` in WinForms), the table switches to that collection.

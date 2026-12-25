@@ -33,6 +33,7 @@ public sealed class GridTable
         Sort = Add(new SortModule(this));
         Groups = Add(new GroupRowsModule(this));
         DataTree = Add(new DataTreeModule(this));
+        FrozenRows = Add(new FrozenRowsModule(this));
         Pages = Add(new PageModule(this));
         Format = Add(new FormatModule(this));
         Selection = Add(new SelectRowModule(this));
@@ -43,6 +44,8 @@ public sealed class GridTable
         Clipboard = Add(new ClipboardModule(this));
         Export = Add(new ExportModule(this));
         ReactiveData = Add(new ReactiveDataModule(this));
+        Menu = Add(new MenuModule(this));
+        Popup = Add(new PopupModule(this));
 
         _invalidateBlock++;
         try
@@ -126,6 +129,9 @@ public sealed class GridTable
     /// <summary>Nested child rows.</summary>
     public DataTreeModule DataTree { get; }
 
+    /// <summary>Rows frozen at the top of the table.</summary>
+    public FrozenRowsModule FrozenRows { get; }
+
     /// <summary>Pagination.</summary>
     public PageModule Pages { get; }
 
@@ -155,6 +161,12 @@ public sealed class GridTable
 
     /// <summary>Follows the source collection's change notifications (<see cref="TableOptions.ReactiveData"/>).</summary>
     internal ReactiveDataModule ReactiveData { get; }
+
+    /// <summary>Menus from the menu options (Tabulator "menu" module).</summary>
+    internal MenuModule Menu { get; }
+
+    /// <summary>Popups from the popup options (Tabulator "popup" module).</summary>
+    internal PopupModule Popup { get; }
 
     // ---- events ----
 
@@ -218,35 +230,129 @@ public sealed class GridTable
     /// <summary>A column header was clicked (Tabulator <c>headerClick</c>).</summary>
     public event EventHandler<Input.HeaderClickEventArgs>? HeaderClick;
 
+    /// <summary>A cell was right-clicked (Tabulator <c>cellContext</c>). Raised when the right button is released.</summary>
+    public event EventHandler<Input.CellClickEventArgs>? CellContextMenu;
+
+    /// <summary>A data row was clicked (Tabulator <c>rowClick</c>). Raised right after <see cref="CellClick"/>.</summary>
+    public event EventHandler<Input.RowClickEventArgs>? RowClick;
+
+    /// <summary>A data row was double-clicked (Tabulator <c>rowDblClick</c>). Raised right after <see cref="CellDoubleClick"/>.</summary>
+    public event EventHandler<Input.RowClickEventArgs>? RowDoubleClick;
+
+    /// <summary>
+    /// A data row was right-clicked (Tabulator <c>rowContext</c>). Raised right after <see cref="CellContextMenu"/>,
+    /// when the right button is released.
+    /// </summary>
+    public event EventHandler<Input.RowClickEventArgs>? RowContextMenu;
+
+    /// <summary>The mouse pointer moved onto a data row (Tabulator <c>rowMouseEnter</c>).</summary>
+    public event EventHandler<RowEventArgs>? RowMouseEnter;
+
+    /// <summary>The mouse pointer left a data row (Tabulator <c>rowMouseLeave</c>).</summary>
+    public event EventHandler<RowEventArgs>? RowMouseLeave;
+
+    /// <summary>
+    /// The focused cell (the keyboard navigation target drawn with a focus outline) changed: by a click, the arrow keys,
+    /// editing, the control's <c>FocusedCell</c> property, or because the focused row was deleted or its column hidden.
+    /// </summary>
+    public event EventHandler<Input.FocusedCellChangedEventArgs>? FocusedCellChanged;
+
     internal void RaiseCellClick(Input.CellClickEventArgs e) => CellClick?.Invoke(this, e);
 
     internal void RaiseCellDoubleClick(Input.CellClickEventArgs e) => CellDoubleClick?.Invoke(this, e);
 
+    internal void RaiseCellContextMenu(Input.CellClickEventArgs e) => CellContextMenu?.Invoke(this, e);
+
+    internal void RaiseRowClick(Input.RowClickEventArgs e) => RowClick?.Invoke(this, e);
+
+    internal void RaiseRowDoubleClick(Input.RowClickEventArgs e) => RowDoubleClick?.Invoke(this, e);
+
+    internal void RaiseRowContextMenu(Input.RowClickEventArgs e) => RowContextMenu?.Invoke(this, e);
+
+    internal void RaiseRowMouseEnter(Row row) => RowMouseEnter?.Invoke(this, new RowEventArgs(row));
+
+    internal void RaiseRowMouseLeave(Row row) => RowMouseLeave?.Invoke(this, new RowEventArgs(row));
+
+    internal void RaiseFocusedCellChanged(Cell? oldCell, Cell? newCell) =>
+        FocusedCellChanged?.Invoke(this, new Input.FocusedCellChangedEventArgs(oldCell, newCell));
+
     internal void RaiseHeaderClick(Input.HeaderClickEventArgs e) => HeaderClick?.Invoke(this, e);
+
+    /// <summary>A menu from the menu options (such as <see cref="TableOptions.RowContextMenu"/>) was opened (Tabulator <c>menuOpened</c>).</summary>
+    public event EventHandler<GridComponentEventArgs>? MenuOpened;
+
+    /// <summary>A menu opened by the grid was closed, with or without choosing an item (Tabulator <c>menuClosed</c>).</summary>
+    public event EventHandler<GridComponentEventArgs>? MenuClosed;
+
+    /// <summary>A popup from the popup options (such as <see cref="TableOptions.RowContextPopup"/>) was opened (Tabulator <c>popupOpened</c>).</summary>
+    public event EventHandler<GridComponentEventArgs>? PopupOpened;
+
+    /// <summary>A popup opened by the grid was closed (Tabulator <c>popupClosed</c>).</summary>
+    public event EventHandler<GridComponentEventArgs>? PopupClosed;
+
+    internal void RaiseMenuOpened(GridComponent c) => MenuOpened?.Invoke(this, new GridComponentEventArgs(c));
+
+    internal void RaiseMenuClosed(GridComponent c) => MenuClosed?.Invoke(this, new GridComponentEventArgs(c));
+
+    internal void RaisePopupOpened(GridComponent c) => PopupOpened?.Invoke(this, new GridComponentEventArgs(c));
+
+    internal void RaisePopupClosed(GridComponent c) => PopupClosed?.Invoke(this, new GridComponentEventArgs(c));
 
     // internal hooks for modules
     internal event Action? DataLoadingInternal;
+
+    /// <summary>Raised by <see cref="SetData"/> (not <see cref="ReplaceData"/>): views scroll back to the top left.</summary>
+    internal event Action? ScrollResetInternal;
     internal event Action<Row>? RowDeletingInternal;
     internal event Action<Row>? RowAddedInternal;
     internal event Action<CellValueChangedEventArgs>? CellValueChangedInternal;
 
     // ---- data API ----
 
-    /// <summary>Replaces all data (Tabulator <c>setData</c>).</summary>
-    public void SetData(IEnumerable? data)
+    /// <summary>
+    /// Replaces all data (Tabulator <c>setData</c>). The table scrolls back to the top left and pagination returns to
+    /// the first page; the current sort, filters and grouping are applied to the new rows. To keep the scroll
+    /// position and the current page, use <see cref="ReplaceData"/>.
+    /// </summary>
+    /// <param name="data">The new rows (dictionaries or objects); null clears the table. With
+    /// <see cref="TableOptions.ReactiveData"/>, the table watches this collection from now on instead of the previous one.</param>
+    public void SetData(IEnumerable? data) => LoadData(data, replace: false);
+
+    /// <summary>
+    /// Replaces all data without moving the view (Tabulator <c>replaceData</c>): unlike <see cref="SetData"/>, the
+    /// scroll position and the current page are kept, and <see cref="TableOptions.AutoColumns"/> does not create
+    /// columns. The current sort, filters and grouping are applied to the new rows, as with <see cref="SetData"/>.
+    /// </summary>
+    /// <param name="data">The new rows (dictionaries or objects); null clears the table. With
+    /// <see cref="TableOptions.ReactiveData"/>, the table watches this collection from now on instead of the previous
+    /// one, as with <see cref="SetData"/>; the previous collection is not changed.</param>
+    /// <remarks>
+    /// Rows are not matched by <see cref="TableOptions.Index"/>: every row is created again, so the selection and the
+    /// undo history are cleared, as with <see cref="SetData"/>. To change some rows and keep the others, use
+    /// <see cref="UpdateData"/> or <see cref="UpdateOrAddData"/>.
+    /// </remarks>
+    public void ReplaceData(IEnumerable? data) => LoadData(data, replace: true);
+
+    // Upstream DataLoader.load(data, params, config, replace, silent): replaceData passes replace = true, which renders
+    // in position (RowManager.setData(data, renderInPosition) skips resetScroll, and Page.restOnRenderBefore skips the
+    // reset to page 1) and columnsChanged = false (no autoColumns generation).
+    private void LoadData(IEnumerable? data, bool replace)
     {
         DataLoadingInternal?.Invoke();
         ReactiveData.Flush();
         foreach (var r in RowManager.Rows) r.IsDeleted = true;
         RowManager.Rows.Clear();
+        FrozenRows.Clear();
         ReactiveData.OnDataLoading(data);
         var items = data?.Cast<object?>().Where(x => x is not null).Cast<object>().ToList() ?? new List<object>();
 
-        if (Options.AutoColumns && Columns.Leaves.Count == 0)
+        if (!replace && Options.AutoColumns && Columns.Leaves.Count == 0)
         {
             if (items.Count > 0) Columns.SetColumns(ColumnManager.GenerateAutoColumns(items[0]));
             else if (data is ITypedList typed) Columns.SetColumns(ColumnManager.GenerateAutoColumns(typed.GetItemProperties(null)));
         }
+
+        if (!replace) Pages.ResetToFirstPage();
 
         foreach (var item in items)
         {
@@ -257,6 +363,8 @@ public sealed class GridTable
 
         RowManager.ResetPipelineCache();
         RowManager.RefreshActiveData();
+        FrozenRows.InitializeRows();
+        if (!replace) ScrollResetInternal?.Invoke();
         Invalidate(Options.LayoutColumnsOnNewData ? InvalidationKind.ColumnLayout | InvalidationKind.Layout : InvalidationKind.Rows);
         if (IsBuilt || DataLoaded is not null) DataLoaded?.Invoke(this, EventArgs.Empty);
         DataChanged?.Invoke(this, EventArgs.Empty);
@@ -303,6 +411,7 @@ public sealed class GridTable
         }
 
         ReactiveData.OnRowAdded(row, fromGrid: true);
+        FrozenRows.InitializeRow(row);
         RowManager.RefreshActiveData();
         if (recordHistory) RowAddedInternal?.Invoke(row);
         RowAdded?.Invoke(this, new RowEventArgs(row));
@@ -320,9 +429,15 @@ public sealed class GridTable
         {
             var items = data.Cast<object?>().Where(x => x is not null).Cast<object>().ToList();
 
-            // When adding to the top, insert in reverse so the given order is kept.
-            if (top ?? Options.AddRowPos == AddRowPosition.Top) items.Reverse();
+            // When adding to the top, insert in reverse so the given order is kept in the table
+            // (upstream RowManager.addRows reverses the data array in place for the same reason).
+            var toTop = top ?? Options.AddRowPos == AddRowPosition.Top;
+            if (toTop) items.Reverse();
             foreach (var item in items) added.Add(AddRow(item, top));
+
+            // Return the rows in the order of the given data. Upstream returns them in insertion order, but its
+            // in-place reverse also reverses the caller's array, so result[i] still matches data[i] there.
+            if (toTop) added.Reverse();
         }
         finally
         {
@@ -333,7 +448,13 @@ public sealed class GridTable
     }
 
     /// <summary>Updates fields of a row (Tabulator <c>row.update</c>). Does not re-sort or re-filter.</summary>
-    public void UpdateRow(Row row, IDictionary<string, object?> changes)
+    public void UpdateRow(Row row, IDictionary<string, object?> changes) => UpdateRowInternal(row, changes, skipConversionErrors: false);
+
+    /// <summary>
+    /// <see cref="UpdateRow"/>; with <paramref name="skipConversionErrors"/>, fields whose
+    /// value cannot be converted to the field's type are left unchanged instead of throwing (used by paste).
+    /// </summary>
+    internal void UpdateRowInternal(Row row, IDictionary<string, object?> changes, bool skipConversionErrors)
     {
         if (row is null) throw new ArgumentNullException(nameof(row));
         if (changes is null) throw new ArgumentNullException(nameof(changes));
@@ -345,14 +466,29 @@ public sealed class GridTable
             {
                 var cell = row.GetCell(column);
                 var old = cell.Value;
-                column.SetFieldValue(row.Data, value);
+                try
+                {
+                    column.SetFieldValue(row.Data, value);
+                }
+                catch (ValueConversionException) when (skipConversionErrors)
+                {
+                    continue;
+                }
+
                 cell.OldValue = old;
                 var args = new CellValueChangedEventArgs(cell, old, value, CellChangeSource.Api);
                 CellValueChangedInternal?.Invoke(args);
             }
             else
             {
-                using (ReactiveData.Block()) new FieldAccessor(kv.Key, Options.NestedFieldSeparator).SetValue(row.Data, value);
+                try
+                {
+                    using (ReactiveData.Block()) new FieldAccessor(kv.Key, Options.NestedFieldSeparator).SetValue(row.Data, value);
+                }
+                catch (ValueConversionException) when (skipConversionErrors)
+                {
+                    // Leave the field unchanged.
+                }
             }
         }
 
@@ -379,6 +515,58 @@ public sealed class GridTable
         return updated;
     }
 
+    /// <summary>
+    /// Updates the rows matched by <see cref="TableOptions.Index"/> and adds the items that match no row
+    /// (Tabulator <c>updateOrAddData</c>). Returns the updated and added rows in the order of <paramref name="items"/>.
+    /// </summary>
+    /// <param name="items">Field values by field name. An item whose index value matches a row updates that row like
+    /// <see cref="UpdateRow"/>; an item without a match (or without the index field) becomes a new row, created with
+    /// <see cref="CreateDataObject"/> and placed by <see cref="TableOptions.AddRowPos"/>.</param>
+    /// <remarks>
+    /// <para>As upstream, each new row is added on its own, so with <see cref="AddRowPosition.Top"/> the added items end
+    /// up in reverse order at the top. Neither updated nor added rows are re-sorted or re-filtered until the next
+    /// refresh, as with <see cref="UpdateRow"/> and <see cref="AddRow"/>.</para>
+    /// <para>For an updated row, a value that cannot be converted to the field's type throws
+    /// <see cref="FormatException"/>, as with <see cref="UpdateRow"/>; for a new row, such a value is left
+    /// at its default, as with <see cref="CreateDataObject"/>.</para>
+    /// </remarks>
+    public IReadOnlyList<Row> UpdateOrAddData(IEnumerable<IDictionary<string, object?>> items) =>
+        UpdateOrAddDataInternal(items, skipConversionErrors: false);
+
+    internal IReadOnlyList<Row> UpdateOrAddDataInternal(IEnumerable<IDictionary<string, object?>> items, bool skipConversionErrors)
+    {
+        if (items is null) throw new ArgumentNullException(nameof(items));
+        var result = new List<Row>();
+        RowManager.BlockRedraw();
+        try
+        {
+            foreach (var item in items)
+            {
+                if (item is null) continue;
+
+                // Upstream: rowManager.findRow(item[index]); a missing index value finds no row, so the item is added.
+                var row = item.TryGetValue(Options.Index, out var key) ? GetRow(key) : null;
+                if (row is not null)
+                {
+                    UpdateRowInternal(row, item, skipConversionErrors);
+                }
+                else
+                {
+                    // Upstream rowManager.addRows(item) with no position: follows addRowPos.
+                    row = AddRow(CreateDataObject(item));
+                }
+
+                result.Add(row);
+            }
+        }
+        finally
+        {
+            RowManager.RestoreRedraw();
+        }
+
+        return result;
+    }
+
     /// <summary>Deletes a row (Tabulator <c>row.delete</c>).</summary>
     public void DeleteRow(Row row) => DeleteRowInternal(row, recordHistory: true);
 
@@ -391,6 +579,7 @@ public sealed class GridTable
         var isTreeChild = row.TreeParent is not null;
         if (recordHistory && !isTreeChild) RowDeletingInternal?.Invoke(row);
         Selection.OnRowDeleted(row);
+        FrozenRows.Detach(row);
         if (isTreeChild)
         {
             DataTree.RemoveChild(row);
@@ -432,9 +621,10 @@ public sealed class GridTable
                 if (column is not null) column.SetFieldValue(target, kv.Value);
                 else new FieldAccessor(kv.Key, Options.NestedFieldSeparator).SetValue(target, kv.Value);
             }
-            catch (FormatException)
+            catch (ValueConversionException)
             {
                 // Leave the default value when text cannot be converted (e.g. "abc" into an int property).
+                // Exceptions from the item's own setter are not caught.
             }
             catch (InvalidOperationException)
             {
@@ -445,8 +635,13 @@ public sealed class GridTable
         return target;
     }
 
-    /// <summary>Finds a row by its index field value, using loose equality as upstream.</summary>
-    public Row? GetRow(object? index) => RowManager.Rows.FirstOrDefault(r => JsValue.LooseEquals(r.Index, index));
+    /// <summary>
+    /// Finds a row by its index field value, using loose equality as upstream. Returns <see langword="null"/> when
+    /// <paramref name="index"/> is <see langword="null"/> or no row matches (upstream <c>findRow</c> returns
+    /// <c>false</c> for <c>null</c>/<c>undefined</c>), so rows without an index value are never found.
+    /// </summary>
+    public Row? GetRow(object? index) =>
+        index is null ? null : RowManager.Rows.FirstOrDefault(r => JsValue.LooseEquals(r.Index, index));
 
     /// <summary>
     /// Data rows (Tabulator <c>getRows</c>): all rows in load order, the filtered and sorted rows, or the rows in
@@ -459,7 +654,9 @@ public sealed class GridTable
         {
             RowRange.Active => RowManager.ActiveRows.ToList().AsReadOnly(),
             RowRange.Display => RowManager.DisplayRows.OfType<Row>().ToList().AsReadOnly(),
-            _ => RowManager.Rows.AsReadOnly(),
+            // A copy, as for the other ranges (upstream getRows builds a new array of components), so rows can
+            // be deleted while iterating the result.
+            _ => RowManager.Rows.ToList().AsReadOnly(),
         };
     }
 
@@ -501,11 +698,26 @@ public sealed class GridTable
     public IReadOnlyList<Column> GetColumns(bool structured = false) => (structured ? Columns.Roots : Columns.Leaves).ToList().AsReadOnly();
 
     /// <summary>Adds a column (Tabulator <c>addColumn</c>), at the end or next to <paramref name="relativeTo"/>.</summary>
-    public Column AddColumn(ColumnDefinition definition, Column? relativeTo = null, bool before = false) =>
-        Columns.AddColumn(definition, relativeTo, before);
+    /// <remarks>Raises <see cref="ColumnAdded"/>.</remarks>
+    public Column AddColumn(ColumnDefinition definition, Column? relativeTo = null, bool before = false)
+    {
+        var column = Columns.AddColumn(definition, relativeTo, before);
+        ColumnAdded?.Invoke(this, new ColumnEventArgs(column));
+        return column;
+    }
 
     /// <summary>Removes a column (Tabulator <c>deleteColumn</c>).</summary>
-    public void DeleteColumn(Column column) => Columns.DeleteColumn(column);
+    /// <remarks>Raises <see cref="ColumnDeleted"/> when the column was in the table.</remarks>
+    public void DeleteColumn(Column column)
+    {
+        if (Columns.DeleteColumn(column)) ColumnDeleted?.Invoke(this, new ColumnEventArgs(column));
+    }
+
+    /// <summary>A column was added with <see cref="AddColumn"/>. Tabulator has no matching event.</summary>
+    public event EventHandler<ColumnEventArgs>? ColumnAdded;
+
+    /// <summary>A column was removed with <see cref="DeleteColumn"/>. Tabulator has no matching event.</summary>
+    public event EventHandler<ColumnEventArgs>? ColumnDeleted;
 
     /// <summary>Moves a column next to another (Tabulator <c>moveColumn</c>).</summary>
     public void MoveColumn(Column from, Column to, bool after) => Columns.MoveColumn(from, to, after);

@@ -109,6 +109,7 @@
 - 開閉の状態や子の行の数で、表示する行の数が変わります。[ページ分け](pagination.md)では、子の行も 1 行として数えます。
 - 子の行は[集計行](calculations.md)の計算に入りません。
 - `Selection.SelectAll()` と Ctrl + A は、一番上の段の行だけを選びます。子の行は、クリックすれば選べます。
-- **不具合**: 子のプロパティが `null` の行に `AddChild` で子を足すと、プロパティの型が `List<object>` でないとき（`ObservableCollection<CatalogItem>` など）に `InvalidCastException` が起きます。
-  先に、親のデータの子のプロパティに空のコレクション（例: `new ObservableCollection<CatalogItem>()`）を入れてから、`AddChild` を呼んでください。
+- 子のプロパティが `null` のとき、`AddChild` はプロパティの型のコレクションを作って入れます。
+  `ObservableCollection<T>` などのクラスなら、そのクラスを作ります。`IList<T>`、`ICollection<T>`、`IEnumerable<T>` なら、`List<T>` を作ります。
+  配列（`T[]`）なら、新しい配列を作ります。配列に足したり、配列から消したりすると、新しい配列に置き換わります。
 - 次の機能は未対応です: 親の行を選んだときに子の行も選ぶ、子の行を集計に入れる、開閉のボタンの絵を変える。

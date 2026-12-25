@@ -1,0 +1,2 @@
+Freeze の後: IsFrozen = True, 固定した行 = 1
+Unfreeze の後: IsFrozen = False, 固定した行 = 0

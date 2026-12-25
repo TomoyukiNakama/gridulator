@@ -24,12 +24,14 @@ internal static class GridPainter
         if (view is null) throw new ArgumentNullException(nameof(view));
         view.Update();
         var theme = view.Theme;
-        var full = new GridRect(0, 0, view.ViewportWidth, view.ViewportHeight);
+        // TableWidth is narrower than the view only with FitDataTable: the area right of the columns stays unpainted.
+        var full = new GridRect(0, 0, view.TableWidth, view.ViewportHeight);
         if (full.IsEmpty) return;
 
         canvas.PushClip(full);
         canvas.FillRectangle(full, theme.Background);
         PaintBody(canvas, view);
+        if (view.FrozenRowsHeight > 0) PaintFrozenRows(canvas, view);
         if (view.TopCalcHeight > 0 && view.Table.Calcs.TopRow is { } top) PaintCalcBand(canvas, view, top, view.TopCalcRect);
         if (view.BottomCalcHeight > 0 && view.Table.Calcs.BottomRow is { } bottom) PaintCalcBand(canvas, view, bottom, view.BottomCalcRect);
         if (view.HeaderHeight > 0) PaintHeader(canvas, view);
@@ -37,13 +39,14 @@ internal static class GridPainter
         PaintColumnDrag(canvas, view);
         canvas.DrawRectangle(full, theme.Border, 1);
         canvas.PopClip();
+        PaintPageSizeMenu(canvas, view);
     }
 
     private static bool RowsFillWidth(GridView view) =>
-        view.Table.Options.Layout is LayoutMode.FitDataFill or LayoutMode.FitDataStretch or LayoutMode.FitColumns;
+        view.Table.Options.Layout is LayoutMode.FitDataFill or LayoutMode.FitDataStretch or LayoutMode.FitColumns or LayoutMode.FitDataTable;
 
     private static double RowWidth(GridView view) =>
-        RowsFillWidth(view) ? view.ViewportWidth : Math.Min(view.ViewportWidth, view.RightFrozenStart + view.FrozenRightWidth);
+        RowsFillWidth(view) ? view.TableWidth : Math.Min(view.ViewportWidth, view.RightFrozenStart + view.FrozenRightWidth);
 
     // ---------------- body ----------------
 
@@ -64,7 +67,7 @@ internal static class GridPainter
                     PaintDataRow(canvas, view, data, i, rect);
                     break;
                 case GroupRow group:
-                    PaintGroupRow(canvas, view, group, new GridRect(0, rect.Y, view.ViewportWidth, rect.Height));
+                    PaintGroupRow(canvas, view, group, new GridRect(0, rect.Y, view.TableWidth, rect.Height));
                     break;
                 case CalcRow calc:
                     PaintCalcRow(canvas, view, calc, rect);
@@ -77,6 +80,29 @@ internal static class GridPainter
             canvas.DrawText(view.Table.Options.Placeholder!, theme.CellFont.With(bold: true), theme.PlaceholderText, body.Deflate(10, 10), HorizontalAlign.Center, VerticalAlign.Middle);
         }
 
+        canvas.PopClip();
+    }
+
+    // Upstream draws the frozen rows in a holder inside the header, below the top calc row; they are styled by their
+    // index among the frozen rows (rowManager.styleRow(row, i)).
+    private static void PaintFrozenRows(IGridCanvas canvas, GridView view)
+    {
+        var theme = view.Theme;
+        var band = view.FrozenRowsRect;
+        var limit = view.ViewportHeight - view.FooterHeight - view.BottomCalcHeight;
+        var clip = new GridRect(band.X, band.Y, band.Width, Math.Max(0, Math.Min(band.Bottom, limit) - band.Y));
+        if (clip.IsEmpty) return;
+        canvas.PushClip(clip);
+        canvas.FillRectangle(band, theme.Background);
+        for (var i = 0; i < view.FrozenRows.Count; i++)
+        {
+            var row = view.FrozenRows[i];
+            var rect = new GridRect(0, view.GetFrozenRowViewTop(i), RowWidth(view), view.GetRowHeight(row));
+            if (rect.Y >= clip.Bottom) break;
+            PaintDataRow(canvas, view, row, i, rect);
+        }
+
+        canvas.FillRectangle(new GridRect(0, band.Bottom - 1, view.TableWidth, 1), theme.HeaderSeparator);
         canvas.PopClip();
     }
 
@@ -224,7 +250,7 @@ internal static class GridPainter
         canvas.FillRectangle(rect, theme.Background);
         PaintCalcRow(canvas, view, calc, new GridRect(0, rect.Y, RowWidth(view), rect.Height));
         var lineY = calc.IsTop ? rect.Bottom - 1 : rect.Y;
-        canvas.FillRectangle(new GridRect(0, lineY, view.ViewportWidth, 1), theme.HeaderSeparator);
+        canvas.FillRectangle(new GridRect(0, lineY, view.TableWidth, 1), theme.HeaderSeparator);
         canvas.PopClip();
     }
 
@@ -405,6 +431,21 @@ internal static class GridPainter
         canvas.PopClip();
     }
 
+    // Upstream headerMenu / headerPopup button: "&vellip;" (or headerMenuIcon) before the title. The default is drawn
+    // as three dots rather than the U+22EE character so that it looks the same with every platform font.
+    private static void PaintHeaderMenuButton(IGridCanvas canvas, GridTheme theme, Column column, GridRect button)
+    {
+        if (MenuModule.HeaderButtonIcon(column) is { } icon)
+        {
+            canvas.DrawText(icon, theme.HeaderFont, theme.HeaderText, button, HorizontalAlign.Center, VerticalAlign.Middle);
+            return;
+        }
+
+        var cx = button.X + (button.Width / 2);
+        var cy = button.Y + (button.Height / 2);
+        for (var i = -1; i <= 1; i++) canvas.FillEllipse(new GridRect(cx - 1.5, cy + (i * 4.5) - 1.5, 3, 3), theme.HeaderText);
+    }
+
     private static void PaintHeaderCell(IGridCanvas canvas, GridView view, Column column, GridRect rect)
     {
         var theme = view.Theme;
@@ -419,9 +460,12 @@ internal static class GridPainter
         }
         else
         {
-            var textWidth = titleRect.Width - (2 * pad) - (column.IsSortable ? theme.SortArrowWidth : 0) - 1;
-            var align = column.IsGroup ? HorizontalAlign.Center : column.Definition.HeaderHozAlign;
-            canvas.DrawText(column.Title, theme.HeaderFont, theme.HeaderText, new GridRect(titleRect.X + pad, titleRect.Y, textWidth, titleRect.Height), align, VerticalAlign.Middle);
+            var button = view.GetHeaderMenuButtonRect(column);
+            var buttonWidth = button.IsEmpty ? 0 : button.Width;
+            if (!button.IsEmpty) PaintHeaderMenuButton(canvas, theme, column, button);
+            var textWidth = titleRect.Width - (2 * pad) - buttonWidth - (column.IsSortable ? theme.SortArrowWidth : 0) - 1;
+            // Column groups use headerHozAlign too (upstream Column._buildGroupHeader sets titleElement textAlign; CSS default left).
+            canvas.DrawText(column.Title, theme.HeaderFont, theme.HeaderText, new GridRect(titleRect.X + pad + buttonWidth, titleRect.Y, textWidth, titleRect.Height), column.Definition.HeaderHozAlign, VerticalAlign.Middle);
         }
 
         if (column.IsSortable)
@@ -445,10 +489,10 @@ internal static class GridPainter
             var box = view.GetHeaderFilterRect(column);
             canvas.FillRectangle(box, White);
             canvas.DrawRectangle(box, theme.HeaderBorder, 1);
-            var value = column.HeaderFilterValue;
-            if (value is not null && JsValue.ToDisplayString(value).Length > 0)
+            var text = FilterModule.HeaderFilterDisplayText(column);
+            if (text.Length > 0)
             {
-                canvas.DrawText(JsValue.ToDisplayString(value), theme.CellFont, theme.RowText, box.Deflate(4, 0), HorizontalAlign.Left, VerticalAlign.Middle);
+                canvas.DrawText(text, theme.CellFont, theme.RowText, box.Deflate(4, 0), HorizontalAlign.Left, VerticalAlign.Middle);
             }
             else
             {
@@ -500,5 +544,42 @@ internal static class GridPainter
             if (!b.Enabled) color = color.WithAlpha(128);
             canvas.DrawText(b.Text, bold, color, b.Bounds, HorizontalAlign.Center, VerticalAlign.Middle);
         }
+
+        if (!view.PageSizeSelectorRect.IsEmpty)
+        {
+            canvas.DrawText(view.PageSizeLabel ?? string.Empty, bold, theme.FooterText, view.PageSizeLabelRect, HorizontalAlign.Left, VerticalAlign.Middle);
+            var box = view.PageSizeSelectorRect;
+            canvas.FillRoundedRectangle(box, 3, theme.RowBackground);
+            canvas.DrawRectangle(box, view.PageSizeMenuOpen ? theme.FocusBorder : theme.FooterBorder, 1);
+            var text = new GridRect(box.X + 6, box.Y, box.Width - 6 - GridView.PageSizeArrowWidth, box.Height);
+            canvas.DrawText(view.PageSizeText(view.Table.Pages.Size), bold, theme.RowText, text, HorizontalAlign.Left, VerticalAlign.Middle);
+            var cx = box.Right - (GridView.PageSizeArrowWidth / 2) - 2;
+            var cy = box.Y + (box.Height / 2);
+            canvas.FillPolygon(new[] { new GridPoint(cx - 4, cy - 2), new GridPoint(cx + 4, cy - 2), new GridPoint(cx, cy + 3) }, theme.FooterText);
+        }
+    }
+
+    // The open page size list is drawn last, over the rows (a drop-down list).
+    private static void PaintPageSizeMenu(IGridCanvas canvas, GridView view)
+    {
+        if (!view.PageSizeMenuOpen) return;
+        var menu = view.GetPageSizeMenuRect();
+        if (menu.IsEmpty) return;
+        var theme = view.Theme;
+        var bold = theme.CellFont.With(bold: true);
+        canvas.PushClip(menu);
+        canvas.FillRectangle(menu, theme.RowBackground);
+        for (var i = 0; i < view.PageSizes.Count; i++)
+        {
+            var item = view.GetPageSizeMenuItemRect(i);
+            var size = view.PageSizes[i];
+            var highlighted = i == view.PageSizeMenuHighlight;
+            if (highlighted) canvas.FillRectangle(item, theme.FocusBorder);
+            var color = highlighted ? White : size == view.Table.Pages.Size ? theme.FooterActive : theme.RowText;
+            canvas.DrawText(view.PageSizeText(size), bold, color, new GridRect(item.X + 5, item.Y, item.Width - 5, item.Height), HorizontalAlign.Left, VerticalAlign.Middle);
+        }
+
+        canvas.DrawRectangle(menu, theme.FooterBorder, 1);
+        canvas.PopClip();
     }
 }

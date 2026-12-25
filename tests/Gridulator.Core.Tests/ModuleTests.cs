@@ -18,6 +18,23 @@ public class GroupTests
     }
 
     [Fact]
+    public void SetGroupBy_without_arguments_stops_grouping()
+    {
+        // Upstream setGroupBy(false) disables grouping. SetGroupBy() must compile (no ambiguity between the params overloads).
+        var t = TestData.PeopleTable(o => o.GroupBy = new[] { "rating" });
+        t.Groups.SetGroupBy();
+        Assert.False(t.Groups.IsEnabled);
+        Assert.Equal(5, t.RowManager.DisplayRows.Count);
+        Assert.All(t.RowManager.DisplayRows, r => Assert.Equal(DisplayRowKind.Data, r.Kind));
+
+        t.Groups.SetGroupBy(d => "x");
+        Assert.True(t.Groups.IsEnabled);
+        t.Groups.SetGroupBy();
+        Assert.False(t.Groups.IsEnabled);
+        Assert.Equal(5, t.RowManager.DisplayRows.Count);
+    }
+
+    [Fact]
     public void Collapsing_a_group_hides_its_rows_and_survives_refresh()
     {
         var t = TestData.PeopleTable(o => o.GroupBy = new[] { "rating" });
@@ -327,7 +344,7 @@ public class ClipboardExportTests
         var t = TestData.PeopleTable();
         var added = t.Clipboard.Paste("Name\tAge\nZed\t33\nAmy\t44");
         Assert.Equal(2, added.Count);
-        Assert.Equal("Zed", t.RowManager.Rows[0].GetValue("name"));
+        Assert.Equal("Zed", t.RowManager.Rows[5].GetValue("name")); // upstream addData(data): AddRowPos, default bottom
         Assert.Equal(7, t.GetDataCount());
 
         var t2 = TestData.PeopleTable(o =>
@@ -348,7 +365,7 @@ public class ClipboardExportTests
             Data = new[] { new Person { Id = 1, Name = "a", Age = 1 } },
         });
         t.Clipboard.Paste("Id\tName\tAge\n2\tb\t20");
-        var p = Assert.IsType<Person>(t.RowManager.Rows[0].Data);
+        var p = Assert.IsType<Person>(t.RowManager.Rows[1].Data);
         Assert.Equal(20, p.Age);
     }
 

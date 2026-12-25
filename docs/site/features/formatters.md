@@ -128,7 +128,7 @@ If you register a formatter with the same name as a built-in one, it replaces th
 - Writing a `Formatter` name that does not exist does not cause an error. The display is the same as `"plaintext"`.
 - Wrapping with `"textarea"` and others does not change the row height automatically. Only the part that fits in the current row height is visible. To make rows taller, set `TableOptions.RowHeight`.
 - `"image"` supports only paths to files on the PC. URLs such as `http://` are not supported. When the image cannot be read, the path text is shown in gray.
-- In `outputFormat` of `"datetime"`, `a` is replaced with AM/PM (`tt` in .NET). It is replaced even inside `'` quotes, so do not include `a` if you want it shown as a letter.
+- In `outputFormat` of `"datetime"`, `a` is replaced with AM/PM (`tt` in .NET). To show the letter `a`, put it in `'` quotes, like `'a'`.
 - With `"datetime"`, values that cannot be read as a date and time become empty (when `invalidPlaceholder` is not set).
 - The `"rownum"` number follows display order, so it changes when you sort or filter.
 - In editable cells, a click starts editing, so clicking a link does not raise `LinkClicked`.

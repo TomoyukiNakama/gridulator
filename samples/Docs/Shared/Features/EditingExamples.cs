@@ -73,6 +73,7 @@ public sealed class EditingParams : DocExample
                 // 値と、一覧に出す文字を分ける。値は "S"、一覧には「小」と出る
                 new ColumnDefinition("サイズ", "Size")
                 {
+                    Width = 100,
                     Editor = "list",
                     EditorParams = new ParamBag().With("values", new Dictionary<string, object?>
                     {

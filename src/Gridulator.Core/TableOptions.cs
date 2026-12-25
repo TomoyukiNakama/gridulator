@@ -170,6 +170,31 @@ public class TableOptions
     /// <summary>Apply sorting to child rows (<c>dataTreeSort</c>).</summary>
     public bool DataTreeSort { get; set; } = true;
 
+    // ---- frozen rows ----
+
+    /// <summary>
+    /// Number of rows to freeze at the top of the table when data is loaded (<c>frozenRows</c> number form; 0 = none).
+    /// The first rows in display order (after sorting and filtering, on the current page) are frozen. Rows added later
+    /// are not frozen by this option.
+    /// </summary>
+    public int FrozenRows { get; set; }
+
+    /// <summary>
+    /// Values of <see cref="FrozenRowsField"/> whose rows are frozen (<c>frozenRows</c> array form). Checked when data is
+    /// loaded and when a row is added. Numbers match regardless of their numeric type; other values use
+    /// <see cref="object.Equals(object)"/>.
+    /// </summary>
+    public IList<object?>? FrozenRowsValues { get; set; }
+
+    /// <summary>
+    /// Returns true for rows to freeze (<c>frozenRows</c> function form). Called for every row when data is loaded and
+    /// for each added row.
+    /// </summary>
+    public Func<Row, bool>? FrozenRowsFunction { get; set; }
+
+    /// <summary>Field whose value is looked up in <see cref="FrozenRowsValues"/> (<c>frozenRowsField</c>, default "id").</summary>
+    public string FrozenRowsField { get; set; } = "id";
+
     // ---- calcs ----
 
     /// <summary>Where column calculations are shown (<c>columnCalcs</c>).</summary>
@@ -192,7 +217,11 @@ public class TableOptions
     /// <summary>Footer counter: null (none), "rows" ("Showing 1-10 of 50 rows") or "pages" (<c>paginationCounter</c>).</summary>
     public string? PaginationCounter { get; set; }
 
-    /// <summary>Page size choices (<c>paginationSizeSelector</c>).</summary>
+    /// <summary>
+    /// Shows a page size selector in the pagination bar (<c>paginationSizeSelector</c>). Null (the default) shows none.
+    /// A list gives the choices; 0 in it is "All" (every row on one page). When the current page size is not in the list,
+    /// it is added in front. An empty list shows the page size and its 2, 3 and 4 times (upstream <c>true</c>).
+    /// </summary>
     public IList<int>? PaginationSizeSelector { get; set; }
 
     // ---- columns ----
@@ -215,8 +244,10 @@ public class TableOptions
     public string ClipboardCopyRowRange { get; set; } = "active";
 
     /// <summary>
-    /// What paste does: "insert" (default, add rows at the top), "update" (match by index), "replace" (replace all),
-    /// "range" (write into cells from the focused cell, spreadsheet style) (<c>clipboardPasteAction</c>).
+    /// What paste does: "insert" (default, add rows at <see cref="AddRowPos"/>), "update" (update rows matched by
+    /// <see cref="Index"/> and add the rest, like <see cref="GridTable.UpdateOrAddData"/>), "replace" (replace all, like
+    /// <see cref="GridTable.SetData"/>), "range" (write into cells from the focused cell, spreadsheet style)
+    /// (<c>clipboardPasteAction</c>).
     /// </summary>
     public string ClipboardPasteAction { get; set; } = "insert";
 
@@ -230,6 +261,112 @@ public class TableOptions
 
     /// <summary>Locale code such as "en" or "ja" (<c>locale</c>).</summary>
     public string? Locale { get; set; }
+
+    // ---- menu ----
+
+    /// <summary>Menu shown when a data row is right-clicked (<c>rowContextMenu</c>). The items' actions receive the row (<see cref="GridComponentKind.Row"/>).</summary>
+    public IList<GridMenuItem>? RowContextMenu { get; set; }
+
+    /// <summary>Builds the menu for a data row is right-clicked (<c>rowContextMenu: function(e, component)</c>); takes precedence over <see cref="RowContextMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? RowContextMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a data row is clicked (<c>rowClickMenu</c>). The items' actions receive the row (<see cref="GridComponentKind.Row"/>).</summary>
+    public IList<GridMenuItem>? RowClickMenu { get; set; }
+
+    /// <summary>Builds the menu for a data row is clicked (<c>rowClickMenu: function(e, component)</c>); takes precedence over <see cref="RowClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? RowClickMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a data row is double-clicked (<c>rowDblClickMenu</c>). The items' actions receive the row (<see cref="GridComponentKind.Row"/>).</summary>
+    public IList<GridMenuItem>? RowDblClickMenu { get; set; }
+
+    /// <summary>Builds the menu for a data row is double-clicked (<c>rowDblClickMenu: function(e, component)</c>); takes precedence over <see cref="RowDblClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? RowDblClickMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a group header is right-clicked (<c>groupContextMenu</c>). The items' actions receive the group (<see cref="GridComponentKind.Group"/>).</summary>
+    public IList<GridMenuItem>? GroupContextMenu { get; set; }
+
+    /// <summary>Builds the menu for a group header is right-clicked (<c>groupContextMenu: function(e, component)</c>); takes precedence over <see cref="GroupContextMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? GroupContextMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a group header is clicked (<c>groupClickMenu</c>). The items' actions receive the group (<see cref="GridComponentKind.Group"/>).</summary>
+    public IList<GridMenuItem>? GroupClickMenu { get; set; }
+
+    /// <summary>Builds the menu for a group header is clicked (<c>groupClickMenu: function(e, component)</c>); takes precedence over <see cref="GroupClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? GroupClickMenuFunction { get; set; }
+
+    /// <summary>Menu shown when a group header is double-clicked (<c>groupDblClickMenu</c>). The items' actions receive the group (<see cref="GridComponentKind.Group"/>).</summary>
+    public IList<GridMenuItem>? GroupDblClickMenu { get; set; }
+
+    /// <summary>Builds the menu for a group header is double-clicked (<c>groupDblClickMenu: function(e, component)</c>); takes precedence over <see cref="GroupDblClickMenu"/>. Return null or an empty list to show no menu.</summary>
+    public Func<GridComponent, IList<GridMenuItem>?>? GroupDblClickMenuFunction { get; set; }
+
+    // ---- popup ----
+
+    /// <summary>Text shown in a popup when a data row is right-clicked (<c>rowContextPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? RowContextPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a data row is right-clicked (<c>rowContextPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="RowContextPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the row (<see cref="GridComponentKind.Row"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? RowContextPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a data row is clicked (<c>rowClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? RowClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a data row is clicked (<c>rowClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="RowClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the row (<see cref="GridComponentKind.Row"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? RowClickPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a data row is double-clicked (<c>rowDblClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? RowDblClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a data row is double-clicked (<c>rowDblClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="RowDblClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the row (<see cref="GridComponentKind.Row"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? RowDblClickPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a group header is right-clicked (<c>groupContextPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? GroupContextPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a group header is right-clicked (<c>groupContextPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="GroupContextPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the group (<see cref="GridComponentKind.Group"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? GroupContextPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a group header is clicked (<c>groupClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? GroupClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a group header is clicked (<c>groupClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="GroupClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the group (<see cref="GridComponentKind.Group"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? GroupClickPopupFunction { get; set; }
+
+    /// <summary>Text shown in a popup when a group header is double-clicked (<c>groupDblClickPopup</c>). Plain text: upstream accepts HTML here.</summary>
+    public string? GroupDblClickPopup { get; set; }
+
+    /// <summary>
+    /// Builds the popup content for a group header is double-clicked (<c>groupDblClickPopup: function(e, component, onRendered)</c>); takes precedence over
+    /// <see cref="GroupDblClickPopup"/>. Return a string for a text popup, or a control of the platform (a WinForms <c>Control</c>,
+    /// a WPF <c>UIElement</c>, an Avalonia <c>Control</c>) to show it as the content; return null to show nothing.
+    /// The function receives the group (<see cref="GridComponentKind.Group"/>).
+    /// </summary>
+    public Func<GridComponent, object?>? GroupDblClickPopupFunction { get; set; }
 }
 
 /// <summary>A sorter entry (Tabulator <c>{column, dir}</c>).</summary>

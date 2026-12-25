@@ -48,7 +48,7 @@ Rules other than `required` are not checked when the value is empty (null or emp
 | `"maxLength:number"` | The length is at most the number |
 | `"starts:text"` | Starts with the text. Not case-sensitive |
 | `"ends:text"` | Ends with the text. Not case-sensitive |
-| `"in:list of values"` | Text equal to one of the values. Separate the values with a vertical bar (&#124;) (example: "in:red&#124;blue"). Case-sensitive |
+| `"in:list of values"` | Text equal to one of the values. Separate the values with a vertical bar (&#124;) (example: <code>"in:red&#124;blue"</code>). Case-sensitive |
 | `"regex:regular expression"` | Matches the regular expression |
 | `"unique"` | No other row has the same value in the same column |
 
@@ -137,6 +137,5 @@ It returns the names of the rules that were broken. Functions in `ValidatorFunct
 - `"float"` means "has a fractional part". Integers such as `"5"` fail. To allow both decimals and integers, use `"numeric"`.
 - `"in"` compares as text. In a number column (editor `"number"`), the entered value becomes a number, so it does not pass `"in:1|2"`.
 - `"min"` and `"max"` fail text that cannot be converted to a number (such as `"abc"`).
-- `cell.ClearValidation()` sets the cell's `IsValid` back to true, but the cell is not removed from `table.Validate.InvalidCells`, and the red border does not disappear at once (this is a bug).
-  To remove a mark, use `table.Validate.ClearValidation(new[] { cell })`.
+- `cell.ClearValidation()` removes the mark from one cell. It works like `table.Validate.ClearValidation(new[] { cell })`. The cell is removed from `table.Validate.InvalidCells`, and the red border disappears.
 - If you cancel the editor (Esc key) with `"blocking"`, the mark on that cell is removed.

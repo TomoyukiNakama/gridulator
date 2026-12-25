@@ -56,11 +56,13 @@ Without `Locale`, the text is English:
 | pagination\|counter\|of | of | / | Same as above |
 | pagination\|counter\|rows | rows | 行 | Same as above |
 | pagination\|counter\|pages | pages | ページ | Same as above |
+| pagination\|page_size | Page Size | 表示件数 | Label of the list for choosing the number of rows per page (`PaginationSizeSelector`) |
+| pagination\|all | All | すべて | The choice 0 in that list (all rows on one page) |
 | headerFilters\|default | filter column... | 絞り込み... | Light placeholder text in an empty header filter box |
 
 If a column has `HeaderFilterPlaceholder`, the header filter uses that text instead.
 
-There are also the keys `data|loading`, `data|error`, `pagination|page_size` and `pagination|all`, but in the current version they do not appear on screen.
+There are also the keys `data|loading` and `data|error`, but in the current version they do not appear on screen.
 
 ### Choosing the text yourself
 
@@ -94,4 +96,3 @@ Use `Localize` on `GridTable`. When you switch, the grid's text changes right aw
 
 - Without `Locale`, the text is English even if the computer's language is Japanese. To use Japanese, always write `Locale = "ja"`.
 - The display language does not change how numbers and dates are formatted.
-- There is no control yet for choosing the number of rows per page (the place that would use `pagination|page_size` and similar keys). See [Pagination](pagination.md).

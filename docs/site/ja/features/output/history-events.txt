@@ -1,4 +1,5 @@
 -- 編集で 150 にする
+History.Changed
 CellValueChanged: 360 → 150（Edit）
 CellEdited: 360 → 150
 -- 元に戻す

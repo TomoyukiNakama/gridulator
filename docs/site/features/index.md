@@ -28,6 +28,7 @@ If you are new to Gridulator, read the tutorial for your UI first ([WinForms](..
 - [Calculation rows](calculations.md)
 - [Pagination](pagination.md)
 - [Data tree](data-tree.md)
+- [Frozen rows](frozen-rows.md)
 
 ### Data
 
@@ -42,6 +43,7 @@ If you are new to Gridulator, read the tutorial for your UI first ([WinForms](..
 - [Theme](theme.md)
 - [Localization](localization.md)
 - [Events (clicks and more)](events.md)
+- [Menus and popups](menus.md)
 
 ## How to read the examples
 

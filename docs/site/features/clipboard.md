@@ -28,7 +28,8 @@ P-001	77
 ## Result
 
 The next image shows the table after pasting 2 rows with the default `"insert"`.
-The pasted rows go to the top of the table.
+`"insert"` adds the rows where `TableOptions.AddRowPos` says. That is the end of the table by default.
+This example sets `AddRowPos` to `Top`, so the pasted rows go to the top.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#paste)]
 
@@ -38,6 +39,8 @@ The pasted rows go to the top of the table.
 
 The data of the added rows is created with the same class as the current rows (here `Product`).
 Text values are converted to the property type (`"120"` becomes the `decimal` 120).
+A value that cannot be converted (for example `"abc"` for a `decimal` property) is skipped. No exception is thrown.
+The property keeps the value a new object starts with, and the rest of the paste is applied.
 
 ## Common settings
 
@@ -57,8 +60,8 @@ When `TableOptions.Keybindings` is `false`, Ctrl+C and Ctrl+V do not work either
 
 | `ClipboardPasteAction` | What it does |
 |---|---|
-| `"insert"` (default) | Adds the pasted rows at the top of the table |
-| `"update"` | Finds table rows by the `Index` value of the pasted rows and overwrites their values. Rows that are not found are ignored |
+| `"insert"` (default) | Adds the pasted rows where `TableOptions.AddRowPos` says (the end by default), in the pasted order |
+| `"update"` | Finds table rows by the `Index` value of the pasted rows and overwrites their values. Rows that are not found are added, in the same way as `GridTable.UpdateOrAddData` |
 | `"replace"` | Deletes all table rows and replaces them with the pasted rows |
 | `"range"` | Writes into cells to the right and down, with the selected cell as the top-left |
 
@@ -67,6 +70,12 @@ With `"insert"`, `"update"` and `"replace"`, the first line of the pasted text d
 1. If every value on the first line matches a column title (the first argument of `ColumnDefinition`), they are used as titles.
 2. Otherwise, if every value matches a column field name, they are used as field names.
 3. If neither, the first line is treated as data too, and the values are matched to the visible columns in order.
+
+Values enclosed in `"` are read as one value, as Excel does. So rows copied from the table can be pasted back as they are,
+even when a value contains a tab or a line break.
+
+With `"update"`, a value that cannot be converted to the property type is skipped. That value stays as it was. The other values of the row are written.
+In a row that `"update"` adds, such a value keeps the value a new object starts with, as with `"insert"`.
 
 Here is a `"range"` example. It writes from the price cell of Apple.
 
@@ -117,8 +126,18 @@ The names you can use for `ClipboardCopyRowRange`:
 
 | `GridTable.Clipboard` event | Raised when |
 |---|---|
-| `Copied` | Text is made with `CopyText`. The argument is the text. Not raised when Ctrl+C copies the value of one cell |
+| `Copied` | Text is copied with Ctrl+C (rows or one cell), or made with `CopyText`. The argument is the text |
 | `Pasted` | A paste changes rows. The argument is the list of changed rows |
+| `PasteError` | The text cannot be pasted, so nothing changes. The argument is the pasted text |
+
+`PasteError` is raised in these cases:
+
+- With `"insert"`, `"update"` or `"replace"`, the text is a single value (no tabs or line breaks).
+- With `"range"`, there is no start cell: no cell has the focus, or `Paste` is called without a cell. A cell that is not shown also counts.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/ClipboardExamples.cs#pasteerror)]
+
+[!code-text[](output/clipboard-paste-error.txt)]
 
 ### Table settings
 
@@ -129,19 +148,17 @@ The names you can use for `ClipboardCopyRowRange`:
 | `ClipboardCopyHeader` | Whether to put the headers on the first line when copying rows | `true` |
 | `ClipboardCopyRowRange` | The rows to copy when no rows are selected | `"active"` |
 | `ClipboardPasteAction` | How to paste | `"insert"` |
-| `RowFactory` | A function that creates row data for `"insert"` and `"replace"`. If not set, an object of the same class as the current rows is created (a `Dictionary` if there is no parameterless constructor) | None |
+| `RowFactory` | A function that creates row data for `"insert"`, `"replace"` and the rows that `"update"` adds. If not set, an object of the same class as the current rows is created (a `Dictionary` if there is no parameterless constructor) | None |
 
 ## Notes
 
-- With the default `"insert"`, pasting the value of one cell (text with no tabs or line breaks) does nothing.
+- With the default `"insert"`, pasting the value of one cell (text with no tabs or line breaks) does nothing. `PasteError` is raised.
   If you want to copy a cell value with Ctrl+C and paste it into another cell with Ctrl+V, set `ClipboardPasteAction = "range"`.
-- `"update"` needs the `Index` field to be a column, and the pasted text must have that column too.
+- `"update"` finds rows only when the `Index` field is a column and the pasted text has that column too.
+  Otherwise, every pasted row is added.
+- Rows that `"update"` adds are added one at a time. With `AddRowPos` set to `Top`, they are at the top in reverse order.
 - `"replace"` replaces the table data in the same way as `SetData`.
   When the table is bound to a collection through `ItemsSource` or similar, the binding is broken. The collection's contents do not change.
-- **`"insert"`, `"update"` and `"replace"` cannot read values enclosed in `"` correctly (this is a bug).**
-  If you copy and paste rows whose values contain tabs or line breaks, a value is cut off with the `"` still in it, and the rest goes into the next column.
-  `"range"` reads them correctly.
-- `"insert"` adds at the top of the table regardless of `TableOptions.AddRowPos`.
 - Selecting and copying a block of cells (a rectangular range) is not supported. You can copy rows or one cell.
 - If you write a name that does not exist for `ClipboardCopyRowRange` or `ClipboardPasteAction`, no exception is thrown.
   `ClipboardCopyRowRange` works as `"active"`, and `ClipboardPasteAction` as `"insert"`.

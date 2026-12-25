@@ -167,6 +167,26 @@ public sealed class FormatModule : GridModule
         return CellContent.Empty;
     }
 
+    /// <summary>
+    /// Gridulator addition: display of DateTime/DateTimeOffset values in columns created by AutoColumns.
+    /// <c>yyyy-MM-dd</c> when the time of day is 00:00:00, otherwise <c>yyyy-MM-dd HH:mm:ss</c> (decided per value;
+    /// a DateTimeOffset shows its own clock time without the offset). Other values show as plain text.
+    /// Only the display changes: sorting, filtering, clipboard and downloads use the raw value.
+    /// </summary>
+    internal static CellContent AutoDateTime(Cell cell, ParamBag p) => CellContent.FromText(AutoDateTimeText(cell.Value));
+
+    internal static string AutoDateTimeText(object? value)
+    {
+        DateTime? clock = value switch
+        {
+            DateTime dt => dt,
+            DateTimeOffset dto => dto.DateTime,
+            _ => null,
+        };
+        if (clock is not { } c) return JsValue.ToDisplayString(value);
+        return c.ToString(c.TimeOfDay == TimeSpan.Zero ? "yyyy-MM-dd" : "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+    }
+
     private static CellContent DateTimeDiff(Cell cell, ParamBag p)
     {
         var input = p.GetString("inputFormat") ?? "yyyy-MM-dd HH:mm:ss";

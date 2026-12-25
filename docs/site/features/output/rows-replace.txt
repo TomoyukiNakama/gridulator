@@ -1,0 +1,5 @@
+At first: 26 rows
+Rows returned: 2, rows in the table: 27
+P-001 stock: 99
+Last row: N-001 New product (data type Product, price 150)
+After ReplaceData: 2 rows

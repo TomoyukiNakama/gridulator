@@ -125,6 +125,20 @@ public sealed class Row : DisplayRow
     /// <summary>Toggles selection.</summary>
     public void ToggleSelect() => Table.Selection.Toggle(this);
 
+    /// <summary>
+    /// True if the row is frozen at the top of the table (Tabulator <c>row.isFrozen()</c>). See <see cref="Freeze"/>.
+    /// </summary>
+    public bool IsFrozen => Table.FrozenRows.IsRowFrozen(this);
+
+    /// <summary>
+    /// Freezes the row at the top of the table, below the column headers (Tabulator <c>row.freeze()</c>). Frozen rows do
+    /// not scroll vertically and are drawn in the order they were frozen. Does nothing if the row is already frozen.
+    /// </summary>
+    public void Freeze() => Table.FrozenRows.Freeze(this);
+
+    /// <summary>Returns a frozen row to the scrolling rows (Tabulator <c>row.unfreeze()</c>). Does nothing if it is not frozen.</summary>
+    public void Unfreeze() => Table.FrozenRows.Unfreeze(this);
+
     /// <summary>Data as seen from outside, with accessors applied (Tabulator <c>row.getData()</c>).</summary>
     public object GetData() => Data;
 

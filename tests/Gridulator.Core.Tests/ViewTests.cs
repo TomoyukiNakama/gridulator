@@ -9,6 +9,8 @@ internal sealed class RecordingCanvas : IGridCanvas
 {
     public List<string> Texts { get; } = new();
 
+    public List<(string Text, HorizontalAlign Align)> TextAligns { get; } = new();
+
     public int Fills { get; private set; }
 
     public int ClipDepth { get; private set; }
@@ -33,7 +35,11 @@ internal sealed class RecordingCanvas : IGridCanvas
 
     public void FillRoundedRectangle(GridRect rect, double radius, GridColor color) { }
 
-    public void DrawText(string text, GridFont font, GridColor color, GridRect bounds, HorizontalAlign horizontal, VerticalAlign vertical, bool wrap = false, bool underline = false) => Texts.Add(text);
+    public void DrawText(string text, GridFont font, GridColor color, GridRect bounds, HorizontalAlign horizontal, VerticalAlign vertical, bool wrap = false, bool underline = false)
+    {
+        Texts.Add(text);
+        TextAligns.Add((text, horizontal));
+    }
 
     public bool DrawImage(string source, GridRect bounds) => false;
 
@@ -62,9 +68,19 @@ internal sealed class FakeHost : IGridHost
 
     public void ShowHeaderFilterEditor(Column column, GridRect bounds) => HeaderFilterShown = column;
 
-    public bool CommitActiveEditor() => true;
+    public bool CommitActiveEditor() => CommitResult;
+
+    public bool CommitResult { get; set; } = true;
 
     public void FocusGrid() { }
+
+    public List<(Gridulator.Modules.GridMenu Menu, double X, double Y)> Menus { get; } = new();
+
+    public List<(Gridulator.Modules.GridPopup Popup, double X, double Y)> Popups { get; } = new();
+
+    public void ShowMenu(Gridulator.Modules.GridMenu menu, double x, double y) => Menus.Add((menu, x, y));
+
+    public void ShowPopup(Gridulator.Modules.GridPopup popup, double x, double y) => Popups.Add((popup, x, y));
 }
 
 public class LayoutTests
@@ -208,6 +224,26 @@ public class GridViewTests
         Assert.DoesNotContain("Name 500", canvas.Texts);
         Assert.Contains("Name", canvas.Texts); // header
         Assert.True(canvas.Texts.Count < 100);
+    }
+
+    [Fact]
+    public void Painter_column_group_title_uses_HeaderHozAlign()
+    {
+        // Upstream Column._buildGroupHeader applies headerHozAlign to the group title; the CSS default is left.
+        var t = new GridTable(new TableOptions
+        {
+            Columns = new List<ColumnDefinition>
+            {
+                new("Left group") { Columns = new List<ColumnDefinition> { new("A", "a") } },
+                new("Right group") { HeaderHozAlign = HorizontalAlign.Right, Columns = new List<ColumnDefinition> { new("B", "b") } },
+            },
+        });
+        var v = new GridView(t);
+        v.SetViewport(800, 400);
+        var canvas = new RecordingCanvas();
+        GridPainter.Paint(canvas, v);
+        Assert.Contains(("Left group", HorizontalAlign.Left), canvas.TextAligns);
+        Assert.Contains(("Right group", HorizontalAlign.Right), canvas.TextAligns);
     }
 
     [Fact]
@@ -387,6 +423,26 @@ public class ControllerTests
         c.CancelEditor();
         Assert.True(c.TextInput("z"));
         Assert.Equal("z", t.Edit.Current!.TypedText);
+    }
+
+    [Fact]
+    public void Ctrl_c_on_the_focused_cell_raises_copied_like_the_other_copy_paths()
+    {
+        // #35: every copy raises Clipboard.Copied (upstream clipboardCopied) with the text put on the clipboard.
+        var (t, v, c, h) = Setup(o => o.SelectableRows = true);
+        var copied = new List<string>();
+        t.Clipboard.Copied += (_, text) => copied.Add(text);
+
+        Click(c, 50, RowY(v, 0));
+        t.Selection.DeselectAll();
+        c.KeyDown(GridKey.C, KeyModifiers.Control); // focused cell only
+        Assert.Equal(new[] { "Oli Bob" }, copied);
+        Assert.Equal("Oli Bob", h.Clipboard);
+
+        t.GetRow(1)!.Select();
+        c.KeyDown(GridKey.C, KeyModifiers.Control); // selected rows
+        Assert.Equal(2, copied.Count);
+        Assert.Equal(h.Clipboard, copied[1]);
     }
 
     [Fact]

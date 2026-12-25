@@ -49,10 +49,20 @@ public sealed class ExportModule : GridModule
 
     private static string Quote(string s) => "\"" + s.Replace("\"", "\"\"") + "\"";
 
-    /// <summary>JSON array of row objects (Tabulator json downloader).</summary>
+    /// <summary>
+    /// JSON array of row objects (Tabulator json downloader). Like the CSV, only visible columns with a field
+    /// and <see cref="ColumnDefinition.Download"/> = true are written (upstream builds both from the same export list).
+    /// </summary>
     public string ToJson(IEnumerable<Row>? rows = null, bool indent = true)
     {
-        var list = (rows ?? Table.RowManager.ActiveRows).Select(r => (object?)Table.Mutator.GetAccessedData(r, "download")).ToList();
+        var columns = ExportColumns();
+        var list = (rows ?? Table.RowManager.ActiveRows).Select(r =>
+        {
+            var data = Table.Mutator.GetAccessedData(r, "download");
+            var item = new Dictionary<string, object?>(StringComparer.Ordinal);
+            foreach (var c in columns) item[c.Field!] = data.TryGetValue(c.Field!, out var v) ? v : null;
+            return (object?)item;
+        }).ToList();
         var sb = new StringBuilder();
         FormatModule.WriteJson(sb, list, indent ? "\t" : null, 0);
         return sb.ToString();

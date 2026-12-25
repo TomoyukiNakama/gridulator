@@ -53,8 +53,12 @@ public sealed class Cell
         InitialValue = null;
     }
 
-    /// <summary>Clears validation errors.</summary>
-    public void ClearValidation() => ValidationErrors = Array.Empty<string>();
+    /// <summary>
+    /// Clears validation errors (Tabulator <c>cell.clearValidation</c>): the cell is removed from
+    /// <see cref="Modules.ValidateModule.InvalidCells"/> and the table is redrawn, like
+    /// <see cref="Modules.ValidateModule.ClearValidation"/> for this cell.
+    /// </summary>
+    public void ClearValidation() => Table.Validate.ClearValidation(new[] { this });
 
     /// <inheritdoc />
     public override string ToString() => $"Cell({Row.Index}, {Column.Field})";

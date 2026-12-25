@@ -116,8 +116,8 @@ public sealed class RowsDelete : DocExample
         table.GetRow("P-002")!.Delete();
 
         // Delete every row whose stock is 0.
-        // GetRows() returns the table's own list, so copy it with ToList() before looping
-        foreach (var row in table.GetRows().ToList())
+        // GetRows() returns a copy, so you can delete rows while looping
+        foreach (var row in table.GetRows())
         {
             if (row.GetValue("Stock") is 0) row.Delete();
         }
@@ -137,6 +137,52 @@ public sealed class RowsDelete : DocExample
         // </setdata>
 
         Log($"After ClearData: {table.GetDataCount()} rows");
+    }
+
+    private void Log(string text) => _log.Add(text);
+
+    public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
+}
+
+/// <summary>Rows: update or add, and replace the data without moving the view.</summary>
+public sealed class RowsReplace : DocExample
+{
+    public override string Name => "rows-replace";
+
+    public override bool HasImage => false;
+
+    private readonly List<string> _log = new();
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns(), Index = "Code" };
+
+    public override void AfterLoad(GridTable table)
+    {
+        Log($"At first: {table.GetDataCount()} rows");
+
+        // <upsert>
+        // Rows found by the Index field (here Code) are updated. The others are added as new rows
+        var rows = table.UpdateOrAddData(new[]
+        {
+            new Dictionary<string, object?> { ["Code"] = "P-001", ["Stock"] = 99 },
+            new Dictionary<string, object?> { ["Code"] = "N-001", ["Name"] = "New product", ["Category"] = "Fruit", ["Price"] = "150" },
+        });
+        // </upsert>
+
+        Log($"Rows returned: {rows.Count}, rows in the table: {table.GetDataCount()}");
+        Log($"P-001 stock: {table.GetRow("P-001")!.GetValue("Stock")}");
+        var last = table.GetRows()[table.GetDataCount() - 1];
+        Log($"Last row: {last.GetValue("Code")} {last.GetValue("Name")} (data type {last.Data.GetType().Name}, price {last.GetValue("Price")})");
+
+        // <replacedata>
+        // Replace all the data. The scroll position and the current page stay where they are
+        table.ReplaceData(new List<Product>
+        {
+            new() { Code = "S-001", Name = "Replacement product A", Category = "Snacks", Price = 120 },
+            new() { Code = "S-002", Name = "Replacement product B", Category = "Snacks", Price = 90 },
+        });
+        // </replacedata>
+
+        Log($"After ReplaceData: {table.GetDataCount()} rows");
     }
 
     private void Log(string text) => _log.Add(text);

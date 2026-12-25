@@ -126,6 +126,49 @@ public class InteractionTests
     });
 
     [Fact]
+    public void Esc_in_header_filter_box_restores_the_previous_filter() => Sta(() =>
+    {
+        // Gridulator: Esc discards the typed text and restores the value from before the box opened
+        // (upstream's header filter cancel() is a no-op; the browser's search box clears itself on Esc).
+        using var f = new Fixture();
+        var col = f.Grid.Table!.GetColumn("col")!;
+        f.Grid.Table.Filter.SetHeaderFilterValue(col, "red");
+        var before = f.Grid.Table.GetRows(RowRange.Active).Count;
+        var r = f.View.GetHeaderFilterRect(col);
+        f.Grid.Controller!.PointerDown(r.X + 5, r.Y + (r.Height / 2), Input.PointerButton.Left, Input.KeyModifiers.None, 1);
+        f.Grid.Controller.PointerUp(r.X + 5, r.Y + (r.Height / 2), Input.PointerButton.Left, Input.KeyModifiers.None);
+        Fixture.Flush();
+        var box = Assert.IsType<TextBox>(f.Editor);
+        box.Text = "pink";
+        f.Key(Key.Escape);
+        Assert.Null(f.Editor);
+        Assert.Equal("red", col.HeaderFilterValue);
+        Assert.Equal(before, f.Grid.Table.GetRows(RowRange.Active).Count);
+    });
+
+    [Fact]
+    public void Esc_in_list_header_filter_restores_the_previous_filter() => Sta(() =>
+    {
+        // Gridulator: Esc in the list header filter restores the value from before the box opened, even after a
+        // selection in the list was applied (same as the text header filter).
+        using var f = new Fixture();
+        var col = f.Grid.Table!.GetColumn("gender")!;
+        f.Grid.Table.Filter.SetHeaderFilterValue(col, "male");
+        var before = f.Grid.Table.GetRows(RowRange.Active).Count;
+        var r = f.View.GetHeaderFilterRect(col);
+        f.Grid.Controller!.PointerDown(r.X + 5, r.Y + (r.Height / 2), Input.PointerButton.Left, Input.KeyModifiers.None, 1);
+        f.Grid.Controller.PointerUp(r.X + 5, r.Y + (r.Height / 2), Input.PointerButton.Left, Input.KeyModifiers.None);
+        Fixture.Flush();
+        var combo = Assert.IsType<ComboBox>(f.Editor);
+        combo.SelectedItem = combo.Items.OfType<KeyValuePair<object?, string>>().Single(kv => Equals(kv.Key, "female"));
+        Assert.Equal("female", col.HeaderFilterValue); // a selection applies at once
+        f.Key(Key.Escape);
+        Assert.Null(f.Editor);
+        Assert.Equal("male", col.HeaderFilterValue);
+        Assert.Equal(before, f.Grid.Table.GetRows(RowRange.Active).Count);
+    });
+
+    [Fact]
     public void Tab_in_an_editor_commits_and_edits_the_next_cell() => Sta(() =>
     {
         using var f = new Fixture();
@@ -155,5 +198,30 @@ public class InteractionTests
         Assert.False(f.Grid.IsTabStop);
         Assert.True(f.Surface.Focusable);
         Assert.True(KeyboardNavigation.GetIsTabStop(f.Surface));
+    });
+
+    [Fact]
+    public void Hit_testing_and_FocusedCell_are_public() => Sta(() =>
+    {
+        using var f = new Fixture();
+        var name = f.Grid.Table!.GetColumn("name")!;
+        var row = f.View.Rows.OfType<Row>().ElementAt(1);
+
+        // Points are relative to the control; the surface sits inside the template's border.
+        var point = f.Surface.TranslatePoint(new Point(f.View.GetColumnViewX(name) + 5, f.View.GetRowViewTop(1) + 3), f.Grid);
+        Assert.Same(row.GetCell(name), f.Grid.GetCellAt(point));
+        Assert.Same(row, f.Grid.GetRowAt(point));
+        Assert.Same(name, f.Grid.GetColumnAt(point));
+        var header = f.Surface.TranslatePoint(new Point(f.View.GetColumnViewX(name) + 5, 5), f.Grid);
+        Assert.Same(name, f.Grid.GetColumnAt(header));
+        Assert.Null(f.Grid.GetCellAt(header));
+
+        Cell? changed = null;
+        f.Grid.Table.FocusedCellChanged += (_, e) => changed = e.NewCell;
+        f.Grid.FocusedCell = row.GetCell(name);
+        Assert.Same(row.GetCell(name), f.Grid.FocusedCell);
+        Assert.Same(row.GetCell(name), changed);
+        f.Key(Key.Down);
+        Assert.Same(f.View.Rows.OfType<Row>().ElementAt(2), f.Grid.FocusedCell!.Row);
     });
 }

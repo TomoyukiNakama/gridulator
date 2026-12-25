@@ -127,7 +127,7 @@ public sealed class GroupingCode : DocExample
         vegetables.Show();
 
         // グループ化をやめる
-        table.Groups.SetGroupBy(Array.Empty<string>());
+        table.Groups.SetGroupBy();
         // </code>
         Log($"グループ化しているか: {table.Groups.IsEnabled}");
     }

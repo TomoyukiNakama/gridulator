@@ -165,7 +165,8 @@ public sealed class SelectRowModule : GridModule
             if (a < 0) a = b;
             var from = Math.Min(a, b);
             var to = Math.Max(a, b);
-            var range = display.Skip(from).Take(to - from + 1).OfType<Row>().ToList();
+            // A frozen row is not among the display rows: Shift+click on it selects just that row.
+            var range = b < 0 ? new List<Row> { row } : display.Skip(from).Take(to - from + 1).OfType<Row>().ToList();
             if (ctrl)
             {
                 foreach (var r in range)

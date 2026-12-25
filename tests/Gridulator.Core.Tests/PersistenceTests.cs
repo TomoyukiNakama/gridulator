@@ -124,4 +124,92 @@ public class PersistenceTests
         var t = TestData.PeopleTable(o => o.InitialState = """{"version":2,"future":{"x":[1,true,null]},"sort":[{"field":"age","dir":"desc","extra":1}]}""");
         Assert.Equal(SortDirection.Desc, t.Sort.GetSorters().Single().Dir);
     }
+
+    [Fact]
+    public void Column_defined_hidden_and_shown_later_is_saved_and_restored_visible()
+    {
+        // #44. Upstream parseColumns saves the current column.visible, not the definition's visible option.
+        var first = TestData.PeopleTable(o => o.Columns[2].Visible = false);
+        first.GetColumn("col")!.Show();
+        var saved = first.Persistence.Save(PersistenceParts.Columns);
+
+        var second = TestData.PeopleTable(o =>
+        {
+            o.Columns[2].Visible = false;
+            o.InitialState = saved;
+        });
+        Assert.True(second.GetColumn("col")!.Visible);
+
+        var live = TestData.PeopleTable(o => o.Columns[2].Visible = false);
+        live.Persistence.Restore(saved);
+        Assert.True(live.GetColumn("col")!.Visible);
+    }
+
+    [Fact]
+    public void Column_hidden_at_runtime_is_saved_hidden()
+    {
+        var t = TestData.PeopleTable();
+        t.GetColumn("age")!.Hide();
+        Assert.Contains("\"visible\":false", t.Persistence.Save(PersistenceParts.Columns));
+    }
+
+    [Fact]
+    public void Width_is_not_saved_before_the_first_layout_so_restore_keeps_the_definition_width()
+    {
+        // #45. Before the first layout every width is 0. Upstream saves getWidth() after the table is built; a 0 here
+        // means "not known yet", so it is omitted and restoring keeps the definition width (not the minimum width).
+        var first = TestData.PeopleTable(o => o.Columns[0].Width = 180);
+        var saved = first.Persistence.Save(PersistenceParts.Columns);
+        Assert.DoesNotContain("\"width\"", saved);
+
+        var second = TestData.PeopleTable(o =>
+        {
+            o.Columns[0].Width = 180;
+            o.InitialState = saved;
+        });
+        new GridView(second).SetViewport(1000, 400);
+        Assert.Equal(180, second.GetColumn("name")!.Width);
+        Assert.True(second.GetColumn("age")!.Width > second.GetColumn("age")!.MinWidth);
+    }
+
+    [Fact]
+    public void Never_shown_column_saves_no_width_and_gets_a_real_width_when_shown_after_restore()
+    {
+        // #45. A column hidden since creation was never laid out (width 0); its width is omitted, not saved as 0.
+        var first = TestData.PeopleTable(o => o.Columns[2].Visible = false);
+        new GridView(first).SetViewport(1000, 400);
+        first.GetColumn("name")!.SetWidth(150);
+        var saved = first.Persistence.Save(PersistenceParts.Columns);
+        Assert.Contains("\"width\":150", saved);
+        Assert.DoesNotContain("\"width\":0", saved);
+
+        var second = TestData.PeopleTable(o =>
+        {
+            o.Columns[2].Visible = false;
+            o.InitialState = saved;
+        });
+        var view = new GridView(second);
+        view.SetViewport(1000, 400);
+        Assert.Equal(150, second.GetColumn("name")!.Width);
+        second.GetColumn("col")!.Show();
+        view.Update();
+        Assert.True(second.GetColumn("col")!.Width > second.GetColumn("col")!.MinWidth);
+    }
+
+    [Fact]
+    public void Column_hidden_after_layout_keeps_its_width_in_the_saved_state()
+    {
+        // Upstream saves getWidth() for hidden columns too; a known width is kept so showing it again restores the size.
+        var first = TestData.PeopleTable();
+        new GridView(first).SetViewport(1000, 400);
+        first.GetColumn("age")!.SetWidth(90);
+        first.GetColumn("age")!.Hide();
+        var saved = first.Persistence.Save(PersistenceParts.Columns);
+
+        var second = TestData.PeopleTable(o => o.InitialState = saved);
+        Assert.False(second.GetColumn("age")!.Visible);
+        second.GetColumn("age")!.Show();
+        new GridView(second).SetViewport(1000, 400);
+        Assert.Equal(90, second.GetColumn("age")!.Width);
+    }
 }

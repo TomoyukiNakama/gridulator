@@ -183,10 +183,12 @@ public sealed class DataTreeModule : GridModule
         }
         else
         {
+            // Upstream replaces a missing (or non-array) child field with a new array. Here the new collection
+            // has the type the field needs (e.g. ObservableCollection<T>, T[] or List<T> for IList<T>).
             var copy = current is IEnumerable e and not string and not IDictionary<string, object?> ? e.Cast<object?>().ToList() : new List<object?>();
             if (top) copy.Insert(0, data);
             else copy.Add(data);
-            Accessor.SetValue(parent.Data, copy);
+            Accessor.SetValue(parent.Data, CreateChildCollection(parent, current, copy));
         }
 
         parent.TreeChildRows = null;
@@ -220,8 +222,8 @@ public sealed class DataTreeModule : GridModule
         {
             var copy = ((IEnumerable)current!).Cast<object?>().ToList();
             copy.RemoveAt(index);
-            Accessor.SetValue(parent.Data, copy);
             remainingCount = copy.Count;
+            if (remainingCount > 0) Accessor.SetValue(parent.Data, CreateChildCollection(parent, current, copy));
         }
 
         // Upstream deletes the child field when the last child goes.
@@ -238,6 +240,67 @@ public sealed class DataTreeModule : GridModule
             parent.TreeChildRows = siblings.Where(s => s != child).ToList();
             parent.TreeChildSource = ChildValue(parent);
         }
+    }
+
+    /// <summary>
+    /// A new collection holding <paramref name="items"/> that can be stored in the parent's child field: the field's
+    /// declared type when the data is a typed object, else the type of an existing array, else <c>List&lt;object?&gt;</c>.
+    /// </summary>
+    private object CreateChildCollection(Row parent, object? current, List<object?> items)
+    {
+        var type = Accessor.GetMemberType(parent.Data);
+        if (type is null || type == typeof(object)) type = current is Array ? current.GetType() : null;
+        return type is null ? items : CreateCollection(type, items);
+    }
+
+    /// <summary>
+    /// Creates a collection of <paramref name="type"/> holding <paramref name="items"/>. Arrays become a new array;
+    /// interfaces such as <c>IList&lt;T&gt;</c>, <c>ICollection&lt;T&gt;</c>, <c>IEnumerable&lt;T&gt;</c> or
+    /// <c>IReadOnlyList&lt;T&gt;</c> become <c>List&lt;T&gt;</c>; concrete types such as
+    /// <c>ObservableCollection&lt;T&gt;</c> are created with their parameterless constructor.
+    /// </summary>
+    internal static object CreateCollection(Type type, IList<object?> items)
+    {
+        if (type is null) throw new ArgumentNullException(nameof(type));
+        if (items is null) throw new ArgumentNullException(nameof(items));
+        if (type.IsArray)
+        {
+            var array = Array.CreateInstance(type.GetElementType()!, items.Count);
+            for (var i = 0; i < items.Count; i++) array.SetValue(items[i], i);
+            return array;
+        }
+
+        var elementType = ElementType(type);
+        var concrete = type;
+        if (type.IsInterface || type.IsAbstract)
+        {
+            concrete = elementType is null ? typeof(List<object>) : typeof(List<>).MakeGenericType(elementType);
+            if (!type.IsAssignableFrom(concrete))
+                throw new InvalidOperationException($"Cannot create a child collection of type '{type}'. Set the field to an empty collection first.");
+        }
+
+        var collection = Activator.CreateInstance(concrete)
+            ?? throw new InvalidOperationException($"Cannot create a child collection of type '{type}'.");
+        if (collection is IList list)
+        {
+            foreach (var item in items) list.Add(item);
+            return collection;
+        }
+
+        var add = elementType is null ? null : typeof(ICollection<>).MakeGenericType(elementType).GetMethod(nameof(ICollection<object>.Add));
+        if (add is null || !add.DeclaringType!.IsAssignableFrom(concrete))
+            throw new InvalidOperationException($"Cannot add child rows to a collection of type '{type}'.");
+        foreach (var item in items) add.Invoke(collection, new[] { item });
+        return collection;
+    }
+
+    private static Type? ElementType(Type type)
+    {
+        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(IEnumerable<>)) return type.GetGenericArguments()[0];
+        return type.GetInterfaces()
+            .Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IEnumerable<>))
+            .Select(i => i.GetGenericArguments()[0])
+            .FirstOrDefault();
     }
 
     // ---------------- geometry shared by painter and controller ----------------

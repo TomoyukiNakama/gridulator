@@ -42,6 +42,8 @@
       href: features/pagination.md
     - name: ツリー表示
       href: features/data-tree.md
+    - name: 行の固定
+      href: features/frozen-rows.md
     - name: データ連動
       href: features/binding.md
     - name: 行の追加・削除・更新
@@ -58,5 +60,7 @@
       href: features/localization.md
     - name: クリック等のイベント
       href: features/events.md
+    - name: メニューとポップアップ
+      href: features/menus.md
 - name: English
   href: ../index.md

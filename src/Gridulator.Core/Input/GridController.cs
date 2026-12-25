@@ -1,5 +1,5 @@
 // Interaction rules ported from Tabulator (MIT): Sort header clicks, ResizeColumns, MoveColumns,
-// SelectRow, Edit triggers, GroupRows toggles, Page buttons and Keybindings (src/js/modules/*).
+// SelectRow, Edit triggers, GroupRows toggles, Page buttons, Keybindings, and when Menu / Popup open (src/js/modules/*).
 using Gridulator.Data;
 using Gridulator.Layout;
 using Gridulator.Modules;
@@ -21,6 +21,11 @@ internal sealed class GridController
     private double _pressX;
     private double _pressY;
     private Cell? _pressCell;
+    private Cell? _contextCell;
+    private HitArea _contextArea;
+    private Column? _contextColumn;
+    private GroupRow? _contextGroup;
+    private int _pressClickCount;
     private DisplayRow? _pressRow;
     private FooterButton? _pressButton;
     private double _resizeStartWidth;
@@ -44,6 +49,7 @@ internal sealed class GridController
         Cell,
         Group,
         Button,
+        HeaderMenuButton,
     }
 
     /// <summary>The view.</summary>
@@ -55,20 +61,33 @@ internal sealed class GridController
     /// <summary>A link cell was clicked (the platform may open the URL).</summary>
     public event EventHandler<string>? LinkClicked;
 
-    /// <summary>The focused cell changed.</summary>
-    public event EventHandler? FocusChanged;
-
     // ---------------- pointer ----------------
 
     /// <summary>Pointer pressed.</summary>
     public void PointerDown(double x, double y, PointerButton button, KeyModifiers modifiers, int clickCount)
     {
         _host.FocusGrid();
+        if (PageSizeMenuPointerDown(x, y, button)) return;
+
+        if (button == PointerButton.Right)
+        {
+            // Remembered for CellContextMenu / RowContextMenu and the context menus, raised on release over the same target.
+            // A right click does not move the focus or change the selection (upstream selects rows on "click", which the
+            // right button does not fire).
+            var pressed = View.HitTest(x, y);
+            _contextCell = pressed.Cell;
+            _contextArea = pressed.Area;
+            _contextColumn = pressed.Column;
+            _contextGroup = pressed.Group;
+            return;
+        }
+
         if (button != PointerButton.Left) return;
         var hit = View.HitTest(x, y);
         _pending = Pending.None;
         _pressX = x;
         _pressY = y;
+        _pressClickCount = clickCount;
 
         switch (hit.Area)
         {
@@ -78,7 +97,7 @@ internal sealed class GridController
                     // Double-click on a resize handle fits the column to its data (ResizeColumns).
                     var c = hit.Column!;
                     c.WidthFixed = false;
-                    Table.Columns.SetWidth(c, ColumnLayout.InitialWidth(Table, c, View.ViewportWidth, View.Measurer));
+                    Table.Columns.SetWidth(c, ColumnLayout.InitialWidth(Table, c, View.PercentBaseWidth, View.Measurer));
                     return;
                 }
 
@@ -94,7 +113,15 @@ internal sealed class GridController
                 _pressColumn = hit.Column;
                 return;
 
+            case HitArea.HeaderMenuButton:
+                // Upstream stops propagation on the button: no sort, no column-click, no column move.
+                _pending = Pending.HeaderMenuButton;
+                _pressColumn = hit.Column;
+                return;
+
             case HitArea.HeaderFilter:
+                _headerFilterColumn = hit.Column;
+                _headerFilterOriginal = hit.Column!.HeaderFilterValue;
                 _host.ShowHeaderFilterEditor(hit.Column!, hit.Bounds);
                 return;
 
@@ -112,8 +139,12 @@ internal sealed class GridController
                 if (clickCount >= 2)
                 {
                     Table.RaiseCellDoubleClick(new CellClickEventArgs(cell, modifiers));
-                    if (Table.Options.EditTriggerEvent == EditTrigger.DoubleClick) BeginEdit(cell, null);
+                    Table.RaiseRowDoubleClick(new RowClickEventArgs(cell.Row, cell, modifiers));
                     _pending = Pending.None;
+
+                    // Differs from Tabulator: a double-click menu or popup replaces the editor a double click would open.
+                    if (OpenMenuOrPopup(MenuTrigger.DoubleClick, CellTargets(cell), x, y)) return;
+                    if (Table.Options.EditTriggerEvent == EditTrigger.DoubleClick) BeginEdit(cell, null);
                     return;
                 }
 
@@ -140,9 +171,106 @@ internal sealed class GridController
         }
     }
 
+    // ---------------- page size selector ----------------
+
+    // Upstream shows a <select> (paginationSizeSelector). Here the box and its drop-down list are drawn by GridPainter,
+    // so the selector works the same on every platform. Returns true when the press was used by the selector.
+    private bool PageSizeMenuPointerDown(double x, double y, PointerButton button)
+    {
+        var hit = View.HitTest(x, y);
+        if (View.PageSizeMenuOpen)
+        {
+            // A press anywhere closes the list; a press on an item also picks it.
+            var item = hit.Area == HitArea.PageSizeMenuItem && button == PointerButton.Left ? hit.MenuItem : -1;
+            ClosePageSizeMenu();
+            if (item >= 0) SelectPageSize(item);
+            return true;
+        }
+
+        if (hit.Area != HitArea.PageSizeSelector || button != PointerButton.Left) return false;
+        if (!_host.CommitActiveEditor()) return true;
+        View.PageSizeMenuOpen = true;
+        View.PageSizeMenuHighlight = IndexOfSize(View.Table.Pages.Size);
+        View.Invalidate();
+        return true;
+    }
+
+    private int IndexOfSize(int size)
+    {
+        for (var i = 0; i < View.PageSizes.Count; i++)
+        {
+            if (View.PageSizes[i] == size) return i;
+        }
+
+        return -1;
+    }
+
+    private void ClosePageSizeMenu()
+    {
+        if (!View.PageSizeMenuOpen) return;
+        View.PageSizeMenuOpen = false;
+        View.PageSizeMenuHighlight = -1;
+        View.Invalidate();
+    }
+
+    private void SelectPageSize(int index)
+    {
+        if (index < 0 || index >= View.PageSizes.Count) return;
+        var size = View.PageSizes[index];
+
+        // Upstream "change" handler: setPageSize(value) then setPage(1).
+        Table.Pages.SetPageSize(size);
+    }
+
+    private bool PageSizeMenuKeyDown(GridKey key)
+    {
+        if (!View.PageSizeMenuOpen) return false;
+        var count = View.PageSizes.Count;
+        switch (key)
+        {
+            case GridKey.Up:
+                View.PageSizeMenuHighlight = Math.Max(0, View.PageSizeMenuHighlight - 1);
+                break;
+            case GridKey.Down:
+                View.PageSizeMenuHighlight = Math.Min(count - 1, View.PageSizeMenuHighlight + 1);
+                break;
+            case GridKey.Home:
+                View.PageSizeMenuHighlight = 0;
+                break;
+            case GridKey.End:
+                View.PageSizeMenuHighlight = count - 1;
+                break;
+            case GridKey.Enter:
+                var item = View.PageSizeMenuHighlight;
+                ClosePageSizeMenu();
+                SelectPageSize(item);
+                return true;
+            case GridKey.Escape:
+            case GridKey.Tab:
+                ClosePageSizeMenu();
+                return true;
+        }
+
+        View.Invalidate();
+        return true;
+    }
+
     /// <summary>Pointer moved (with or without the primary button held).</summary>
     public void PointerMove(double x, double y, bool primaryDown, KeyModifiers modifiers)
     {
+        if (View.PageSizeMenuOpen)
+        {
+            var over = View.HitTest(x, y);
+            if (over.Area == HitArea.PageSizeMenuItem && over.MenuItem != View.PageSizeMenuHighlight)
+            {
+                View.PageSizeMenuHighlight = over.MenuItem;
+                View.Invalidate();
+            }
+
+            _host.SetCursor(GridCursor.Default);
+            return;
+        }
+
         if (primaryDown && _pending == Pending.Resize && _pressColumn is not null)
         {
             var width = ColumnManager.Clamp(_pressColumn, _resizeStartWidth + (x - _pressX));
@@ -185,6 +313,7 @@ internal sealed class GridController
         var hoverHeader = hit.Area == HitArea.Header ? hit.Column : null;
         var hoverButton = hit.Area == HitArea.FooterButton ? hit.Button : null;
         var changed = hoverRow != View.HoverRow || hoverHeader != View.HoverHeader || hoverButton != View.HoverButton;
+        var oldRow = View.HoverRow;
         View.HoverRow = hoverRow;
         View.HoverHeader = hoverHeader;
         View.HoverButton = hoverButton;
@@ -193,13 +322,23 @@ internal sealed class GridController
         {
             HitArea.ColumnResizeHandle => GridCursor.ResizeHorizontal,
             HitArea.Header when hit.Column!.IsSortable => GridCursor.Hand,
+            HitArea.HeaderMenuButton => GridCursor.Hand,
             HitArea.GroupHeader when Table.Options.GroupToggleOnHeaderClick => GridCursor.Hand,
             HitArea.FooterButton when hit.Button!.Enabled => GridCursor.Hand,
+            HitArea.PageSizeSelector => GridCursor.Hand,
             HitArea.Cell when hit.Row is { } r && Table.Selection.IsSelectable(r) => GridCursor.Hand,
             _ => GridCursor.Default,
         };
         _host.SetCursor(cursor);
         if (changed) View.Invalidate();
+        if (oldRow != hoverRow) RaiseRowHover(oldRow, hoverRow);
+    }
+
+    // Upstream rowMouseEnter / rowMouseLeave: data rows only (group headers have their own events upstream).
+    private void RaiseRowHover(DisplayRow? oldRow, DisplayRow? newRow)
+    {
+        if (oldRow is Row left && !left.IsDeleted) Table.RaiseRowMouseLeave(left);
+        if (newRow is Row entered) Table.RaiseRowMouseEnter(entered);
     }
 
     private void UpdateMoveTarget(double x)
@@ -244,6 +383,36 @@ internal sealed class GridController
     /// <summary>Pointer released.</summary>
     public void PointerUp(double x, double y, PointerButton button, KeyModifiers modifiers)
     {
+        if (button == PointerButton.Right)
+        {
+            var pressed = _contextCell;
+            var pressedArea = _contextArea;
+            var pressedColumn = _contextColumn;
+            var pressedGroup = _contextGroup;
+            _contextCell = null;
+            _contextColumn = null;
+            _contextGroup = null;
+            _contextArea = HitArea.None;
+            var released = View.HitTest(x, y);
+            if (pressed is not null && released.Cell == pressed)
+            {
+                // Upstream dispatches cell-contextmenu, then row-contextmenu, for the same browser event.
+                Table.RaiseCellContextMenu(new CellClickEventArgs(pressed, modifiers));
+                Table.RaiseRowContextMenu(new RowClickEventArgs(pressed.Row, pressed, modifiers));
+                OpenMenuOrPopup(MenuTrigger.Context, CellTargets(pressed), x, y);
+            }
+            else if (pressedColumn is not null && IsHeaderArea(pressedArea) && IsHeaderArea(released.Area) && released.Column == pressedColumn)
+            {
+                OpenMenuOrPopup(MenuTrigger.Context, new[] { GridComponent.ForColumn(pressedColumn) }, x, y);
+            }
+            else if (pressedGroup is not null && pressedArea == HitArea.GroupHeader && released.Group == pressedGroup)
+            {
+                OpenMenuOrPopup(MenuTrigger.Context, new[] { GridComponent.ForGroup(pressedGroup) }, x, y);
+            }
+
+            return;
+        }
+
         if (button != PointerButton.Left) return;
         var pending = _pending;
         _pending = Pending.None;
@@ -271,7 +440,9 @@ internal sealed class GridController
                 var column = _pressColumn!;
                 if (column.Definition.Formatter == "rowSelection" && Table.Selection.IsEnabled)
                 {
-                    if (Table.Selection.HeaderCheckState() == true) Table.Selection.DeselectAll();
+                    // Upstream rowSelection header checkbox: deselect when any row is selected, else select all.
+                    // (Comparing with "all selected" never clears when SelectableRowsCheck blocks some rows.)
+                    if (Table.Selection.SelectedRows.Count > 0) Table.Selection.DeselectAll();
                     else Table.Selection.SelectAll();
                 }
                 else if (column.IsSortable)
@@ -281,14 +452,21 @@ internal sealed class GridController
                 }
 
                 Table.RaiseHeaderClick(new HeaderClickEventArgs(column));
+                OpenClickMenuOrPopup(new[] { GridComponent.ForColumn(column) }, x, y);
+                return;
+
+            case Pending.HeaderMenuButton when hit.Area == HitArea.HeaderMenuButton && hit.Column == _pressColumn:
+                OpenMenuOrPopup(MenuTrigger.HeaderButton, new[] { GridComponent.ForColumn(_pressColumn!) }, x, y);
                 return;
 
             case Pending.Cell when hit.Cell is { } cell && cell == _pressCell:
-                OnCellClick(cell, modifiers, wasDragSelecting, shift, ctrl);
+                OnCellClick(cell, modifiers, wasDragSelecting, shift, ctrl, x, y);
                 return;
 
             case Pending.Group when hit.DisplayRow == _pressRow && _pressRow is GroupRow group:
+                // Upstream toggles the group from its own click listener and opens groupClickMenu from group-click: both happen.
                 if (Table.Options.GroupToggleOnHeaderClick) group.Toggle();
+                OpenClickMenuOrPopup(new[] { GridComponent.ForGroup(group) }, x, y);
                 return;
 
             case Pending.Button when hit.Button is { } b && b.Text == _pressButton?.Text && b.Page == _pressButton.Page:
@@ -297,7 +475,7 @@ internal sealed class GridController
         }
     }
 
-    private void OnCellClick(Cell cell, KeyModifiers modifiers, bool wasDragSelecting, bool shift, bool ctrl)
+    private void OnCellClick(Cell cell, KeyModifiers modifiers, bool wasDragSelecting, bool shift, bool ctrl, double x, double y)
     {
         var isSelectionColumn = cell.Column.Definition.Formatter == "rowSelection";
         if (isSelectionColumn)
@@ -309,7 +487,13 @@ internal sealed class GridController
             Table.Selection.HandleRowClick(cell.Row, shift, ctrl);
         }
 
+        // Upstream dispatches cell-click, then row-click, for the same browser event. Differs from Tabulator: upstream's
+        // editor stops the click when it opens the editor, so neither event fires there; Gridulator raises both first.
         Table.RaiseCellClick(new CellClickEventArgs(cell, modifiers));
+        Table.RaiseRowClick(new RowClickEventArgs(cell.Row, cell, modifiers));
+
+        // Differs from Tabulator: upstream opens a click menu and the editor for the same click; Gridulator opens only the menu.
+        if (OpenMenuOrPopup(MenuTrigger.Click, CellTargets(cell), x, y)) return;
 
         if (!isSelectionColumn && Table.Options.EditTriggerEvent != EditTrigger.DoubleClick && Table.Edit.IsEditable(cell))
         {
@@ -320,15 +504,76 @@ internal sealed class GridController
         if (Table.Format.Format(cell) is TextContent { Url: { } url }) LinkClicked?.Invoke(this, url);
     }
 
+    // ---------------- menus and popups ----------------
+
+    private static bool IsHeaderArea(HitArea area) => area is HitArea.Header or HitArea.HeaderMenuButton;
+
+    // Upstream dispatches cell-* before row-* for the same event; the cell's menu wins (Menu's nestedMenuBlock).
+    private static GridComponent[] CellTargets(Cell cell) => new[] { GridComponent.ForCell(cell), GridComponent.ForRow(cell.Row, cell) };
+
+    // The second click of a double click opens the double-click menu when there is one, otherwise the click menu.
+    private void OpenClickMenuOrPopup(GridComponent[] targets, double x, double y)
+    {
+        if (_pressClickCount >= 2 && OpenMenuOrPopup(MenuTrigger.DoubleClick, targets, x, y)) return;
+        OpenMenuOrPopup(MenuTrigger.Click, targets, x, y);
+    }
+
+    /// <summary>
+    /// Opens the first menu or popup that applies, trying the targets in order and, for each, the menu before the popup.
+    /// Differs from Tabulator: upstream can open a cell menu and a row popup (or a menu and a popup) for one click;
+    /// Gridulator opens one. An open cell editor is committed first; nothing opens when validation blocks that.
+    /// Returns true when something was opened.
+    /// </summary>
+    internal bool OpenMenuOrPopup(MenuTrigger trigger, IEnumerable<GridComponent> targets, double x, double y)
+    {
+        foreach (var target in targets)
+        {
+            if (Table.Menu.Build(target, trigger) is { } menu)
+            {
+                if (!_host.CommitActiveEditor()) return false;
+                ClosePageSizeMenu();
+                Table.Menu.OnOpened(menu);
+                _host.ShowMenu(menu, x, y);
+                return true;
+            }
+
+            if (Table.Popup.Build(target, trigger) is { } popup)
+            {
+                if (!_host.CommitActiveEditor()) return false;
+                ClosePageSizeMenu();
+                Table.Popup.OnOpened(popup);
+                _host.ShowPopup(popup, x, y);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// The context-menu key or Shift+F10: opens the cell (or row) context menu or popup of the focused cell below the
+    /// cell. Upstream has no keyboard access to menus; Gridulator adds it.
+    /// </summary>
+    private bool OpenFocusedCellMenu()
+    {
+        if (View.FocusedCell is not { } cell || cell.Row.IsDeleted || View.IndexOf(cell.Row) < 0) return false;
+        View.ScrollToCell(cell);
+        var rect = View.GetCellRect(cell);
+        if (rect.IsEmpty) return false;
+        return OpenMenuOrPopup(MenuTrigger.Context, CellTargets(cell), rect.X, rect.Bottom);
+    }
+
     /// <summary>The pointer left the control.</summary>
     public void PointerLeave()
     {
         if (View.HoverRow is null && View.HoverHeader is null && View.HoverButton is null) return;
+        var oldRow = View.HoverRow;
         View.HoverRow = null;
         View.HoverHeader = null;
         View.HoverButton = null;
         _host.SetCursor(GridCursor.Default);
         View.Invalidate();
+        RaiseRowHover(oldRow, null);
     }
 
     /// <summary>
@@ -336,6 +581,7 @@ internal sealed class GridController
     /// </summary>
     public void Wheel(double deltaX, double deltaY, KeyModifiers modifiers)
     {
+        ClosePageSizeMenu();
         if ((modifiers & KeyModifiers.Shift) != 0 && deltaX == 0)
         {
             deltaX = deltaY;
@@ -350,6 +596,8 @@ internal sealed class GridController
     /// <summary>A key was pressed while the grid (not an editor) had focus. Returns true if handled.</summary>
     public bool KeyDown(GridKey key, KeyModifiers modifiers)
     {
+        if (PageSizeMenuKeyDown(key)) return true;
+        if (key == GridKey.ContextMenu) return OpenFocusedCellMenu();
         if (!Table.Options.Keybindings) return false;
         var ctrl = (modifiers & KeyModifiers.Control) != 0;
         var shift = (modifiers & KeyModifiers.Shift) != 0;
@@ -456,7 +704,7 @@ internal sealed class GridController
     {
         string text;
         if (Table.Selection.SelectedRows.Count > 0) text = Table.Clipboard.CopyText("selected");
-        else if (View.FocusedCell is { } cell) text = Table.Clipboard.CellText(cell);
+        else if (View.FocusedCell is { } cell) text = Table.Clipboard.CopyCellText(cell);
         else text = Table.Clipboard.CopyText();
         _host.SetClipboardText(text);
     }
@@ -485,12 +733,8 @@ internal sealed class GridController
         if (cell.Column.Definition.Editor == "tickCross")
         {
             if (!Table.Edit.BeginEdit(cell)) return false;
-            var p = cell.Column.Definition.EditorParams;
-            object? next;
-            if (p is not null && p.ContainsKey("trueValue"))
-                next = Equals(cell.Value, p["trueValue"]) ? p.Get<object>("falseValue") : p["trueValue"];
-            else
-                next = !JsValue.IsTruthy(cell.Value);
+            // Upstream tickCross editor: flip the checkbox; EditModule maps the state to trueValue / falseValue.
+            var next = !EditModule.IsTickCrossChecked(cell.Column.Definition.EditorParams, cell.Value);
             Table.Edit.Commit(next);
             return true;
         }
@@ -533,13 +777,39 @@ internal sealed class GridController
 
     private void EditNext(Cell from, int direction)
     {
-        View.FocusedCell = from;
-        var next = MoveFocusLinear(direction, editableOnly: true);
+        var next = MoveFocusLinear(direction, editableOnly: true, from);
         if (next is not null) BeginEdit(next, null);
     }
 
     /// <summary>Applies a header filter value typed in the platform's header filter editor.</summary>
     public void SetHeaderFilterValue(Column column, object? value) => Table.Filter.SetHeaderFilterValue(column, value);
+
+    private Column? _headerFilterColumn;
+    private object? _headerFilterOriginal;
+
+    /// <summary>
+    /// Applies the value of the open header filter editor if it differs from the current one (empty text means no
+    /// filter). Used for live filtering, Enter and leaving the editor.
+    /// </summary>
+    internal void UpdateHeaderFilterValue(Column column, object? value)
+    {
+        if (value is string s && s.Length == 0) value = null;
+        var current = column.HeaderFilterValue;
+        if (!JsValue.LooseEquals(value, current) || (value is null) != (current is null)) SetHeaderFilterValue(column, value);
+    }
+
+    /// <summary>
+    /// Esc in a header filter editor: restores the value the header filter had when the editor was opened, so the
+    /// typed text (even if live filtering already applied it) is discarded. The platform then closes the editor
+    /// without applying it. Upstream's header filter <c>cancel</c> is a no-op and the browser's search box clears
+    /// itself on Esc; Gridulator reverts instead, like Esc in a cell editor.
+    /// </summary>
+    internal void CancelHeaderFilterEdit(Column column)
+    {
+        if (column == _headerFilterColumn) UpdateHeaderFilterValue(column, _headerFilterOriginal);
+        _headerFilterColumn = null;
+        _headerFilterOriginal = null;
+    }
 
     // ---------------- focus navigation ----------------
 
@@ -554,15 +824,33 @@ internal sealed class GridController
 
         View.FocusedCell = cell;
         if (cell is not null && scroll) View.ScrollToCell(cell);
-        FocusChanged?.Invoke(this, EventArgs.Empty);
         View.Invalidate();
     }
 
-    private List<Row> DataRows() => View.Rows.OfType<Row>().ToList();
+    /// <summary>
+    /// Moves the focus for the platform controls' public <c>FocusedCell</c> property and scrolls the cell into view.
+    /// Null removes the focus. An open editor on another cell is committed first; returns false (focus unchanged)
+    /// when validation blocks that.
+    /// </summary>
+    /// <exception cref="ArgumentException">The cell is not shown by this view (another table, a deleted or filtered-out
+    /// row, or a hidden column).</exception>
+    public bool FocusCell(Cell? cell)
+    {
+        if (cell is not null && (cell.Table != Table || cell.Row.IsDeleted || !View.IsRowShown(cell.Row) || !Table.Columns.VisibleLeaves.Contains(cell.Column)))
+            throw new ArgumentException("The cell is not displayed by this grid.", nameof(cell));
+        if (Table.Edit.EditingCell is { } editing && editing != cell && !_host.CommitActiveEditor()) return false;
+        SetFocusedCell(cell, scroll: true);
+        return true;
+    }
+
+    // Keyboard navigation order: the frozen rows (top to bottom), then the data rows of the body.
+    // Differs from Tabulator: its navigation (Row.nextDisplayRow) only walks the display rows, so the arrow keys can
+    // neither reach nor leave a frozen row; here they move between the frozen rows and the body.
+    private List<Row> DataRows() => View.FrozenRows.Concat(View.Rows.OfType<Row>()).ToList();
 
     private Cell? FirstCell()
     {
-        var row = View.Rows.OfType<Row>().FirstOrDefault();
+        var row = DataRows().FirstOrDefault();
         var col = Table.Columns.VisibleLeaves.Count > 0 ? Table.Columns.VisibleLeaves[0] : null;
         return row is null || col is null ? null : row.GetCell(col);
     }
@@ -614,17 +902,17 @@ internal sealed class GridController
     private void MoveFocusToColumn(int index)
     {
         var cols = Table.Columns.VisibleLeaves;
-        var row = View.FocusedCell?.Row ?? View.Rows.OfType<Row>().FirstOrDefault();
+        var row = View.FocusedCell?.Row ?? DataRows().FirstOrDefault();
         if (row is null || cols.Count == 0) return;
         SetFocusedCell(row.GetCell(cols[Math.Max(0, Math.Min(cols.Count - 1, index))]), scroll: true);
     }
 
-    private Cell? MoveFocusLinear(int direction, bool editableOnly)
+    private Cell? MoveFocusLinear(int direction, bool editableOnly, Cell? from = null)
     {
         var rows = DataRows();
         var cols = Table.Columns.VisibleLeaves;
         if (rows.Count == 0 || cols.Count == 0) return null;
-        var current = View.FocusedCell;
+        var current = from ?? View.FocusedCell;
         var pos = current is null ? (direction > 0 ? -1 : rows.Count * cols.Count)
             : (rows.IndexOf(current.Row) * cols.Count) + IndexOf(cols, current.Column);
         var total = rows.Count * cols.Count;

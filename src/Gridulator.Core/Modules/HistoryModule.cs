@@ -24,7 +24,13 @@ public sealed class HistoryModule : GridModule
     /// <inheritdoc />
     public override string Name => "history";
 
-    /// <summary>Raised after undo or redo.</summary>
+    /// <summary>
+    /// Raised whenever the history changes: after an action is recorded, after <see cref="Undo"/> and
+    /// <see cref="Redo"/>, and after <see cref="Clear"/> removed actions. <see cref="UndoSize"/>,
+    /// <see cref="RedoSize"/>, <see cref="CanUndo"/> and <see cref="CanRedo"/> already have their new values.
+    /// Upstream raises <c>historyUndo</c> / <c>historyRedo</c> only for undo and redo; Gridulator raises this one
+    /// event for every change so that undo/redo buttons can be kept up to date from one place.
+    /// </summary>
     public event EventHandler? Changed;
 
     /// <summary>Number of undoable actions (Tabulator <c>getHistoryUndoSize</c>).</summary>
@@ -42,8 +48,10 @@ public sealed class HistoryModule : GridModule
     /// <summary>Clears the history (Tabulator <c>clearHistory</c>).</summary>
     public void Clear()
     {
+        if (_history.Count == 0) return;
         _history.Clear();
         _index = -1;
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     private void Record(HistoryAction action)
@@ -52,6 +60,7 @@ public sealed class HistoryModule : GridModule
         if (_index < _history.Count - 1) _history.RemoveRange(_index + 1, _history.Count - _index - 1);
         _history.Add(action);
         _index = _history.Count - 1;
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>Undoes the last action (Tabulator <c>undo</c>). Returns false if there is nothing to undo.</summary>
@@ -59,6 +68,9 @@ public sealed class HistoryModule : GridModule
     {
         if (!CanUndo) return false;
         var action = _history[_index];
+        // Move the index before replaying (upstream moves it after), so DataChanged handlers raised by the
+        // replay already see the new UndoSize / RedoSize.
+        _index--;
         Replay(() =>
         {
             switch (action.Type)
@@ -74,8 +86,7 @@ public sealed class HistoryModule : GridModule
                     Rebind(action.Row, row);
                     break;
             }
-        });
-        _index--;
+        }, () => _index++);
         Changed?.Invoke(this, EventArgs.Empty);
         return true;
     }
@@ -101,17 +112,22 @@ public sealed class HistoryModule : GridModule
                     Table.DeleteRowInternal(action.Row, recordHistory: false);
                     break;
             }
-        });
+        }, () => _index--);
         Changed?.Invoke(this, EventArgs.Empty);
         return true;
     }
 
-    private void Replay(Action a)
+    private void Replay(Action a, Action restoreIndex)
     {
         _replaying = true;
         try
         {
             a();
+        }
+        catch
+        {
+            restoreIndex();
+            throw;
         }
         finally
         {

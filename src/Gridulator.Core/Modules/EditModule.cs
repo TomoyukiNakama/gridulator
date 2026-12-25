@@ -251,13 +251,40 @@ public sealed class EditModule : GridModule
                 if (double.IsNaN(n)) return value;
                 return ToOriginalNumericType(req.InitialValue, n);
             case "tickCross":
-                if (value is bool) return value;
-                if (req.Params.ContainsKey("trueValue") && Equals(value, req.Params["trueValue"])) return value;
-                return JsValue.IsTruthy(value);
+                return NormalizeTickCross(req.Params, value);
             default:
                 return value;
         }
     }
+
+    /// <summary>
+    /// Upstream tickCross editor: the checkbox state becomes <c>trueValue</c> / <c>falseValue</c> when those params are
+    /// set, otherwise a plain boolean. Values already equal to <c>trueValue</c> or <c>falseValue</c> are kept as is.
+    /// </summary>
+    private static object? NormalizeTickCross(ParamBag p, object? value)
+    {
+        var trueSet = p.ContainsKey("trueValue");
+        var falseSet = p.ContainsKey("falseValue");
+        if (trueSet && SameValue(value, p["trueValue"])) return p["trueValue"];
+        if (falseSet && SameValue(value, p["falseValue"])) return p["falseValue"];
+        var isChecked = value is bool b ? b : JsValue.IsTruthy(value);
+        if (isChecked && trueSet) return p["trueValue"];
+        if (!isChecked && falseSet) return p["falseValue"];
+        return isChecked;
+    }
+
+    /// <summary>
+    /// Whether a tickCross cell value counts as checked (upstream: <c>value === trueValue</c> when <c>trueValue</c> is
+    /// set, otherwise <c>true</c>, <c>"true"</c>, <c>"True"</c> or <c>1</c>).
+    /// </summary>
+    internal static bool IsTickCrossChecked(ParamBag? p, object? value)
+    {
+        if (p is not null && p.ContainsKey("trueValue")) return SameValue(value, p["trueValue"]);
+        return value is true or "true" or "True" || (JsValue.IsNumber(value) && JsValue.ToNumber(value) == 1);
+    }
+
+    private static bool SameValue(object? a, object? b) =>
+        Equals(a, b) || (JsValue.IsNumber(a) && JsValue.IsNumber(b) && JsValue.ToNumber(a) == JsValue.ToNumber(b));
 
     private static object ToOriginalNumericType(object? original, double n)
     {

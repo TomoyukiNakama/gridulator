@@ -59,7 +59,7 @@ Do not set a field name (`Field`) for this column.
 
 - Clicking a row's checkbox toggles that row. Other rows stay as they are, whatever `SelectableRowsRangeMode` is.
 - The header checkbox is checked when all rows are selected. When only some rows are selected, it shows a dash.
-- Clicking the header checkbox deselects all rows when all rows are selected. Otherwise it selects all rows.
+- Clicking the header checkbox deselects all rows when one or more rows are selected. When no row is selected, it selects all rows.
 
 ### Selecting from code
 
@@ -127,5 +127,5 @@ To change the color of selected rows, set `RowSelectedBackground` in `GridTable.
 - Deleting a row also removes it from the selection.
 - Clicking an editable cell selects the row and starts editing at the same time.
 - Sorting does not change the selection. `SelectedRows` is in the order the rows were selected, not the order in the grid.
-- **Bug**: If `SelectableRowsCheck` makes some rows unselectable, the header checkbox is never checked (it stays a dash).
-  Because of this, clicking the header checkbox cannot deselect the rows. To deselect them, call `Selection.DeselectAll()`.
+- If `SelectableRowsCheck` makes some rows unselectable, the header checkbox selects only the rows that can be selected.
+  The header checkbox then shows a dash, not a check. Click it again to deselect the rows.

@@ -4,6 +4,8 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using Gridulator.Data;
 using Gridulator.Input;
 using Gridulator.Samples;
 using Gridulator.Wpf;
@@ -158,6 +160,85 @@ public class GridControlTests
         v.Value = 100;
         Assert.Equal(100, control.View.ScrollY);
     });
+
+    [Fact]
+    public void List_editor_wider_than_its_cell_does_not_loop_layout()
+    {
+        // #52: the surface measured the editor with its own size, then PositionEditors measured it again with the
+        // (narrower) cell size. Each change of the editor's DesiredSize outside the surface's measure invalidated the
+        // surface's measure, so layout never settled and the dispatcher never became idle (100% CPU).
+        // Run on a background STA thread with a time limit so a regression fails instead of hanging the test run.
+        ExceptionDispatchInfo? error = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var grid = new GridControl();
+                var source = new System.Windows.Interop.HwndSource(new System.Windows.Interop.HwndSourceParameters("GridulatorEditorLayoutTest")
+                {
+                    Width = 400, Height = 200, WindowStyle = 0, PositionX = -32000, PositionY = -32000,
+                })
+                {
+                    RootVisual = new Border { Width = 400, Height = 200, Child = grid },
+                };
+                using (source)
+                {
+                    var table = grid.Load(new TableOptions
+                    {
+                        Data = Enumerable.Range(0, 3).Select(_ => new Dictionary<string, object?> { ["Size"] = "M" }).ToList(),
+                        Columns =
+                        {
+                            // Auto width: fits "Size"/"M", narrower than the combo box showing "Medium" and its arrow.
+                            new ColumnDefinition("Size", "Size")
+                            {
+                                Editor = "list",
+                                EditorParams = new ParamBag().With("values", new Dictionary<string, object?>
+                                {
+                                    ["S"] = "Small and long", ["M"] = "Medium and long", ["L"] = "Large and long",
+                                }),
+                            },
+                        },
+                    });
+                    Assert.True(Idle(TimeSpan.FromSeconds(10)), "layout settles after loading");
+                    Assert.True(table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("Size")!));
+                    var combo = Children(grid).OfType<ComboBox>().Single();
+                    combo.IsDropDownOpen = true;
+                    Assert.True(Idle(TimeSpan.FromSeconds(10)), "layout settles with the list editor open");
+                    Assert.True(grid.Surface!.IsMeasureValid && grid.Surface.IsArrangeValid);
+                    var cell = grid.View!.GetCellRect(table.GetRows(RowRange.Display)[1].GetCell("Size")!);
+                    Assert.True(combo.RenderSize.Width <= cell.Width, "the editor stays inside its cell");
+                    combo.IsDropDownOpen = false;
+                    table.Edit.Cancel();
+                }
+            }
+            catch (Exception ex)
+            {
+                error = ExceptionDispatchInfo.Capture(ex);
+            }
+            finally
+            {
+                Dispatcher.CurrentDispatcher.InvokeShutdown();
+            }
+        }) { IsBackground = true };
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        Assert.True(thread.Join(TimeSpan.FromSeconds(60)), "the WPF thread finished (layout loop?)");
+        error?.Throw();
+    }
+
+    /// <summary>Waits until the dispatcher reaches idle priority; false if it does not within <paramref name="timeout"/>.</summary>
+    private static bool Idle(TimeSpan timeout)
+    {
+        try
+        {
+            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle, CancellationToken.None, timeout);
+            return true;
+        }
+        catch (TimeoutException)
+        {
+            return false;
+        }
+    }
 
     /// <summary>All visual descendants (editors and scroll bars live inside the control template).</summary>
     private static IEnumerable<DependencyObject> Children(DependencyObject parent)

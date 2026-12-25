@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
@@ -120,6 +121,7 @@ public sealed class GridSurface : Control, IGridHost
         {
             _view.RenderRequested -= OnRenderRequested;
             _view.ScrollChanged -= OnViewScrollChanged;
+            _view.DesiredWidthChanged -= OnDesiredWidthChanged;
         }
 
         if (_controller is not null) _controller.LinkClicked -= OnLinkClicked;
@@ -133,6 +135,7 @@ public sealed class GridSurface : Control, IGridHost
             _controller = new GridController(_view, this);
             _view.RenderRequested += OnRenderRequested;
             _view.ScrollChanged += OnViewScrollChanged;
+            _view.DesiredWidthChanged += OnDesiredWidthChanged;
             _controller.LinkClicked += OnLinkClicked;
             table.Edit.EditStarted += OnEditStarted;
             table.Edit.EditEnded += OnEditFinished;
@@ -151,6 +154,9 @@ public sealed class GridSurface : Control, IGridHost
         if (_editor is not null || _filterEditor is not null) InvalidateArrange();
     }
 
+    // LayoutMode.FitDataTable: the surface asks for the column width, so remeasure when it changes.
+    private void OnDesiredWidthChanged(object? sender, EventArgs e) => InvalidateMeasure();
+
     private void OnViewScrollChanged(object? sender, EventArgs e)
     {
         if (_view is not null && (IsShown(_vScroll) != _view.MaxScrollY > 0 || IsShown(_hScroll) != _view.MaxScrollX > 0))
@@ -167,6 +173,15 @@ public sealed class GridSurface : Control, IGridHost
         foreach (var child in VisualChildren.OfType<Layoutable>()) child.Measure(availableSize);
         var w = double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width;
         var h = double.IsInfinity(availableSize.Height) ? 300 : availableSize.Height;
+
+        // LayoutMode.FitDataTable (upstream: the table element shrinks to its columns): ask only for the column width,
+        // so a parent that sizes the grid to its content makes it as narrow as the columns.
+        if (_view is not null && _view.Table.Options.Layout == LayoutMode.FitDataTable)
+        {
+            var desired = _view.GetDesiredWidth(availableSize.Width);
+            if (desired > 0) w = Math.Min(desired, availableSize.Width);
+        }
+
         return new Size(w, h);
     }
 
@@ -202,7 +217,7 @@ public sealed class GridSurface : Control, IGridHost
             bool needV = false, needH = false;
             for (var pass = 0; pass < 3; pass++)
             {
-                _view.SetViewport(Math.Max(0, totalW - (needV ? barW : 0)), Math.Max(0, totalH - (needH ? barH : 0)));
+                _view.SetViewport(Math.Max(0, totalW - (needV ? barW : 0)), Math.Max(0, totalH - (needH ? barH : 0)), totalW);
                 var v = _view.MaxScrollY > 0;
                 var hz = _view.MaxScrollX > 0;
                 if (v == needV && hz == needH) break;
@@ -213,7 +228,7 @@ public sealed class GridSurface : Control, IGridHost
             // ScrollBar derives IsVisible from its Visibility whenever its range changes, so set Visibility, not IsVisible.
             if (_vScroll is not null) _vScroll.Visibility = needV ? ScrollBarVisibility.Visible : ScrollBarVisibility.Disabled;
             if (_hScroll is not null) _hScroll.Visibility = needH ? ScrollBarVisibility.Visible : ScrollBarVisibility.Disabled;
-            _view.SetViewport(finalSize.Width, finalSize.Height);
+            _view.SetViewport(finalSize.Width, finalSize.Height, totalW);
         }
 
         UpdateScrollBars();
@@ -355,6 +370,9 @@ public sealed class GridSurface : Control, IGridHost
 
     // ---------------- keyboard ----------------
 
+    /// <summary>The context-menu (Apps) key or Shift+F10.</summary>
+    internal static bool IsContextMenuKey(Key key, bool shift) => key == Key.Apps || (key == Key.F10 && shift);
+
     /// <summary>Maps an Avalonia key to a grid key.</summary>
     internal static GridKey MapKey(Key key) => key switch
     {
@@ -385,7 +403,7 @@ public sealed class GridSurface : Control, IGridHost
     {
         base.OnKeyDown(e);
         if (e is null || e.Handled || _controller is null || e.Source != this) return;
-        var key = MapKey(e.Key);
+        var key = IsContextMenuKey(e.Key, (e.KeyModifiers & AvKeyModifiers.Shift) != 0) ? GridKey.ContextMenu : MapKey(e.Key);
         if (key == GridKey.None) return;
         var mods = Mods(e.KeyModifiers);
         if (key == GridKey.Tab && (mods & GridKeyModifiers.Control) != 0) return;
@@ -626,7 +644,20 @@ public sealed class GridSurface : Control, IGridHost
             }
 
             combo.SelectionChanged += (_, _) => ApplyHeaderFilter();
-            combo.DropDownClosed += (_, _) => Dispatcher.UIThread.Post(() => CloseHeaderFilter(apply: true));
+            combo.DropDownClosed += (_, _) => Dispatcher.UIThread.Post(() =>
+            {
+                if (_filterEditor == combo) CloseHeaderFilter(apply: true);
+            });
+
+            // Esc (also from the open list, whose popup routes key events to the combo box): restore the filter value
+            // from before the box opened, even if a selection was already applied, like the text box.
+            combo.AddHandler(KeyDownEvent, (object? _, KeyEventArgs e) =>
+            {
+                if (e.Key != Key.Escape) return;
+                e.Handled = true;
+                CancelHeaderFilter();
+                Focus();
+            }, RoutingStrategies.Tunnel);
             editor = combo;
         }
         else
@@ -647,7 +678,8 @@ public sealed class GridSurface : Control, IGridHost
                 if (e.Key is Key.Enter or Key.Escape)
                 {
                     e.Handled = true;
-                    CloseHeaderFilter(apply: true);
+                    if (e.Key == Key.Escape) CancelHeaderFilter();
+                    else CloseHeaderFilter(apply: true);
                     Focus();
                 }
             }, RoutingStrategies.Tunnel);
@@ -677,9 +709,15 @@ public sealed class GridSurface : Control, IGridHost
             TextBox box => box.Text,
             _ => null,
         };
-        if (value is string s && s.Length == 0) value = null;
-        if (!JsValue.LooseEquals(value, _filterColumn.HeaderFilterValue) || (value is null) != (_filterColumn.HeaderFilterValue is null))
-            _controller.SetHeaderFilterValue(_filterColumn, value);
+        _controller.UpdateHeaderFilterValue(_filterColumn, value);
+    }
+
+    // Esc: restore the value from before the editor opened and close it without applying the typed text.
+    private void CancelHeaderFilter()
+    {
+        _filterTimer.Stop();
+        if (_controller is not null && _filterColumn is not null) _controller.CancelHeaderFilterEdit(_filterColumn);
+        CloseHeaderFilter(apply: false);
     }
 
     private void CloseHeaderFilter(bool apply)
@@ -690,6 +728,7 @@ public sealed class GridSurface : Control, IGridHost
         var editor = _filterEditor;
         _filterEditor = null;
         _filterColumn = null;
+        if (editor is ComboBox { IsDropDownOpen: true } combo) combo.IsDropDownOpen = false;
         RemoveChild(editor);
         InvalidateVisual();
     }
@@ -723,5 +762,105 @@ public sealed class GridSurface : Control, IGridHost
     void IGridHost.FocusGrid()
     {
         if (!IsFocused && (_editor is null || !_editor.IsKeyboardFocusWithin)) Focus();
+    }
+
+    // ---------------- menus and popups ----------------
+
+    /// <summary>The menu shown by <see cref="IGridHost.ShowMenu"/> while it is open (for tests).</summary>
+    internal ContextMenu? OpenMenu { get; private set; }
+
+    /// <summary>The popup shown by <see cref="IGridHost.ShowPopup"/> while it is open (for tests).</summary>
+    internal Popup? OpenPopup { get; private set; }
+
+    void IGridHost.ShowMenu(GridMenu menu, double x, double y)
+    {
+        var contextMenu = CreateContextMenu(menu);
+
+        // Top left corner of the menu at (x, y) of the surface.
+        contextMenu.PlacementTarget = this;
+        contextMenu.Placement = PlacementMode.AnchorAndGravity;
+        contextMenu.PlacementRect = new Rect(x, y, 1, 1);
+        contextMenu.PlacementAnchor = PopupAnchor.TopLeft;
+        contextMenu.PlacementGravity = PopupGravity.BottomRight;
+        contextMenu.Closed += (_, _) =>
+        {
+            if (OpenMenu == contextMenu) OpenMenu = null;
+            menu.NotifyClosed();
+        };
+        OpenMenu = contextMenu;
+        contextMenu.Open(this);
+    }
+
+    /// <summary>Builds the native menu for a Core menu (not opened).</summary>
+    internal static ContextMenu CreateContextMenu(GridMenu menu)
+    {
+        var contextMenu = new ContextMenu();
+        AddMenuItems(contextMenu.Items, menu.Entries);
+        return contextMenu;
+    }
+
+    private static void AddMenuItems(ItemCollection items, IReadOnlyList<GridMenuEntry> entries)
+    {
+        foreach (var entry in entries)
+        {
+            if (entry.IsSeparator)
+            {
+                items.Add(new Separator());
+                continue;
+            }
+
+            // '_' marks an access key in Avalonia; doubling it shows the label as typed.
+            var item = new MenuItem { Header = entry.Text.Replace("_", "__"), IsEnabled = entry.Enabled };
+            if (entry.Children.Count > 0) AddMenuItems(item.Items, entry.Children);
+            else item.Click += (_, _) => entry.Invoke();
+            items.Add(item);
+        }
+    }
+
+    void IGridHost.ShowPopup(GridPopup popup, double x, double y)
+    {
+        var avPopup = CreatePopup(popup);
+        avPopup.PlacementTarget = this;
+        avPopup.Placement = PlacementMode.AnchorAndGravity;
+        avPopup.PlacementRect = new Rect(x, y, 1, 1);
+        avPopup.PlacementAnchor = PopupAnchor.TopLeft;
+        avPopup.PlacementGravity = PopupGravity.BottomRight;
+        avPopup.Closed += (_, _) =>
+        {
+            // Gives a control supplied by the application back, so it can be shown again.
+            if (avPopup.Child is Border border) border.Child = null;
+            LogicalChildren.Remove(avPopup);
+            if (OpenPopup == avPopup) OpenPopup = null;
+            popup.NotifyClosed();
+        };
+
+        // A logical child, so the content gets the theme's styles.
+        LogicalChildren.Add(avPopup);
+        OpenPopup = avPopup;
+        avPopup.Open();
+    }
+
+    /// <summary>
+    /// Builds the native popup for Core popup content (not opened): a <see cref="Control"/> is shown as it is,
+    /// anything else as plain text. Closes when the user clicks elsewhere.
+    /// </summary>
+    internal static Popup CreatePopup(GridPopup popup)
+    {
+        var content = popup.Content as Control ?? new TextBlock
+        {
+            Text = popup.Content as string ?? popup.Content.ToString(),
+            TextWrapping = TextWrapping.Wrap,
+            MaxWidth = 400,
+            Foreground = Brushes.Black,
+        };
+        var border = new Border
+        {
+            Child = content,
+            Background = Brushes.White,
+            BorderBrush = Brushes.Gray,
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(6),
+        };
+        return new Popup { Child = border, IsLightDismissEnabled = true };
     }
 }

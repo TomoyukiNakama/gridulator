@@ -39,9 +39,8 @@ public sealed class PersistenceRestore : DocExample
 
     public override TableOptions CreateOptions()
     {
-        // 画像のため: 前回の表を作る。画面に出していない表は列の幅が決まっていない（0）ので、幅を入れておく
+        // 画像のため: 前回の表を作り、状態を保存する
         var previous = new GridTable(new TableOptions { Data = ProductCatalog.Create(), Columns = ProductColumns() });
-        foreach (var column in previous.GetColumns()) column.SetWidth(column.Field == "Name" ? 150 : 64);
         var saved = PersistenceSave.SaveAfterChanges(previous);
 
         // <initial>

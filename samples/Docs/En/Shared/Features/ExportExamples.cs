@@ -119,7 +119,7 @@ public sealed class ExportColumns : DocExample
     public override string? Output(GridTable table) => table.Export.ToCsv(table.GetRows().Take(2)) + "\n";
 }
 
-/// <summary>Export: JSON includes Download = false columns (checks the bug).</summary>
+/// <summary>Export: JSON leaves out Download = false and hidden columns, like CSV.</summary>
 public sealed class ExportJsonColumns : DocExample
 {
     public override string Name => "export-json-columns";

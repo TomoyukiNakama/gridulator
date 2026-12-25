@@ -53,15 +53,18 @@
 
 ### ボタンを押せるかどうかを更新する
 
-「元に戻す」「やり直し」のボタンを置くときは、次の 2 つのイベントで、ボタンを押せるかどうかを更新します。
+「元に戻す」「やり直し」のボタンを置くときは、`table.History.Changed` イベントで、ボタンを押せるかどうかを更新します。
 
 [!code-csharp[](../../../../samples/Docs/Shared/Features/HistoryExamples.cs#state)]
 
-- `table.DataChanged`: 編集や、行の追加・削除の後に起きます。
-- `table.History.Changed`: 元に戻したときと、やり直したときに起きます。
+`History.Changed` は、履歴が変わるたびに起きます。
 
-`DataChanged` は、元に戻したときにも起きます。ただし、そのときは `CanUndo` などがまだ前の値です。
-元に戻した後の値は、`History.Changed` で読んでください。
+- 操作が履歴に入ったとき（編集、行の追加・削除など）
+- 元に戻したときと、やり直したとき
+- 履歴が消えたとき（`Clear()`、`SetData`）
+
+ハンドラの中では、`CanUndo`、`CanRedo`、`UndoSize`、`RedoSize` はもう新しい値です。
+元に戻すときややり直すときに起きる `DataChanged` や `CellValueChanged` のハンドラの中でも、新しい値です。
 
 ### 履歴に残る操作
 
@@ -87,6 +90,7 @@
 
 [!code-text[](output/history-events.txt)]
 
+- `History.Changed` は、編集が履歴に入ったとき（`CellValueChanged` より前）、元に戻した後、やり直した後に起きます。
 - 元に戻したときとやり直したときは、`CellValueChanged` が起きます。`e.Source` は `CellChangeSource.History` です。
 - `CellEdited` は起きません。
 - 行の追加を元に戻すと `RowDeleted`、削除を元に戻すと `RowAdded` が起きます。

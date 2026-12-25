@@ -24,3 +24,8 @@ override Gridulator.Avalonia.GridControl.OnDetachedFromVisualTree(Avalonia.Visua
 static readonly Gridulator.Avalonia.GridControl.ItemsSourceProperty -> Avalonia.StyledProperty<System.Collections.IEnumerable?>!
 Gridulator.Avalonia.GridControl.ItemsSource.get -> System.Collections.IEnumerable?
 Gridulator.Avalonia.GridControl.ItemsSource.set -> void
+Gridulator.Avalonia.GridControl.FocusedCell.get -> Gridulator.Cell?
+Gridulator.Avalonia.GridControl.FocusedCell.set -> void
+Gridulator.Avalonia.GridControl.GetCellAt(Avalonia.Point point) -> Gridulator.Cell?
+Gridulator.Avalonia.GridControl.GetRowAt(Avalonia.Point point) -> Gridulator.Row?
+Gridulator.Avalonia.GridControl.GetColumnAt(Avalonia.Point point) -> Gridulator.Column?

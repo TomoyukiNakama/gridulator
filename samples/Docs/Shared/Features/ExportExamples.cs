@@ -116,7 +116,7 @@ public sealed class ExportColumns : DocExample
     public override string? Output(GridTable table) => table.Export.ToCsv(table.GetRows().Take(2)) + "\n";
 }
 
-/// <summary>書き出し: JSON に Download = false の列が入る（不具合の確認）。</summary>
+/// <summary>書き出し: JSON も CSV と同じく Download = false の列と非表示の列を出さない。</summary>
 public sealed class ExportJsonColumns : DocExample
 {
     public override string Name => "export-json-columns";

@@ -9,6 +9,7 @@ Gridulator.WinForms.GridControl.ScrollToRow(Gridulator.Row! row, Gridulator.Rend
 Gridulator.WinForms.GridControl.Table.get -> Gridulator.GridTable?
 Gridulator.WinForms.GridControl.Table.set -> void
 override Gridulator.WinForms.GridControl.Dispose(bool disposing) -> void
+override Gridulator.WinForms.GridControl.GetPreferredSize(System.Drawing.Size proposedSize) -> System.Drawing.Size
 override Gridulator.WinForms.GridControl.IsInputKey(System.Windows.Forms.Keys keyData) -> bool
 override Gridulator.WinForms.GridControl.OnDpiChangedAfterParent(System.EventArgs! e) -> void
 override Gridulator.WinForms.GridControl.OnGotFocus(System.EventArgs! e) -> void
@@ -24,3 +25,8 @@ override Gridulator.WinForms.GridControl.OnPaint(System.Windows.Forms.PaintEvent
 override Gridulator.WinForms.GridControl.OnSizeChanged(System.EventArgs! e) -> void
 Gridulator.WinForms.GridControl.DataSource.get -> object?
 Gridulator.WinForms.GridControl.DataSource.set -> void
+Gridulator.WinForms.GridControl.FocusedCell.get -> Gridulator.Cell?
+Gridulator.WinForms.GridControl.FocusedCell.set -> void
+Gridulator.WinForms.GridControl.GetCellAt(System.Drawing.Point point) -> Gridulator.Cell?
+Gridulator.WinForms.GridControl.GetRowAt(System.Drawing.Point point) -> Gridulator.Row?
+Gridulator.WinForms.GridControl.GetColumnAt(System.Drawing.Point point) -> Gridulator.Column?

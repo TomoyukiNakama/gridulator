@@ -113,8 +113,8 @@ public sealed class RowsDelete : DocExample
         table.GetRow("P-002")!.Delete();
 
         // 在庫が 0 の行をすべて消す。
-        // GetRows() の結果は表の中身そのものなので、ToList() で写してから回す
-        foreach (var row in table.GetRows().ToList())
+        // GetRows() は写しを返すので、回しながら行を消せる
+        foreach (var row in table.GetRows())
         {
             if (row.GetValue("Stock") is 0) row.Delete();
         }
@@ -134,6 +134,52 @@ public sealed class RowsDelete : DocExample
         // </setdata>
 
         Log($"ClearData の後: {table.GetDataCount()} 行");
+    }
+
+    private void Log(string text) => _log.Add(text);
+
+    public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
+}
+
+/// <summary>行の操作: あれば更新し、なければ足す。表示位置を保ったままデータを入れ替える。</summary>
+public sealed class RowsReplace : DocExample
+{
+    public override string Name => "rows-replace";
+
+    public override bool HasImage => false;
+
+    private readonly List<string> _log = new();
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns(), Index = "Code" };
+
+    public override void AfterLoad(GridTable table)
+    {
+        Log($"最初: {table.GetDataCount()} 行");
+
+        // <upsert>
+        // Index の項目（ここでは Code）で見つかった行は更新する。見つからないものは新しい行として足す
+        var rows = table.UpdateOrAddData(new[]
+        {
+            new Dictionary<string, object?> { ["Code"] = "P-001", ["Stock"] = 99 },
+            new Dictionary<string, object?> { ["Code"] = "N-001", ["Name"] = "新商品", ["Category"] = "果物", ["Price"] = "150" },
+        });
+        // </upsert>
+
+        Log($"戻り値の行: {rows.Count} 行、表の行: {table.GetDataCount()} 行");
+        Log($"P-001 の在庫: {table.GetRow("P-001")!.GetValue("Stock")}");
+        var last = table.GetRows()[table.GetDataCount() - 1];
+        Log($"最後の行: {last.GetValue("Code")} {last.GetValue("Name")}（データの型は {last.Data.GetType().Name}、価格 {last.GetValue("Price")}）");
+
+        // <replacedata>
+        // データをすべて入れ替える。スクロール位置と今のページはそのまま
+        table.ReplaceData(new List<Product>
+        {
+            new() { Code = "S-001", Name = "入れ替えた商品A", Category = "菓子", Price = 120 },
+            new() { Code = "S-002", Name = "入れ替えた商品B", Category = "菓子", Price = 90 },
+        });
+        // </replacedata>
+
+        Log($"ReplaceData の後: {table.GetDataCount()} 行");
     }
 
     private void Log(string text) => _log.Add(text);

@@ -107,12 +107,17 @@ public sealed class PersistenceModule : GridModule
         };
     }
 
+    /// <summary>
+    /// Upstream <c>parseColumns</c>: saves the current <c>column.visible</c> (not the definition) and <c>getWidth()</c>.
+    /// A width that is not known yet (0: before the first layout, or a column that has never been visible) is omitted,
+    /// so restoring keeps the definition width instead of shrinking the column to its minimum.
+    /// </summary>
     private static PersistedColumn SaveColumn(Column c) => new()
     {
         Field = c.Field,
         Title = c.Title,
-        Width = c.IsGroup ? null : c.Width,
-        Visible = c.Definition.Visible && (c.IsGroup || c.Visible),
+        Width = c.IsGroup || !(c.Width > 0) ? null : c.Width,
+        Visible = c.Visible,
         Columns = c.IsGroup ? c.Children.Select(SaveColumn).ToList() : null,
     };
 

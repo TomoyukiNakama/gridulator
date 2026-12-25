@@ -42,6 +42,8 @@
       href: features/pagination.md
     - name: Tree data
       href: features/data-tree.md
+    - name: Frozen rows
+      href: features/frozen-rows.md
     - name: Data binding
       href: features/binding.md
     - name: Adding, deleting and updating rows
@@ -58,5 +60,7 @@
       href: features/localization.md
     - name: Events (clicks and more)
       href: features/events.md
+    - name: Menus and popups
+      href: features/menus.md
 - name: 日本語
   href: ja/index.md

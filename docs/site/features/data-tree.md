@@ -109,6 +109,7 @@ This is the output of the two pieces of code above.
 - The number of displayed rows changes with the expanded state and the number of child rows. In [pagination](pagination.md), child rows count as one row each.
 - Child rows are not included in [calculation rows](calculations.md).
 - `Selection.SelectAll()` and Ctrl + A select only the top-level rows. Child rows can be selected by clicking.
-- **Bug**: Calling `AddChild` on a row whose child property is `null` throws `InvalidCastException` when the property type is not `List<object>` (for example, `ObservableCollection<CatalogItem>`).
-  Put an empty collection (for example, `new ObservableCollection<CatalogItem>()`) in the parent data's child property first, then call `AddChild`.
+- When the child property is `null`, `AddChild` creates a new collection of the property's type and puts it in the property.
+  For `ObservableCollection<T>` and other classes, it creates that class. For `IList<T>`, `ICollection<T>` and `IEnumerable<T>`, it creates `List<T>`.
+  For an array (`T[]`), it creates a new array. Adding to or deleting from an array replaces it with a new array.
 - These features are not supported: selecting child rows when the parent row is selected, including child rows in calculations, and changing the image of the expand/collapse button.

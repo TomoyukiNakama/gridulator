@@ -28,6 +28,7 @@
 - [集計行](calculations.md)
 - [ページ分け](pagination.md)
 - [ツリー表示](data-tree.md)
+- [行の固定](frozen-rows.md)
 
 ### データ
 
@@ -42,6 +43,7 @@
 - [見た目（テーマ）](theme.md)
 - [表示言語](localization.md)
 - [クリック等のイベント](events.md)
+- [メニューとポップアップ](menus.md)
 
 ## 例の読み方
 

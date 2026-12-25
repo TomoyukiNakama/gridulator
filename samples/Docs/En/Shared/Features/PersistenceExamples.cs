@@ -42,9 +42,8 @@ public sealed class PersistenceRestore : DocExample
 
     public override TableOptions CreateOptions()
     {
-        // For the image: create the previous table. A table that is not on screen has no column widths yet (0), so set them
+        // For the image: create the previous table and save its state
         var previous = new GridTable(new TableOptions { Data = ProductCatalog.Create(), Columns = ProductColumns() });
-        foreach (var column in previous.GetColumns()) column.SetWidth(column.Field switch { "Name" => 150, "Category" => 90, _ => 64 });
         var saved = PersistenceSave.SaveAfterChanges(previous);
 
         // <initial>

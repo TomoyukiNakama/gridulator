@@ -67,8 +67,10 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | `valuesLookup` | `"list"` | true にすると、列にある値から一覧を作ります（`values` がないとき） |
 | `freetext` | `"list"` | true にすると、一覧にない値も入力できます |
 
-`"tickCross"` の `trueValue` と `falseValue`（true と false の代わりに使う値）は、**今の版では正しく動きません**（不具合です）。
-`falseValue` に切り替えると、`falseValue` ではなく `true` が入ります。
+`"tickCross"` には `trueValue` と `falseValue`（true と false の代わりに使う値）を渡せます。
+たとえば `trueValue` が `"Y"`、`falseValue` が `"N"` なら、セルは `"Y"` と `"N"` で切り替わります。
+値が `trueValue` のときだけ、チェックありとみなします。
+片方だけ渡したときは、もう片方の状態は true か false になります。
 
 ### 編集を始める操作
 
@@ -77,7 +79,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | 編集できるセルをクリックする | 編集を始めます |
 | セルを選んで F2 キーか Enter キーを押す | 編集を始めます |
 | セルを選んで文字を打つ | 打った文字で値を置き換えて、編集を始めます。`"list"`、`"tickCross"`、`"star"` の列では始まりません |
-| `"tickCross"` のセルで Space キーを押す | true と false が切り替わります |
+| `"tickCross"` のセルで Space キーを押す | true と false（または `trueValue` と `falseValue`）が切り替わります |
 
 クリックの代わりにダブルクリックで始めるには、`TableOptions.EditTriggerEvent` を変えます。
 

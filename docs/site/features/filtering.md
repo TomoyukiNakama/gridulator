@@ -66,6 +66,8 @@ This is the output when you run the two pieces of code above.
 - When rows are added (`AddRow` and so on) and when the data is replaced (`SetData`)
 - When no condition changed (for example, when you call `RemoveFilter` for a condition that does not exist)
 
+This is the same as Tabulator.
+
 It is not raised when the table is sorted or when a cell value changes.
 
 ### Filter types
@@ -179,8 +181,9 @@ What users do:
 
 - Click the input box to start typing.
 - In a text box, the table is filtered `HeaderFilterLiveFilterDelay` (300 milliseconds by default) after typing stops.
-- The Enter key, the Esc key, or a click outside the input box closes the input box and filters at once.
-- In a list input box, the table is filtered as soon as you choose.
+- The Enter key or a click outside the input box closes the input box and filters at once.
+- The Esc key closes the input box and cancels the input. The filter goes back to the value it had before you opened the box, even if the typed text was already used.
+- In a list input box (also for `"tickCross"`), the table is filtered as soon as you choose. The Esc key closes the list and the filter goes back to the value it had before you opened the box, even after you chose a value.
 
 ### Work with header filters from code
 
@@ -211,10 +214,7 @@ Get a column with `table.GetColumn("field")`.
   To filter again, call `table.Filter.Refresh()`.
 - `ClearFilter()` does not remove header filters. To remove both, use `ClearFilter(true)`.
 - If you write a filter type name that does not exist, `SetFilter` and `AddFilter` throw `ArgumentException`.
-  In this case `SetFilter` **removes the earlier conditions, but the display keeps the old filter** (this is a bug).
-  Call `Refresh()` to make the display match the conditions.
+  The current conditions and the display do not change.
 - Write an array for the value of `"in"`. If you write text such as `"Drinks|Snacks"`, no rows remain.
 - If you write a field that does not exist, no exception is thrown. It is compared as if there were no value.
-- The Esc key in a header input box does not cancel the input. The table is filtered with the typed value.
-- The `"tickCross"` input box shows ✔ and ✘ in the list, but after you choose, the box shows the text `true` or `false`.
 - Filtering only hides rows in the table. The contents of the `ItemsSource` or `DataSource` collection do not change.

@@ -35,7 +35,7 @@ Each image shows the same 3-column table at the same width.
 | `FitDataFill` | Same widths as `FitData`. The row backgrounds and lines are drawn to the right edge of the table |
 | `FitDataStretch` | Same widths as `FitData`, but only the last column is widened to fit the table width |
 | `FitColumns` | Adjust all column widths to fit the table width exactly |
-| `FitDataTable` | **Not supported.** In the current version it behaves the same as `FitData` (the table width does not shrink to fit the columns) |
+| `FitDataTable` | Same widths as `FitData`. The table ends at the right edge of the last column (see below) |
 
 `FitData`:
 
@@ -49,13 +49,21 @@ Each image shows the same 3-column table at the same width.
 
 ![A FitDataStretch table. The last column, Price, extends to the right edge](../images/features/layout-fitdatastretch.png)
 
-`FitDataTable` (the same table as `FitData`):
+`FitDataTable`:
 
-![A FitDataTable table. Same as FitData](../images/features/layout-fitdatatable.png)
+![A FitDataTable table. The header, rows and border end at the last column, and the space on the right is empty](../images/features/layout-fitdatatable.png)
+
+With `FitDataTable`, the grid draws only up to the last column. The control cannot change its own size, so the space on the right stays empty.
+To make the control itself as narrow as its columns, let the parent give it the width it asks for:
+
+- WPF and Avalonia: set `HorizontalAlignment="Left"` (or `Center`, `Right`) on `GridControl`. The control asks for the total width of the columns, plus the vertical scroll bar when it is shown.
+- WinForms: set `AutoSize = true` on `GridControl` (do not use `Dock = DockStyle.Fill`). The width follows the columns, and the height stays as you set it.
+
+When a column width changes later, the control width follows it.
 
 The image for `FitColumns` is the one under "Result" above.
 
-With `FitData`, `FitDataFill` and `FitDataStretch`, when the width fits the header and values, the values of the first 200 rows in display order are measured.
+With `FitData`, `FitDataFill`, `FitDataStretch` and `FitDataTable`, when the width fits the header and values, the values of the first 200 rows in display order are measured.
 Values are measured as the text after [formatters](formatters.md) are applied.
 
 ### Width settings for each column
@@ -68,7 +76,7 @@ These are the column widths when the code above runs in a table that is 440 wide
 
 | `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Width` | The column width. A number is in DIPs (a length where 1 is one pixel at 100% screen scaling). A string like `"20%"` is a percentage of the table width | None (decided by the layout) |
+| `Width` | The column width. A number is in DIPs (a length where 1 is one pixel at 100% screen scaling). A string like `"20%"` is a percentage of the control width (see Notes) | None (decided by the layout) |
 | `MinWidth` | The minimum width. Dragging cannot make it narrower | `40` |
 | `MaxWidth` | The maximum width. Dragging cannot make it wider | None |
 | `MaxInitialWidth` | The maximum width when the width is fitted to the header and values. The user can make it wider than this | None |
@@ -95,7 +103,8 @@ For a column whose width should not change, write `ColumnDefinition.Resizable = 
 To prevent it for all columns of the table, set `TableOptions.ResizableColumns = false`.
 
 A column whose width the user changed keeps that width, even if the table width changes later.
-However, the last column with `FitDataStretch` still widens to fit the table width.
+The last column with `FitDataStretch` is different. It keeps the width the user gave it until the table width changes.
+Then it is widened again to fill the table. If the other columns already fill the table, it goes back to the width that fits its values.
 
 ### Moving columns as a user
 
@@ -145,12 +154,15 @@ This is the output when the two pieces of code above run.
 | `ColumnMoved` | A column is moved |
 | `ColumnResized` | A column width is changed. While dragging, it is raised each time the mouse moves |
 | `ColumnVisibilityChanged` | A column is hidden or shown |
+| `ColumnAdded` | A column is added with `AddColumn` |
+| `ColumnDeleted` | A column is deleted with `DeleteColumn`. Not raised for a column that is not in the table |
 
 ## Notes
 
-- `AddColumn` and `DeleteColumn` do not raise events.
+- `SetColumns` does not raise `ColumnAdded` or `ColumnDeleted`.
 - `MoveColumn` can only move columns that have the same parent (columns in the same column group, or columns in the top header row). If the parents are different, an `InvalidOperationException` is thrown.
 - A user's drag cannot move a column across the border between [frozen columns](frozen.md) and columns that are not frozen.
 - The width of a column group is the sum of its child column widths. It cannot be changed directly.
-- A percentage width like `"20%"` is calculated from the table width when the column widths are first decided. Except with `FitColumns`, the column width does not change when the table width changes later.
-- `FitDataTable` is not supported. Setting it does not cause an error; it behaves the same as `FitData`.
+- A percentage width like `"20%"` is a percentage of the whole control width, including the vertical scroll bar. With `FitColumns` only, it is a percentage of the width without the scroll bar.
+- With `FitDataFill`, `FitDataTable` and `FitColumns`, a percentage width is calculated again when the table width changes. With `FitData` and `FitDataStretch`, it is calculated when the column widths are first decided, and does not follow later changes of the table width.
+- With `FitDataTable`, a percentage width is a percentage of the control width, not of the total column width.

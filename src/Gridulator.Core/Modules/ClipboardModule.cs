@@ -24,6 +24,13 @@ public sealed class ClipboardModule : GridModule
     /// <summary>Raised after a paste, with the rows affected (Tabulator <c>clipboardPasted</c>).</summary>
     public event EventHandler<IReadOnlyList<Row>>? Pasted;
 
+    /// <summary>
+    /// Raised with the pasted text when it cannot be pasted and nothing changes (Tabulator <c>clipboardPasteError</c>):
+    /// a single value with the "insert", "update" or "replace" action, or the "range" action without a focused cell
+    /// that is displayed.
+    /// </summary>
+    public event EventHandler<string>? PasteError;
+
     /// <summary>Rows for a copy range: "active", "visible", "selected" or "all".</summary>
     internal IReadOnlyList<Row> RowsForRange(string range) => range switch
     {
@@ -64,6 +71,14 @@ public sealed class ClipboardModule : GridModule
 
     /// <summary>Text for a single cell (copying the focused cell).</summary>
     internal string CellText(Cell cell) => JsValue.ToDisplayString(cell?.Value);
+
+    /// <summary>Builds the text for copying one cell and raises <see cref="Copied"/>, like <see cref="CopyText"/>.</summary>
+    internal string CopyCellText(Cell cell)
+    {
+        var text = CellText(cell);
+        Copied?.Invoke(this, text);
+        return text;
+    }
 
     // Tabs/newlines inside a value would break the table layout when pasted into a spreadsheet,
     // so such values are quoted the way Excel does.
@@ -132,12 +147,24 @@ public sealed class ClipboardModule : GridModule
     {
         if (!Table.Options.ClipboardPaste || string.IsNullOrEmpty(text)) return Array.Empty<Row>();
         var action = Table.Options.ClipboardPasteAction;
+        if (!CanParse(text, action, focusedCell))
+        {
+            // Upstream: the paste parser returned false.
+            PasteError?.Invoke(this, text);
+            return Array.Empty<Row>();
+        }
+
         IReadOnlyList<Row> result = action == "range"
             ? PasteRange(text, focusedCell)
             : PasteRows(text, action);
         if (result.Count > 0) Pasted?.Invoke(this, result);
         return result;
     }
+
+    // Mirrors the parsers' failure cases: upstream "table" returns false for a single value, "range" without a start cell.
+    private bool CanParse(string text, string action, Cell? focusedCell) => action == "range"
+        ? focusedCell is not null && Table.RowManager.DisplayRows.Contains(focusedCell.Row) && Table.Columns.VisibleLeaves.Contains(focusedCell.Column)
+        : ParseTable(text) is not null;
 
     private IReadOnlyList<Row> PasteRows(string text, string action)
     {
@@ -150,22 +177,17 @@ public sealed class ClipboardModule : GridModule
             switch (action)
             {
                 case "update":
-                    foreach (var data in rowsData)
-                    {
-                        if (!data.TryGetValue(Table.Options.Index, out var key)) continue;
-                        var row = Table.GetRow(key);
-                        if (row is null) continue;
-                        Table.UpdateRow(row, data);
-                        affected.Add(row);
-                    }
-
+                    // Upstream pasteActions.update: table.updateOrAddData(data). Rows not found by the index field
+                    // are added (at AddRowPos). Fields whose text cannot be converted to the field's type are left
+                    // unchanged in updated rows and at their default in added rows, as with "insert".
+                    affected.AddRange(Table.UpdateOrAddDataInternal(rowsData, skipConversionErrors: true));
                     break;
                 case "replace":
                     Table.SetData(rowsData.Select(Table.CreateDataObject).ToList());
                     affected.AddRange(Table.RowManager.Rows);
                     break;
-                default: // insert: upstream addData(rows, true) -> at the top
-                    affected.AddRange(Table.AddData(rowsData.Select(Table.CreateDataObject).ToList(), top: true));
+                default: // insert: upstream pasteActions.insert is table.addData(data) -> position follows AddRowPos
+                    affected.AddRange(Table.AddData(rowsData.Select(Table.CreateDataObject).ToList()));
                     break;
             }
         }
@@ -197,11 +219,12 @@ public sealed class ClipboardModule : GridModule
                 var cell = row.GetCell(column);
                 try
                 {
-                    Table.SetCellValue(cell, ValueConverter.ConvertTo(grid[i][j], cell.Value?.GetType() ?? typeof(string)), CellChangeSource.Paste);
+                    Table.SetCellValue(cell, ValueConverter.ConvertForField(grid[i][j], cell.Value?.GetType() ?? typeof(string)), CellChangeSource.Paste);
                 }
-                catch (FormatException)
+                catch (ValueConversionException)
                 {
-                    // Skip values that do not fit the cell type.
+                    // The text cannot be stored in the cell's type (e.g. "abc" for an int): leave the cell unchanged
+                    // and paste the rest. Exceptions from the item's own setter are not caught.
                 }
             }
 
@@ -215,11 +238,14 @@ public sealed class ClipboardModule : GridModule
     /// The "table" paste parser: maps columns by header title, then by field, otherwise by position.
     /// Returns null when the text is a single value (upstream returns false).
     /// </summary>
+    /// <remarks>
+    /// Upstream splits on newlines and tabs only. Gridulator's copy quotes values that contain tabs, newlines or
+    /// quotes (see <see cref="ToText"/>), so the text is read with <see cref="ParseTsv"/> to get such values back.
+    /// </remarks>
     internal List<Dictionary<string, object?>>? ParseTable(string text)
     {
-        var data = text.Replace("\r\n", "\n").Split('\n').Select(r => r.Split('\t')).ToList();
-        if (data.Count > 0 && data[data.Count - 1].Length == 1 && data[data.Count - 1][0].Length == 0) data.RemoveAt(data.Count - 1);
-        if (data.Count == 0 || (data.Count == 1 && data[0].Length < 2)) return null;
+        var data = ParseTsv(text);
+        if (data.Count == 0 || (data.Count == 1 && data[0].Count < 2)) return null;
         var columns = Table.Columns.Leaves;
 
         List<Column?> Map(Func<Column, string?> key)
@@ -242,7 +268,7 @@ public sealed class ClipboardModule : GridModule
         return data.Select(item =>
         {
             var row = new Dictionary<string, object?>(StringComparer.Ordinal);
-            for (var i = 0; i < item.Length && i < map.Count; i++)
+            for (var i = 0; i < item.Count && i < map.Count; i++)
             {
                 if (map[i]?.Field is { } f) row[f] = item[i];
             }

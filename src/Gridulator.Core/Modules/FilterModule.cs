@@ -52,8 +52,10 @@ public sealed class FilterModule : GridModule
     public void SetFilter(IEnumerable<FilterSpec> filters)
     {
         if (filters is null) throw new ArgumentNullException(nameof(filters));
+        // Validate every entry before touching the current filters, so an invalid type leaves the table unchanged.
+        var list = ValidateAll(filters);
         _filters.Clear();
-        AddRange(filters);
+        _filters.AddRange(list);
         Refresh();
     }
 
@@ -72,17 +74,16 @@ public sealed class FilterModule : GridModule
     public void AddFilter(FilterSpec filter)
     {
         if (filter is null) throw new ArgumentNullException(nameof(filter));
-        AddRange(new[] { filter });
+        Validate(filter);
+        _filters.Add(filter);
         Refresh();
     }
 
-    private void AddRange(IEnumerable<FilterSpec> filters)
+    private static List<FilterSpec> ValidateAll(IEnumerable<FilterSpec> filters)
     {
-        foreach (var f in filters)
-        {
-            Validate(f);
-            _filters.Add(f);
-        }
+        var list = filters.ToList();
+        foreach (var f in list) Validate(f);
+        return list;
     }
 
     private static void Validate(FilterSpec f)
@@ -177,6 +178,18 @@ public sealed class FilterModule : GridModule
 
         list.AddRange(EditorRequest.GetListValues(column.Definition.HeaderFilterParams, column, lookupByDefault: true));
         return list;
+    }
+
+    /// <summary>
+    /// Text drawn in a closed header filter box. tickCross filters show the same ✔ / ✘ as their list (upstream shows
+    /// a checkbox), not the text "true" / "false"; other kinds show the value.
+    /// </summary>
+    internal static string HeaderFilterDisplayText(Column column)
+    {
+        var value = column.HeaderFilterValue;
+        if (value is null) return string.Empty;
+        if (HeaderFilterKind(column) == EditorKind.Toggle && value is bool b) return b ? "\u2714" : "\u2718";
+        return JsValue.ToDisplayString(value);
     }
 
     private string HeaderFilterType(Column column)

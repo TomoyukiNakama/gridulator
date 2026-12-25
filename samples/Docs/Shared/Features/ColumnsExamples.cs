@@ -131,6 +131,8 @@ public sealed class ColumnsGroups : DocExample
                 new ColumnDefinition("分類", "Category"),
                 new ColumnDefinition("販売")
                 {
+                    // グループの見出しは左にそろう。HeaderHozAlign で変えられる
+                    HeaderHozAlign = HorizontalAlign.Center,
                     Columns = new List<ColumnDefinition>
                     {
                         new("価格", "Price") { HozAlign = HorizontalAlign.Right },

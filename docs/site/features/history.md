@@ -53,15 +53,18 @@ There is no limit on the size of the history.
 
 ### Update whether buttons can be pressed
 
-If you place "Undo" and "Redo" buttons, update whether they can be pressed with these two events.
+If you place "Undo" and "Redo" buttons, update whether they can be pressed in the `table.History.Changed` event.
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/HistoryExamples.cs#state)]
 
-- `table.DataChanged`: Raised after editing, and after adding or deleting rows.
-- `table.History.Changed`: Raised after an undo and after a redo.
+`History.Changed` is raised each time the history changes:
 
-`DataChanged` is also raised after an undo. But at that time, `CanUndo` and the others still have the old values.
-Read the values after an undo in `History.Changed`.
+- When an action is added to the history (editing, adding or deleting rows, and so on)
+- After an undo and after a redo
+- When the history is removed (`Clear()`, `SetData`)
+
+In the handler, `CanUndo`, `CanRedo`, `UndoSize` and `RedoSize` already have the new values.
+They also have the new values in `DataChanged` and `CellValueChanged` handlers that run during an undo or a redo.
 
 ### Actions kept in the history
 
@@ -87,6 +90,7 @@ This is the output after editing a value to 150, then undoing and redoing.
 
 [!code-text[](output/history-events.txt)]
 
+- `History.Changed` is raised when the edit is added to the history (before `CellValueChanged`), after the undo, and after the redo.
 - Undo and redo raise `CellValueChanged`. `e.Source` is `CellChangeSource.History`.
 - `CellEdited` is not raised.
 - Undoing a row addition raises `RowDeleted`, and undoing a deletion raises `RowAdded`.

@@ -2,4 +2,4 @@ ToCsv:
 "Code"
 "P-001"
 ToJson:
-[{"Code":"P-001","Stock":13,"Price":360}]
+[{"Code":"P-001"}]

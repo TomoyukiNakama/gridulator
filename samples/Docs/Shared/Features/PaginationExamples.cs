@@ -35,6 +35,33 @@ public sealed class PaginationBasic : DocExample
     }
 }
 
+/// <summary>ページ分け: 1 ページの行数を利用者が選べるようにする。</summary>
+public sealed class PaginationSizeSelector : DocExample
+{
+    public override string Name => "pagination-sizeselector";
+
+    public override int Width => 560;
+
+    public override int Height => 300;
+
+    public override TableOptions CreateOptions()
+    {
+        // <sizeselector>
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = ProductColumns(),
+            Pagination = true,
+            PaginationSize = 8,
+
+            // 1 ページの行数の選択肢。0 は「すべて」
+            PaginationSizeSelector = new List<int> { 8, 16, 0 },
+        };
+        // </sizeselector>
+        return options;
+    }
+}
+
 /// <summary>ページ分け: コードからページを動かす。PageLoaded で結果を受け取る。</summary>
 public sealed class PaginationCode : DocExample
 {
@@ -74,7 +101,7 @@ public sealed class PaginationCode : DocExample
         pages.PreviousPage();
         pages.NextPage();
 
-        // 1 ページの行数を 5 にする
+        // 1 ページの行数を 5 にする（1 ページ目に戻る）
         pages.SetPageSize(5);
 
         // 「緑茶」の行があるページに移る

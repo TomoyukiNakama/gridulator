@@ -78,6 +78,34 @@ internal sealed class FieldAccessor
         SetMember(current, _path[_path.Length - 1], value);
     }
 
+    /// <summary>
+    /// The declared type of the field on <paramref name="data"/> (property, field or property descriptor type), or
+    /// <see langword="null"/> when the data is a dictionary, an intermediate part of the path is missing, or the
+    /// member does not exist.
+    /// </summary>
+    public Type? GetMemberType(object? data)
+    {
+        var current = data;
+        for (var i = 0; i < _path.Length - 1; i++)
+        {
+            if (current is null || !TryGetMember(current, _path[i], out current)) return null;
+        }
+
+        var name = _path[_path.Length - 1];
+        switch (current)
+        {
+            case null:
+            case IDictionary<string, object?>:
+            case IReadOnlyDictionary<string, object?>:
+            case IDictionary:
+                return null;
+            case ICustomTypeDescriptor:
+                return FindDescriptor(current, name)?.PropertyType;
+        }
+
+        return GetMember(current.GetType(), name)?.MemberType;
+    }
+
     private static bool TryGetMember(object target, string name, out object? value)
     {
         switch (target)

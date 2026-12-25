@@ -2,14 +2,17 @@
 
 ## できること
 
-- セルのクリックとダブルクリック、見出しのクリックを、イベントで受け取れます。
+- セルのクリック、ダブルクリック、右クリックと、見出しのクリックを、イベントで受け取れます。
+- 行のクリックと、マウスが行の上に来たこと・離れたことを、イベントで受け取れます。行ごとに自分のコンテキストメニューを出せます（表にメニューを出させることもできます: [メニューとポップアップ](menus.md)）。
+- マウスの位置などの点にある、セル、行、列を調べられます。
+- フォーカスのあるセルが変わったことを受け取れます。コードからフォーカスを移せます。
 - リンクの書式（`link`）のセルがクリックされたことを受け取れます。URL を開くかどうかは、アプリで決めます。
-- 並べ替え、絞り込み、編集、行の追加や削除なども、イベントで受け取れます。
+- 並べ替え、絞り込み、編集、行や列の追加や削除なども、イベントで受け取れます。
 
 イベントは 2 か所にあります。
 
 - **表（`GridTable`）のイベント**: WinForms、WPF、Avalonia のどれでも同じです。`Load` が返す `GridTable`（またはコントロールの `Table`）に登録します。
-- **コントロール（`GridControl`）のイベント**: `LinkClicked` だけです。UI ごとに書き方が少し違います。
+- **コントロール（`GridControl`）のメンバー**: `LinkClicked` イベント、`FocusedCell` プロパティ、`GetCellAt`・`GetRowAt`・`GetColumnAt` メソッドです。UI ごとに書き方が少し違います。
 
 ## 最小のコード
 
@@ -33,6 +36,7 @@
 |---|---|---|
 | `CellClick` | セルの上でマウスの左ボタンを押して、同じセルの上で離したとき | `e.Cell`（セル）、`e.Modifiers`（押していた Shift、Ctrl、Alt キー） |
 | `CellDoubleClick` | セルをダブルクリックしたとき（2 回目に押したとき） | `CellClick` と同じ |
+| `CellContextMenu` | セルの上でマウスの右ボタンを押して、同じセルの上で離したとき | `CellClick` と同じ |
 | `HeaderClick` | 見出しの上でマウスの左ボタンを押して、同じ見出しの上で離したとき | `e.Column`（列） |
 
 `e.Modifiers` は `KeyModifiers` の組み合わせです。`(e.Modifiers & KeyModifiers.Control) != 0` のように調べます。
@@ -48,16 +52,99 @@
 - データツリー（子の行を持つ表）の、開閉の印をクリックしたときは、`CellClick` は起きません。
 - 編集中の値が入力チェックで止められているとき（[入力チェック](validation.md)）は、ほかのセルをクリックしても `CellClick` は起きません。
   並べ替えのできる見出しをクリックしても、並べ替えも `HeaderClick` も起きません。
-- 右ボタンと中ボタンでは、どのイベントも起きません。
+- 右ボタンで起きるのは、`CellContextMenu`（と下の `RowContextMenu`）だけです。行の選択、フォーカスの移動、編集の開始は起きません。
+- 中ボタンでは、どのイベントも起きません。
 
-**行のクリックのイベントはありません。**
-`CellClick` の `e.Cell.Row` で、クリックした行がわかります。行のデータは `e.Cell.Row.Data` です。
+### 行のイベント
+
+行のイベントで、マウスがどの行の上にあるかがわかります。起きるのはデータの行だけです。グループの見出しや計算の行では起きません。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/EventsExamples.cs#row)]
+
+| イベント | 起きるとき | 引数 |
+|---|---|---|
+| `RowClick` | `CellClick` のすぐ後 | `e.Row`（行）、`e.Cell`（マウスの下のセル）、`e.Modifiers`（押していたキー） |
+| `RowDoubleClick` | `CellDoubleClick` のすぐ後 | `RowClick` と同じ |
+| `RowContextMenu` | `CellContextMenu` のすぐ後（右ボタンを離したとき） | `RowClick` と同じ |
+| `RowMouseEnter` | マウスが行の上に来たとき | `e.Row`（行） |
+| `RowMouseLeave` | マウスが行から離れたとき、コントロールの外に出たとき | `e.Row`（行） |
+
+- `RowClick` と `RowDoubleClick` は、`CellClick` と `CellDoubleClick` と同じときに起きます（上の一覧を見てください）。
+  たとえば、1 回目のクリックで編集が始まったときは、`RowDoubleClick` は起きません。
+- 行の、最後の列より右の部分はセルではありません。クリックしてもクリックのイベントは起きず、マウスを動かすと `RowMouseLeave` が起きます。
+- マウスの下の行が消されたときは、その行の `RowMouseLeave` は起きません。
+
+### コンテキストメニュー
+
+一番簡単なのは、表にメニューを出させる方法です。`TableOptions.RowContextMenu` か `ColumnDefinition.ContextMenu` を設定します。
+「[メニューとポップアップ](menus.md)」を参照してください。
+
+`RowContextMenu`（または `CellContextMenu`）の中で、自分で作ったメニューを出すこともできます。たとえば、画面にすでにあるメニューを使うときです。
+このときは、表のメニューの設定を同時にしないでください。メニューが 2 つ開きます。
+
+WinForms:
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.WinForms/Features/MouseExample.cs#contextmenu)]
+
+WPF:
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.Wpf/Features/MouseExample.cs#contextmenu)]
+
+Avalonia:
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.Avalonia/Features/MouseExample.cs#contextmenu)]
+
+### マウスの下のセル
+
+コントロールの `GetCellAt` は、点にあるセルを返します。コントロールのマウスのイベントの中で使い、たとえばマウスの下の値を表示します。
+
+WinForms（点はピクセルで、`e.Location` のとおり）:
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.WinForms/Features/MouseExample.cs#hittest)]
+
+WPF:
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.Wpf/Features/MouseExample.cs#hittest)]
+
+Avalonia:
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.Avalonia/Features/MouseExample.cs#hittest)]
+
+| `GridControl` のメソッド | 返すもの |
+|---|---|
+| `GetCellAt(点)` | 点にあるデータのセル。なければ `null` |
+| `GetRowAt(点)` | 点にあるデータの行。なければ `null`。行の、最後の列より右の部分も入ります。グループの見出しと計算の行では `null` です |
+| `GetColumnAt(点)` | 点にある列。なければ `null`。見出しの上ならその列（または列グループ）、行の上なら点の下の列です |
+
+点は、コントロールから見た位置です。WPF と Avalonia は `e.GetPosition(grid)`、WinForms はピクセルの位置 `e.Location` を渡します。
+行と見出しの外（スクロールバー、ページのボタン、コントロールの外）では、どのメソッドも `null` を返します。
+
+### フォーカスのあるセル
+
+フォーカスのあるセルは、フォーカスの枠が付いたセルです。矢印キーで動き、Enter や文字の入力で編集が始まります。
+`GridTable` の `FocusedCellChanged` で、変わったことがわかります。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/EventsExamples.cs#focus)]
+
+`e.OldCell` はそれまでフォーカスがあったセル、`e.NewCell` は今フォーカスがあるセルです。どちらも `null` のことがあります。
+このイベントは、クリック、キー、編集、`FocusedCell` プロパティで変わったときと、フォーカスのある行が消されたとき、その列が隠されたときに起きます。
+
+フォーカスのあるセルは、コントロールの `FocusedCell` で読み書きします。WinForms、WPF、Avalonia で書き方は同じです。
+
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.WinForms/Features/MouseExample.cs#focus)]
+
+- `FocusedCell` を設定すると、そのセルが見える所までスクロールします。キーボードのフォーカスはコントロールに移りません。
+- ほかのセルを編集中なら、先に編集を確定します。入力チェックで止められたとき（[入力チェック](validation.md)）は、フォーカスは移りません。
+- 表示されていないセル（絞り込みで外れた行や別のページの行、隠した列、別の表のセル）を設定すると、`ArgumentException` が起きます。
+- `null` を設定すると、フォーカスがなくなります。
 
 次のイベントは**未対応**です。
 
-- 右クリックしたセルを知るイベント（セルごとのコンテキストメニューは作れません）
-- マウスがセルや行の上に来たことを知るイベント
-- フォーカスのあるセルが変わったことを知るイベント
+- マウスがセルや見出しの上に来たことを知るイベント。代わりに、コントロールのマウスの移動のイベントで `GetCellAt` や `GetColumnAt` を使ってください。
+- 見出しとグループの見出しの右クリックのイベント
+- グループの見出しのクリックのイベント
+
+見出しとグループの見出しにも、メニューやポップアップは出せます（[メニューとポップアップ](menus.md)）。
 
 ### リンクのクリック
 
@@ -108,9 +195,10 @@ Avalonia:
 | `CellEdited` | 編集で値が変わったとき | [編集](editing.md) |
 | `ValidationFailed` | 入力した値が条件に合わなかったとき | [入力チェック](validation.md) |
 | `DataSorted` | 並べ替えたとき | [並べ替え](sorting.md) |
-| `DataFiltered` | 絞り込んだとき | [絞り込み](filtering.md) |
+| `DataFiltered` | 絞り込んだとき。行を追加したときと、データを入れ替えたときにも起きます | [絞り込み](filtering.md) |
 | `RowSelectionChanged` | 行の選択が変わったとき | |
-| `ColumnResized`、`ColumnMoved`、`ColumnVisibilityChanged` | 列の幅、順、表示が変わったとき | |
+| `ColumnResized`、`ColumnMoved`、`ColumnVisibilityChanged` | 列の幅、順、表示が変わったとき | [列の幅とレイアウト](layout.md) |
+| `ColumnAdded`、`ColumnDeleted` | `AddColumn` で列を足したとき、`DeleteColumn` で列を消したとき | [列の幅とレイアウト](layout.md) |
 | `GroupVisibilityChanged` | グループを開いたとき、閉じたとき | |
 | `PageLoaded` | ページを移ったとき | |
 
@@ -120,9 +208,10 @@ Avalonia:
 |---|---|---|
 | `table.Edit.CellEditing` | 編集を始めたとき | [編集](editing.md) |
 | `table.Edit.CellEditCancelled` | 編集を取り消したとき | [編集](editing.md) |
-| `table.History.Changed` | 元に戻したとき、やり直したとき | [元に戻す・やり直し](history.md) |
+| `table.History.Changed` | 履歴が変わったとき（操作が入ったとき、元に戻したとき、やり直したとき、履歴が消えたとき） | [元に戻す・やり直し](history.md) |
 | `table.Clipboard.Copied` | 行をコピーしたとき。引数はコピーした文字 | |
-| `table.Clipboard.Pasted` | 貼り付けたとき。引数は変わった行 | |
+| `table.Clipboard.Pasted` | 貼り付けたとき。引数は変わった行 | [クリップボード](clipboard.md) |
+| `table.Clipboard.PasteError` | 文字を貼り付けられなかったとき。引数はその文字 | [クリップボード](clipboard.md) |
 | `table.DataTree.RowExpanded`、`RowCollapsed` | データツリーの子の行を開いたとき、閉じたとき | |
 | `table.Localize.LocaleChanged` | 表示の言語を変えたとき | |
 

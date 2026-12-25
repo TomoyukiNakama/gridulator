@@ -12,10 +12,15 @@ internal static class ColumnLayout
 
     /// <summary>Applies the layout mode. <paramref name="tableWidth"/> is the width available to columns.</summary>
     /// <param name="table">The table.</param>
-    /// <param name="tableWidth">Available width in DIPs.</param>
+    /// <param name="tableWidth">Available width in DIPs (the view, excluding a vertical scroll bar).</param>
     /// <param name="measurer">Text measurer.</param>
     /// <param name="force">Recompute widths of columns sized from data even if already sized.</param>
-    public static void Apply(GridTable table, double tableWidth, ITextMeasurer measurer, bool force)
+    /// <param name="percentBase">
+    /// Width that percentage widths ("20%") are taken of, outside <see cref="LayoutMode.FitColumns"/>. Upstream
+    /// <c>Column.setWidthActual</c> uses the table element's <c>clientWidth</c>, which includes the vertical scroll bar;
+    /// <c>fitColumns.js</c> uses the row holder's width without it. Null uses <paramref name="tableWidth"/>.
+    /// </param>
+    public static void Apply(GridTable table, double tableWidth, ITextMeasurer measurer, bool force, double? percentBase = null)
     {
         if (table is null) throw new ArgumentNullException(nameof(table));
         if (measurer is null) throw new ArgumentNullException(nameof(measurer));
@@ -28,18 +33,38 @@ internal static class ColumnLayout
             return;
         }
 
+        var basis = percentBase ?? tableWidth;
+
+        // fitDataFill / fitDataTable (fitDataGeneral.js) call reinitializeWidth() on every layout, so a percentage width
+        // follows the table width. fitData only does so when forced, and fitDataStretch skips columns whose width was set
+        // (setWidth marks them widthFixed), so there a percentage width is taken once.
+        // Differs from Tabulator: a column the user resized keeps its width here (upstream fitDataFill/fitDataTable reset it
+        // to its data width on every table resize).
+        var followPercent = mode is LayoutMode.FitDataFill or LayoutMode.FitDataTable;
         foreach (var c in columns)
         {
-            if (!c.WidthFixed && (force || c.Width <= 0)) c.Width = InitialWidth(table, c, tableWidth, measurer);
+            if (c.WidthFixed) continue;
+            if (force || c.Width <= 0 || (followPercent && c.Definition.Width is { IsPercent: true }))
+                c.Width = InitialWidth(table, c, basis, measurer);
         }
 
         if (mode == LayoutMode.FitDataStretch && columns.Count > 0)
         {
+            // fitDataStretch.js: gap = tableWidth - colsWidth + lastCol.getWidth(); stretch when positive, otherwise
+            // reinitializeWidth() (back to the data width, even after a user resize).
             var last = columns[columns.Count - 1];
-            if (!last.WidthFixed) last.Width = InitialWidth(table, last, tableWidth, measurer);
+            if (!last.WidthFixed) last.Width = InitialWidth(table, last, basis, measurer);
             var colsWidth = columns.Sum(c => c.Width);
             var gap = tableWidth - colsWidth + last.Width;
-            if (gap > 0) last.Width = ColumnManager.Clamp(last, Math.Max(gap, last.MinWidth));
+            if (gap > 0)
+            {
+                last.Width = ColumnManager.Clamp(last, Math.Max(gap, last.MinWidth));
+            }
+            else if (last.WidthFixed)
+            {
+                last.WidthFixed = false;
+                last.Width = InitialWidth(table, last, basis, measurer);
+            }
         }
     }
 
@@ -68,6 +93,7 @@ internal static class ColumnLayout
         var theme = table.Theme;
         var width = measurer.MeasureWidth(column.Title, theme.HeaderFont) + (2 * theme.HeaderPadding) + 1;
         if (column.IsSortable) width += theme.SortArrowWidth;
+        width += MenuModule.HeaderButtonWidth(column, theme, measurer);
         if (FilterModule.HasHeaderFilter(column)) width = Math.Max(width, 60);
         return width;
     }

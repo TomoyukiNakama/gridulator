@@ -196,6 +196,52 @@ public class GridControlTests
     }
 
     [Fact]
+    public void Esc_in_header_filter_box_restores_the_previous_filter()
+    {
+        // Gridulator: Esc discards the typed text and restores the value from before the box opened
+        // (upstream's header filter cancel() is a no-op; the browser's search box clears itself on Esc).
+        using var control = Create();
+        var table = control.Table!;
+        var col = table.GetColumn("col")!;
+        table.Filter.SetHeaderFilterValue(col, "red");
+        var before = table.GetRows(RowRange.Active).Count;
+        var r = control.View!.GetHeaderFilterRect(col);
+        control.Controller!.PointerDown(r.X + 5, r.Y + (r.Height / 2), PointerButton.Left, KeyModifiers.None, 1);
+        control.Controller.PointerUp(r.X + 5, r.Y + (r.Height / 2), PointerButton.Left, KeyModifiers.None);
+        var box = control.Controls.OfType<TextBox>().Single();
+        box.Text = "pink";
+        typeof(Control).GetMethod("OnKeyDown", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .Invoke(box, new object[] { new KeyEventArgs(Keys.Escape) });
+        Assert.Empty(control.Controls.OfType<TextBox>());
+        Assert.Equal("red", col.HeaderFilterValue);
+        Assert.Equal(before, table.GetRows(RowRange.Active).Count);
+    }
+
+    [Fact]
+    public void Esc_in_list_header_filter_restores_the_previous_filter()
+    {
+        // Gridulator: Esc in the list header filter restores the value from before the box opened, even after a
+        // selection in the list was applied (same as the text header filter).
+        using var control = Create();
+        var table = control.Table!;
+        var col = table.GetColumn("gender")!;
+        table.Filter.SetHeaderFilterValue(col, "male");
+        var before = table.GetRows(RowRange.Active).Count;
+        var r = control.View!.GetHeaderFilterRect(col);
+        control.Controller!.PointerDown(r.X + 5, r.Y + (r.Height / 2), PointerButton.Left, KeyModifiers.None, 1);
+        control.Controller.PointerUp(r.X + 5, r.Y + (r.Height / 2), PointerButton.Left, KeyModifiers.None);
+        var combo = control.Controls.OfType<ComboBox>().Single();
+        combo.SelectedItem = combo.Items.OfType<KeyValuePair<object?, string>>().Single(kv => Equals(kv.Key, "female"));
+        var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+        typeof(ComboBox).GetMethod("OnSelectionChangeCommitted", flags)!.Invoke(combo, new object[] { EventArgs.Empty });
+        Assert.Equal("female", col.HeaderFilterValue); // a selection applies at once
+        typeof(Control).GetMethod("OnKeyDown", flags)!.Invoke(combo, new object[] { new KeyEventArgs(Keys.Escape) });
+        Assert.Empty(control.Controls.OfType<ComboBox>());
+        Assert.Equal("male", col.HeaderFilterValue);
+        Assert.Equal(before, table.GetRows(RowRange.Active).Count);
+    }
+
+    [Fact]
     public void Scrollbars_follow_view()
     {
         using var control = Create();
@@ -218,5 +264,62 @@ public class GridControlTests
         Assert.True(index >= 0);
         var top = index * view.RowHeight;
         Assert.InRange(top, view.ScrollY, view.ScrollY + view.BodyRect.Height - view.RowHeight);
+    }
+
+    private sealed class ClickingGrid : GridControl
+    {
+        public void ClickAt(MouseButtons button, Point point)
+        {
+            OnMouseDown(new MouseEventArgs(button, 1, point.X, point.Y, 0));
+            OnMouseUp(new MouseEventArgs(button, 1, point.X, point.Y, 0));
+        }
+    }
+
+    private static Point ClientPoint(GridControl control, double x, double y)
+    {
+        var scale = control.DeviceDpi / 96.0;
+        return new Point((int)(x * scale), (int)(y * scale));
+    }
+
+    [Fact]
+    public void Hit_testing_and_FocusedCell_are_public()
+    {
+        using var control = Create();
+        var view = control.View!;
+        var name = control.Table!.GetColumn("name")!;
+        var row = view.Rows.OfType<Row>().ElementAt(1);
+        var point = ClientPoint(control, view.GetColumnViewX(name) + 5, view.GetRowViewTop(1) + 3);
+
+        Assert.Same(row.GetCell(name), control.GetCellAt(point));
+        Assert.Same(row, control.GetRowAt(point));
+        Assert.Same(name, control.GetColumnAt(point));
+        Assert.Same(name, control.GetColumnAt(ClientPoint(control, view.GetColumnViewX(name) + 5, 5)));
+        Assert.Null(control.GetRowAt(ClientPoint(control, view.GetColumnViewX(name) + 5, 5)));
+
+        Cell? changed = null;
+        control.Table.FocusedCellChanged += (_, e) => changed = e.NewCell;
+        control.FocusedCell = row.GetCell(name);
+        Assert.Same(row.GetCell(name), control.FocusedCell);
+        Assert.Same(row.GetCell(name), changed);
+        Assert.Throws<ArgumentException>(() => control.FocusedCell = new GridTable(DemoData.CreateOptions(2)).GetRows()[0].GetCell("name"));
+    }
+
+    [Fact]
+    public void Mouse_clicks_raise_row_events()
+    {
+        using var control = new ClickingGrid { Size = new Size(900, 500) };
+        control.Load(DemoData.CreateOptions(20));
+        var view = control.View!;
+        var name = control.Table!.GetColumn("name")!;
+        var row = view.Rows.OfType<Row>().ElementAt(2);
+        var point = ClientPoint(control, view.GetColumnViewX(name) + 5, view.GetRowViewTop(2) + 3);
+        var log = new List<string>();
+        control.Table.RowClick += (_, e) => log.Add("click:" + (e.Row == row));
+        control.Table.RowContextMenu += (_, e) => log.Add("context:" + (e.Row == row));
+
+        control.ClickAt(MouseButtons.Right, point);
+        control.ClickAt(MouseButtons.Left, point);
+
+        Assert.Equal(new[] { "context:True", "click:True" }, log);
     }
 }

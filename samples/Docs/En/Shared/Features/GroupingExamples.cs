@@ -133,7 +133,7 @@ public sealed class GroupingCode : DocExample
         vegetables.Show();
 
         // Stop grouping
-        table.Groups.SetGroupBy(Array.Empty<string>());
+        table.Groups.SetGroupBy();
         // </code>
         Log($"Grouping enabled: {table.Groups.IsEnabled}");
     }

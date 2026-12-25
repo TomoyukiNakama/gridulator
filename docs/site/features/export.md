@@ -76,18 +76,17 @@ Numbers and true / false become JSON numbers and booleans. Dates become text (in
 
 | `ColumnDefinition` setting | Meaning | Default |
 |---|---|---|
-| `Download` | Whether to export the column to CSV. Also applies to clipboard copies | `true` |
+| `Download` | Whether to export the column to CSV and JSON. Also applies to clipboard copies | `true` |
 | `Accessor` | A function that changes the exported value. Its third argument `type` is `"download"` for CSV and JSON, and `"clipboard"` for the clipboard | None |
 | `AccessorParams` | Settings passed as the fourth argument of `Accessor` | None |
 
-- Hidden columns (`Visible = false` or `Column.Hide()`) are not exported to CSV.
+- Hidden columns (`Visible = false` or `Column.Hide()`) are not exported to CSV or JSON.
 - Columns without a field name are not exported.
 - Without an `Accessor`, dates are in the form `2020-02-17T00:00:00.0000000`. To use the same form as the table shows, turn them into text with an `Accessor`, as in the example above.
 
 ## Notes
 
-- **JSON (`ToJson`) also exports `Download = false` columns and hidden columns (this is a bug).** CSV does not export them.
-  If you need to leave columns out of the JSON, do not use the result of `ToJson` for now; build the JSON yourself.
+- JSON (`ToJson`) exports the same columns as CSV. The keys are the field names, not the titles.
 - Exporting to Excel (xlsx), PDF and HTML is not supported.
 - Reading a file into the table (import) is not supported.
 - The display format (`Formatter`) is not used for exporting. The shape of exported values is set with `Accessor`.

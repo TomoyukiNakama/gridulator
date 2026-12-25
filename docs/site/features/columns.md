@@ -79,7 +79,7 @@ A column group adds one header row above its child columns and groups them.
 
 You can also put a column group inside a column group. The number of header rows is decided by the deepest column.
 The header of a column that is not in a group (Category in this example) spans all header rows.
-The header text of a column group is always centered (`HeaderHozAlign` has no effect).
+The header text of a column group is aligned to the left, like other headers. To change it, set `HeaderHozAlign` on the column group (Sales in this example is centered).
 
 ### Creating columns from the data
 
@@ -95,6 +95,7 @@ The columns are created as follows.
 - Both the header text and the field name are the property name (or the key).
 - Number columns are aligned to the right and sorted as numbers.
 - `bool` columns are centered and shown with a check mark or a cross (`tickCross` in [Formatters](formatters.md)).
+- `DateTime` and `DateTimeOffset` columns are sorted as dates and times (`"datetime"`). Each value is shown like `2020-02-17`, or like `2020-02-17 13:45:30` when it has a time of day. `TimeSpan` columns are sorted by length (`"number"`).
 - Other columns get no special settings.
 
 When you pass data to `ItemsSource` in WPF and Avalonia, or to `DataSource` in WinForms, without creating a table (`GridTable`), the columns are created in the same way.
@@ -103,8 +104,7 @@ When you pass data to `ItemsSource` in WPF and Avalonia, or to `DataSource` in W
 
 - `AutoColumns` works only when `Columns` is empty. If you write even one column in `Columns`, no columns are created.
 - Columns created by `AutoColumns` use the property names as headers. To set the headers and widths, write `Columns`.
-- `DateTime` columns created by `AutoColumns` are shown like `2020-02-17T00:00:00`.
-  Also, no sort method is chosen for them, so they are not sorted correctly (see the notes in [Sorting](sorting.md)).
-  Write `DateTime` columns in `Columns`, and add `Formatter = "datetime"` and `Sorter = "datetime"`.
+- The date format of `DateTime` and `DateTimeOffset` columns created by `AutoColumns` changes only what is shown. Copying to the clipboard and downloading (CSV and JSON) use the value itself (CSV and the clipboard write it like `2020-02-17T00:00:00.0000000`). A `DateTimeOffset` is shown without its offset.
+  To show dates in another format, write the column in `Columns` and add `Formatter = "datetime"`. A `DateTime` column that you write in `Columns` without a formatter is shown like `2020-02-17T00:00:00.0000000`.
 - Clicking a column group header does not sort. Its width is the sum of its child column widths and cannot be changed directly.
 - If you write two columns with the same `Field`, finding a column by field name (with `GetColumn` and so on) finds the first one.

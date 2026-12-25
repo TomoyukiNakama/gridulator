@@ -123,6 +123,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         {
             _view.RenderRequested -= OnRenderRequested;
             _view.ScrollChanged -= OnViewScrollChanged;
+            _view.DesiredWidthChanged -= OnDesiredWidthChanged;
         }
 
         if (_controller is not null) _controller.LinkClicked -= OnLinkClicked;
@@ -137,6 +138,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
             _controller = new GridController(_view, this);
             _view.RenderRequested += OnRenderRequested;
             _view.ScrollChanged += OnViewScrollChanged;
+            _view.DesiredWidthChanged += OnDesiredWidthChanged;
             _controller.LinkClicked += OnLinkClicked;
             table.Edit.EditStarted += OnEditStarted;
             table.Edit.EditEnded += OnEditFinished;
@@ -156,6 +158,9 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         InvalidateVisual();
         PositionEditors();
     }
+
+    // LayoutMode.FitDataTable: the surface asks for the column width, so remeasure when it changes.
+    private void OnDesiredWidthChanged(object? sender, EventArgs e) => InvalidateMeasure();
 
     private void OnViewScrollChanged(object? sender, EventArgs e)
     {
@@ -183,9 +188,26 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     /// <inheritdoc />
     protected override Size MeasureOverride(Size availableSize)
     {
-        foreach (var child in _children) child.Measure(availableSize);
+        // Measure the editors with the size PositionEditors gives them, not the surface's: measuring a child again
+        // with another size outside this method changes its DesiredSize, which invalidates this measure (#52).
+        foreach (var child in _children)
+        {
+            if (child == _editor && EditorBounds() is { } editor) child.Measure(editor.Size);
+            else if (child == _filterEditor && FilterEditorBounds() is { } filter) child.Measure(filter.Size);
+            else child.Measure(availableSize);
+        }
+
         var w = double.IsInfinity(availableSize.Width) ? 400 : availableSize.Width;
         var h = double.IsInfinity(availableSize.Height) ? 300 : availableSize.Height;
+
+        // LayoutMode.FitDataTable (upstream: the table element shrinks to its columns): ask only for the column width,
+        // so a parent that sizes the grid to its content makes it as narrow as the columns.
+        if (_view is not null && _view.Table.Options.Layout == LayoutMode.FitDataTable)
+        {
+            var desired = _view.GetDesiredWidth(availableSize.Width);
+            if (desired > 0) w = Math.Min(desired, availableSize.Width);
+        }
+
         return new Size(w, h);
     }
 
@@ -205,7 +227,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
             bool needV = false, needH = false;
             for (var pass = 0; pass < 3; pass++)
             {
-                _view.SetViewport(Math.Max(0, totalW - (needV ? barW : 0)), Math.Max(0, totalH - (needH ? barH : 0)));
+                _view.SetViewport(Math.Max(0, totalW - (needV ? barW : 0)), Math.Max(0, totalH - (needH ? barH : 0)), totalW);
                 var v = _view.MaxScrollY > 0;
                 var hz = _view.MaxScrollX > 0;
                 if (v == needV && hz == needH) break;
@@ -215,7 +237,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
 
             if (_vScroll is not null) _vScroll.Visibility = needV ? Visibility.Visible : Visibility.Collapsed;
             if (_hScroll is not null) _hScroll.Visibility = needH ? Visibility.Visible : Visibility.Collapsed;
-            _view.SetViewport(finalSize.Width, finalSize.Height);
+            _view.SetViewport(finalSize.Width, finalSize.Height, totalW);
         }
 
         UpdateScrollBars();
@@ -366,6 +388,9 @@ public sealed class GridSurface : FrameworkElement, IGridHost
 
     // ---------------- keyboard ----------------
 
+    /// <summary>The context-menu (Apps) key or Shift+F10.</summary>
+    internal static bool IsContextMenuKey(Key key, bool shift) => key == Key.Apps || (key == Key.F10 && shift);
+
     /// <summary>Maps a WPF key to a grid key.</summary>
     internal static GridKey MapKey(Key key) => key switch
     {
@@ -396,7 +421,8 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     {
         base.OnKeyDown(e);
         if (e is null || e.Handled || _controller is null || e.OriginalSource != this) return;
-        var key = MapKey(e.Key == Key.System ? e.SystemKey : e.Key);
+        var pressed = e.Key == Key.System ? e.SystemKey : e.Key;
+        var key = IsContextMenuKey(pressed, (ModifierSource() & ModifierKeys.Shift) != 0) ? GridKey.ContextMenu : MapKey(pressed);
         if (key == GridKey.None) return;
         if (key == GridKey.Tab && (ModifierSource() & ModifierKeys.Control) != 0) return;
         if (_controller.KeyDown(key, Mods())) e.Handled = true;
@@ -589,22 +615,44 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     private void PositionEditors()
     {
         if (_view is null) return;
-        if (_editor is not null && _editorRequest is not null)
+        if (_editor is not null && _editorRequest is not null && EditorBounds() is { } bounds)
         {
-            var r = _view.GetCellRect(_editorRequest.Cell);
-            var visible = r.Intersect(_view.GetColumnClip(_editorRequest.Cell.Column, _view.BodyRect));
+            var visible = _view.GetCellRect(_editorRequest.Cell).Intersect(_view.GetColumnClip(_editorRequest.Cell.Column, _view.BodyRect));
             _editor.Visibility = visible.IsEmpty ? Visibility.Hidden : Visibility.Visible;
-            var inner = r.Deflate(1, 1);
-            _editor.Measure(new Size(inner.Width, inner.Height));
-            _editor.Arrange(new Rect(inner.X, inner.Y, Math.Max(0, inner.Width - 1), Math.Max(0, inner.Height)));
+            _editor.Measure(bounds.Size);
+            _editor.Arrange(bounds);
         }
 
-        if (_filterEditor is not null && _filterColumn is not null)
+        if (_filterEditor is not null && FilterEditorBounds() is { } filter)
         {
-            var r = _view.GetHeaderFilterRect(_filterColumn);
-            _filterEditor.Measure(new Size(r.Width, r.Height));
-            _filterEditor.Arrange(new Rect(r.X, r.Y, r.Width, r.Height));
+            _filterEditor.Measure(filter.Size);
+            _filterEditor.Arrange(filter);
         }
+    }
+
+    /// <summary>Where the in-cell editor goes: inside the cell borders. Measure and arrange use the same size.</summary>
+    private Rect? EditorBounds()
+    {
+        if (_view is null || _editorRequest is null) return null;
+        var inner = _view.GetCellRect(_editorRequest.Cell).Deflate(1, 1);
+        return new Rect(inner.X, inner.Y, Math.Max(0, inner.Width - 1), Math.Max(0, inner.Height));
+    }
+
+    private Rect? FilterEditorBounds()
+    {
+        if (_view is null || _filterColumn is null) return null;
+        var r = _view.GetHeaderFilterRect(_filterColumn);
+        return new Rect(r.X, r.Y, Math.Max(0, r.Width), Math.Max(0, r.Height));
+    }
+
+    /// <inheritdoc />
+    protected override void OnChildDesiredSizeChanged(UIElement child)
+    {
+        // The surface's own size never depends on its editors (they are placed on cells), so a change of their
+        // DesiredSize (a combo box opening its list, text typed into a box) must not measure the surface again.
+        // Doing so re-measured the editor with a different size and looped layout forever (#52).
+        if (child == _editor || child == _filterEditor) return;
+        base.OnChildDesiredSizeChanged(child);
     }
 
     // ---------------- header filters ----------------
@@ -626,7 +674,20 @@ public sealed class GridSurface : FrameworkElement, IGridHost
             }
 
             combo.SelectionChanged += (_, _) => ApplyHeaderFilter();
-            combo.DropDownClosed += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => CloseHeaderFilter(apply: true)));
+            combo.DropDownClosed += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
+            {
+                if (_filterEditor == combo) CloseHeaderFilter(apply: true);
+            }));
+
+            // Esc (also from the open list, whose key events route to the combo box): restore the filter value from
+            // before the box opened, even if a selection was already applied, like the text box.
+            combo.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Escape) return;
+                e.Handled = true;
+                CancelHeaderFilter();
+                Focus();
+            };
             editor = combo;
         }
         else
@@ -648,7 +709,8 @@ public sealed class GridSurface : FrameworkElement, IGridHost
                 if (e.Key is Key.Enter or Key.Escape)
                 {
                     e.Handled = true;
-                    CloseHeaderFilter(apply: true);
+                    if (e.Key == Key.Escape) CancelHeaderFilter();
+                    else CloseHeaderFilter(apply: true);
                     Focus();
                 }
             };
@@ -680,9 +742,15 @@ public sealed class GridSurface : FrameworkElement, IGridHost
             TextBox box => box.Text,
             _ => null,
         };
-        if (value is string s && s.Length == 0) value = null;
-        if (!JsValue.LooseEquals(value, _filterColumn.HeaderFilterValue) || (value is null) != (_filterColumn.HeaderFilterValue is null))
-            _controller.SetHeaderFilterValue(_filterColumn, value);
+        _controller.UpdateHeaderFilterValue(_filterColumn, value);
+    }
+
+    // Esc: restore the value from before the editor opened and close it without applying the typed text.
+    private void CancelHeaderFilter()
+    {
+        _filterTimer.Stop();
+        if (_controller is not null && _filterColumn is not null) _controller.CancelHeaderFilterEdit(_filterColumn);
+        CloseHeaderFilter(apply: false);
     }
 
     private void CloseHeaderFilter(bool apply)
@@ -693,6 +761,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         var editor = _filterEditor;
         _filterEditor = null;
         _filterColumn = null;
+        if (editor is ComboBox { IsDropDownOpen: true } combo) combo.IsDropDownOpen = false;
         RemoveChild(editor);
         InvalidateVisual();
     }
@@ -741,5 +810,83 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     void IGridHost.FocusGrid()
     {
         if (!IsKeyboardFocused && (_editor is null || !_editor.IsKeyboardFocusWithin)) Focus();
+    }
+
+    // ---------------- menus and popups ----------------
+
+    void IGridHost.ShowMenu(GridMenu menu, double x, double y)
+    {
+        var contextMenu = CreateContextMenu(menu);
+        contextMenu.PlacementTarget = this;
+        contextMenu.Placement = PlacementMode.Relative;
+        contextMenu.HorizontalOffset = x;
+        contextMenu.VerticalOffset = y;
+        contextMenu.Closed += (_, _) => menu.NotifyClosed();
+        contextMenu.IsOpen = true;
+    }
+
+    /// <summary>Builds the native menu for a Core menu (not opened).</summary>
+    internal static ContextMenu CreateContextMenu(GridMenu menu)
+    {
+        var contextMenu = new ContextMenu();
+        AddMenuItems(contextMenu.Items, menu.Entries);
+        return contextMenu;
+    }
+
+    private static void AddMenuItems(ItemCollection items, IReadOnlyList<GridMenuEntry> entries)
+    {
+        foreach (var entry in entries)
+        {
+            if (entry.IsSeparator)
+            {
+                items.Add(new Separator());
+                continue;
+            }
+
+            // '_' marks an access key in WPF; doubling it shows the label as typed.
+            var item = new MenuItem { Header = entry.Text.Replace("_", "__"), IsEnabled = entry.Enabled };
+            if (entry.Children.Count > 0) AddMenuItems(item.Items, entry.Children);
+            else item.Click += (_, _) => entry.Invoke();
+            items.Add(item);
+        }
+    }
+
+    void IGridHost.ShowPopup(GridPopup popup, double x, double y)
+    {
+        var wpfPopup = CreatePopup(popup);
+        wpfPopup.PlacementTarget = this;
+        wpfPopup.Placement = PlacementMode.Relative;
+        wpfPopup.HorizontalOffset = x;
+        wpfPopup.VerticalOffset = y;
+        wpfPopup.Closed += (_, _) =>
+        {
+            // Gives a UIElement supplied by the application back, so it can be shown again.
+            if (wpfPopup.Child is Border border) border.Child = null;
+            popup.NotifyClosed();
+        };
+        wpfPopup.IsOpen = true;
+    }
+
+    /// <summary>
+    /// Builds the native popup for Core popup content (not opened): a <see cref="UIElement"/> is shown as it is,
+    /// anything else as plain text. Closes when the user clicks elsewhere.
+    /// </summary>
+    internal static Popup CreatePopup(GridPopup popup)
+    {
+        var content = popup.Content as UIElement ?? new TextBlock
+        {
+            Text = popup.Content as string ?? popup.Content.ToString(),
+            TextWrapping = TextWrapping.Wrap,
+            MaxWidth = 400,
+        };
+        var border = new Border
+        {
+            Child = content,
+            Background = SystemColors.WindowBrush,
+            BorderBrush = SystemColors.ControlDarkBrush,
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(6),
+        };
+        return new Popup { Child = border, StaysOpen = false, AllowsTransparency = false };
     }
 }

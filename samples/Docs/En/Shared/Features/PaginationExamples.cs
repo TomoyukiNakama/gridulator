@@ -35,6 +35,33 @@ public sealed class PaginationBasic : DocExample
     }
 }
 
+/// <summary>Pagination: let the user choose the number of rows per page.</summary>
+public sealed class PaginationSizeSelector : DocExample
+{
+    public override string Name => "pagination-sizeselector";
+
+    public override int Width => 560;
+
+    public override int Height => 300;
+
+    public override TableOptions CreateOptions()
+    {
+        // <sizeselector>
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = ProductColumns(),
+            Pagination = true,
+            PaginationSize = 8,
+
+            // The choices for the number of rows per page. 0 is "All"
+            PaginationSizeSelector = new List<int> { 8, 16, 0 },
+        };
+        // </sizeselector>
+        return options;
+    }
+}
+
 /// <summary>Pagination: change pages from code. Get the result with PageLoaded.</summary>
 public sealed class PaginationCode : DocExample
 {
@@ -74,7 +101,7 @@ public sealed class PaginationCode : DocExample
         pages.PreviousPage();
         pages.NextPage();
 
-        // Set the page size to 5 rows
+        // Set the page size to 5 rows (goes back to page 1)
         pages.SetPageSize(5);
 
         // Go to the page that has the "Green tea" row

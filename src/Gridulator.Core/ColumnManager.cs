@@ -71,12 +71,12 @@ internal sealed class ColumnManager
         return col;
     }
 
-    /// <summary>Removes a column.</summary>
-    public void DeleteColumn(Column column)
+    /// <summary>Removes a column. Returns false if it was not in the table.</summary>
+    public bool DeleteColumn(Column column)
     {
         if (column is null) throw new ArgumentNullException(nameof(column));
         var list = column.Parent is null ? _roots : (List<Column>)column.Parent.Children;
-        list.Remove(column);
+        if (!list.Remove(column)) return false;
         foreach (var row in _table.RowManager.Rows)
         {
             foreach (var leaf in column.GetLeaves()) row.ForgetCell(leaf);
@@ -84,6 +84,7 @@ internal sealed class ColumnManager
 
         Rebuild();
         _table.OnColumnsChanged();
+        return true;
     }
 
     /// <summary>
@@ -211,6 +212,18 @@ internal sealed class ColumnManager
         {
             def.Sorter = "number";
             def.HozAlign = HorizontalAlign.Right;
+        }
+        else if (t == typeof(DateTime) || t == typeof(DateTimeOffset))
+        {
+            // Gridulator addition: upstream guesses "string" for JS Date objects; typed .NET dates sort by time,
+            // and show as yyyy-MM-dd (or yyyy-MM-dd HH:mm:ss when there is a time of day) instead of ISO 8601 text.
+            def.Sorter = "datetime";
+            def.FormatterFunction = Modules.FormatModule.AutoDateTime;
+        }
+        else if (t == typeof(TimeSpan))
+        {
+            // Gridulator addition: the "number" sorter compares TimeSpan by total milliseconds.
+            def.Sorter = "number";
         }
 
         return def;

@@ -128,6 +128,8 @@ public sealed class LayoutCode : DocExample
         table.ColumnMoved += (_, e) => Log($"移動: {e.Column.Title}");
         table.ColumnResized += (_, e) => Log($"幅の変更: {e.Column.Title} = {e.Column.Width}");
         table.ColumnVisibilityChanged += (_, e) => Log($"表示の切り替え: {e.Column.Title} = {e.Column.Visible}");
+        table.ColumnAdded += (_, e) => Log($"追加: {e.Column.Title}");
+        table.ColumnDeleted += (_, e) => Log($"削除: {e.Column.Title}");
         // </events>
 
         // <code>

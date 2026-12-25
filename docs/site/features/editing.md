@@ -67,8 +67,10 @@ The image below shows the Size column being edited. The value is `"M"`, but the 
 | `valuesLookup` | `"list"` | If true, the list is made from the values in the column (when there is no `values`) |
 | `freetext` | `"list"` | If true, you can also enter values that are not in the list |
 
-`trueValue` and `falseValue` of `"tickCross"` (values used instead of true and false) **do not work correctly in this version** (this is a bug).
-When you switch to `falseValue`, `true` is set instead of `falseValue`.
+`"tickCross"` takes `trueValue` and `falseValue` (values used instead of true and false).
+For example, with `trueValue` `"Y"` and `falseValue` `"N"`, the cell switches between `"Y"` and `"N"`.
+The cell counts as checked only when its value is `trueValue`.
+If you set only one of them, the other state uses true or false.
 
 ### Actions that start editing
 
@@ -77,7 +79,7 @@ When you switch to `falseValue`, `true` is set instead of `falseValue`.
 | Click a cell that can be edited | Starts editing |
 | Select a cell and press F2 or Enter | Starts editing |
 | Select a cell and type a character | Replaces the value with the typed character and starts editing. Does not start in `"list"`, `"tickCross"` and `"star"` columns |
-| Press Space in a `"tickCross"` cell | Switches between true and false |
+| Press Space in a `"tickCross"` cell | Switches between true and false (or `trueValue` and `falseValue`) |
 
 To start with a double-click instead of a click, change `TableOptions.EditTriggerEvent`.
 

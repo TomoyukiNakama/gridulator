@@ -87,9 +87,9 @@
 
 `Sorter` を書かないときは、最初の行の値から並べ替え方を決めます。
 数値なら `"number"`、true や false なら `"boolean"`、それ以外は `"string"` か `"alphanum"` です。
-**日時（`DateTime`）の列には、必ず `Sorter = "datetime"`（または `"date"`）を書いてください。**
-書かないと、今の版では年だけで比べてしまい、同じ年の中の順が正しくなりません（不具合です）。
-値が `DateTime` のときは、`format` を書かなくても正しく並べ替えられます。
+値が `DateTime` や `DateTimeOffset` のときは `"datetime"`、`TimeSpan` のときは `"number"` になります。
+そのため、日時の列は `Sorter` を書かなくても正しく並べ替えられます。
+日時を文字で持っているときは、`Sorter = "datetime"`（または `"date"`）を書き、`format` に文字の形を書いてください。
 
 ### 値のない行の位置
 

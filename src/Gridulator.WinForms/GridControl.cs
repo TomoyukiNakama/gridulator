@@ -41,6 +41,9 @@ public class GridControl : Control, IGridHost
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint
             | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
         TabStop = true;
+
+        // AutoSize (used with LayoutMode.FitDataTable) may also make the control narrower.
+        SetAutoSizeMode(AutoSizeMode.GrowAndShrink);
         Controls.Add(_vScroll);
         Controls.Add(_hScroll);
         Controls.Add(_corner);
@@ -124,6 +127,39 @@ public class GridControl : Control, IGridHost
     /// <summary>A link cell was clicked. The URL is not opened automatically.</summary>
     public event EventHandler<string>? LinkClicked;
 
+    /// <summary>
+    /// The focused cell: the keyboard navigation target drawn with a focus outline, or null. Setting it moves the
+    /// focus and scrolls the cell into view (an open editor on another cell is committed first; if validation blocks
+    /// that, the focus stays). Changes raise <see cref="GridTable.FocusedCellChanged"/>.
+    /// </summary>
+    /// <exception cref="ArgumentException">The cell is not displayed by this grid.</exception>
+    [Browsable(false)]
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+    public Cell? FocusedCell
+    {
+        get => _view?.FocusedCell;
+        set
+        {
+            if (_controller is not null) _controller.FocusCell(value);
+            else if (value is not null) throw new ArgumentException("The cell is not displayed by this grid.", nameof(value));
+        }
+    }
+
+    /// <summary>The data cell at a point in client coordinates (pixels, as in <see cref="MouseEventArgs.Location"/>), or null.</summary>
+    public Cell? GetCellAt(Point point) => _view?.GetCellAt(point.X / DpiScale, point.Y / DpiScale);
+
+    /// <summary>
+    /// The data row at a point in client coordinates (pixels), or null. The empty part of a row right of the last
+    /// column counts; group headers and calculation rows do not.
+    /// </summary>
+    public Row? GetRowAt(Point point) => _view?.GetRowAt(point.X / DpiScale, point.Y / DpiScale);
+
+    /// <summary>
+    /// The column at a point in client coordinates (pixels), or null: the column or column group whose header is
+    /// there, or the column under the point in the body.
+    /// </summary>
+    public Column? GetColumnAt(Point point) => _view?.GetColumnAt(point.X / DpiScale, point.Y / DpiScale);
+
     /// <summary>Creates a table from options and shows it.</summary>
     public GridTable Load(TableOptions options)
     {
@@ -151,6 +187,7 @@ public class GridControl : Control, IGridHost
         {
             _view.RenderRequested -= OnRenderRequested;
             _view.ScrollChanged -= OnViewScrollChanged;
+            _view.DesiredWidthChanged -= OnDesiredWidthChanged;
         }
 
         if (_controller is not null) _controller.LinkClicked -= OnLinkClicked;
@@ -170,6 +207,7 @@ public class GridControl : Control, IGridHost
             _controller = new GridController(_view, this);
             _view.RenderRequested += OnRenderRequested;
             _view.ScrollChanged += OnViewScrollChanged;
+            _view.DesiredWidthChanged += OnDesiredWidthChanged;
             _controller.LinkClicked += OnLinkClicked;
             table.Edit.EditStarted += OnEditStarted;
             table.Edit.EditEnded += OnEditFinished;
@@ -185,6 +223,27 @@ public class GridControl : Control, IGridHost
     {
         Invalidate();
         PositionEditor();
+    }
+
+    // LayoutMode.FitDataTable: with AutoSize the parent sizes the control to GetPreferredSize, so lay it out again.
+    private void OnDesiredWidthChanged(object? sender, EventArgs e)
+    {
+        if (AutoSize) Parent?.PerformLayout(this, nameof(PreferredSize));
+    }
+
+    /// <summary>
+    /// With <see cref="LayoutMode.FitDataTable"/>, the preferred width is the total column width (plus a shown vertical
+    /// scroll bar), so a control with <see cref="Control.AutoSize"/> set shrinks to its columns. The height is kept.
+    /// </summary>
+    /// <param name="proposedSize">The size offered by the parent's layout.</param>
+    /// <returns>The preferred size.</returns>
+    public override Size GetPreferredSize(Size proposedSize)
+    {
+        if (_view is null || _view.Table.Options.Layout != LayoutMode.FitDataTable) return base.GetPreferredSize(proposedSize);
+        var content = _view.GetDesiredWidth(double.PositiveInfinity);
+        if (content <= 0) return base.GetPreferredSize(proposedSize);
+        var width = (int)Math.Ceiling(content * DpiScale) + (_vScroll.Visible ? SystemInformation.VerticalScrollBarWidth : 0);
+        return new Size(width, Height);
     }
 
     private void OnViewScrollChanged(object? sender, EventArgs e)
@@ -223,7 +282,7 @@ public class GridControl : Control, IGridHost
         {
             var w = Math.Max(0, client.Width - (needV ? vw : 0));
             var h = Math.Max(0, client.Height - (needH ? hh : 0));
-            _view.SetViewport(w / scale, h / scale);
+            _view.SetViewport(w / scale, h / scale, client.Width / scale);
             var v = _view.MaxScrollY > 0;
             var hz = _view.MaxScrollX > 0;
             if (v == needV && hz == needH) break;
@@ -444,6 +503,9 @@ public class GridControl : Control, IGridHost
         return base.IsInputKey(keyData);
     }
 
+    /// <summary>The context-menu (Apps) key or Shift+F10.</summary>
+    internal static bool IsContextMenuKey(Keys key, bool shift) => key == Keys.Apps || (key == Keys.F10 && shift);
+
     /// <summary>Maps a WinForms key code to a grid key.</summary>
     internal static GridKey MapKey(Keys key) => key switch
     {
@@ -474,7 +536,7 @@ public class GridControl : Control, IGridHost
     {
         base.OnKeyDown(e);
         if (e is null || e.Handled || _controller is null) return;
-        var key = MapKey(e.KeyCode);
+        var key = IsContextMenuKey(e.KeyCode, e.Shift) ? GridKey.ContextMenu : MapKey(e.KeyCode);
         if (key == GridKey.None) return;
         if (_controller.KeyDown(key, Mods()))
         {
@@ -722,7 +784,20 @@ public class GridControl : Control, IGridHost
             }
 
             combo.SelectionChangeCommitted += (_, _) => ApplyHeaderFilter();
-            combo.DropDownClosed += (_, _) => Post((() => CloseHeaderFilter(apply: true)));
+            combo.DropDownClosed += (_, _) => Post((() =>
+            {
+                if (_filterEditor == combo) CloseHeaderFilter(apply: true);
+            }));
+
+            // Esc (ComboBox treats it as an input key while the list is open): restore the filter value from before the
+            // box opened, even if moving through the list already applied another value, like the text box.
+            combo.KeyDown += (_, e) =>
+            {
+                if (e.KeyCode != Keys.Escape) return;
+                e.Handled = e.SuppressKeyPress = true;
+                CancelHeaderFilter();
+                Focus();
+            };
             editor = combo;
         }
         else
@@ -739,7 +814,8 @@ public class GridControl : Control, IGridHost
                 if (e.KeyCode is Keys.Enter or Keys.Escape)
                 {
                     e.Handled = e.SuppressKeyPress = true;
-                    CloseHeaderFilter(apply: true);
+                    if (e.KeyCode == Keys.Escape) CancelHeaderFilter();
+                    else CloseHeaderFilter(apply: true);
                     Focus();
                 }
             };
@@ -770,9 +846,15 @@ public class GridControl : Control, IGridHost
             ComboBox => null,
             _ => _filterEditor.Text,
         };
-        if (value is string s && s.Length == 0) value = null;
-        if (!JsValue.LooseEquals(value, _filterColumn.HeaderFilterValue) || (value is null) != (_filterColumn.HeaderFilterValue is null))
-            _controller.SetHeaderFilterValue(_filterColumn, value);
+        _controller.UpdateHeaderFilterValue(_filterColumn, value);
+    }
+
+    // Esc: restore the value from before the editor opened and close it without applying the typed text.
+    private void CancelHeaderFilter()
+    {
+        _filterTimer.Stop();
+        if (_controller is not null && _filterColumn is not null) _controller.CancelHeaderFilterEdit(_filterColumn);
+        CloseHeaderFilter(apply: false);
     }
 
     private void CloseHeaderFilter(bool apply)
@@ -834,6 +916,85 @@ public class GridControl : Control, IGridHost
     void IGridHost.FocusGrid()
     {
         if (!Focused && (_editor is null || !_editor.ContainsFocus)) Focus();
+    }
+
+    // ---------------- menus and popups ----------------
+
+    void IGridHost.ShowMenu(GridMenu menu, double x, double y)
+    {
+        var strip = CreateContextMenu(menu);
+        strip.Closed += (_, _) =>
+        {
+            menu.NotifyClosed();
+
+            // Disposed after the current message, so the chosen item's Click (raised after Closed) still runs.
+            Post(strip.Dispose);
+        };
+        strip.Show(this, new Point((int)Math.Round(x * DpiScale), (int)Math.Round(y * DpiScale)));
+    }
+
+    /// <summary>Builds the native menu for a Core menu (not shown).</summary>
+    internal static ContextMenuStrip CreateContextMenu(GridMenu menu)
+    {
+        var strip = new ContextMenuStrip();
+        AddMenuItems(strip.Items, menu.Entries);
+        return strip;
+    }
+
+    private static void AddMenuItems(ToolStripItemCollection items, IReadOnlyList<GridMenuEntry> entries)
+    {
+        foreach (var entry in entries)
+        {
+            if (entry.IsSeparator)
+            {
+                items.Add(new ToolStripSeparator());
+                continue;
+            }
+
+            // '&' marks an access key in WinForms; doubling it shows the label as typed.
+            var item = new ToolStripMenuItem(entry.Text.Replace("&", "&&")) { Enabled = entry.Enabled };
+            if (entry.Children.Count > 0) AddMenuItems(item.DropDownItems, entry.Children);
+            else item.Click += (_, _) => entry.Invoke();
+            items.Add(item);
+        }
+    }
+
+    void IGridHost.ShowPopup(GridPopup popup, double x, double y)
+    {
+        var dropDown = CreatePopup(popup, DpiScale);
+        dropDown.Closed += (_, _) =>
+        {
+            popup.NotifyClosed();
+            Post(() =>
+            {
+                // Removing the host first gives a control supplied by the application back (not disposed with the popup).
+                dropDown.Items.Clear();
+                dropDown.Dispose();
+            });
+        };
+        dropDown.Show(this, new Point((int)Math.Round(x * DpiScale), (int)Math.Round(y * DpiScale)));
+    }
+
+    /// <summary>
+    /// Builds the native popup for Core popup content (not shown): a <see cref="Control"/> is shown as it is, anything
+    /// else as plain text.
+    /// </summary>
+    internal static ToolStripDropDown CreatePopup(GridPopup popup, double dpiScale)
+    {
+        var content = popup.Content as Control ?? new Label
+        {
+            Text = popup.Content as string ?? popup.Content.ToString(),
+            AutoSize = true,
+            UseMnemonic = false,
+            MaximumSize = new Size((int)(400 * dpiScale), 0),
+            Padding = new Padding((int)(4 * dpiScale)),
+            BackColor = SystemColors.Window,
+            ForeColor = SystemColors.WindowText,
+        };
+        var host = new ToolStripControlHost(content) { AutoSize = true, Margin = Padding.Empty, Padding = Padding.Empty };
+        var dropDown = new ToolStripDropDown { AutoClose = true, Padding = Padding.Empty, BackColor = SystemColors.Window };
+        dropDown.Items.Add(host);
+        return dropDown;
     }
 
     /// <inheritdoc />

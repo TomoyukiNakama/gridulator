@@ -397,6 +397,7 @@ Gridulator.Modules.GroupRowsModule
 Gridulator.Modules.GroupRowsModule.AllGroups() -> System.Collections.Generic.IEnumerable<Gridulator.GroupRow!>!
 Gridulator.Modules.GroupRowsModule.Groups.get -> System.Collections.Generic.IReadOnlyList<Gridulator.GroupRow!>!
 Gridulator.Modules.GroupRowsModule.IsEnabled.get -> bool
+Gridulator.Modules.GroupRowsModule.SetGroupBy() -> void
 Gridulator.Modules.GroupRowsModule.SetGroupBy(params string![]! fields) -> void
 Gridulator.Modules.GroupRowsModule.SetGroupBy(params System.Func<object!, object?>![]! functions) -> void
 Gridulator.Modules.GroupRowsModule.SetGroupVisible(Gridulator.GroupRow! group, bool visible) -> void
@@ -914,3 +915,188 @@ virtual Gridulator.ValidatorFunc.Invoke(Gridulator.Cell! cell, object? value, ob
 Gridulator.TableOptions.ReactiveData.get -> bool
 Gridulator.TableOptions.ReactiveData.set -> void
 const Gridulator.Modules.EditModule.TypeError = "type" -> string!
+Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable? data) -> void
+Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string!, object?>!>! items) -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.GridTable.CellContextMenu -> System.EventHandler<Gridulator.Input.CellClickEventArgs!>?
+Gridulator.GridTable.RowClick -> System.EventHandler<Gridulator.Input.RowClickEventArgs!>?
+Gridulator.GridTable.RowDoubleClick -> System.EventHandler<Gridulator.Input.RowClickEventArgs!>?
+Gridulator.GridTable.RowContextMenu -> System.EventHandler<Gridulator.Input.RowClickEventArgs!>?
+Gridulator.GridTable.RowMouseEnter -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.RowMouseLeave -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.FocusedCellChanged -> System.EventHandler<Gridulator.Input.FocusedCellChangedEventArgs!>?
+Gridulator.GridTable.ColumnAdded -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.GridTable.ColumnDeleted -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.Input.RowClickEventArgs
+Gridulator.Input.RowClickEventArgs.RowClickEventArgs(Gridulator.Row! row, Gridulator.Cell! cell, Gridulator.Input.KeyModifiers modifiers) -> void
+Gridulator.Input.RowClickEventArgs.Row.get -> Gridulator.Row!
+Gridulator.Input.RowClickEventArgs.Cell.get -> Gridulator.Cell!
+Gridulator.Input.RowClickEventArgs.Modifiers.get -> Gridulator.Input.KeyModifiers
+Gridulator.Input.FocusedCellChangedEventArgs
+Gridulator.Input.FocusedCellChangedEventArgs.FocusedCellChangedEventArgs(Gridulator.Cell? oldCell, Gridulator.Cell? newCell) -> void
+Gridulator.Input.FocusedCellChangedEventArgs.OldCell.get -> Gridulator.Cell?
+Gridulator.Input.FocusedCellChangedEventArgs.NewCell.get -> Gridulator.Cell?
+Gridulator.Modules.ClipboardModule.PasteError -> System.EventHandler<string!>?
+Gridulator.GridTable.FrozenRows.get -> Gridulator.Modules.FrozenRowsModule!
+Gridulator.Modules.FrozenRowsModule
+Gridulator.Modules.FrozenRowsModule.HasFrozenRows.get -> bool
+Gridulator.Modules.FrozenRowsModule.Rows.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+override Gridulator.Modules.FrozenRowsModule.Name.get -> string!
+Gridulator.Row.Freeze() -> void
+Gridulator.Row.IsFrozen.get -> bool
+Gridulator.Row.Unfreeze() -> void
+Gridulator.TableOptions.FrozenRows.get -> int
+Gridulator.TableOptions.FrozenRows.set -> void
+Gridulator.TableOptions.FrozenRowsField.get -> string!
+Gridulator.TableOptions.FrozenRowsField.set -> void
+Gridulator.TableOptions.FrozenRowsFunction.get -> System.Func<Gridulator.Row!, bool>?
+Gridulator.TableOptions.FrozenRowsFunction.set -> void
+Gridulator.TableOptions.FrozenRowsValues.get -> System.Collections.Generic.IList<object?>?
+Gridulator.TableOptions.FrozenRowsValues.set -> void
+Gridulator.ColumnDefinition.ClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.ClickMenu.set -> void
+Gridulator.ColumnDefinition.ClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.ClickMenuFunction.set -> void
+Gridulator.ColumnDefinition.ClickPopup.get -> string?
+Gridulator.ColumnDefinition.ClickPopup.set -> void
+Gridulator.ColumnDefinition.ClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.ClickPopupFunction.set -> void
+Gridulator.ColumnDefinition.ContextMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.ContextMenu.set -> void
+Gridulator.ColumnDefinition.ContextMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.ContextMenuFunction.set -> void
+Gridulator.ColumnDefinition.ContextPopup.get -> string?
+Gridulator.ColumnDefinition.ContextPopup.set -> void
+Gridulator.ColumnDefinition.ContextPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.ContextPopupFunction.set -> void
+Gridulator.ColumnDefinition.DblClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.DblClickMenu.set -> void
+Gridulator.ColumnDefinition.DblClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.DblClickMenuFunction.set -> void
+Gridulator.ColumnDefinition.DblClickPopup.get -> string?
+Gridulator.ColumnDefinition.DblClickPopup.set -> void
+Gridulator.ColumnDefinition.DblClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.DblClickPopupFunction.set -> void
+Gridulator.ColumnDefinition.HeaderClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.HeaderClickMenu.set -> void
+Gridulator.ColumnDefinition.HeaderClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.HeaderClickMenuFunction.set -> void
+Gridulator.ColumnDefinition.HeaderClickPopup.get -> string?
+Gridulator.ColumnDefinition.HeaderClickPopup.set -> void
+Gridulator.ColumnDefinition.HeaderClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.HeaderClickPopupFunction.set -> void
+Gridulator.ColumnDefinition.HeaderContextMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.HeaderContextMenu.set -> void
+Gridulator.ColumnDefinition.HeaderContextMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.HeaderContextMenuFunction.set -> void
+Gridulator.ColumnDefinition.HeaderContextPopup.get -> string?
+Gridulator.ColumnDefinition.HeaderContextPopup.set -> void
+Gridulator.ColumnDefinition.HeaderContextPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.HeaderContextPopupFunction.set -> void
+Gridulator.ColumnDefinition.HeaderDblClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.HeaderDblClickMenu.set -> void
+Gridulator.ColumnDefinition.HeaderDblClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.HeaderDblClickMenuFunction.set -> void
+Gridulator.ColumnDefinition.HeaderDblClickPopup.get -> string?
+Gridulator.ColumnDefinition.HeaderDblClickPopup.set -> void
+Gridulator.ColumnDefinition.HeaderDblClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.HeaderDblClickPopupFunction.set -> void
+Gridulator.ColumnDefinition.HeaderMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.ColumnDefinition.HeaderMenu.set -> void
+Gridulator.ColumnDefinition.HeaderMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.ColumnDefinition.HeaderMenuFunction.set -> void
+Gridulator.ColumnDefinition.HeaderMenuIcon.get -> string?
+Gridulator.ColumnDefinition.HeaderMenuIcon.set -> void
+Gridulator.ColumnDefinition.HeaderPopup.get -> string?
+Gridulator.ColumnDefinition.HeaderPopup.set -> void
+Gridulator.ColumnDefinition.HeaderPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.ColumnDefinition.HeaderPopupFunction.set -> void
+Gridulator.ColumnDefinition.HeaderPopupIcon.get -> string?
+Gridulator.ColumnDefinition.HeaderPopupIcon.set -> void
+Gridulator.GridComponent
+Gridulator.GridComponent.Cell.get -> Gridulator.Cell?
+Gridulator.GridComponent.Column.get -> Gridulator.Column?
+Gridulator.GridComponent.Component.get -> object!
+Gridulator.GridComponent.Group.get -> Gridulator.GroupRow?
+Gridulator.GridComponent.Kind.get -> Gridulator.GridComponentKind
+Gridulator.GridComponent.Row.get -> Gridulator.Row?
+Gridulator.GridComponent.Table.get -> Gridulator.GridTable!
+Gridulator.GridComponentEventArgs
+Gridulator.GridComponentEventArgs.Component.get -> Gridulator.GridComponent!
+Gridulator.GridComponentEventArgs.GridComponentEventArgs(Gridulator.GridComponent! component) -> void
+Gridulator.GridComponentKind
+Gridulator.GridComponentKind.Cell = 0 -> Gridulator.GridComponentKind
+Gridulator.GridComponentKind.Column = 2 -> Gridulator.GridComponentKind
+Gridulator.GridComponentKind.Group = 3 -> Gridulator.GridComponentKind
+Gridulator.GridComponentKind.Row = 1 -> Gridulator.GridComponentKind
+Gridulator.GridTable.MenuClosed -> System.EventHandler<Gridulator.GridComponentEventArgs!>?
+Gridulator.GridTable.MenuOpened -> System.EventHandler<Gridulator.GridComponentEventArgs!>?
+Gridulator.GridTable.PopupClosed -> System.EventHandler<Gridulator.GridComponentEventArgs!>?
+Gridulator.GridTable.PopupOpened -> System.EventHandler<Gridulator.GridComponentEventArgs!>?
+Gridulator.GridMenuItem
+Gridulator.GridMenuItem.Action.get -> System.Action<Gridulator.GridComponent!>?
+Gridulator.GridMenuItem.Action.set -> void
+Gridulator.GridMenuItem.Disabled.get -> bool
+Gridulator.GridMenuItem.Disabled.set -> void
+Gridulator.GridMenuItem.DisabledFunction.get -> System.Func<Gridulator.GridComponent!, bool>?
+Gridulator.GridMenuItem.DisabledFunction.set -> void
+Gridulator.GridMenuItem.Label.get -> string?
+Gridulator.GridMenuItem.Label.set -> void
+Gridulator.GridMenuItem.LabelFunction.get -> System.Func<Gridulator.GridComponent!, string?>?
+Gridulator.GridMenuItem.LabelFunction.set -> void
+Gridulator.GridMenuItem.Menu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.GridMenuItem.Menu.set -> void
+Gridulator.GridMenuItem.GridMenuItem() -> void
+Gridulator.GridMenuItem.GridMenuItem(string! label, System.Action<Gridulator.GridComponent!>? action) -> void
+Gridulator.GridMenuItem.GridMenuItem(string! label, System.Collections.Generic.IList<Gridulator.GridMenuItem!>! menu) -> void
+Gridulator.GridMenuItem.Separator.get -> bool
+Gridulator.GridMenuItem.Separator.set -> void
+Gridulator.TableOptions.GroupClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.TableOptions.GroupClickMenu.set -> void
+Gridulator.TableOptions.GroupClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.TableOptions.GroupClickMenuFunction.set -> void
+Gridulator.TableOptions.GroupClickPopup.get -> string?
+Gridulator.TableOptions.GroupClickPopup.set -> void
+Gridulator.TableOptions.GroupClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.TableOptions.GroupClickPopupFunction.set -> void
+Gridulator.TableOptions.GroupContextMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.TableOptions.GroupContextMenu.set -> void
+Gridulator.TableOptions.GroupContextMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.TableOptions.GroupContextMenuFunction.set -> void
+Gridulator.TableOptions.GroupContextPopup.get -> string?
+Gridulator.TableOptions.GroupContextPopup.set -> void
+Gridulator.TableOptions.GroupContextPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.TableOptions.GroupContextPopupFunction.set -> void
+Gridulator.TableOptions.GroupDblClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.TableOptions.GroupDblClickMenu.set -> void
+Gridulator.TableOptions.GroupDblClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.TableOptions.GroupDblClickMenuFunction.set -> void
+Gridulator.TableOptions.GroupDblClickPopup.get -> string?
+Gridulator.TableOptions.GroupDblClickPopup.set -> void
+Gridulator.TableOptions.GroupDblClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.TableOptions.GroupDblClickPopupFunction.set -> void
+Gridulator.TableOptions.RowClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.TableOptions.RowClickMenu.set -> void
+Gridulator.TableOptions.RowClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.TableOptions.RowClickMenuFunction.set -> void
+Gridulator.TableOptions.RowClickPopup.get -> string?
+Gridulator.TableOptions.RowClickPopup.set -> void
+Gridulator.TableOptions.RowClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.TableOptions.RowClickPopupFunction.set -> void
+Gridulator.TableOptions.RowContextMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.TableOptions.RowContextMenu.set -> void
+Gridulator.TableOptions.RowContextMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.TableOptions.RowContextMenuFunction.set -> void
+Gridulator.TableOptions.RowContextPopup.get -> string?
+Gridulator.TableOptions.RowContextPopup.set -> void
+Gridulator.TableOptions.RowContextPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.TableOptions.RowContextPopupFunction.set -> void
+Gridulator.TableOptions.RowDblClickMenu.get -> System.Collections.Generic.IList<Gridulator.GridMenuItem!>?
+Gridulator.TableOptions.RowDblClickMenu.set -> void
+Gridulator.TableOptions.RowDblClickMenuFunction.get -> System.Func<Gridulator.GridComponent!, System.Collections.Generic.IList<Gridulator.GridMenuItem!>?>?
+Gridulator.TableOptions.RowDblClickMenuFunction.set -> void
+Gridulator.TableOptions.RowDblClickPopup.get -> string?
+Gridulator.TableOptions.RowDblClickPopup.set -> void
+Gridulator.TableOptions.RowDblClickPopupFunction.get -> System.Func<Gridulator.GridComponent!, object?>?
+Gridulator.TableOptions.RowDblClickPopupFunction.set -> void
+override Gridulator.GridComponent.ToString() -> string!
+static Gridulator.GridMenuItem.CreateSeparator() -> Gridulator.GridMenuItem!

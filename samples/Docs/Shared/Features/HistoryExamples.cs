@@ -41,8 +41,7 @@ public sealed class HistoryBasic : DocExample
             RedoEnabled = table.History.CanRedo;
         }
 
-        table.DataChanged += (_, _) => UpdateButtons();     // 編集、行の追加・削除のあと
-        table.History.Changed += (_, _) => UpdateButtons(); // 元に戻す・やり直しのあと
+        table.History.Changed += (_, _) => UpdateButtons(); // 履歴が変わるたびに
         // </state>
 
         // <code>

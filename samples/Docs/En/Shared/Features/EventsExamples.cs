@@ -62,3 +62,43 @@ public sealed class EventsLink : DocExample
         return options;
     }
 }
+
+/// <summary>Events: row clicks, the row under the mouse and the focused cell.</summary>
+public sealed class EventsRow : DocExample
+{
+    public override string Name => "events-row";
+
+    public override bool HasImage => false;
+
+    public string Status { get; private set; } = string.Empty;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override void AfterLoad(GridTable table)
+    {
+        // <row>
+        table.RowClick += (_, e) =>
+        {
+            // e.Row is the clicked row. e.Cell is the cell under the mouse
+            var product = (Product)e.Row.Data;
+            Status = $"Clicked {product.Name} (column {e.Cell.Column.Title})";
+        };
+
+        table.RowDoubleClick += (_, e) => Status = $"Double-clicked {((Product)e.Row.Data).Name}";
+
+        // Raised when the right button is released over the row
+        table.RowContextMenu += (_, e) => Status = $"Right-clicked {((Product)e.Row.Data).Name}";
+
+        table.RowMouseEnter += (_, e) => Status = $"Mouse over {((Product)e.Row.Data).Name}";
+        table.RowMouseLeave += (_, e) => Status = string.Empty;
+        // </row>
+
+        // <focus>
+        table.FocusedCellChanged += (_, e) =>
+        {
+            // e.NewCell is null when no cell has the focus
+            Status = e.NewCell is { } cell ? $"Focus: {cell.Column.Title} = {cell.Value}" : "No focus";
+        };
+        // </focus>
+    }
+}

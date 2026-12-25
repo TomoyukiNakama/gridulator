@@ -96,6 +96,41 @@ public class GridControl : TemplatedControl
     /// <summary>A link cell was clicked. The URL is not opened automatically.</summary>
     public event EventHandler<string>? LinkClicked;
 
+    /// <summary>
+    /// The focused cell: the keyboard navigation target drawn with a focus outline, or null. Setting it moves the
+    /// focus and scrolls the cell into view (an open editor on another cell is committed first; if validation blocks
+    /// that, the focus stays). Changes raise <see cref="GridTable.FocusedCellChanged"/>.
+    /// </summary>
+    /// <exception cref="ArgumentException">The cell is not displayed by this grid.</exception>
+    public Cell? FocusedCell
+    {
+        get => View?.FocusedCell;
+        set
+        {
+            if (Controller is { } controller) controller.FocusCell(value);
+            else if (value is not null) throw new ArgumentException("The cell is not displayed by this grid.", nameof(value));
+        }
+    }
+
+    /// <summary>The data cell at a point relative to this control (as from <c>e.GetPosition(grid)</c>), or null.</summary>
+    public Cell? GetCellAt(Point point) => SurfacePoint(point) is { } p ? View!.GetCellAt(p.X, p.Y) : null;
+
+    /// <summary>
+    /// The data row at a point relative to this control, or null. The empty part of a row right of the last column
+    /// counts; group headers and calculation rows do not.
+    /// </summary>
+    public Row? GetRowAt(Point point) => SurfacePoint(point) is { } p ? View!.GetRowAt(p.X, p.Y) : null;
+
+    /// <summary>
+    /// The column at a point relative to this control, or null: the column or column group whose header is there, or
+    /// the column under the point in the body.
+    /// </summary>
+    public Column? GetColumnAt(Point point) => SurfacePoint(point) is { } p ? View!.GetColumnAt(p.X, p.Y) : null;
+
+    // The surface sits inside the template's border: convert to its coordinates.
+    private Point? SurfacePoint(Point point) =>
+        _surface is { View: not null } surface ? this.TranslatePoint(point, surface) : null;
+
     /// <summary>The drawing surface from the template, once applied.</summary>
     internal GridSurface? Surface => _surface;
 

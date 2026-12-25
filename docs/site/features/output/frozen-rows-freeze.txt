@@ -1,0 +1,2 @@
+After Freeze: IsFrozen = True, frozen rows = 1
+After Unfreeze: IsFrozen = False, frozen rows = 0

@@ -71,7 +71,8 @@ This is the output of the two pieces of code above:
 
 | `Groups` member | Meaning |
 |---|---|
-| `SetGroupBy(field, ...)` | Groups again by field names. Pass an empty array (`Array.Empty<string>()`) to stop grouping |
+| `SetGroupBy(field, ...)` | Groups again by field names |
+| `SetGroupBy()` | Stops grouping (the same as passing an empty array) |
 | `SetGroupBy(function, ...)` | Groups again with functions |
 | `Groups` | The outermost groups |
 | `AllGroups()` | The groups of all levels (from the outside in, depth first) |
@@ -110,7 +111,6 @@ To change the color of header rows and the indent of each level, set `GroupBackg
 - Rows whose value is `null` go into a group with the header "null".
 - Whether a group is open or closed is remembered for each group value. It stays the same after sorting or filtering, and after grouping again with `SetGroupBy`.
 - `Show()` and `Hide()` raise `GroupVisibilityChanged` even when the open/closed state does not change.
-- `SetGroupBy()` with no arguments is a compile error (ambiguous call). To stop grouping, write `SetGroupBy(Array.Empty<string>())`.
 - Changing a row's value does not move the row to another group right away. Rows are grouped again the next time you sort or filter.
 - Group header rows are not included in the rows returned by `GetRows`.
 - With pagination, a header row counts as one row (see [Pagination](pagination.md)).

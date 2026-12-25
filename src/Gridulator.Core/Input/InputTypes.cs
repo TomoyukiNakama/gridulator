@@ -94,6 +94,9 @@ internal enum GridKey
 
     /// <summary>Z (undo with Ctrl; redo with Ctrl+Shift).</summary>
     Z,
+
+    /// <summary>The context-menu key or Shift+F10: opens the cell or row menu of the focused cell.</summary>
+    ContextMenu,
 }
 
 /// <summary>Mouse cursor shapes the grid asks for.</summary>
@@ -154,6 +157,18 @@ internal interface IGridHost
 
     /// <summary>Moves keyboard focus to the grid control.</summary>
     void FocusGrid();
+
+    /// <summary>
+    /// Shows a menu as the platform's native context menu with its top left corner at a point (view coordinates, DIPs).
+    /// Each chosen entry calls <see cref="Modules.GridMenuEntry.Invoke"/>; closing calls <see cref="Modules.GridMenu.NotifyClosed"/>.
+    /// </summary>
+    void ShowMenu(Modules.GridMenu menu, double x, double y);
+
+    /// <summary>
+    /// Shows popup content (a string as plain text, or a control of the platform) in a light-dismiss popup with its
+    /// top left corner at a point (view coordinates, DIPs). Closing calls <see cref="Modules.GridPopup.NotifyClosed"/>.
+    /// </summary>
+    void ShowPopup(Modules.GridPopup popup, double x, double y);
 }
 
 /// <summary>Arguments for cell click events.</summary>
@@ -171,6 +186,47 @@ public sealed class CellClickEventArgs : EventArgs
 
     /// <summary>Modifier keys held.</summary>
     public KeyModifiers Modifiers { get; }
+}
+
+/// <summary>
+/// Arguments for row mouse events (<see cref="GridTable.RowClick"/>, <see cref="GridTable.RowDoubleClick"/>,
+/// <see cref="GridTable.RowContextMenu"/>).
+/// </summary>
+public sealed class RowClickEventArgs : EventArgs
+{
+    /// <summary>Creates the arguments.</summary>
+    public RowClickEventArgs(Row row, Cell cell, KeyModifiers modifiers)
+    {
+        Row = row;
+        Cell = cell;
+        Modifiers = modifiers;
+    }
+
+    /// <summary>The row.</summary>
+    public Row Row { get; }
+
+    /// <summary>The cell of the row under the pointer.</summary>
+    public Cell Cell { get; }
+
+    /// <summary>Modifier keys held.</summary>
+    public KeyModifiers Modifiers { get; }
+}
+
+/// <summary>Arguments for <see cref="GridTable.FocusedCellChanged"/>.</summary>
+public sealed class FocusedCellChangedEventArgs : EventArgs
+{
+    /// <summary>Creates the arguments.</summary>
+    public FocusedCellChangedEventArgs(Cell? oldCell, Cell? newCell)
+    {
+        OldCell = oldCell;
+        NewCell = newCell;
+    }
+
+    /// <summary>The cell that had the focus, or null.</summary>
+    public Cell? OldCell { get; }
+
+    /// <summary>The cell that has the focus now, or null when no cell has it.</summary>
+    public Cell? NewCell { get; }
 }
 
 /// <summary>Arguments for header click events.</summary>

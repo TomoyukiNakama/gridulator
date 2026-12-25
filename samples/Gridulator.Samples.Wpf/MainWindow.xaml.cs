@@ -34,7 +34,7 @@ public partial class MainWindow : Window
     private void OnGroup(object sender, RoutedEventArgs e)
     {
         if (IsOn(sender)) Table.Groups.SetGroupBy("gender");
-        else Table.Groups.SetGroupBy(Array.Empty<string>());
+        else Table.Groups.SetGroupBy();
     }
 
     private void OnPaging(object sender, RoutedEventArgs e) => Table.Pages.SetEnabled(IsOn(sender));

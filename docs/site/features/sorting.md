@@ -87,9 +87,9 @@ These are the names you can use for `Sorter`.
 
 When `Sorter` is not set, the sort method is decided from the value in the first row.
 It is `"number"` for numbers, `"boolean"` for true or false, and `"string"` or `"alphanum"` for anything else.
-**Always write `Sorter = "datetime"` (or `"date"`) for date and time (`DateTime`) columns.**
-Without it, the current version compares only the year, so the order within the same year is wrong (this is a bug).
-When the value is a `DateTime`, it sorts correctly without `format`.
+It is `"datetime"` for `DateTime` and `DateTimeOffset` values, and `"number"` for `TimeSpan` values.
+So date columns sort correctly without `Sorter`.
+When dates are stored as strings, write `Sorter = "datetime"` (or `"date"`) and the string format in `format`.
 
 ### Where rows without a value go
 

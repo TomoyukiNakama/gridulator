@@ -18,3 +18,8 @@ static readonly Gridulator.Wpf.GridControl.TableProperty -> System.Windows.Depen
 static readonly Gridulator.Wpf.GridControl.ItemsSourceProperty -> System.Windows.DependencyProperty!
 Gridulator.Wpf.GridControl.ItemsSource.get -> System.Collections.IEnumerable?
 Gridulator.Wpf.GridControl.ItemsSource.set -> void
+Gridulator.Wpf.GridControl.FocusedCell.get -> Gridulator.Cell?
+Gridulator.Wpf.GridControl.FocusedCell.set -> void
+Gridulator.Wpf.GridControl.GetCellAt(System.Windows.Point point) -> Gridulator.Cell?
+Gridulator.Wpf.GridControl.GetRowAt(System.Windows.Point point) -> Gridulator.Row?
+Gridulator.Wpf.GridControl.GetColumnAt(System.Windows.Point point) -> Gridulator.Column?

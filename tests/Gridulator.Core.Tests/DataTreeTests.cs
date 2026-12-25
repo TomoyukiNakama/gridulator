@@ -173,4 +173,123 @@ public class DataTreeTests
         Assert.Equal(new[] { 1, 11, 12 }, Shown(t));
         Assert.Equal(3, t.Pages.MaxPage);
     }
+
+    // ---------- #22: typed child collections ----------
+    // Upstream addTreeChild replaces a missing child field with a new array. In C# the new collection must have the
+    // type the property needs, or setting it throws.
+
+    public sealed class TypedNode
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public System.Collections.ObjectModel.ObservableCollection<TypedNode>? Children { get; set; }
+    }
+
+    public sealed class InterfaceNode
+    {
+        public int Id { get; set; }
+        public IList<InterfaceNode>? Children { get; set; }
+    }
+
+    public sealed class EnumerableNode
+    {
+        public int Id { get; set; }
+        public IEnumerable<EnumerableNode>? Children { get; set; }
+    }
+
+    public sealed class ArrayNode
+    {
+        public int Id { get; set; }
+        public ArrayNode[]? Children { get; set; }
+    }
+
+    private static GridTable TypedTree(params object[] data) => new(new TableOptions
+    {
+        DataTree = true,
+        DataTreeChildField = "Children",
+        Columns = new List<ColumnDefinition> { new("Id", "Id") },
+        Data = data,
+    });
+
+    [Fact]
+    public void AddChild_to_null_ObservableCollection_property_creates_an_ObservableCollection()
+    {
+        var parent = new TypedNode { Id = 1 };
+        var t = TypedTree(parent);
+        var child = t.DataTree.AddChild(t.GetRow(1)!, new TypedNode { Id = 11 });
+        Assert.NotNull(parent.Children);
+        Assert.Equal(11, Assert.Single(parent.Children!).Id);
+        Assert.Same(parent.Children![0], child.Data);
+
+        // Further children go into the same collection (the IList branch).
+        var first = parent.Children;
+        t.DataTree.AddChild(t.GetRow(1)!, new TypedNode { Id = 10 }, top: true);
+        Assert.Same(first, parent.Children);
+        Assert.Equal(new[] { 10, 11 }, parent.Children!.Select(c => c.Id));
+    }
+
+    [Fact]
+    public void AddChild_to_null_interface_properties_creates_List_of_T()
+    {
+        var parent = new InterfaceNode { Id = 1 };
+        var t = TypedTree(parent);
+        t.DataTree.AddChild(t.GetRow(1)!, new InterfaceNode { Id = 11 });
+        Assert.IsType<List<InterfaceNode>>(parent.Children);
+
+        var p2 = new EnumerableNode { Id = 2 };
+        var t2 = TypedTree(p2);
+        t2.DataTree.AddChild(t2.GetRow(2)!, new EnumerableNode { Id = 21 });
+        Assert.Equal(21, Assert.Single(Assert.IsType<List<EnumerableNode>>(p2.Children)).Id);
+    }
+
+    [Fact]
+    public void AddChild_and_delete_child_with_array_property_keep_an_array()
+    {
+        var parent = new ArrayNode { Id = 1 };
+        var t = TypedTree(parent);
+        var row = t.GetRow(1)!;
+        t.DataTree.AddChild(row, new ArrayNode { Id = 11 });
+        t.DataTree.AddChild(row, new ArrayNode { Id = 12 });
+        t.DataTree.AddChild(row, new ArrayNode { Id = 10 }, top: true);
+        Assert.Equal(new[] { 10, 11, 12 }, parent.Children!.Select(c => c.Id));
+
+        // Deleting a child writes a smaller array back (upstream splices the array).
+        t.DeleteRow(row.TreeChildren[1]);
+        Assert.Equal(new[] { 10, 12 }, parent.Children!.Select(c => c.Id));
+        Assert.Equal(new object[] { 10, 12 }, row.TreeChildren.Select(c => c.Index));
+
+        // Deleting the last child clears the field (upstream deletes it).
+        t.DeleteRow(row.TreeChildren[0]);
+        t.DeleteRow(row.TreeChildren[0]);
+        Assert.Null(parent.Children);
+        Assert.False(row.HasTreeChildren);
+    }
+
+    [Fact]
+    public void Deleting_child_from_ObservableCollection_removes_it_in_place()
+    {
+        var kids = new System.Collections.ObjectModel.ObservableCollection<TypedNode> { new() { Id = 11 }, new() { Id = 12 } };
+        var parent = new TypedNode { Id = 1, Children = kids };
+        var t = TypedTree(parent);
+        var row = t.GetRow(1)!;
+        t.DeleteRow(row.TreeChildren[0]);
+        Assert.Same(kids, parent.Children);
+        Assert.Equal(12, Assert.Single(kids).Id);
+    }
+
+    [Fact]
+    public void Array_child_field_in_a_dictionary_stays_an_array()
+    {
+        var parent = TestData.Row(("id", 1), ("name", "P"));
+        parent["_children"] = new[] { TestData.Row(("id", 11), ("name", "A")) };
+        var t = new GridTable(new TableOptions
+        {
+            DataTree = true,
+            Columns = new List<ColumnDefinition> { new("Id", "id") },
+            Data = new[] { parent },
+        });
+        t.DataTree.AddChild(t.GetRow(1)!, TestData.Row(("id", 12), ("name", "B")));
+        var array = Assert.IsType<Dictionary<string, object?>[]>(parent["_children"]);
+        Assert.Equal(2, array.Length);
+    }
 }

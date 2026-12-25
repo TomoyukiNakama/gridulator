@@ -133,6 +133,8 @@ public sealed class ColumnsGroups : DocExample
                 new ColumnDefinition("Category", "Category"),
                 new ColumnDefinition("Sales")
                 {
+                    // The group title is left-aligned by default. HeaderHozAlign changes it
+                    HeaderHozAlign = HorizontalAlign.Center,
                     Columns = new List<ColumnDefinition>
                     {
                         new("Price", "Price") { HozAlign = HorizontalAlign.Right },

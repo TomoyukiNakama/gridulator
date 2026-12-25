@@ -90,7 +90,9 @@ public sealed class ClipboardPaste : DocExample
                    "N-001\t新商品A\t果物\t120\n" +
                    "N-002\t新商品B\t野菜\t80";
 
-        // ClipboardPasteAction の既定は "insert"。表の先頭に行を足す
+        // ClipboardPasteAction の既定は "insert"。AddRowPos の位置に行を足す。
+        // AddRowPos の既定は Bottom（表の最後）。ここでは先頭に足す
+        table.Options.AddRowPos = AddRowPosition.Top;
         IReadOnlyList<Row> rows = table.Clipboard.Paste(text);
         // </paste>
 
@@ -128,4 +130,30 @@ public sealed class ClipboardRange : DocExample
         table.Clipboard.Paste("1000\t1\n2000\t2", start);
         // </range>
     }
+}
+
+/// <summary>クリップボード: 貼り付けられなかったことを知る。</summary>
+public sealed class ClipboardPasteError : DocExample
+{
+    public override string Name => "clipboard-paste-error";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override void AfterLoad(GridTable table)
+    {
+        // <pasteerror>
+        table.Clipboard.PasteError += (_, text) => Log($"貼り付けられません: {text}");
+
+        // 既定の "insert" では、1 つの値（タブも改行もない文字）は貼り付けられない
+        table.Clipboard.Paste("りんご");
+        // </pasteerror>
+    }
+
+    private readonly List<string> _log = new();
+
+    private void Log(string text) => _log.Add(text);
+
+    public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }

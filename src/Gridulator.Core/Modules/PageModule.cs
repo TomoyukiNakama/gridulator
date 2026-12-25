@@ -44,6 +44,33 @@ public sealed class PageModule : GridModule
         Page = Math.Max(1, Table.Options.PaginationInitialPage);
     }
 
+    private bool _initialLoad = true;
+
+    /// <summary>
+    /// Called by <see cref="GridTable.SetData"/> before the new rows are processed (upstream <c>restOnRenderBefore</c>
+    /// -> <c>reset</c>, which runs when data is not rendered in position): back to page 1, except for the initial
+    /// load, which keeps <see cref="TableOptions.PaginationInitialPage"/>. <see cref="GridTable.ReplaceData"/> does not call it.
+    /// </summary>
+    internal void ResetToFirstPage()
+    {
+        if (_initialLoad)
+        {
+            _initialLoad = false;
+            return;
+        }
+
+        Page = 1;
+    }
+
+    /// <summary>
+    /// Back to page 1 without raising <see cref="GridTable.PageLoaded"/> (upstream <c>reset()</c>, run by a refresh that
+    /// is not rendered in position, e.g. GroupRows <c>refreshData()</c> after <c>setGroupBy</c>). The caller refreshes.
+    /// </summary>
+    internal void GoToFirstPageSilently()
+    {
+        if (IsEnabled) Page = 1;
+    }
+
     /// <summary>Goes to a page (Tabulator <c>setPage</c>). Returns false if out of range.</summary>
     public bool SetPage(int page)
     {
@@ -69,11 +96,45 @@ public sealed class PageModule : GridModule
     /// <summary>Previous page; false if already on the first.</summary>
     public bool PreviousPage() => Page > 1 && SetPage(Page - 1);
 
-    /// <summary>Changes the page size (Tabulator <c>setPageSize</c>); 0 shows all rows.</summary>
+    /// <summary>
+    /// Changes the page size (Tabulator <c>setPageSize</c>); 0 shows all rows. Like upstream, the table then goes to
+    /// page 1 and raises <see cref="GridTable.PageLoaded"/>.
+    /// </summary>
     public void SetPageSize(int size)
     {
+        // Upstream userSetPageSize(): setPageSize(size) then setPage(1), which triggers "pageLoaded".
         Size = Math.Max(0, size);
+        Page = 1;
         Refresh();
+    }
+
+    private List<int>? _autoSizes;
+
+    /// <summary>
+    /// The choices of the page size selector (upstream <c>generatePageSizeSelectList</c>); 0 is "All". Empty when
+    /// <see cref="TableOptions.PaginationSizeSelector"/> is null.
+    /// </summary>
+    internal IReadOnlyList<int> GetPageSizeChoices()
+    {
+        var option = Table.Options.PaginationSizeSelector;
+        if (option is null) return Array.Empty<int>();
+        if (option.Count > 0)
+        {
+            // An array: the listed sizes, with the current size added in front when it is not one of them.
+            var list = option.Select(x => Math.Max(0, x)).ToList();
+            if (!list.Contains(Size)) list.Insert(0, Size);
+            return list;
+        }
+
+        // true: the page size and its 2, 3 and 4 times, kept while the current size is one of them.
+        if (_autoSizes is null || !_autoSizes.Contains(Size))
+        {
+            var basis = Size > 0 ? Size : Math.Max(1, Table.Options.PaginationSize);
+            _autoSizes = Enumerable.Range(1, 4).Select(i => basis * i).ToList();
+            if (!_autoSizes.Contains(Size)) _autoSizes.Insert(0, Size);
+        }
+
+        return _autoSizes;
     }
 
     /// <summary>Goes to the page containing a row (Tabulator <c>setPageToRow</c>).</summary>

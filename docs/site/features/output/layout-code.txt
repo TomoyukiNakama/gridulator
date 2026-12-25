@@ -1,4 +1,6 @@
 Moved: Price
 Resized: Name = 120
 Visibility changed: Code = False
+Added: Release date
+Deleted: Category
 Code, Price, Name, Stock, Release date

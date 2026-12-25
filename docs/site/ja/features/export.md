@@ -76,18 +76,17 @@ Gridulator が作るのは文字だけです。ファイルへの保存は、ア
 
 | `ColumnDefinition` の設定 | 意味 | 既定値 |
 |---|---|---|
-| `Download` | CSV に書き出すか。クリップボードのコピーにも効きます | `true` |
+| `Download` | CSV と JSON に書き出すか。クリップボードのコピーにも効きます | `true` |
 | `Accessor` | 書き出す値を変える関数。3 つ目の引数 `type` は、CSV と JSON では `"download"`、クリップボードでは `"clipboard"` です | なし |
 | `AccessorParams` | `Accessor` の 4 つ目の引数に渡す設定 | なし |
 
-- 隠している列（`Visible = false` や `Column.Hide()`）は、CSV に書き出しません。
+- 隠している列（`Visible = false` や `Column.Hide()`）は、CSV にも JSON にも書き出しません。
 - 項目名のない列は、書き出しません。
 - `Accessor` を書かないと、日時は `2020-02-17T00:00:00.0000000` の形になります。表の表示と同じ形にしたいときは、上の例のように `Accessor` で文字にします。
 
 ## 注意点
 
-- **JSON（`ToJson`）は、`Download = false` の列と隠している列も書き出します（不具合です）。** CSV では書き出しません。
-  JSON から外したい列があるときは、今は `ToJson` の結果を使わず、自分で JSON を作ってください。
+- JSON（`ToJson`）は、CSV と同じ列を書き出します。キーは見出しではなく、項目名です。
 - Excel（xlsx）、PDF、HTML への書き出しは、未対応です。
 - ファイルを読み込んで表にする機能（インポート）は、未対応です。
 - 表示の書式（`Formatter`）は、書き出しには使いません。書き出す値の形は `Accessor` で決めます。

@@ -217,13 +217,19 @@ public sealed class SortModule : GridModule
         return sorter;
     }
 
-    /// <summary>Tabulator <c>findSorter</c>: guesses from the first active row's value.</summary>
+    /// <summary>
+    /// Tabulator <c>findSorter</c>: guesses from the first active row's value.
+    /// Gridulator addition: DateTime/DateTimeOffset values get "datetime" and TimeSpan values get "number"
+    /// (JS has no typed date values in row data, so upstream never guesses these).
+    /// </summary>
     internal static string GuessSorter(Column column, Row? row)
     {
         if (row is null || column.Accessor is null) return "string";
         if (!column.Accessor.HasValue(row.Data)) return "string";
         var value = column.GetFieldValue(row.Data);
         if (value is bool) return "boolean";
+        if (value is DateTime or DateTimeOffset) return "datetime";
+        if (value is TimeSpan) return "number";
         if (!(value is string s && s.Length == 0) && !double.IsNaN(JsValue.ToNumber(value))) return "number";
         if (value is string str && AlphanumGuess.IsMatch(str)) return "alphanum";
         return "string";
