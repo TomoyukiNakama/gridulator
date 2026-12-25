@@ -367,7 +367,7 @@ public class ReactiveDataTests
         table.ReactiveData.PostToUi = ui.Post;
 
         var ex = Assert.Throws<InvalidOperationException>(() => RunOnOtherThread(() => people.Add(new Person { Name = "b" })));
-        Assert.Contains("UI スレッドから変更してください", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("Make the change on the UI thread", ex.Message, StringComparison.Ordinal);
 
         ui.Pump(); // the grid catches up afterwards
         Assert.Equal(new[] { "a", "b" }, Names(table));
@@ -404,7 +404,7 @@ public class ReactiveDataTests
         var people = People("a");
         _ = Table(people);
         var ex = Assert.Throws<InvalidOperationException>(() => RunOnOtherThread(() => people[0].Name = "x"));
-        Assert.Contains("UI スレッドから変更してください", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("Make the change on the UI thread", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -227,7 +227,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 - **商品のプロパティの変更**は、どのスレッドからでもかまいません。表は UI スレッドで描き直します。
 - **リストへの追加・削除・並べ替え**は、UI スレッドで行ってください。
   別のスレッドで行うと、`InvalidOperationException` が起きます。
-  メッセージには「UI スレッドから変更してください」と、直し方が書かれています。
+  メッセージ（英語）には「Make the change on the UI thread」（UI スレッドから変更してください）と、直し方が書かれています。
   WinForms では `Control.Invoke` を使って UI スレッドで変更します。
 
 ## 注意点

@@ -28,9 +28,8 @@ namespace Gridulator.Modules;
 internal sealed class ReactiveDataModule : GridModule
 {
     internal const string WrongThreadMessage =
-        "グリッドに表示中のデータが UI スレッド以外から変更されました。UI スレッドから変更してください" +
-        "（WPF: Dispatcher.Invoke、WinForms: Control.Invoke、Avalonia: Dispatcher.UIThread.Post）。" +
-        " The data shown in the grid was changed from a thread other than the UI thread; make the change on the UI thread.";
+        "The data shown in the grid was changed from a thread other than the UI thread. Make the change on the UI thread " +
+        "(WPF: Dispatcher.Invoke, WinForms: Control.Invoke, Avalonia: Dispatcher.UIThread.Post).";
 
     private readonly Dictionary<object, Row> _rows = new(ReferenceComparer.Instance);
     private readonly HashSet<INotifyPropertyChanged> _watchedItems = new(ReferenceComparer.Instance);

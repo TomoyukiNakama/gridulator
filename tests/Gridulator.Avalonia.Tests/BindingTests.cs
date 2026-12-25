@@ -89,7 +89,7 @@ public class BindingTests
         });
         worker.Start();
         worker.Join();
-        Assert.Contains("UI スレッドから変更してください", Assert.IsType<InvalidOperationException>(error).Message, StringComparison.Ordinal);
+        Assert.Contains("Make the change on the UI thread", Assert.IsType<InvalidOperationException>(error).Message, StringComparison.Ordinal);
         window.Close();
     });
 

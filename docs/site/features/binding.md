@@ -147,8 +147,7 @@ When you change data from another thread, these rules apply.
   The table collects the changes and redraws each row once on the UI thread.
 - **Adding, removing, moving and replacing items in the collection** must be done on the UI thread.
   If you do it on another thread, that code gets an `InvalidOperationException`.
-  The message is in Japanese and then in English. The English part says: "The data shown in the grid was changed from a thread other than the UI thread; make the change on the UI thread."
-  The Japanese part also names the method to use in each UI (WPF: `Dispatcher.Invoke`, WinForms: `Control.Invoke`, Avalonia: `Dispatcher.UIThread.Post`).
+  The message starts with "The data shown in the grid was changed from a thread other than the UI thread." It then names the method to use in each UI (WPF: `Dispatcher.Invoke`, WinForms: `Control.Invoke`, Avalonia: `Dispatcher.UIThread.Post`).
   After the exception, the table matches the current contents of the collection again on the UI thread.
 
 Do slow loading on another thread, and add to the collection after you are back on the UI thread.

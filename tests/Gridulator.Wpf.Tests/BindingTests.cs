@@ -150,7 +150,7 @@ public class BindingTests
         worker.Start();
         worker.Join();
         var ex = Assert.IsType<InvalidOperationException>(error);
-        Assert.Contains("UI スレッドから変更してください", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("Make the change on the UI thread", ex.Message, StringComparison.Ordinal);
         Flush();
         Assert.Equal(3, grid.View!.Rows.Count); // caught up on the UI thread
     });

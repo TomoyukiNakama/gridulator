@@ -227,7 +227,7 @@ When you change data from another thread, these rules apply:
 - **Changing a product's property** is fine from any thread. The grid redraws on the UI thread.
 - **Adding, removing or reordering items in the list** must be done on the UI thread.
   If you do it on another thread, an `InvalidOperationException` is thrown.
-  The message tells you how to fix it ("make the change on the UI thread").
+  The message tells you how to fix it ("Make the change on the UI thread").
   In WinForms, use `Control.Invoke` to make the change on the UI thread.
 
 ## Notes
