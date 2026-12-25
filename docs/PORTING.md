@@ -2,6 +2,8 @@
 
 基準: Tabulator `6a77caf` (v6.7.1)。状態: ⬜ 未着手 / 🟨 一部 / ✅ 完了 / ➖ 移植しない
 
+上流と動きが違う所の一覧は [DIFFERENCES.md](DIFFERENCES.md) にまとめている。
+
 プラットフォーム層（WinForms / WPF / Avalonia）は共通の `GridView`・`GridPainter`・`GridController` を使うため、
 Core で ✅ の機能は 3 プラットフォームすべてで動く（エディタとヘッダフィルタの表示のみ各プラットフォーム実装）。
 
