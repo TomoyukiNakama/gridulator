@@ -20,6 +20,7 @@
             <Separator />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />
+            <Button Content="Tree..." Click="OnTree" />
             <Button Content="Undo" Click="OnUndo" />
             <Button Content="Redo" Click="OnRedo" />
             <Button Content="Clear filters" Click="OnClearFilters" />

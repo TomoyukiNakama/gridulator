@@ -54,6 +54,10 @@
 | `DataTreeElementColumn` | 開閉のボタンと字下げを出す列の項目名 | なし（一番左の列） |
 | `DataTreeFilter` | 子の行も絞り込むか | `true` |
 | `DataTreeSort` | 子の行も並べ替えるか | `true` |
+| `DataTreeSelectPropagate` | 行を選んだとき、その下の行もすべて選ぶか（選ぶのをやめるときも同じ） | `false` |
+| `DataTreeChildColumnCalcs` | 表示している子の行も[集計行](calculations.md)の計算に入れるか | `false` |
+| `DataTreeExpandElement` | 閉じている行の開閉のボタンの代わりに描く文字（`"▶"` など） | なし（＋の入った四角） |
+| `DataTreeCollapseElement` | 開いている行の開閉のボタンの代わりに描く文字（`"▼"` など） | なし（－の入った四角） |
 
 子の行のプロパティの値は、次のように扱います。
 
@@ -61,6 +65,16 @@
 - コレクションでないオブジェクトなら、それが 1 つの子の行になります。
 - `null` なら、子はありません。
 - **空のコレクションでも、開閉のボタンが出ます。** 子がない行は `null` にしてください。
+
+### 子の行もまとめて選ぶ・集計に入れる
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/DataTreeExamples.cs#select)]
+
+![「果物」とその下の行がすべて選ばれ、開閉のボタンが▶と▼の文字になった表。在庫の合計は 48](../images/features/data-tree-select.png)
+
+- `DataTreeSelectPropagate` では、閉じている行の下の行も選びます。画像では「ぶどう」の下の 2 行も選ばれています（閉じているので見えません）。
+- `DataTreeChildColumnCalcs` で集計に入るのは、今表示している子の行だけです。閉じている行の下の行と、絞り込みで隠れた行は入りません。画像の合計 48 は、「巨峰」と「シャインマスカット」を入れていません。
+- `DataTreeExpandElement` と `DataTreeCollapseElement` には文字だけを指定できます。絵は描けません。
 
 ### コードから操作する
 
@@ -109,9 +123,9 @@
   `TableOptions.ReactiveData`（既定でオン）と、表が追いかけている一番上の段のコレクションが必要です（[データの連動](binding.md)を見てください）。
 - `List<T>` や配列を直接変えても、表の行は変わりません。子の行を足すときは `AddChild`、消すときは `Delete()` を使ってください。
 - 開閉の状態や子の行の数で、表示する行の数が変わります。[ページ分け](pagination.md)では、子の行も 1 行として数えます。
-- 子の行は[集計行](calculations.md)の計算に入りません。
+- 子の行は、`DataTreeChildColumnCalcs` を `true` にしない限り、[集計行](calculations.md)の計算に入りません。
 - `Selection.SelectAll()` と Ctrl + A は、一番上の段の行だけを選びます。子の行は、クリックすれば選べます。
 - 子のプロパティが `null` のとき、`AddChild` はプロパティの型のコレクションを作って入れます。
   `ObservableCollection<T>` などのクラスなら、そのクラスを作ります。`IList<T>`、`ICollection<T>`、`IEnumerable<T>` なら、`List<T>` を作ります。
   配列（`T[]`）なら、新しい配列を作ります。配列に足したり、配列から消したりすると、新しい配列に置き換わります。
-- 次の機能は未対応です: 親の行を選んだときに子の行も選ぶ、子の行を集計に入れる、開閉のボタンの絵を変える。
+- 開閉のボタンを絵（画像）に変えることはできません。文字だけです。

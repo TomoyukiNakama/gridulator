@@ -70,7 +70,7 @@ public sealed class SelectRowModule : GridModule
         var removed = new List<Row>();
         foreach (var r in rows.ToList())
         {
-            if (DeselectInternal(r)) removed.Add(r);
+            if (DeselectInternal(r, removed)) removed.Insert(removed.Count, r);
         }
 
         Raise(Array.Empty<Row>(), removed);
@@ -102,15 +102,46 @@ public sealed class SelectRowModule : GridModule
         row.IsSelected = true;
         _selected.Add(row);
         added.Add(row);
+
+        // Upstream childRowSelection: with dataTreeSelectPropagate, the children (and theirs) are selected too.
+        if (Table.Options.DataTreeSelectPropagate && Table.DataTree.IsEnabled)
+        {
+            foreach (var child in TreeChildren(row)) SelectInternal(child, added, removed, force: false);
+        }
+
         return true;
     }
 
-    private bool DeselectInternal(Row row)
+    private bool DeselectInternal(Row row) => DeselectInternal(row, null);
+
+    private bool DeselectInternal(Row row, List<Row>? removed)
     {
         if (row is null || !row.IsSelected) return false;
         row.IsSelected = false;
         _selected.Remove(row);
+        if (Table.Options.DataTreeSelectPropagate && Table.DataTree.IsEnabled && removed is not null)
+        {
+            foreach (var child in TreeChildren(row))
+            {
+                if (DeselectInternal(child, removed)) removed.Add(child);
+            }
+        }
+
         return true;
+    }
+
+    // A child row of a data tree stays selected while its top-level row is active.
+    private static Row Root(Row row)
+    {
+        while (row.TreeParent is { } parent) row = parent;
+        return row;
+    }
+
+    // Upstream getChildren(row, true, true): the children whether the row is expanded or not, filtered like the shown ones.
+    private List<Row> TreeChildren(Row row)
+    {
+        var children = Table.DataTree.GetChildren(row).ToList();
+        return Table.Options.DataTreeFilter ? Table.Filter.FilterList(children) : children;
     }
 
     private void Raise(IReadOnlyList<Row> added, IReadOnlyList<Row> removed)
@@ -130,7 +161,7 @@ public sealed class SelectRowModule : GridModule
     {
         if (Table.Options.SelectableRowsPersistence || _selected.Count == 0) return;
         var active = new HashSet<Row>(Table.RowManager.ActiveRows);
-        var gone = _selected.Where(r => !active.Contains(r)).ToList();
+        var gone = _selected.Where(r => !active.Contains(Root(r))).ToList();
         if (gone.Count > 0) DeselectRows(gone);
     }
 

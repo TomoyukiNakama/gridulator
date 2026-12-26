@@ -75,6 +75,7 @@ internal static class Snapshot
                 grid.Theme = Rendering.GridTheme.Midnight;
                 break;
             case "tree":
+                form.GridControl.DataSource = null; // the tree has its own rows, not the bound list
                 var tree = form.GridControl.Load(DemoData.CreateTreeOptions());
                 tree.GetRows()[0].TreeChildren[1].TreeCollapse();
                 break;

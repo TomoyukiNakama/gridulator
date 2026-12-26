@@ -474,12 +474,19 @@ public static class DemoData
         {
             DataTree = true,
             DataTreeStartExpanded = true,
+
+            // Selecting a row selects the people under it too; the count at the bottom includes the expanded rows.
+            SelectableRows = true,
+            DataTreeSelectPropagate = true,
+            DataTreeChildColumnCalcs = true,
+            DataTreeExpandElement = "▶",
+            DataTreeCollapseElement = "▼",
             Layout = LayoutMode.FitColumns,
             Columns = new List<ColumnDefinition>
             {
                 new("Name", "name") { Width = 260, Editor = "input" },
                 new("Role", "role"),
-                new("Reports", "reports") { HozAlign = HorizontalAlign.Right, Sorter = "number" },
+                new("Reports", "reports") { HozAlign = HorizontalAlign.Right, Sorter = "number", BottomCalc = "count" },
             },
             Data = new[]
             {

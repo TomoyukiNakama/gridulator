@@ -54,6 +54,7 @@ public sealed class MainForm : Form
         {
             foreach (var row in Grid.Selection.SelectedRows.ToList()) Grid.DeleteRow(row);
         }));
+        tools.Items.Add(Button("Tree...", ShowTree));
         tools.Items.Add(Button("Undo", () => Grid.History.Undo()));
         tools.Items.Add(Button("Redo", () => Grid.History.Redo()));
         tools.Items.Add(Button("Clear filters", () => { Grid.Filter.ClearHeaderFilter(); Grid.Filter.ClearFilter(); }));
@@ -113,6 +114,16 @@ public sealed class MainForm : Form
         _clicked = null;
         _focused = null;
         UpdateStatus();
+    }
+
+    // A data tree in its own window: select a row to select the people under it; the count includes expanded rows.
+    private void ShowTree()
+    {
+        var tree = new Form { Text = "Tree", Width = 640, Height = 360, StartPosition = FormStartPosition.CenterParent };
+        var grid = new GridControl { Dock = DockStyle.Fill };
+        grid.Load(DemoData.CreateTreeOptions());
+        tree.Controls.Add(grid);
+        tree.Show(this);
     }
 
     private static ToolStripButton Toggle(string text, Action<bool> apply)

@@ -370,6 +370,13 @@ internal static class GridPainter
 
         var control = tree.ControlRect(row, area);
         if (control.IsEmpty) return;
+        if ((row.IsTreeExpanded ? view.Table.Options.DataTreeCollapseElement : view.Table.Options.DataTreeExpandElement) is { } text)
+        {
+            // Upstream dataTreeExpandElement / dataTreeCollapseElement: the given element replaces the default control.
+            canvas.DrawText(text, theme.CellFont, theme.RowText, new GridRect(control.X - 3, area.Y, control.Width + 6, area.Height), HorizontalAlign.Center, VerticalAlign.Middle);
+            return;
+        }
+
         canvas.FillRoundedRectangle(control, 2, new GridColor(26, 0, 0, 0));
         canvas.DrawRectangle(control, theme.RowText, 1);
         var cx = control.X + Math.Floor(control.Width / 2);

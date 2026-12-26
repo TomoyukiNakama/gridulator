@@ -76,6 +76,10 @@ public sealed class ColumnCalcsModule : GridModule
         // Upstream generateRowData: the calc row's data holds each result at the column's field (setFieldValue).
         var rowData = new Dictionary<string, object?>(StringComparer.Ordinal);
         calc.DataRow.Data = rowData;
+        // Upstream rowsToData with dataTreeChildColumnCalcs: each row is followed by its shown child rows.
+        if (rows.Count > 0 && rows[0].Table is { Options: { DataTree: true, DataTreeChildColumnCalcs: true } } treeTable)
+            rows = rows.SelectMany(r => new[] { r }.Concat(treeTable.DataTree.GetVisibleDescendants(r))).ToList();
+
         var data = rows.Select(r => r.Data).ToList();
         foreach (var column in rows.Count > 0 ? rows[0].Table.Columns.Leaves : Array.Empty<Column>())
         {

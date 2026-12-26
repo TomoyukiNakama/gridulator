@@ -149,6 +149,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **画像の `width`/`height`:** 数（ピクセル）だけ。上流は CSS の文字（`"50%"`、`"3em"` など）も受ける。
 - **読めない画像:** 上流はブラウザーの壊れた画像の印を出す。Gridulator はパスや URL の文字を灰色で出す。
 - **画像の読み直し:** 画像は表ごとに 1 回だけ読む（ブラウザーのキャッシュに当たる）。相対パスは今のフォルダーから（上流はページの URL から）。
+- **データツリーの展開アイコン（dataTreeExpandElement / dataTreeCollapseElement）:** 上流は HTML 文字列か DOM 要素を受け、既定のボタンと差し替える。Gridulator は文字（`string`）だけを受け、ボタンの位置に中央揃えで描く。理由: owner-draw で HTML を描かないため。
+- **dataTreeSelectPropagate の選択の通知:** 上流は子の行ごとに rowSelected / rowDeselected を出す。Gridulator は `RowSelectionChanged` を 1 回だけ出し、`Added` / `Removed` に親と子の行をまとめて入れる。データの更新（並べ替えなど）で選択を外すかどうかは、子の行では一番上の親が表示中かで決める（子の行は ActiveRows に入らないため）。
 
 ## 3. Gridulator にだけある機能
 
@@ -181,7 +183,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **書き出し:** `download` の関数形。クリップボードの計算の行とグループの行（上流はコピーに入れる。Gridulator は入れない）
 - **ポップアップ:** コードから開く（`component.popup()`）、表示する位置の指定、`onRendered`
 - **メニューの項目:** アイコン、チェック、ショートカットの表示
-- **データツリー:** `dataTreeSelectPropagate`、`dataTreeChildColumnCalcs`、独自の展開アイコン
+- **データツリー:** 展開アイコンに HTML や要素を渡すこと（文字だけ描ける）
 
 ## 5. 上流と同じ動きの所（誤解しやすいもの）
 

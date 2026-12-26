@@ -121,6 +121,14 @@ public partial class MainWindow : Window
         UpdateStatus();
     }
 
+    // A data tree in its own window: select a row to select the people under it; the count includes expanded rows.
+    private void OnTree(object sender, RoutedEventArgs e)
+    {
+        var grid = new Gridulator.Wpf.GridControl();
+        grid.Load(DemoData.CreateTreeOptions());
+        new Window { Title = "Tree", Width = 640, Height = 360, Owner = this, Content = grid }.Show();
+    }
+
     private void OnUndo(object sender, RoutedEventArgs e) => Table.History.Undo();
 
     private void OnRedo(object sender, RoutedEventArgs e) => Table.History.Redo();

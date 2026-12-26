@@ -1298,3 +1298,11 @@ Gridulator.TableOptions.ResponsiveLayoutCollapseStartOpen.get -> bool
 Gridulator.TableOptions.ResponsiveLayoutCollapseStartOpen.set -> void
 Gridulator.TableOptions.ResponsiveLayoutCollapseUseFormatters.get -> bool
 Gridulator.TableOptions.ResponsiveLayoutCollapseUseFormatters.set -> void
+Gridulator.TableOptions.DataTreeChildColumnCalcs.get -> bool
+Gridulator.TableOptions.DataTreeChildColumnCalcs.set -> void
+Gridulator.TableOptions.DataTreeCollapseElement.get -> string?
+Gridulator.TableOptions.DataTreeCollapseElement.set -> void
+Gridulator.TableOptions.DataTreeExpandElement.get -> string?
+Gridulator.TableOptions.DataTreeExpandElement.set -> void
+Gridulator.TableOptions.DataTreeSelectPropagate.get -> bool
+Gridulator.TableOptions.DataTreeSelectPropagate.set -> void

@@ -174,3 +174,48 @@ public sealed class DataTreeCode : DocExample
 
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
+
+/// <summary>ツリー表示: 子の行もまとめて選び、集計に入れ、開閉のボタンを文字にする。</summary>
+public sealed class DataTreeSelectCalc : DocExample
+{
+    public override string Name => "data-tree-select";
+
+    public override int Height => 300;
+
+    public override TableOptions CreateOptions()
+    {
+        // <select>
+        var columns = CatalogTree.Columns();
+        columns[2].BottomCalc = "sum"; // 在庫の合計
+
+        var options = new TableOptions
+        {
+            Data = CatalogTree.Create(),
+            Columns = columns,
+            DataTree = true,
+            DataTreeChildField = "Children",
+            DataTreeStartExpanded = true,
+            SelectableRows = true,
+
+            // 行を選ぶと、その下の行もすべて選ぶ（選ぶのをやめるときも同じ）
+            DataTreeSelectPropagate = true,
+
+            // 表示している子の行も、集計に入れる
+            DataTreeChildColumnCalcs = true,
+
+            // 開閉のボタンを、四角の代わりに文字で描く
+            DataTreeExpandElement = "▶",
+            DataTreeCollapseElement = "▼",
+        };
+        // </select>
+        return options;
+    }
+
+    // 「ぶどう」を閉じて、「果物」を選んだところ
+    public override void Prepare(GridTable table)
+    {
+        var fruit = table.GetRows()[0];
+        fruit.TreeChildren[1].TreeCollapse();
+        table.Selection.Select(fruit);
+    }
+}

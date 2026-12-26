@@ -33,6 +33,76 @@ public class DataTreeTests
     private static int[] Shown(GridTable t) => t.RowManager.DisplayRows.OfType<Row>().Select(r => Convert.ToInt32(r.Index, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
 
     [Fact]
+    public void SelectPropagate_selects_and_deselects_all_children_even_collapsed()
+    {
+        // Upstream SelectRow childRowSelection: dataTree.getChildren(row, true, true), each selected with _selectRow,
+        // which propagates again to the grandchildren.
+        var t = Tree(o =>
+        {
+            o.SelectableRows = true;
+            o.DataTreeSelectPropagate = true;
+        });
+        var oli = t.GetRow(1)!;
+        t.Selection.Select(oli);
+        Assert.Equal(new object?[] { 1, 11, 12, 121 }, t.Selection.SelectedRows.Select(r => r.Index));
+
+        t.Sort.SetSort("name", SortDirection.Asc); // a refresh keeps the selected children of an active row
+        Assert.Equal(4, t.Selection.SelectedRows.Count);
+
+        var removed = new List<Row>();
+        t.RowSelectionChanged += (_, e) => removed.AddRange(e.Removed);
+        t.Selection.Deselect(oli);
+        Assert.Empty(t.Selection.SelectedRows);
+        Assert.Equal(4, removed.Count);
+    }
+
+    [Fact]
+    public void Without_SelectPropagate_only_the_row_is_selected()
+    {
+        var t = Tree(o => o.SelectableRows = true);
+        t.Selection.Select(t.GetRow(1)!);
+        Assert.Single(t.Selection.SelectedRows);
+    }
+
+    [Fact]
+    public void ChildColumnCalcs_count_the_shown_child_rows()
+    {
+        // Upstream ColumnCalcs.rowsToData: with dataTreeChildColumnCalcs, rows of open parents follow their parent.
+        static GridTable Make(bool child) => Tree(o =>
+        {
+            o.Columns[1].BottomCalc = "count";
+            o.DataTreeChildColumnCalcs = child;
+        });
+        var t = Make(true);
+        Assert.Equal(3, t.Calcs.BottomRow!.ValueMap[t.GetColumn("id")!]);
+        t.GetRow(1)!.TreeExpand();
+        Assert.Equal(5, t.Calcs.BottomRow!.ValueMap[t.GetColumn("id")!]);
+
+        var off = Make(false);
+        off.GetRow(1)!.TreeExpand();
+        Assert.Equal(3, off.Calcs.BottomRow!.ValueMap[off.GetColumn("id")!]);
+    }
+
+    [Fact]
+    public void Expand_and_collapse_elements_replace_the_default_control()
+    {
+        var t = Tree(o =>
+        {
+            o.DataTreeExpandElement = "▶";
+            o.DataTreeCollapseElement = "▼";
+        });
+        var v = new GridView(t);
+        v.SetViewport(400, 300);
+        var canvas = new RecordingCanvas();
+        GridPainter.Paint(canvas, v);
+        Assert.Equal(2, canvas.Texts.Count(x => x == "▶"));
+        t.GetRow(1)!.TreeExpand();
+        canvas = new RecordingCanvas();
+        GridPainter.Paint(canvas, v);
+        Assert.Contains("▼", canvas.Texts);
+    }
+
+    [Fact]
     public void Children_start_collapsed_and_expand_in_data_order()
     {
         var t = Tree();

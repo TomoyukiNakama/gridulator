@@ -174,3 +174,48 @@ public sealed class DataTreeCode : DocExample
 
     public override string? Output(GridTable table) => string.Join("\n", _log) + "\n";
 }
+
+/// <summary>Data tree: select child rows together, include them in calculations, and draw the buttons as text.</summary>
+public sealed class DataTreeSelectCalc : DocExample
+{
+    public override string Name => "data-tree-select";
+
+    public override int Height => 300;
+
+    public override TableOptions CreateOptions()
+    {
+        // <select>
+        var columns = CatalogTree.Columns();
+        columns[2].BottomCalc = "sum"; // Total stock
+
+        var options = new TableOptions
+        {
+            Data = CatalogTree.Create(),
+            Columns = columns,
+            DataTree = true,
+            DataTreeChildField = "Children",
+            DataTreeStartExpanded = true,
+            SelectableRows = true,
+
+            // Selecting a row selects all rows under it (and so does deselecting)
+            DataTreeSelectPropagate = true,
+
+            // Include the child rows that are shown in the calculations
+            DataTreeChildColumnCalcs = true,
+
+            // Draw the expand/collapse buttons as text instead of boxes
+            DataTreeExpandElement = "▶",
+            DataTreeCollapseElement = "▼",
+        };
+        // </select>
+        return options;
+    }
+
+    // The grapes row collapsed and the fruit row selected
+    public override void Prepare(GridTable table)
+    {
+        var fruit = table.GetRows()[0];
+        fruit.TreeChildren[1].TreeCollapse();
+        table.Selection.Select(fruit);
+    }
+}

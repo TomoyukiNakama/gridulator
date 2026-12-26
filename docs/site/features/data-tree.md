@@ -54,6 +54,10 @@ This example expands only the top level, so "Grapes" stays collapsed.
 | `DataTreeElementColumn` | Field name of the column that shows the expand/collapse button and the indent | None (the leftmost column) |
 | `DataTreeFilter` | Whether to filter child rows too | `true` |
 | `DataTreeSort` | Whether to sort child rows too | `true` |
+| `DataTreeSelectPropagate` | Whether selecting a row selects all rows under it (and deselecting deselects them) | `false` |
+| `DataTreeChildColumnCalcs` | Whether the child rows that are shown are included in [calculation rows](calculations.md) | `false` |
+| `DataTreeExpandElement` | Text drawn instead of the button of a collapsed row (such as `"▶"`) | None (a box with a plus) |
+| `DataTreeCollapseElement` | Text drawn instead of the button of an expanded row (such as `"▼"`) | None (a box with a minus) |
 
 The value of the child property is handled like this:
 
@@ -61,6 +65,16 @@ The value of the child property is handled like this:
 - If it is an object that is not a collection, it becomes one child row.
 - If it is `null`, there are no children.
 - **An empty collection still shows the expand/collapse button.** Use `null` for rows without children.
+
+### Selecting and calculating child rows together
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/DataTreeExamples.cs#select)]
+
+![Fruit and all rows under it are selected, the buttons are drawn as the ▶ and ▼ characters, and the stock total is 48](../images/features/data-tree-select.png)
+
+- With `DataTreeSelectPropagate`, rows under a collapsed row are selected too. In the image, the two rows under Grapes are also selected (they are collapsed, so you cannot see them).
+- With `DataTreeChildColumnCalcs`, only the child rows that are shown are calculated. Rows under a collapsed row and rows hidden by a filter are not. The total of 48 in the image does not include the two kinds of grapes.
+- `DataTreeExpandElement` and `DataTreeCollapseElement` take text only. Images cannot be drawn.
 
 ### Working from code
 
@@ -109,9 +123,9 @@ This is the output of the two pieces of code above.
   This needs `TableOptions.ReactiveData` (on by default) and a top-level collection that the grid follows (see [data binding](binding.md)).
 - Changing a `List<T>` or an array directly does not change the grid's rows. To add a child row, use `AddChild`; to delete one, use `Delete()`.
 - The number of displayed rows changes with the expanded state and the number of child rows. In [pagination](pagination.md), child rows count as one row each.
-- Child rows are not included in [calculation rows](calculations.md).
+- Child rows are not included in [calculation rows](calculations.md) unless `DataTreeChildColumnCalcs` is `true`.
 - `Selection.SelectAll()` and Ctrl + A select only the top-level rows. Child rows can be selected by clicking.
 - When the child property is `null`, `AddChild` creates a new collection of the property's type and puts it in the property.
   For `ObservableCollection<T>` and other classes, it creates that class. For `IList<T>`, `ICollection<T>` and `IEnumerable<T>`, it creates `List<T>`.
   For an array (`T[]`), it creates a new array. Adding to or deleting from an array replaces it with a new array.
-- These features are not supported: selecting child rows when the parent row is selected, including child rows in calculations, and changing the image of the expand/collapse button.
+- The expand/collapse button cannot be changed to an image. Only text is supported.

@@ -272,6 +272,30 @@ public class TableOptions
     /// <summary>Apply sorting to child rows (<c>dataTreeSort</c>).</summary>
     public bool DataTreeSort { get; set; } = true;
 
+    /// <summary>
+    /// Text drawn instead of the box with a plus on a collapsed row with children, such as <c>"▶"</c>
+    /// (<c>dataTreeExpandElement</c>; upstream takes HTML). Null for the default box.
+    /// </summary>
+    public string? DataTreeExpandElement { get; set; }
+
+    /// <summary>
+    /// Text drawn instead of the box with a minus on an expanded row with children, such as <c>"▼"</c>
+    /// (<c>dataTreeCollapseElement</c>; upstream takes HTML). Null for the default box.
+    /// </summary>
+    public string? DataTreeCollapseElement { get; set; }
+
+    /// <summary>
+    /// Include the child rows that are shown (their parents are expanded and they pass the filters) in the column
+    /// calculations (<c>dataTreeChildColumnCalcs</c>). Default false: only top-level rows are calculated.
+    /// </summary>
+    public bool DataTreeChildColumnCalcs { get; set; }
+
+    /// <summary>
+    /// Selecting or deselecting a row also selects or deselects all its child rows (<c>dataTreeSelectPropagate</c>).
+    /// Default false.
+    /// </summary>
+    public bool DataTreeSelectPropagate { get; set; }
+
     // ---- frozen rows ----
 
     /// <summary>
