@@ -250,4 +250,36 @@ public class GridControlTests
             foreach (var d in Children(child)) yield return d;
         }
     }
+
+    // A red 3 x 2 PNG as a data URI (upstream: the img src can be any URL the browser loads).
+    private const string RedPng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGP4z8AAQQxwFgBB0gX7h/C5SAAAAABJRU5ErkJggg==";
+
+    [Fact]
+    public void Image_formatter_decodes_and_draws_the_image() => Sta(() =>
+    {
+        var control = new GridControl();
+        control.BeginInit();
+        control.EndInit();
+        control.Load(new TableOptions
+        {
+            Columns = new List<ColumnDefinition>
+            {
+                new("Photo", "photo")
+                {
+                    Formatter = "image", HozAlign = HorizontalAlign.Center, Width = 120,
+                    FormatterParams = new Gridulator.Data.ParamBag().With("width", 30).With("height", 16),
+                },
+            },
+            Data = new[] { new Dictionary<string, object?> { ["photo"] = RedPng } },
+        });
+        control.Measure(new Size(300, 200));
+        control.Arrange(new Rect(0, 0, 300, 200));
+        control.UpdateLayout();
+        var view = control.View!;
+        var rect = view.GetCellRect(control.Table!.GetRows()[0].GetCell("photo")!);
+        var bitmap = new RenderTargetBitmap(300, 200, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(control);
+        var c = PixelAt(bitmap, rect.X + (rect.Width / 2), rect.Y + (rect.Height / 2));
+        Assert.True(c.R > 200 && c.G < 60 && c.B < 60, $"expected red, got {c}");
+    });
 }

@@ -138,12 +138,18 @@ internal sealed class WpfCanvas : IGridCanvas
     }
 
     /// <inheritdoc />
-    public bool DrawImage(string source, GridRect bounds)
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
     {
-        var image = _resources.Image(source);
-        if (image is null) return false;
-        _dc.DrawImage(image, new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height));
-        return true;
+        var image = _resources.Image(key, data);
+        width = image?.PixelWidth ?? 0;
+        height = image?.PixelHeight ?? 0;
+        return image is not null;
+    }
+
+    /// <inheritdoc />
+    public void DrawImage(string key, byte[] data, GridRect bounds)
+    {
+        if (_resources.Image(key, data) is { } image) _dc.DrawImage(image, new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height));
     }
 
     /// <inheritdoc />
@@ -160,7 +166,7 @@ internal sealed class WpfResources : ITextMeasurer
     private readonly Dictionary<(GridColor, double), Pen> _pens = new();
     private readonly Dictionary<GridFont, Typeface> _typefaces = new();
     private readonly Dictionary<(string, GridFont), double> _widths = new();
-    private readonly Dictionary<string, ImageSource?> _images = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (byte[] Data, BitmapSource? Image)> _images = new(StringComparer.Ordinal);
 
     /// <summary>Pixels per DIP used when measuring (set by the control from its DPI).</summary>
     public double PixelsPerDip { get; set; } = 1;
@@ -214,31 +220,29 @@ internal sealed class WpfResources : ITextMeasurer
     /// <inheritdoc />
     public double LineHeight(GridFont font) => Math.Ceiling(Typeface(font).FontFamily.LineSpacing * font.Size);
 
-    /// <summary>Loads an image from a local path or absolute URI (cached); null if it cannot be loaded.</summary>
-    public ImageSource? Image(string source)
+    /// <summary>Decodes (and caches by <paramref name="key"/>) the bytes of an image; null if WPF cannot read them.</summary>
+    public BitmapSource? Image(string key, byte[] data)
     {
-        if (string.IsNullOrEmpty(source)) return null;
-        if (_images.TryGetValue(source, out var image)) return image;
-        image = null;
+        if (_images.TryGetValue(key, out var cached) && ReferenceEquals(cached.Data, data)) return cached.Image;
+        BitmapSource? image = null;
         try
         {
-            if (System.IO.File.Exists(source))
-            {
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.UriSource = new Uri(System.IO.Path.GetFullPath(source));
-                bitmap.EndInit();
-                bitmap.Freeze();
-                image = bitmap;
-            }
+            using var stream = new System.IO.MemoryStream(data);
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.StreamSource = stream;
+            bitmap.EndInit();
+            bitmap.Freeze();
+            image = bitmap;
         }
-        catch (Exception ex) when (ex is System.IO.IOException or NotSupportedException or UriFormatException)
+        catch (Exception ex) when (ex is System.IO.IOException or NotSupportedException or ArgumentException or InvalidOperationException
+            or System.Runtime.InteropServices.COMException or System.IO.FileFormatException)
         {
             image = null;
         }
 
-        _images[source] = image;
+        _images[key] = (data, image);
         return image;
     }
 }

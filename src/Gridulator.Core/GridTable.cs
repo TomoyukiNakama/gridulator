@@ -46,6 +46,7 @@ public sealed class GridTable
         ReactiveData = Add(new ReactiveDataModule(this));
         Menu = Add(new MenuModule(this));
         Popup = Add(new PopupModule(this));
+        Images = new Rendering.ImageCache(this);
 
         _invalidateBlock++;
         try
@@ -161,6 +162,9 @@ public sealed class GridTable
 
     /// <summary>Follows the source collection's change notifications (<see cref="TableOptions.ReactiveData"/>).</summary>
     internal ReactiveDataModule ReactiveData { get; }
+
+    /// <summary>The bytes of the images shown by the <c>image</c> formatter.</summary>
+    internal Rendering.ImageCache Images { get; }
 
     /// <summary>Menus from the menu options (Tabulator "menu" module).</summary>
     internal MenuModule Menu { get; }

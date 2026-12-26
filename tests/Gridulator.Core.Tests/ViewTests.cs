@@ -41,7 +41,18 @@ internal sealed class RecordingCanvas : IGridCanvas
         TextAligns.Add((text, horizontal));
     }
 
-    public bool DrawImage(string source, GridRect bounds) => false;
+    // A "decoded" image is 2 bytes: width and height in pixels. Anything else cannot be decoded.
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
+    {
+        width = height = 0;
+        if (data.Length != 2) return false;
+        (width, height) = (data[0], data[1]);
+        return true;
+    }
+
+    public void DrawImage(string key, byte[] data, GridRect bounds) => Images.Add((key, bounds));
+
+    public List<(string Key, GridRect Bounds)> Images { get; } = new();
 
     public void PushClip(GridRect rect)
     {

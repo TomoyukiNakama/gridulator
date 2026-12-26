@@ -142,12 +142,18 @@ internal sealed class GdiCanvas : IGridCanvas
     }
 
     /// <inheritdoc />
-    public bool DrawImage(string source, GridRect bounds)
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
     {
-        var image = _resources.GetImage(source);
-        if (image is null) return false;
-        _g.DrawImage(image, ToRect(bounds));
-        return true;
+        var image = _resources.GetImage(key, data);
+        width = image?.Width ?? 0;
+        height = image?.Height ?? 0;
+        return image is not null;
+    }
+
+    /// <inheritdoc />
+    public void DrawImage(string key, byte[] data, GridRect bounds)
+    {
+        if (_resources.GetImage(key, data) is { } image) _g.DrawImage(image, ToRect(bounds));
     }
 
     /// <inheritdoc />
@@ -176,7 +182,7 @@ internal sealed class GdiCanvas : IGridCanvas
 internal sealed class GdiResources : ITextMeasurer, IDisposable
 {
     private readonly Dictionary<(GridFont, bool), Font> _fonts = new();
-    private readonly Dictionary<string, Image?> _images = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (byte[] Data, Image? Image)> _images = new(StringComparer.Ordinal);
     private readonly Bitmap _measureBitmap = new(1, 1);
     private readonly Graphics _measureGraphics;
 
@@ -227,25 +233,29 @@ internal sealed class GdiResources : ITextMeasurer, IDisposable
         return Math.Ceiling(f.Size * family.GetLineSpacing(f.Style) / family.GetEmHeight(f.Style));
     }
 
-    /// <summary>Loads (and caches) an image from a local file path; returns null for anything else.</summary>
-    public Image? GetImage(string source)
+    /// <summary>Decodes (and caches by <paramref name="key"/>) the bytes of an image; null if GDI+ cannot read them.</summary>
+    public Image? GetImage(string key, byte[] data)
     {
-        if (string.IsNullOrEmpty(source)) return null;
-        if (_images.TryGetValue(source, out var image)) return image;
-        image = null;
+        if (_images.TryGetValue(key, out var cached) && ReferenceEquals(cached.Data, data)) return cached.Image;
+        cached.Image?.Dispose();
+        Image? image = null;
         try
         {
-            if (File.Exists(source)) image = Image.FromFile(source);
+            // GDI+ needs the stream for the life of an Image from FromStream: copy it into a Bitmap instead.
+            using var stream = new MemoryStream(data);
+            using var decoded = Image.FromStream(stream);
+            image = new Bitmap(decoded);
+        }
+        catch (ArgumentException)
+        {
+            // GDI+ reports data that is not an image this way.
         }
         catch (OutOfMemoryException)
         {
-            // GDI+ reports unsupported image formats this way.
-        }
-        catch (IOException)
-        {
+            // ... and unsupported image formats this way.
         }
 
-        _images[source] = image;
+        _images[key] = (data, image);
         return image;
     }
 
@@ -253,7 +263,7 @@ internal sealed class GdiResources : ITextMeasurer, IDisposable
     public void Dispose()
     {
         foreach (var f in _fonts.Values) f.Dispose();
-        foreach (var i in _images.Values) i?.Dispose();
+        foreach (var i in _images.Values) i.Image?.Dispose();
         _fonts.Clear();
         _images.Clear();
         _measureGraphics.Dispose();

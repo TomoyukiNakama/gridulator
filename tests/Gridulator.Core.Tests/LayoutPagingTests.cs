@@ -106,7 +106,13 @@ public class FitDataTableTests
 
         public void DrawText(string text, GridFont font, GridColor color, GridRect bounds, HorizontalAlign horizontal, VerticalAlign vertical, bool wrap = false, bool underline = false) { }
 
-        public bool DrawImage(string source, GridRect bounds) => false;
+        public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
+        {
+            width = height = 0;
+            return false;
+        }
+
+        public void DrawImage(string key, byte[] data, GridRect bounds) { }
 
         public void PushClip(GridRect rect) { }
 

@@ -128,12 +128,18 @@ internal sealed class AvaloniaCanvas : IGridCanvas
     }
 
     /// <inheritdoc />
-    public bool DrawImage(string source, GridRect bounds)
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
     {
-        var image = _resources.Image(source);
-        if (image is null) return false;
-        _dc.DrawImage(image, new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height));
-        return true;
+        var image = _resources.Image(key, data);
+        width = image?.PixelSize.Width ?? 0;
+        height = image?.PixelSize.Height ?? 0;
+        return image is not null;
+    }
+
+    /// <inheritdoc />
+    public void DrawImage(string key, byte[] data, GridRect bounds)
+    {
+        if (_resources.Image(key, data) is { } image) _dc.DrawImage(image, new Rect(bounds.X, bounds.Y, bounds.Width, bounds.Height));
     }
 
     /// <inheritdoc />
@@ -154,7 +160,7 @@ internal sealed class AvaloniaResources : ITextMeasurer
     private readonly Dictionary<GridFont, Typeface> _typefaces = new();
     private readonly Dictionary<GridFont, double> _lineHeights = new();
     private readonly Dictionary<(string, GridFont), double> _widths = new();
-    private readonly Dictionary<string, Bitmap?> _images = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, (byte[] Data, Bitmap? Image)> _images = new(StringComparer.Ordinal);
 
     /// <summary>A shared immutable brush.</summary>
     public ImmutableSolidColorBrush Brush(GridColor c)
@@ -209,22 +215,23 @@ internal sealed class AvaloniaResources : ITextMeasurer
         return h;
     }
 
-    /// <summary>Loads an image from a local path (cached); null if it cannot be loaded.</summary>
-    public Bitmap? Image(string source)
+    /// <summary>Decodes (and caches by <paramref name="key"/>) the bytes of an image; null if it cannot be decoded.</summary>
+    public Bitmap? Image(string key, byte[] data)
     {
-        if (string.IsNullOrEmpty(source)) return null;
-        if (_images.TryGetValue(source, out var image)) return image;
-        image = null;
+        if (_images.TryGetValue(key, out var cached) && ReferenceEquals(cached.Data, data)) return cached.Image;
+        cached.Image?.Dispose();
+        Bitmap? image = null;
         try
         {
-            if (File.Exists(source)) image = new Bitmap(source);
+            using var stream = new MemoryStream(data);
+            image = new Bitmap(stream);
         }
-        catch (Exception ex) when (ex is IOException or ArgumentException or NotSupportedException)
+        catch (Exception ex) when (ex is IOException or ArgumentException or NotSupportedException or InvalidOperationException)
         {
             image = null;
         }
 
-        _images[source] = image;
+        _images[key] = (data, image);
         return image;
     }
 }

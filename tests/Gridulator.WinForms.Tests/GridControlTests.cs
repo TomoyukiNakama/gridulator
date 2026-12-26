@@ -344,4 +344,30 @@ public class GridControlTests
         Assert.Equal(new[] { "cell:col", "row" }, log);
         Assert.Same(box, control.Controls.OfType<TextBox>().Single());
     }
+
+    // A red 3 x 2 PNG as a data URI (upstream: the img src can be any URL the browser loads).
+    private const string RedPng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEElEQVR4nGP4z8AAQQxwFgBB0gX7h/C5SAAAAABJRU5ErkJggg==";
+
+    [Fact]
+    public void Image_formatter_decodes_and_draws_the_image()
+    {
+        using var control = new GridControl { Size = new Size(300, 200) };
+        control.Load(new TableOptions
+        {
+            Columns = new List<ColumnDefinition>
+            {
+                new("Photo", "photo")
+                {
+                    Formatter = "image", HozAlign = HorizontalAlign.Center, Width = 120,
+                    FormatterParams = new Gridulator.Data.ParamBag().With("width", 30).With("height", 16),
+                },
+            },
+            Data = new[] { new Dictionary<string, object?> { ["photo"] = RedPng } },
+        });
+        var view = control.View!;
+        var rect = view.GetCellRect(control.Table!.GetRows()[0].GetCell("photo")!);
+        using var bitmap = control.RenderToBitmap();
+        var c = PixelAt(bitmap, control, rect.X + (rect.Width / 2), rect.Y + (rect.Height / 2));
+        Assert.True(c.R > 200 && c.G < 60 && c.B < 60, $"expected red, got {c}");
+    }
 }

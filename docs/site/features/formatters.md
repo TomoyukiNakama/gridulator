@@ -72,7 +72,7 @@ The second argument of the event is the URL text. Your app decides whether to op
 | `"traffic"` | Shows a number as a colored circle. Null shows nothing | `min` (the default is 0), `max` (the default is 100), `color` (the default is `"red"`, `"orange"`, `"green"` from small to large values) |
 | `"toggle"` | Shows the value as a switch. It is display only; clicking does not change the value | `onValue` (the value treated as on; the default is true), `onTruthy` (true treats every value that is not 0 or empty as on), `onColor`, `offColor` |
 | `"color"` | Fills the cell with the value as a color | |
-| `"image"` | Shows an image, using the value as a file path | `urlPrefix`, `urlSuffix` (text added before and after the value), `width`, `height` |
+| `"image"` | Shows an image, using the value as a file path or URL | `urlPrefix`, `urlSuffix` (text added before and after the value), `width`, `height` |
 | `"buttonTick"` | Always shows a check mark. The value is not used | |
 | `"buttonCross"` | Always shows a cross. The value is not used | |
 | `"handle"` | Shows a three-line mark. The value is not used | |
@@ -128,7 +128,12 @@ If you register a formatter with the same name as a built-in one, it replaces th
 - Writing a `Formatter` name that does not exist does not cause an error. The display is the same as `"plaintext"`.
   A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
 - Wrapping with `"textarea"` and others does not change the row height automatically. Only the part that fits in the current row height is visible. To make rows taller, set `TableOptions.RowHeight`.
-- `"image"` supports only paths to files on the PC. URLs such as `http://` are not supported. When the image cannot be read, the path text is shown in gray.
+- `"image"` reads these sources: a file path on the PC (a relative path starts from the current directory), a `file://` URI, an `http://` or `https://` URL, and a `data:` URI with base64 content.
+  - Images from `http://` and `https://` are downloaded in the background. The cell is empty until the download ends, and then the image appears.
+  - When the image cannot be read, the source text is shown in gray.
+  - Each image is read once per table. When the file or the image at the URL changes, it is not read again.
+- `width` and `height` of `"image"` are numbers (pixels). With only one of them, the other follows the shape of the image. With neither, the image is shown at its own size.
+  The row height does not grow to fit the image. An image that does not fit in the cell is made smaller, keeping its shape. To show large images, set `TableOptions.RowHeight`.
 - In `outputFormat` of `"datetime"`, `a` is replaced with AM/PM (`tt` in .NET). To show the letter `a`, put it in `'` quotes, like `'a'`.
 - With `"datetime"`, values that cannot be read as a date and time become empty (when `invalidPlaceholder` is not set).
 - The `"rownum"` number follows display order, so it changes when you sort or filter.

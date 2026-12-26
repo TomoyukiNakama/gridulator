@@ -32,8 +32,14 @@ internal interface IGridCanvas : ITextMeasurer
     /// </summary>
     void DrawText(string text, GridFont font, GridColor color, GridRect bounds, HorizontalAlign horizontal, VerticalAlign vertical, bool wrap = false, bool underline = false);
 
-    /// <summary>Draws an image from a path or URL; returns false if the platform cannot load it.</summary>
-    bool DrawImage(string source, GridRect bounds);
+    /// <summary>
+    /// Decodes an image (cached by <paramref name="key"/> until other <paramref name="data"/> is given for it) and
+    /// gets its size in pixels; returns false if the platform cannot decode it.
+    /// </summary>
+    bool TryGetImageSize(string key, byte[] data, out double width, out double height);
+
+    /// <summary>Draws an image that <see cref="TryGetImageSize"/> decoded, stretched to <paramref name="bounds"/>.</summary>
+    void DrawImage(string key, byte[] data, GridRect bounds);
 
     /// <summary>Restricts drawing to a rectangle until the matching <see cref="PopClip"/>.</summary>
     void PushClip(GridRect rect);

@@ -334,10 +334,17 @@ internal static class GridPainter
                 DrawCheckbox(canvas, Place(inner, 13, 13, HorizontalAlign.Center), cb.IsChecked);
                 break;
             case ImageContent img:
-                var w = img.Width ?? inner.Width;
-                var h = img.Height ?? inner.Height;
-                if (!canvas.DrawImage(img.Source, Place(inner, Math.Min(w, inner.Width), Math.Min(h, inner.Height), align)))
+                // Nothing while downloading, as a browser shows an img before it loads; the table repaints after.
+                var state = view.Table.Images.Get(img.Source, out var bytes);
+                if (state == ImageLoadState.Loading) break;
+                if (bytes is null || !canvas.TryGetImageSize(img.Source, bytes, out var naturalWidth, out var naturalHeight))
+                {
                     canvas.DrawText(img.Source, theme.CellFont, theme.PlaceholderText, inner, align, vAlign);
+                    break;
+                }
+
+                var (w, h) = ImageCache.Fit(img.Width, img.Height, naturalWidth, naturalHeight, inner.Width, inner.Height);
+                if (w > 0 && h > 0) canvas.DrawImage(img.Source, bytes, Place(inner, w, h, align));
                 break;
         }
     }
