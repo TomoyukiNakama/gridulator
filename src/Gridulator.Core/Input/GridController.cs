@@ -28,6 +28,15 @@ internal sealed class GridController
     private int _pressClickCount;
     private Cell? _hoverCell;
     private int _pressTick;
+    private Row? _resizeRow;
+    private double _resizeRowTop;
+    private double _resizeStartHeight;
+
+    // Upstream .tabulator-row-resize-handle: 5px at the bottom of each row (and at the top, for the row above).
+    private const double RowResizeHandle = 5;
+
+    // Differs from Tabulator: upstream does not limit the height while dragging; a row cannot be made shorter than this.
+    private const double MinRowHeight = 10;
 
     // Upstream MoveRows checkPeriod: without a handle column, a press on a row becomes a row drag after this long.
     private const int RowMoveDelay = 150;
@@ -65,6 +74,7 @@ internal sealed class GridController
         InCellDrag,
         Fill,
         RowMove,
+        RowResize,
     }
 
     /// <summary>The view.</summary>
@@ -110,6 +120,20 @@ internal sealed class GridController
         _pressY = y;
         _pressClickCount = clickCount;
         _pressTick = Clock();
+
+        if (RowResizeTarget(x, y) is { } resizeRow)
+        {
+            // Upstream ResizeRows _mouseDown: stops the event, so the press does not reach the cell.
+            if (Table.Edit.EditingCell is not null && !FinishEditor()) return;
+            _pending = Pending.RowResize;
+            _resizeRow = resizeRow;
+            _resizeRowTop = RowViewTop(resizeRow);
+            _resizeStartHeight = View.GetRowHeight(resizeRow);
+            Table.RaiseRowResizing(resizeRow);
+            if (Table.Options.ResizableRowGuide) View.RowResizeGuideY = _resizeRowTop + _resizeStartHeight;
+            View.Invalidate();
+            return;
+        }
 
         if (Ranges && IsOnFillHandle(x, y))
         {
@@ -338,6 +362,16 @@ internal sealed class GridController
             return;
         }
 
+        if (primaryDown && _pending == Pending.RowResize && _resizeRow is not null)
+        {
+            var height = Math.Max(MinRowHeight, _resizeStartHeight + (y - _pressY));
+            if (Table.Options.ResizableRowGuide) View.RowResizeGuideY = _resizeRowTop + height;
+            else _resizeRow.Height = height;
+            _host.SetCursor(GridCursor.ResizeVertical);
+            View.Invalidate();
+            return;
+        }
+
         if (primaryDown && _pending == Pending.Header && _rangeHeaderSelect)
         {
             // Upstream handleColumnMouseMove: dragging over the headers after selecting a column selects more columns.
@@ -408,6 +442,45 @@ internal sealed class GridController
         if (DragCell(x, y, hit) is not { } cell) return;
         if (cell != _pressCell) _rangeDragged = true;
         Table.SelectRange.DragTo(cell);
+    }
+
+    // ---------------- resizing rows ----------------
+
+    // The data row whose height a press at the point changes: the bottom 5px of a data row, or the top 5px of the row
+    // below a data row (upstream's "prev" handle). Body and frozen rows.
+    private Row? RowResizeTarget(double x, double y)
+    {
+        if (!Table.Options.ResizableRows) return null;
+        var hit = View.HitTest(x, y);
+        if (hit.Area is not (HitArea.Cell or HitArea.GroupHeader) || hit.DisplayRow is not { } over) return null;
+        var top = RowViewTop(over);
+        var bottom = top + View.GetRowHeight(over);
+        if (over is Row row && y >= bottom - RowResizeHandle) return row;
+        if (y < top + RowResizeHandle)
+        {
+            var index = View.IndexOf(over);
+            if (index > 0 && View.Rows[index - 1] is Row above) return above;
+            var frozen = IndexOfFrozen(over);
+            if (frozen > 0) return View.FrozenRows[frozen - 1];
+        }
+
+        return null;
+    }
+
+    private double RowViewTop(DisplayRow row)
+    {
+        var index = View.IndexOf(row);
+        return index >= 0 ? View.GetRowViewTop(index) : View.GetFrozenRowViewTop(Math.Max(0, IndexOfFrozen(row)));
+    }
+
+    private int IndexOfFrozen(DisplayRow row)
+    {
+        for (var i = 0; i < View.FrozenRows.Count; i++)
+        {
+            if (View.FrozenRows[i] == row) return i;
+        }
+
+        return -1;
     }
 
     // ---------------- moving rows ----------------
@@ -531,7 +604,7 @@ internal sealed class GridController
         View.HoverHeader = hoverHeader;
         View.HoverButton = hoverButton;
 
-        var cursor = Ranges && IsOnFillHandle(x, y) ? GridCursor.Crosshair : hit.Area switch
+        var cursor = Ranges && IsOnFillHandle(x, y) ? GridCursor.Crosshair : RowResizeTarget(x, y) is not null ? GridCursor.ResizeVertical : hit.Area switch
         {
             HitArea.ColumnResizeHandle => GridCursor.ResizeHorizontal,
             HitArea.Header when hit.Column!.IsSortable => GridCursor.Hand,
@@ -680,6 +753,14 @@ internal sealed class GridController
 
             case Pending.RowMove:
                 EndRowMove();
+                return;
+
+            case Pending.RowResize when _resizeRow is { } resized:
+                if (View.RowResizeGuideY is { } guide) resized.Height = Math.Max(MinRowHeight, guide - _resizeRowTop);
+                View.RowResizeGuideY = null;
+                _resizeRow = null;
+                View.Invalidate();
+                Table.RaiseRowResized(resized);
                 return;
 
             case Pending.Resize:

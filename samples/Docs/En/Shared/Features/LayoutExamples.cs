@@ -198,3 +198,33 @@ public sealed class LayoutMovable : DocExample
         return options;
     }
 }
+
+/// <summary>Column width and layout: let the user change row heights.</summary>
+public sealed class LayoutResizableRows : DocExample
+{
+    public override string Name => "layout-resizable-rows";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions()
+    {
+        // <resizable-rows>
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = ProductColumns(),
+
+            // Let the user change the height of a row by dragging its bottom edge
+            ResizableRows = true,
+        };
+        // </resizable-rows>
+        return options;
+    }
+
+    public override void AfterLoad(GridTable table)
+    {
+        // <row-resized>
+        table.RowResized += (sender, e) => Console.WriteLine($"Height of row {e.Row.Position}: {e.Row.Height}");
+        // </row-resized>
+    }
+}

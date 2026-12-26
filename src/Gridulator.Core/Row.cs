@@ -7,8 +7,26 @@ public abstract class DisplayRow
     /// <summary>The kind of row.</summary>
     public abstract DisplayRowKind Kind { get; }
 
-    /// <summary>Explicit height in DIPs, or null for the table default.</summary>
-    public double? Height { get; set; }
+    private double? _height;
+
+    /// <summary>
+    /// Explicit height in DIPs, or null for the table default (Tabulator <c>row.setHeight</c>). Setting it on a data row
+    /// or a group row redraws the table.
+    /// </summary>
+    public double? Height
+    {
+        get => _height;
+        set
+        {
+            if (_height == value) return;
+            _height = value;
+            OnHeightChanged();
+        }
+    }
+
+    private protected virtual void OnHeightChanged()
+    {
+    }
 
     /// <summary>
     /// The height the content needs (wrapped text, images) when it is taller than the table default and
@@ -33,6 +51,8 @@ public sealed class Row : DisplayRow
 
     /// <summary>The owning table.</summary>
     public GridTable Table { get; }
+
+    private protected override void OnHeightChanged() => Table.Invalidate(InvalidationKind.Rows);
 
     /// <summary>The row's data object (dictionary or plain object).</summary>
     public object Data { get; internal set; }
@@ -174,6 +194,8 @@ public sealed class GroupRow : DisplayRow
 
     /// <summary>The owning table.</summary>
     public GridTable Table { get; }
+
+    private protected override void OnHeightChanged() => Table.Invalidate(InvalidationKind.Rows);
 
     /// <summary>The parent group, if nested.</summary>
     public GroupRow? Parent { get; }

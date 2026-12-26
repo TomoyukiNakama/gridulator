@@ -198,3 +198,33 @@ public sealed class LayoutMovable : DocExample
         return options;
     }
 }
+
+/// <summary>列の幅とレイアウト: 行の高さを変えさせる。</summary>
+public sealed class LayoutResizableRows : DocExample
+{
+    public override string Name => "layout-resizable-rows";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions()
+    {
+        // <resizable-rows>
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = ProductColumns(),
+
+            // 行の下の境目をドラッグして、行の高さを変えられるようにする
+            ResizableRows = true,
+        };
+        // </resizable-rows>
+        return options;
+    }
+
+    public override void AfterLoad(GridTable table)
+    {
+        // <row-resized>
+        table.RowResized += (sender, e) => Console.WriteLine($"{e.Row.Position} 行目の高さ: {e.Row.Height}");
+        // </row-resized>
+    }
+}

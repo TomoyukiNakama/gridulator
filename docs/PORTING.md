@@ -63,7 +63,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Print | `print` | 0 | ➖ |  | 移植しない |
 | ReactiveData | `reactiveData` | 0 | ✅ | ReactiveDataModule (internal) | 配列の差し替えではなく INotifyCollectionChanged / IBindingList / INotifyPropertyChanged を購読。既定 true（上流 false）。グリッドでの行追加・削除・編集を通知付きコレクションへ書き戻す（上流は行の追加・削除を書き戻さない）。構造変更は UI スレッドのみ（他スレッドは例外）、項目のプロパティ変更は UI スレッドへ送ってまとめる。データツリーの子配列の監視（watchTreeChildren）は未移植。各コントロールの ItemsSource（WPF/Avalonia）/ DataSource（WinForms） |
 | ResizeColumns | `resizeColumns` | 0 | ✅ | GridController | ドラッグ、ダブルクリックで自動幅 |
-| ResizeRows | `resizeRows` | 0 | ⬜ |  |  |
+| ResizeRows | `resizeRows` | 0 | ✅ | GridController / GridPainter / DisplayRow.Height | resizableRows、resizableRowGuide、rowResizing/rowResized。下端と上端（前の行）の 5px の取っ手 |
 | ResizeTable | `resizeTable` | 0 | ✅ | 各 GridControl | サイズ変更で再レイアウト |
 | ResponsiveLayout | `responsiveLayout` | 0 | ⬜ |  |  |
 | SelectRow | `selectRow` | 0 | ✅ | SelectRowModule | click/drag モード、rowSelection 列 |

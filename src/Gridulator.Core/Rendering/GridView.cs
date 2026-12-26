@@ -414,6 +414,9 @@ internal sealed class GridView
     /// <summary>Row move feedback, if dragging a row.</summary>
     public RowDragFeedback? RowDrag { get; internal set; }
 
+    /// <summary>With <see cref="TableOptions.ResizableRowGuide"/>: y of the guide line while resizing a row.</summary>
+    public double? RowResizeGuideY { get; internal set; }
+
     /// <summary>True while the control has keyboard focus (focus outline is drawn only then). Losing it closes the page size list.</summary>
     public bool HasFocus
     {

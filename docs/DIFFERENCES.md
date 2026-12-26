@@ -56,6 +56,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### 操作の違い
 
+- **行の高さ（ResizeRows）:** 行の高さは 10 ピクセルより低くできない（上流はドラッグ中に制限しない）。つかめるのはデータの行だけ（上流の "prev" の取っ手は前の表示行がグループの行でも働く）。`rowHeight` イベントはない。
 - **行の移動（MoveRows）:**
   - ドラッグ中、上流は空の行（placeholder）を入る位置に動かす。Gridulator はほかの行を動かさず、元の位置を薄くして、入る位置に線を描く。
   - つまみの列（`RowHandle`）がないとき、上流は押してから 150 ms のタイマーでドラッグを始める。Gridulator は 150 ms 以上たってからの最初のマウスの移動で始める。つまみの列のセルでは、待たずに最初の移動で始める。
@@ -157,7 +158,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### モジュールごと
 
-- **未着手:** ResizeRows、ResponsiveLayout、Spreadsheet
+- **未着手:** ResponsiveLayout、Spreadsheet
 - **移植しない:** Ajax（`HttpClient` を使う別の設計にする予定）、HtmlTableImport、Print、Comms（上流の内部用）
 - **一部だけ:**
   - Download: CSV、JSON、JSON Lines、HTML、xlsx。PDF はない（`GetExportList` で代わりに書く）。`downloadToTab`、`downloadEncoder`、`downloadComplete` イベント、表の設定の `downloadConfig`/`downloadRowRange`/`htmlOutputConfig`（メソッドの引数の `ExportOptions` で渡す）、`groupHeaderDownload`、`rowFormatterHtmlOutput` などの書き出し用の書式、列の `htmlOutput`/`titleHtmlOutput` はない

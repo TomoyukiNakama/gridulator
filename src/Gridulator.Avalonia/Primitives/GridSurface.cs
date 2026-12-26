@@ -29,6 +29,7 @@ public sealed class GridSurface : Control, IGridHost
     private static readonly Cursor ResizeCursor = new(StandardCursorType.SizeWestEast);
     private static readonly Cursor MoveCursor = new(StandardCursorType.SizeAll);
     private static readonly Cursor CrossCursor = new(StandardCursorType.Cross);
+    private static readonly Cursor ResizeVerticalCursor = new(StandardCursorType.SizeNorthSouth);
 
     private readonly AvaloniaResources _resources = new();
     private readonly DispatcherTimer _filterTimer = new();
@@ -835,6 +836,7 @@ public sealed class GridSurface : Control, IGridHost
             GridCursor.ResizeHorizontal => ResizeCursor,
             GridCursor.Move => MoveCursor,
             GridCursor.Crosshair => CrossCursor,
+            GridCursor.ResizeVertical => ResizeVerticalCursor,
             _ => null,
         };
         if (Cursor != c) Cursor = c;

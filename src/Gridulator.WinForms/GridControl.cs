@@ -991,6 +991,7 @@ public class GridControl : Control, IGridHost
         GridCursor.ResizeHorizontal => Cursors.SizeWE,
         GridCursor.Move => Cursors.SizeAll,
         GridCursor.Crosshair => Cursors.Cross,
+        GridCursor.ResizeVertical => Cursors.SizeNS,
         _ => Cursors.Default,
     };
 

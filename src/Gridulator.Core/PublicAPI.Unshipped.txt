@@ -1278,3 +1278,9 @@ Gridulator.GridTable.RowMoving -> System.EventHandler<Gridulator.RowEventArgs!>?
 Gridulator.Row.Move(Gridulator.Row! to, bool before = false) -> void
 Gridulator.TableOptions.MovableRows.get -> bool
 Gridulator.TableOptions.MovableRows.set -> void
+Gridulator.GridTable.RowResized -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.RowResizing -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.TableOptions.ResizableRowGuide.get -> bool
+Gridulator.TableOptions.ResizableRowGuide.set -> void
+Gridulator.TableOptions.ResizableRows.get -> bool
+Gridulator.TableOptions.ResizableRows.set -> void

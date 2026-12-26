@@ -37,6 +37,9 @@ internal static class GridPainter
         if (view.HeaderHeight > 0) PaintHeader(canvas, view);
         if (view.FooterHeight > 0) PaintFooter(canvas, view);
         PaintColumnDrag(canvas, view);
+
+        // Upstream .tabulator-row-resize-guide: a line where the bottom edge of the row will be.
+        if (view.RowResizeGuideY is { } guideY) canvas.FillRectangle(new GridRect(0, guideY - 1, view.TableWidth, 2), ResizeGuide);
         canvas.DrawRectangle(full, theme.Border, 1);
         canvas.PopClip();
         PaintPageSizeMenu(canvas, view);

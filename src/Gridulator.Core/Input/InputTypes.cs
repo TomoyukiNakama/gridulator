@@ -119,6 +119,9 @@ internal enum GridCursor
 
     /// <summary>Crosshair (the fill handle of a cell range).</summary>
     Crosshair,
+
+    /// <summary>Vertical resize (the edge of a row).</summary>
+    ResizeVertical,
 }
 
 /// <summary>How an editor was left.</summary>

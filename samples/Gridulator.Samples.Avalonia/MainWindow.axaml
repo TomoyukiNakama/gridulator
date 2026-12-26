@@ -21,6 +21,7 @@
             <ToggleButton Content="Progress slider" IsCheckedChanged="OnProgressSlider" />
             <ToggleButton Content="Cell ranges" IsCheckedChanged="OnCellRanges" />
             <ToggleButton Content="Move rows" IsCheckedChanged="OnMoveRows" />
+            <ToggleButton Content="Resize rows" IsCheckedChanged="OnResizeRows" />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />
             <Button Content="Undo" Click="OnUndo" />

@@ -176,6 +176,20 @@ public class TableOptions
     /// </summary>
     public bool MovableRows { get; set; }
 
+    // ---- resize rows ----
+
+    /// <summary>
+    /// Lets the user change the height of a data row by dragging its bottom edge (<c>resizableRows</c>). The new height is
+    /// kept in <see cref="DisplayRow.Height"/>. Default false.
+    /// </summary>
+    public bool ResizableRows { get; set; }
+
+    /// <summary>
+    /// With <see cref="ResizableRows"/>, show a guide line while dragging and change the height only when the mouse
+    /// button is released (<c>resizableRowGuide</c>). Default false.
+    /// </summary>
+    public bool ResizableRowGuide { get; set; }
+
     // ---- edit / history ----
 
     /// <summary>What starts editing (<c>editTriggerEvent</c>).</summary>

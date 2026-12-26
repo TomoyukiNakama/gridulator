@@ -702,6 +702,16 @@ public sealed class GridTable
         MoveRows.Move(row, to, after: !before);
     }
 
+    /// <summary>The user started dragging the edge of a row to change its height (Tabulator <c>rowResizing</c>).</summary>
+    public event EventHandler<RowEventArgs>? RowResizing;
+
+    /// <summary>The user released the edge of a row after changing its height (Tabulator <c>rowResized</c>).</summary>
+    public event EventHandler<RowEventArgs>? RowResized;
+
+    internal void RaiseRowResizing(Row row) => RowResizing?.Invoke(this, new RowEventArgs(row));
+
+    internal void RaiseRowResized(Row row) => RowResized?.Invoke(this, new RowEventArgs(row));
+
     /// <summary>The user started dragging a row (Tabulator <c>rowMoving</c>).</summary>
     public event EventHandler<RowEventArgs>? RowMoving;
 

@@ -42,6 +42,7 @@ public sealed class MainForm : Form
         tools.Items.Add(Toggle("Progress slider", on => DemoData.SetProgressSlider(Grid, on)));
         tools.Items.Add(Toggle("Cell ranges", on => { DemoData.SetCellRanges(Grid, on); UpdateStatus(); }));
         tools.Items.Add(Toggle("Move rows", on => DemoData.SetMovableRows(Grid, on)));
+        tools.Items.Add(Toggle("Resize rows", on => Grid.Options.ResizableRows = on));
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Add row", () =>
         {

@@ -6,6 +6,7 @@
 - Set the width of each column in pixels or as a percentage of the table width.
 - The user can change a column width by dragging the right edge of the header. Double-clicking returns it to a width that fits the values.
 - If you turn it on, the user can change the column order by dragging the headers.
+- If you turn it on, the user can change the height of a row by dragging its bottom edge.
 - From code, you can add, delete and move columns, change their widths, and show or hide them.
 
 ## Minimal code
@@ -94,6 +95,8 @@ With `FitColumns`, columns with `Width` keep that width. The remaining width is 
 | `LayoutColumnsOnNewData` | Whether to decide the column widths again when new data is loaded with `SetData` | `false` |
 | `ResizableColumns` | Whether the user can change column widths by dragging. It applies to all columns of the table | `true` |
 | `MovableColumns` | Whether the user can move columns by dragging the headers | `false` |
+| `ResizableRows` | Whether the user can change the height of a row by dragging its bottom edge | `false` |
+| `ResizableRowGuide` | With `ResizableRows`, only a line moves while dragging, and the height changes when the mouse is released | `false` |
 
 ### Changing the width as a user
 
@@ -116,6 +119,22 @@ While dragging, a line shows where the column will be placed.
 
 A column with `Movable = false` does not move when dragged. Other columns can still be placed before or after it.
 Dragging a column group header moves the whole group.
+
+### Changing row heights as a user
+
+With `ResizableRows = true`, the cursor changes to an up-down arrow when the mouse is on the bottom edge of a data row (about 5 pixels above and below it).
+Drag there to change the height of the row.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#resizable-rows)]
+
+- The new height is in the row's `Height`. You can also change it from code, like `row.Height = 50;`. Set `null` to go back to the normal height.
+- `RowResizing` is raised when the drag starts, and `RowResized` when the mouse is released.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#row-resized)]
+
+- A row cannot be made shorter than 10 pixels.
+- The heights of group header rows and calculation rows cannot be changed by dragging.
+- Loading new data creates the rows again, so changed heights are lost.
 
 ### Working with columns from code
 
