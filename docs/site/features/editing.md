@@ -47,6 +47,7 @@ These are the names you can use for `Editor`.
 | `"range"` | A slider (`TrackBar` in WinForms, `Slider` in WPF and Avalonia) |
 
 `"select"` and `"autocomplete"` are the same as `"list"`. With `"autocomplete"`, you can also enter values that are not in the list.
+When values outside the list are allowed, WinForms and WPF show a combo box you can type in, and Avalonia shows an `AutoCompleteBox`. The text you type narrows down the suggestions.
 
 The date and time editors use these controls:
 

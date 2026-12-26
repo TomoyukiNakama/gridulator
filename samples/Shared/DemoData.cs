@@ -485,7 +485,15 @@ public static class DemoData
             Columns = new List<ColumnDefinition>
             {
                 new("Name", "name") { Width = 260, Editor = "input" },
-                new("Role", "role"),
+                new("Role", "role")
+                {
+                    // Typing filters the list; a role that is not in it can be entered too.
+                    Editor = "list",
+                    EditorParams = new ParamBag()
+                        .With("values", new[] { "CEO", "CTO", "CFO", "COO", "Engineer", "Accountant", "Advisor" })
+                        .With("autocomplete", true)
+                        .With("freetext", true),
+                },
                 new("Reports", "reports") { HozAlign = HorizontalAlign.Right, Sorter = "number", BottomCalc = "count" },
             },
             Data = new[]

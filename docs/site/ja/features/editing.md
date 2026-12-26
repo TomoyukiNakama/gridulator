@@ -47,6 +47,7 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | `"range"` | スライダー（WinForms は `TrackBar`、WPF と Avalonia は `Slider`） |
 
 `"select"` と `"autocomplete"` は `"list"` と同じです。`"autocomplete"` では、一覧にない値も入力できます。
+一覧にない値も入力できるときは、WinForms と WPF は文字を打てるコンボボックス、Avalonia は `AutoCompleteBox` になります。打った文字で一覧の候補が絞られます。
 
 日付と時刻のエディタが使う部品は次のとおりです。
 

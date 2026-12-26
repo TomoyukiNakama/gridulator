@@ -218,6 +218,34 @@ public class InteractionTests
     });
 
     [Fact]
+    public void Autocomplete_list_editor_suggests_values_and_accepts_free_text() => Ui(() =>
+    {
+        // Upstream list editor with autocomplete: the typed text filters the values (label contains the term, case
+        // ignored). Gridulator also keeps text that is not in the list (as the editable combo boxes of WinForms/WPF).
+        using var f = new Fixture();
+        f.Col("gender").Definition.EditorParams!["autocomplete"] = true;
+        f.Click(f.CellPoint(0, "gender"));
+        var auto = f.Grid.GetVisualDescendants().OfType<AutoCompleteBox>().Single();
+        Assert.Empty(f.Grid.GetVisualDescendants().OfType<ComboBox>());
+
+        auto.Text = "FEM";
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(new[] { "female" }, auto.ItemsSource!.Cast<string>().Where(x => x.Contains("fem", StringComparison.OrdinalIgnoreCase)));
+        auto.Text = "female";
+        auto.IsDropDownOpen = false;
+        f.Key(Key.Enter);
+        Assert.Empty(f.Grid.GetVisualDescendants().OfType<AutoCompleteBox>());
+        Assert.Equal("female", ((Row)f.View.Rows[0]).GetCell("gender")!.Value);
+
+        f.Click(f.CellPoint(1, "gender"));
+        auto = f.Grid.GetVisualDescendants().OfType<AutoCompleteBox>().Single();
+        auto.Text = "other";
+        auto.IsDropDownOpen = false;
+        f.Key(Key.Enter);
+        Assert.Equal("other", ((Row)f.View.Rows[1]).GetCell("gender")!.Value);
+    });
+
+    [Fact]
     public void Dragging_a_header_border_resizes_and_dragging_a_header_moves() => Ui(() =>
     {
         using var f = new Fixture();

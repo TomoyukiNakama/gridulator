@@ -437,6 +437,14 @@ public sealed class GridSurface : Control, IGridHost
         if (e is null || e.Handled || _controller is null || e.Source != this || string.IsNullOrEmpty(e.Text)) return;
 
         // Text typed (or committed by an IME) before focus reached the new editor belongs to it.
+        if (_editor is AutoCompleteBox auto)
+        {
+            auto.Text += e.Text;
+            auto.Focus();
+            e.Handled = true;
+            return;
+        }
+
         if (_editor is TextBox open)
         {
             open.SelectedText = e.Text!;
@@ -486,7 +494,7 @@ public sealed class GridSurface : Control, IGridHost
         editor.LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
         {
             if (_editorRequest != request || _committing) return;
-            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true } || DateEditors.IsDropDownOpen(editor)) return;
+            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true } or AutoCompleteBox { IsDropDownOpen: true } || DateEditors.IsDropDownOpen(editor)) return;
             if (FocusLeftWindow()) return; // another application was activated: keep editing
             CommitEditor(EditorExit.Commit);
         });
@@ -513,6 +521,17 @@ public sealed class GridSurface : Control, IGridHost
         {
             if (request.TypedText is not null) box.CaretIndex = box.Text?.Length ?? 0;
             else box.SelectAll();
+        }
+        else if (editor is AutoCompleteBox auto)
+        {
+            // The inner text box comes with the template: select the text (or put the caret after typed text) once it is there.
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_editor != auto || auto.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is not { } inner) return;
+                inner.Focus();
+                if (request.TypedText is not null) inner.CaretIndex = inner.Text?.Length ?? 0;
+                else inner.SelectAll();
+            });
         }
         else if (editor is ComboBox combo && request.TypedText is null && TopLevel.GetTopLevel(this) is not null)
         {
@@ -567,6 +586,24 @@ public sealed class GridSurface : Control, IGridHost
             return combo;
         }
 
+        if (request.Kind == EditorKind.List)
+        {
+            // autocomplete / freetext: a box that lists the values containing the typed text (upstream
+            // _defaultFilterFunc: label contains the term, case ignored) and also accepts other text.
+            var labels = request.ListValues().Select(kv => kv.Value).ToList();
+            return StyleEditor(new AutoCompleteBox
+            {
+                ItemsSource = labels,
+                Text = request.InitialText,
+                FilterMode = AutoCompleteFilterMode.Contains,
+                MinimumPrefixLength = 0,
+                MinimumPopulateDelay = TimeSpan.Zero,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Stretch,
+                BorderThickness = new Thickness(0),
+            });
+        }
+
         var multiline = request.Kind == EditorKind.MultilineText;
         return StyleEditor(new TextBox
         {
@@ -590,16 +627,28 @@ public sealed class GridSurface : Control, IGridHost
         Border { Child: Slider slider } when _editorRequest is { } rangeRequest => rangeRequest.RangeValueOf(rangeRequest.RangeStepOf(slider.Value)),
         ComboBox { SelectedItem: ComboBoxItem item } => item.Tag,
         ComboBox => _editorRequest?.InitialValue,
+        AutoCompleteBox auto when _editorRequest is { } listRequest => ListValueOf(listRequest, auto.Text ?? string.Empty),
         TextBox box => box.Text ?? string.Empty,
         _ => _editorRequest?.InitialValue,
     };
+
+    // A label of the list gives its value; other text is kept as typed (as the editable combo boxes of WinForms and WPF).
+    private static object? ListValueOf(EditorRequest request, string text)
+    {
+        foreach (var kv in request.ListValues())
+        {
+            if (kv.Value == text) return kv.Key;
+        }
+
+        return text;
+    }
 
     private void OnEditorKeyDown(object? sender, KeyEventArgs e)
     {
         if (_editorRequest is null) return;
         var multiline = _editorRequest.Kind == EditorKind.MultilineText;
         var isList = _editorRequest.Kind == EditorKind.List;
-        var dropDownOpen = _editor is ComboBox { IsDropDownOpen: true };
+        var dropDownOpen = _editor is ComboBox { IsDropDownOpen: true } or AutoCompleteBox { IsDropDownOpen: true };
         var ctrl = (e.KeyModifiers & AvKeyModifiers.Control) != 0;
         var shift = (e.KeyModifiers & AvKeyModifiers.Shift) != 0;
 
