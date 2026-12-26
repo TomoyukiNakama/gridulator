@@ -53,10 +53,14 @@ internal sealed class GridController
         Group,
         Button,
         HeaderMenuButton,
+        InCellDrag,
     }
 
     /// <summary>The view.</summary>
     public GridView View { get; }
+
+    /// <summary>The star or progress editor being edited in its cell, or null.</summary>
+    private InCellEditor? InCell => Table.Edit.Current?.InCell;
 
     /// <summary>The table.</summary>
     public GridTable Table => View.Table;
@@ -143,7 +147,13 @@ internal sealed class GridController
                     return;
                 }
 
-                if (Table.Edit.EditingCell is not null && Table.Edit.EditingCell != cell && !_host.CommitActiveEditor()) return;
+                if (InCell is { } inCell && inCell.Request.Cell == cell)
+                {
+                    InCellPointerDown(inCell, x);
+                    return;
+                }
+
+                if (Table.Edit.EditingCell is not null && Table.Edit.EditingCell != cell && !FinishEditor()) return;
                 SetFocusedCell(cell, scroll: true);
                 if (clickCount >= 2)
                 {
@@ -196,7 +206,7 @@ internal sealed class GridController
         }
 
         if (hit.Area != HitArea.PageSizeSelector || button != PointerButton.Left) return false;
-        if (!_host.CommitActiveEditor()) return true;
+        if (!FinishEditor()) return true;
         View.PageSizeMenuOpen = true;
         View.PageSizeMenuHighlight = IndexOfSize(View.Table.Pages.Size);
         View.Invalidate();
@@ -278,6 +288,8 @@ internal sealed class GridController
             _host.SetCursor(GridCursor.Default);
             return;
         }
+
+        if (InCellPointerMove(x, y, primaryDown)) return;
 
         if (primaryDown && _pending == Pending.Resize && _pressColumn is not null)
         {
@@ -432,6 +444,15 @@ internal sealed class GridController
 
         switch (pending)
         {
+            case Pending.InCellDrag:
+                if (InCell is { Dragging: true } dragged)
+                {
+                    dragged.Dragging = false;
+                    CommitInCell(dragged);
+                }
+
+                return;
+
             case Pending.Resize:
                 View.ColumnDrag = null;
                 View.Invalidate();
@@ -455,7 +476,7 @@ internal sealed class GridController
                 }
                 else if (column.IsSortable)
                 {
-                    if (!_host.CommitActiveEditor()) return;
+                    if (!FinishEditor()) return;
                     Table.Sort.HeaderClick(column, shift || ctrl);
                 }
 
@@ -478,7 +499,7 @@ internal sealed class GridController
                 return;
 
             case Pending.Button when hit.Button is { } b && b.Text == _pressButton?.Text && b.Page == _pressButton.Page:
-                if (b.Enabled && _host.CommitActiveEditor()) Table.Pages.SetPage(b.Page);
+                if (b.Enabled && FinishEditor()) Table.Pages.SetPage(b.Page);
                 return;
         }
     }
@@ -577,7 +598,7 @@ internal sealed class GridController
         {
             if (Table.Menu.Build(target, trigger) is { } menu)
             {
-                if (!_host.CommitActiveEditor()) return false;
+                if (!FinishEditor()) return false;
                 ClosePageSizeMenu();
                 Table.Menu.OnOpened(menu);
                 _host.ShowMenu(menu, x, y);
@@ -586,7 +607,7 @@ internal sealed class GridController
 
             if (Table.Popup.Build(target, trigger) is { } popup)
             {
-                if (!_host.CommitActiveEditor()) return false;
+                if (!FinishEditor()) return false;
                 ClosePageSizeMenu();
                 Table.Popup.OnOpened(popup);
                 _host.ShowPopup(popup, x, y);
@@ -645,6 +666,7 @@ internal sealed class GridController
     {
         if (PageSizeMenuKeyDown(key)) return true;
         if (key == GridKey.ContextMenu) return OpenFocusedCellMenu();
+        if (InCell is { } inCell && InCellKeyDown(inCell, key, modifiers)) return true;
         if (!Table.Options.Keybindings) return false;
         var ctrl = (modifiers & KeyModifiers.Control) != 0;
         var shift = (modifiers & KeyModifiers.Shift) != 0;
@@ -744,7 +766,7 @@ internal sealed class GridController
     {
         if (string.IsNullOrEmpty(text) || char.IsControl(text[0])) return false;
         if (View.FocusedCell is not { } cell || !Table.Edit.IsEditable(cell)) return false;
-        if (cell.Column.Definition.Editor is "tickCross" or "list" or "star") return false;
+        if (cell.Column.Definition.Editor is "tickCross" or "list" or "star" or "progress") return false;
         return BeginEdit(cell, text);
     }
 
@@ -772,6 +794,146 @@ internal sealed class GridController
     }
 
     // ---------------- editing ----------------
+
+    /// <summary>
+    /// Ends the open editor before another action: the platform commits its editor; the star and progress editors drawn
+    /// in the cell are cancelled, as upstream cancels them when the cell loses focus. False if validation blocked it.
+    /// </summary>
+    private bool FinishEditor()
+    {
+        if (InCell is not null)
+        {
+            Table.Edit.Cancel();
+            View.Invalidate();
+            return true;
+        }
+
+        return _host.CommitActiveEditor();
+    }
+
+    /// <summary>
+    /// The grid lost the keyboard focus to something outside it: the star and progress editors are cancelled (upstream
+    /// blur). Editors shown as controls handle their own focus.
+    /// </summary>
+    public void FocusLost()
+    {
+        if (InCell is null || _pending == Pending.InCellDrag) return;
+        Table.Edit.Cancel();
+        View.Invalidate();
+    }
+
+    // Upstream star editor: a click on star i commits i, a click beside the stars commits 0.
+    // Differs from upstream: the progress bar follows a press anywhere in the cell (upstream: only on its 5px handle).
+    private void InCellPointerDown(InCellEditor editor, double x)
+    {
+        var area = GridPainter.ContentArea(View, editor.Request.Cell);
+        if (editor.IsStar)
+        {
+            editor.Value = StarAt(editor, area, x);
+            editor.Hover = null;
+            CommitInCell(editor);
+            return;
+        }
+
+        _pending = Pending.InCellDrag;
+        editor.Dragging = true;
+        SetProgressFrom(editor, area, x);
+    }
+
+    private bool InCellPointerMove(double x, double y, bool primaryDown)
+    {
+        if (InCell is not { } editor) return false;
+        var area = GridPainter.ContentArea(View, editor.Request.Cell);
+        if (editor.Dragging)
+        {
+            if (primaryDown) SetProgressFrom(editor, area, x);
+            _host.SetCursor(GridCursor.ResizeHorizontal);
+            return true;
+        }
+
+        if (!area.Contains(x, y))
+        {
+            if (editor.Hover is not null)
+            {
+                editor.Hover = null;
+                View.Invalidate();
+            }
+
+            return false;
+        }
+
+        if (editor.IsStar)
+        {
+            // Upstream: entering a star shows that many, the space beside them shows none.
+            var shown = StarAt(editor, area, x);
+            if (editor.Hover != shown)
+            {
+                editor.Hover = shown;
+                View.Invalidate();
+            }
+
+            _host.SetCursor(GridCursor.Hand);
+        }
+        else
+        {
+            _host.SetCursor(GridCursor.ResizeHorizontal);
+        }
+
+        return true;
+    }
+
+    private int StarAt(InCellEditor editor, GridRect area, double x)
+    {
+        var first = GridPainter.StarBox(View, editor.Request.Cell.Column, area, editor.StarCount);
+        if (x < first.X) return 0;
+        var index = (int)Math.Floor((x - first.X) / GridPainter.StarPitch);
+        return index < editor.StarCount ? index + 1 : 0;
+    }
+
+    private void SetProgressFrom(InCellEditor editor, GridRect area, double x)
+    {
+        var track = GridPainter.ProgressTrack(View, area);
+        var percent = track.Width <= 0 ? 0 : (x - track.X) / track.Width * 100;
+        editor.Value = Math.Round(Math.Max(0, Math.Min(100, percent)));
+        View.Invalidate();
+    }
+
+    private bool InCellKeyDown(InCellEditor editor, GridKey key, KeyModifiers modifiers)
+    {
+        var cell = editor.Request.Cell;
+        switch (key)
+        {
+            case GridKey.Left:
+            case GridKey.Right:
+                editor.Step(key == GridKey.Right ? 1 : -1);
+                View.Invalidate();
+                return true;
+            case GridKey.Enter:
+                CommitInCell(editor);
+                return true;
+            case GridKey.Escape:
+                CancelEditor();
+                View.Invalidate();
+                return true;
+            case GridKey.Tab:
+                // Upstream progress commits on Tab. Differs from upstream: star also commits (upstream loses the value
+                // when the focus moves on).
+                if (CommitInCell(editor)) EditNext(cell, (modifiers & KeyModifiers.Shift) != 0 ? -1 : 1);
+                return true;
+            default:
+                // Other keys (arrows Up/Down, Page, Home/End) move the focus: the editor is cancelled, as on blur.
+                Table.Edit.Cancel();
+                View.Invalidate();
+                return false;
+        }
+    }
+
+    private bool CommitInCell(InCellEditor editor)
+    {
+        var ok = Table.Edit.Commit(editor.Result());
+        View.Invalidate();
+        return ok;
+    }
 
     /// <summary>Starts editing a cell (tickCross editors toggle immediately instead of opening an editor).</summary>
     public bool BeginEdit(Cell cell, string? typedText)
@@ -888,7 +1050,7 @@ internal sealed class GridController
     {
         if (cell is not null && (cell.Table != Table || cell.Row.IsDeleted || !View.IsRowShown(cell.Row) || !Table.Columns.VisibleLeaves.Contains(cell.Column)))
             throw new ArgumentException("The cell is not displayed by this grid.", nameof(cell));
-        if (Table.Edit.EditingCell is { } editing && editing != cell && !_host.CommitActiveEditor()) return false;
+        if (Table.Edit.EditingCell is { } editing && editing != cell && !FinishEditor()) return false;
         var moved = View.FocusedCell != cell;
         SetFocusedCell(cell, scroll: true);
         if (moved && cell is not null) EditOnFocus(cell);

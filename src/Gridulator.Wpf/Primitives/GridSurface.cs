@@ -308,6 +308,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         base.OnIsKeyboardFocusWithinChanged(e);
         if (_view is null) return;
         _view.HasFocus = IsKeyboardFocusWithin;
+        if (!IsKeyboardFocusWithin) _controller?.FocusLost();
         InvalidateVisual();
     }
 
@@ -461,7 +462,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     private void OnEditStarted(object? sender, EditorRequest request)
     {
         CloseEditor();
-        if (request.Kind == EditorKind.Toggle) return;
+        if (request.HasNoControl) return; // tickCross toggles; star and progress are drawn in the cell by Core
         _editorRequest = request;
         var editor = StyleEditor(CreateEditor(request));
         _editor = editor;
@@ -486,6 +487,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         AddChild(editor);
         PositionEditors();
         editor.Focus();
+        if (editor is UserControl { Content: Slider slider }) slider.Focus();
         if (request.DateMode is not null && DateEditors.TextBoxOf(editor) is { } dateBox)
         {
             dateBox.Focus();
@@ -520,6 +522,28 @@ public sealed class GridSurface : FrameworkElement, IGridHost
             case EditorKind.Time:
             case EditorKind.DateTime:
                 return DateEditors.Create(request);
+
+            case EditorKind.Range:
+                // Upstream input type="range": min/max/step params (browser defaults 0, 100, 1). Wrapped to paint a
+                // background over the cell's own drawing (a Slider paints only its track and thumb).
+                return new UserControl
+                {
+                    Background = SystemColors.WindowBrush,
+                    Focusable = false,
+                    IsTabStop = false,
+                    Content = new Slider
+                    {
+                    Minimum = request.RangeMin,
+                    Maximum = request.RangeMax,
+                    SmallChange = request.RangeStep,
+                    LargeChange = request.RangeStep,
+                    TickFrequency = request.RangeStep,
+                    IsSnapToTickEnabled = true,
+                    Value = request.RangeValue,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Margin = new Thickness(2, 0, 2, 0),
+                    },
+                };
 
             case EditorKind.List:
                 var combo = new ComboBox { DisplayMemberPath = "Value", IsEditable = request.AllowsFreeText, IsTextSearchEnabled = true };
@@ -556,6 +580,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     private object? EditorValue()
     {
         if (_editor is not null && _editorRequest?.DateMode is not null) return DateEditors.GetValue(_editor, _editorRequest);
+        if (_editor is UserControl { Content: Slider slider } && _editorRequest is { } rangeRequest) return rangeRequest.RangeValueOf(rangeRequest.RangeStepOf(slider.Value));
         switch (_editor)
         {
             case ComboBox combo:

@@ -29,6 +29,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 | `locale: true`（ブラウザーの言語） | `Locale = TableOptions.SystemLocale`（`"system"`）。OS の表示言語（`CultureInfo.CurrentUICulture`）を使う。`Locale` は文字列なので `true` の代わりに決まった値にした |
 | 配列を見張る reactiveData | `INotifyCollectionChanged`、`IBindingList`、`INotifyPropertyChanged` を購読する |
 | ブラウザーの日付・時刻の入力（`date`、`time`、`datetime` エディタ） | 各 UI の部品。WinForms は `DateTimePicker`（時刻は ↑↓ のボタン付き）。WPF は `DatePicker`、Avalonia は `CalendarDatePicker`。WPF と Avalonia の時刻は `HH:mm` を打つ入力欄で、`datetime` は日付の部品と時刻の入力欄を横に並べる。日付は OS の地域の形式で出る（ブラウザーも同じ） |
+| `star`・`progress` エディタ（セルの中の SVG と div） | Core の `GridPainter` が描き、`GridController` がマウスとキーを受ける。3 つの UI で同じ動き |
+| `range` エディタ（ブラウザーの `input type="range"`） | 各 UI のスライダー（WinForms `TrackBar`、WPF/Avalonia `Slider`）。`TrackBar` は整数だけなので、`min` からの刻みの数で持つ |
 | fitDataTable で表の要素が縮む | コントロールは自分で大きさを変えられないので、求める幅として返す（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` と `AutoSize`） |
 
 ## 2. 動きを変えた所
@@ -59,6 +61,10 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **`EditTrigger.Focus`:** クリック、Tab/Shift+Tab、`FocusedCell` の設定で編集を始める。矢印キー・Page Up/Down・Home/End でセルを移っても編集しない（上流ではこれらのキーはフォーカスを動かさない）。マウスでは離したときに開く（上流は押したとき）。tickCross のセルはフォーカスが移っても切り替えない。
 - **エディタの上のダブルクリック:** `CellDoubleClick` と `RowDoubleClick` は起きるが、ダブルクリックのメニューとポップアップは開かない（上流は開く）。
 - **`date`・`time`・`datetime` エディタの ↑↓:** 時刻の入力欄では、カーソルが `:` より前なら時、後なら分を 1 つ増減する。日付の部品では日を 1 日増減する（ブラウザーは年・月・日のうちカーソルのある所を増減する）。`datetime` では Tab で日付から時刻に移り、時刻で Tab を押すと次のセルに移る。
+- **`progress` エディタのドラッグ:** セルのどこを押しても、棒の端がそこに動いてドラッグが始まる（上流は右端の 5px のつまみからだけ）。
+- **`star` エディタの ←→:** 0 から星の数までで止まる（上流は値が範囲の外に出続け、見た目だけ端で止まる）。
+- **`star` エディタの Tab:** 値を確定して次のセルに移る（上流はフォーカスが外れて取り消しになる）。
+- **`star` エディタのマウス:** セルの外にマウスが出ると、今の値の星に戻す（上流は最後に乗せた星のまま）。
 - **時刻の秒:** エディタは分までを出す。分が変わっていなければ、秒は元の値のまま残す。
 - **tickCross の編集:** エディタを出さないので、上流の「エディタの中で Enter を押す」ときの癖は移していない。Enter と F2 も、クリックと同じように値を 1 つ進める。
 
@@ -141,6 +147,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - `"update"` で見つからない行は追加する。
   - 行ごとに貼り付ける動作で値が 1 つだけのときは、何もしない。
 - **固定した行と絞り込み:** 固定した行は、絞り込みで隠れる行でも出したまま。ページ分けとグループ化では数えない。計算の行には含める。
+- **`star`・`progress` エディタの取り消し:** ほかのセルのクリック、表の外へのフォーカスの移動、↑↓ キーでは、値を確定せずに取り消す（上流の blur と同じ）。テキストの入力欄のエディタは、同じ操作で確定する。
+- **`star` エディタの星の横のクリック:** 0 で確定する。
 - **`date` エディタの `min`/`max`:** `date` だけで効く。`time` と `datetime` では効かない。
 - **`format` のない `date` エディタ:** 値が `yyyy-MM-dd`（`time` は `HH:mm`、`datetime` は `yyyy-MM-ddTHH:mm`）でない文字なら、空の状態で開く。確定した値もその形の文字になる。
 - **`date`・`time`・`datetime` エディタの ↑↓:** 既定（`verticalNavigation` が `"editor"`）では値を変え、上下のセルには移らない。`"table"` にすると上下のセルに移る。

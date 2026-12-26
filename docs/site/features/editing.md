@@ -42,14 +42,11 @@ These are the names you can use for `Editor`.
 | `"date"` | A date picker. Choose from a calendar, or type a date |
 | `"time"` | A time (hours and minutes). WinForms uses a picker with up/down buttons; WPF and Avalonia use a text box where you type `HH:mm` |
 | `"datetime"` | A date and a time. WinForms uses one picker; WPF and Avalonia put a date picker and a time box side by side |
+| `"star"` | Stars drawn in the cell. Click a star to commit that number. The Left and Right keys change it, and Enter commits |
+| `"progress"` | A bar drawn in the cell. Drag it and release to commit. The Left and Right keys move it by 1%, and Enter or Tab commits |
+| `"range"` | A slider (`TrackBar` in WinForms, `Slider` in WPF and Avalonia) |
 
 `"select"` and `"autocomplete"` are the same as `"list"`. With `"autocomplete"`, you can also enter values that are not in the list.
-
-The following names are **partly supported**.
-
-| Name | Behavior in this version | Not supported |
-|---|---|---|
-| `"star"`, `"progress"`, `"range"` | The same number box as `"number"` | No stars or slider appear. The range (minimum and maximum) is not enforced |
 
 The date and time editors use these controls:
 
@@ -84,6 +81,8 @@ The image below shows the Size column being edited. The value is `"M"`, but the 
 | `freetext` | `"list"` | If true, you can also enter values that are not in the list |
 | `format` | `"date"`, `"time"`, `"datetime"` | The form of a text value. A pattern such as `"dd/MM/yyyy"`, `"iso"` (ISO 8601) or `"x"` (milliseconds since 1970). You can use `yyyy`, `MM`, `dd`, `HH`, `mm` and `ss` |
 | `min`, `max` | `"date"` | The earliest and latest dates you can choose. Write them in the same form as `format` |
+| `min`, `max` | `"progress"`, `"range"` | The left and right ends of the bar, or the slider's minimum and maximum. The defaults are 0 and 100. For `"progress"`, if they are not set, the `min` and `max` of the `"progress"` formatter are used |
+| `step` | `"range"` | The slider's step. The default is 1 |
 | `verticalNavigation` | `"date"`, `"time"`, `"datetime"` | What the Up and Down keys do. With the default `"editor"`, they change the value. With `"table"`, they move to the cell above or below |
 
 `"tickCross"` takes `trueValue` and `falseValue` (values used instead of true and false).
@@ -103,7 +102,7 @@ To show nothing for `null` in the cell, set `allowEmpty` to true in `FormatterPa
 | Click a cell that can be edited | Starts editing |
 | Move to a cell that can be edited with Tab or Shift+Tab, or set the control's `FocusedCell` | Starts editing (only with the default `EditTrigger.Focus`) |
 | Select a cell and press F2 or Enter | Starts editing |
-| Select a cell and type a character | Replaces the value with the typed character and starts editing. Does not start in `"list"`, `"tickCross"` and `"star"` columns |
+| Select a cell and type a character | Replaces the value with the typed character and starts editing. Does not start in `"list"`, `"tickCross"`, `"star"` and `"progress"` columns |
 | Press Space in a `"tickCross"` cell | Switches between true and false (or `trueValue` and `falseValue`). With `tristate`, also goes through the empty state |
 
 To start with a double-click instead of a click, change `TableOptions.EditTriggerEvent`.
@@ -193,6 +192,9 @@ Get a cell with `row.GetCell("field")`.
 - In the date and time editors, the Up and Down keys change the value. In a time box, they change the hour when the caret is before the `:`, and the minute after it. In a date, they change the day by one.
   In `"datetime"`, the Tab key moves from the date to the time. Tab in the time moves to the next cell.
 - If you empty a date or time editor and commit, a text column gets empty text and other columns get null. In WinForms, clear the check box at the left of the picker to empty it.
+- The number of stars in `"star"` is the `stars` of the column's formatter if it is `"star"`, otherwise 5. A click beside the stars (in the empty part of the cell) sets 0.
+- `"star"` and `"progress"` are cancelled (the value does not change) when you click another cell, move the focus out of the table, or press Up or Down. They commit with a click (`"star"`), by releasing the drag (`"progress"`), and with Enter or Tab.
+- The value of `"progress"` is in steps of one hundredth of the range from `min` to `max` (whole numbers for 0 to 100). It keeps the type of the original value (such as `int`).
 - The time editors do not show seconds. If you do not change the hours and minutes, the seconds stay as they were.
 - If you edit a column whose text is not in the fixed form (such as `yyyy-MM-dd`) without `format`, the editor opens empty.
 - `min` and `max` work only with `"date"`.

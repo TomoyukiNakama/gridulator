@@ -64,6 +64,16 @@ internal static class Snapshot
             case "notes":
                 DemoData.SetNotesVisible(table, true);
                 break;
+            case "staredit":
+                table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("rating")!);
+                break;
+            case "rangeedit":
+                DemoData.SetProgressSlider(table, true);
+                table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("progress")!);
+                break;
+            case "progressedit":
+                table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("progress")!);
+                break;
             case "dateedit":
                 table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("dob")!);
                 break;

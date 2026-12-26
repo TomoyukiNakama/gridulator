@@ -155,6 +155,28 @@ public class GridControlTests
     });
 
     [Fact]
+    public void Star_editor_shows_no_control_and_range_editor_is_a_slider() => Sta(() =>
+    {
+        var control = Create();
+        var row = control.Table!.RowManager.DisplayRows.OfType<Row>().First();
+        Assert.True(control.Controller!.BeginEdit(row.GetCell("rating")!, null));
+        Assert.Empty(Children(control).OfType<TextBox>()); // drawn in the cell by Core
+        control.Controller.CancelEditor();
+
+        DemoData.SetProgressSlider(control.Table, true);
+        var cell = row.GetCell("progress")!;
+        Assert.True(control.Controller.BeginEdit(cell, null));
+        control.UpdateLayout();
+        var slider = Children(control).OfType<Slider>().Single();
+        Assert.Equal(0, slider.Minimum);
+        Assert.Equal(100, slider.Maximum);
+        Assert.Equal(Convert.ToDouble(cell.Value, System.Globalization.CultureInfo.InvariantCulture), slider.Value);
+        slider.Value = 42.4;
+        Assert.True(((IGridHost)control.Surface!).CommitActiveEditor());
+        Assert.Equal(42, cell.Value); // snapped to the step, and an int like the original
+    });
+
+    [Fact]
     public void Default_template_provides_surface_and_scrollbars() => Sta(() =>
     {
         var control = Create();

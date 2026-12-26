@@ -52,6 +52,8 @@ public partial class MainWindow : Window
 
     private void OnNotes(object sender, RoutedEventArgs e) => DemoData.SetNotesVisible(Table, IsOn(sender));
 
+    private void OnProgressSlider(object sender, RoutedEventArgs e) => DemoData.SetProgressSlider(Table, IsOn(sender));
+
     private void OnFreeze(object sender, RoutedEventArgs e) => DemoData.SetTopRowsFrozen(Table, IsOn(sender));
 
     private void OnFitData(object sender, RoutedEventArgs e)

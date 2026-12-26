@@ -30,6 +30,15 @@ internal enum EditorKind
 
     /// <summary>Date and time (<c>datetime</c>).</summary>
     DateTime,
+
+    /// <summary>Stars drawn in the cell (<c>star</c>): no control, see <see cref="EditorRequest.InCell"/>.</summary>
+    Star,
+
+    /// <summary>A bar drawn in the cell (<c>progress</c>): no control, see <see cref="EditorRequest.InCell"/>.</summary>
+    Progress,
+
+    /// <summary>Slider (<c>range</c>): <c>min</c>, <c>max</c> and <c>step</c> params.</summary>
+    Range,
 }
 
 /// <summary>Describes the editor a platform should show for a cell.</summary>
@@ -41,6 +50,45 @@ internal sealed class EditorRequest
         Editor = editor;
         Params = parameters;
         InitialValue = initialValue;
+        InCell = InCellEditor.For(this);
+    }
+
+    /// <summary>The star or progress editor drawn in the cell, or null for editors the platform shows as a control.</summary>
+    public InCellEditor? InCell { get; }
+
+    /// <summary>True when the platform shows no control: tickCross, star and progress.</summary>
+    public bool HasNoControl => Kind is EditorKind.Toggle or EditorKind.Star or EditorKind.Progress;
+
+    /// <summary>The slider's lowest value (<c>min</c>, default 0 as a browser's range input).</summary>
+    public double RangeMin => Params.ContainsKey("min") ? Params.GetDouble("min", 0) : 0;
+
+    /// <summary>The slider's highest value (<c>max</c>, default 100).</summary>
+    public double RangeMax => Params.ContainsKey("max") ? Params.GetDouble("max", 100) : 100;
+
+    /// <summary>The slider's step (<c>step</c>, default 1).</summary>
+    public double RangeStep => Params.ContainsKey("step") && Params.GetDouble("step", 1) > 0 ? Params.GetDouble("step", 1) : 1;
+
+    /// <summary>Number of steps from <see cref="RangeMin"/> to <see cref="RangeMax"/> (for sliders that take whole numbers).</summary>
+    public int RangeStepCount => RangeMax <= RangeMin ? 0 : (int)Math.Floor(((RangeMax - RangeMin) / RangeStep) + 1e-9);
+
+    /// <summary>The step nearest to a value (0 is <see cref="RangeMin"/>).</summary>
+    public int RangeStepOf(double value) => Math.Max(0, Math.Min(RangeStepCount, (int)Math.Round((value - RangeMin) / RangeStep, MidpointRounding.AwayFromZero)));
+
+    /// <summary>The value of a step, as a browser's range input snaps it: min + step × n (rounded to hide binary noise).</summary>
+    public double RangeValueOf(int step) => Math.Round(RangeMin + (step * RangeStep), 10);
+
+    /// <summary>
+    /// The slider's starting value: the cell value within min and max, or (browser range input with no valid value)
+    /// the middle of the range.
+    /// </summary>
+    public double RangeValue
+    {
+        get
+        {
+            var v = JsValue.ToNumber(InitialValue);
+            if (InitialValue is null || double.IsNaN(v)) v = RangeMin + ((RangeMax - RangeMin) / 2);
+            return Math.Max(RangeMin, Math.Min(RangeMax, v));
+        }
     }
 
     /// <summary>The cell being edited.</summary>
@@ -74,7 +122,10 @@ internal sealed class EditorRequest
     public static EditorKind KindOf(string? editor) => editor switch
     {
         "textarea" => EditorKind.MultilineText,
-        "number" or "range" or "progress" or "star" => EditorKind.Number,
+        "number" => EditorKind.Number,
+        "range" => EditorKind.Range,
+        "star" => EditorKind.Star,
+        "progress" => EditorKind.Progress,
         "list" or "select" or "autocomplete" => EditorKind.List,
         "tickCross" => EditorKind.Toggle,
         "date" => EditorKind.Date,

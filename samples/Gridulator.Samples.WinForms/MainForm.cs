@@ -39,6 +39,7 @@ public sealed class MainForm : Form
             _grid.AutoSize = on;
         }));
         tools.Items.Add(Toggle("Show notes", on => DemoData.SetNotesVisible(Grid, on)));
+        tools.Items.Add(Toggle("Progress slider", on => DemoData.SetProgressSlider(Grid, on)));
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Add row", () =>
         {

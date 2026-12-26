@@ -159,7 +159,8 @@ internal static class GridPainter
             contentRect = new GridRect(rect.X + offset, rect.Y, Math.Max(0, rect.Width - offset), rect.Height);
         }
 
-        PaintContent(canvas, view, content, contentRect, cell.Column, theme.RowText);
+        if (view.Table.Edit.Current?.InCell is { } inCell && inCell.Request.Cell == cell) PaintInCellEditor(canvas, view, inCell, contentRect);
+        else PaintContent(canvas, view, content, contentRect, cell.Column, theme.RowText);
 
         // right border
         canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), theme.RowBorder);
@@ -347,6 +348,59 @@ internal static class GridPainter
                 if (w > 0 && h > 0) canvas.DrawImage(img.Source, bytes, Place(inner, w, h, align));
                 break;
         }
+    }
+
+    // ---------------- star and progress editors ----------------
+
+    // Upstream star editor colours (active #488CE9 / #014AAE); progress editor bar #488CE9 with a 5px handle.
+    private static readonly GridColor EditorBlue = GridColor.Parse("#488CE9");
+    private static readonly GridColor EditorBlueStroke = GridColor.Parse("#014AAE");
+    private static readonly GridColor ProgressHandle = GridColor.Parse("#222222");
+
+    /// <summary>Width of one star and the gap after it, as the star formatter draws them.</summary>
+    internal const double StarPitch = 16;
+
+    /// <summary>
+    /// Where the star editor's stars are: the first star's box (each next star is <see cref="StarPitch"/> to the
+    /// right). Same place as the star formatter.
+    /// </summary>
+    internal static GridRect StarBox(GridView view, Column column, GridRect contentRect, int stars) =>
+        Place(view.GetContentRect(contentRect), stars * StarPitch, 14, column.HozAlign);
+
+    /// <summary>The cell's area for content: the cell, right of the data tree's indent in the tree column.</summary>
+    internal static GridRect ContentArea(GridView view, Cell cell)
+    {
+        var rect = view.GetCellRect(cell);
+        var tree = view.Table.DataTree;
+        if (!tree.IsEnabled || cell.Column != tree.ElementColumn) return rect;
+        var offset = tree.ContentOffset(cell.Row);
+        return new GridRect(rect.X + offset, rect.Y, Math.Max(0, rect.Width - offset), rect.Height);
+    }
+
+    /// <summary>The progress editor's track: the cell inside its padding.</summary>
+    internal static GridRect ProgressTrack(GridView view, GridRect contentRect) => view.GetContentRect(contentRect);
+
+    private static void PaintInCellEditor(IGridCanvas canvas, GridView view, Modules.InCellEditor editor, GridRect contentRect)
+    {
+        if (editor.IsStar)
+        {
+            var start = StarBox(view, editor.Request.Cell.Column, contentRect, editor.StarCount);
+            for (var i = 0; i < editor.StarCount; i++)
+            {
+                var star = StarPoints(new GridRect(start.X + (i * StarPitch), start.Y, 14, 14));
+                var on = i < editor.Shown;
+                canvas.FillPolygon(star, on ? EditorBlue : StarInactive);
+                canvas.DrawPolygon(star, on ? EditorBlueStroke : StarInactiveStroke, 1);
+            }
+
+            return;
+        }
+
+        var track = ProgressTrack(view, contentRect);
+        var width = track.Width * Math.Max(0, Math.Min(100, editor.Value)) / 100;
+        canvas.FillRectangle(new GridRect(track.X, track.Y, width, track.Height), EditorBlue);
+        var handleX = Math.Max(track.X, track.X + width - 5);
+        canvas.FillRectangle(new GridRect(handleX, track.Y, Math.Min(5, track.Width), track.Height), ProgressHandle);
     }
 
     private static GridRect Place(GridRect inner, double w, double h, HorizontalAlign align)

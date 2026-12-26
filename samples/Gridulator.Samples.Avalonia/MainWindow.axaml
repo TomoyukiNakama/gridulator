@@ -12,6 +12,7 @@
             <ToggleButton Content="Freeze top rows" IsCheckedChanged="OnFreeze" />
             <ToggleButton Content="Fit to data" IsCheckedChanged="OnFitData" />
             <ToggleButton Content="Show notes" IsCheckedChanged="OnNotes" />
+            <ToggleButton Content="Progress slider" IsCheckedChanged="OnProgressSlider" />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />
             <Button Content="Undo" Click="OnUndo" />

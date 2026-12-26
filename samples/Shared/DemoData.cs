@@ -197,7 +197,7 @@ public static class DemoData
                 },
                 new("Progress", "progress")
                 {
-                    HeaderMenu = HeaderMenu, Formatter = "progress", Sorter = "number", Editor = "number", HozAlign = HorizontalAlign.Left,
+                    HeaderMenu = HeaderMenu, Formatter = "progress", Sorter = "number", Editor = "progress", HozAlign = HorizontalAlign.Left,
                     FormatterParams = new ParamBag().With("color", new[] { "#e74c3c", "#f39c12", "#2ecc71" }),
                     Validators = new List<string> { "min:0", "max:100" },
                     BottomCalc = "avg",
@@ -209,7 +209,7 @@ public static class DemoData
                 },
                 new("Rating", "rating")
                 {
-                    HeaderMenu = HeaderMenu, Formatter = "star", HozAlign = HorizontalAlign.Center, Editor = "number", Width = 110, HeaderTooltip = "Rating out of 5",
+                    HeaderMenu = HeaderMenu, Formatter = "star", HozAlign = HorizontalAlign.Center, Editor = "star", Width = 110, HeaderTooltip = "Rating out of 5",
                     Validators = new List<string> { "min:0", "max:5", "integer" },
                 },
                 new("Favourite Color", "col") { HeaderMenu = HeaderMenu, Editor = "input", HeaderFilter = "input" },
@@ -288,6 +288,13 @@ public static class DemoData
         if (notes is null) return;
         if (visible) notes.Show();
         else notes.Hide();
+    }
+
+    /// <summary>Edits the Progress column with a slider ("range" editor) instead of dragging its bar ("progress" editor).</summary>
+    public static void SetProgressSlider(GridTable table, bool slider)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        if (table.GetColumn("progress") is { } progress) progress.Definition.Editor = slider ? "range" : "progress";
     }
 
     /// <summary>Switches between the demo layout (fit the columns to the width) and <see cref="LayoutMode.FitDataTable"/>.</summary>

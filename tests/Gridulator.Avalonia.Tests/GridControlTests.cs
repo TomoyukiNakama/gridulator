@@ -150,6 +150,28 @@ public class GridControlTests
     });
 
     [Fact]
+    public void Star_editor_shows_no_control_and_range_editor_is_a_slider() => Ui(() =>
+    {
+        var (window, grid) = Create();
+        var row = grid.View!.Rows.OfType<Row>().First();
+        Assert.True(grid.Controller!.BeginEdit(row.GetCell("rating")!, null));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Empty(grid.GetVisualDescendants().OfType<TextBox>()); // drawn in the cell by Core
+        grid.Controller.CancelEditor();
+
+        DemoData.SetProgressSlider(grid.Table!, true);
+        var cell = row.GetCell("progress")!;
+        Assert.True(grid.Controller.BeginEdit(cell, null));
+        Dispatcher.UIThread.RunJobs();
+        var slider = grid.GetVisualDescendants().OfType<Slider>().Single();
+        Assert.Equal(Convert.ToDouble(cell.Value, System.Globalization.CultureInfo.InvariantCulture), slider.Value);
+        slider.Value = 42.4;
+        Assert.True(((IGridHost)grid.Surface!).CommitActiveEditor());
+        Assert.Equal(42, cell.Value);
+        window.Close();
+    });
+
+    [Fact]
     public void Hovering_a_cell_sets_the_tooltip() => Ui(() =>
     {
         var (window, grid) = Create();

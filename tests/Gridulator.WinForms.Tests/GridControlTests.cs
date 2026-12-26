@@ -138,6 +138,26 @@ public class GridControlTests
     }
 
     [Fact]
+    public void Star_editor_shows_no_control_and_range_editor_is_a_TrackBar()
+    {
+        using var control = Create();
+        var row = control.Table!.RowManager.DisplayRows.OfType<Row>().First();
+        Assert.True(control.Controller!.BeginEdit(row.GetCell("rating")!, null));
+        Assert.Empty(control.Controls.OfType<TextBox>()); // drawn in the cell by Core
+        control.Controller.CancelEditor();
+
+        DemoData.SetProgressSlider(control.Table, true);
+        var cell = row.GetCell("progress")!;
+        Assert.True(control.Controller.BeginEdit(cell, null));
+        var track = control.Controls.OfType<TrackBar>().Single();
+        Assert.Equal(100, track.Maximum);
+        Assert.Equal(Convert.ToInt32(cell.Value, System.Globalization.CultureInfo.InvariantCulture), track.Value);
+        track.Value = 42;
+        Assert.True(((IGridHost)control).CommitActiveEditor());
+        Assert.Equal(42, cell.Value);
+    }
+
+    [Fact]
     public void Typing_starts_edit_with_typed_text()
     {
         using var control = Create();

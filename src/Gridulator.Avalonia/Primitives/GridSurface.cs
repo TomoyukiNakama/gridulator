@@ -286,6 +286,7 @@ public sealed class GridSurface : Control, IGridHost
         if (change?.Property == IsKeyboardFocusWithinProperty && _view is not null)
         {
             _view.HasFocus = IsKeyboardFocusWithin;
+            if (!IsKeyboardFocusWithin) _controller?.FocusLost();
             InvalidateVisual();
         }
     }
@@ -466,7 +467,7 @@ public sealed class GridSurface : Control, IGridHost
     private void OnEditStarted(object? sender, EditorRequest request)
     {
         CloseEditor();
-        if (request.Kind == EditorKind.Toggle) return;
+        if (request.HasNoControl) return; // tickCross toggles; star and progress are drawn in the cell by Core
         _editorRequest = request;
         var editor = CreateEditor(request);
         _editor = editor;
@@ -489,6 +490,7 @@ public sealed class GridSurface : Control, IGridHost
         AddChild(editor);
         InvalidateArrange();
         editor.Focus();
+        if (editor is Border { Child: Slider slider }) slider.Focus();
         if (request.DateMode is not null && DateEditors.TextBoxOf(editor) is { } dateBox)
         {
             dateBox.Focus();
@@ -524,6 +526,30 @@ public sealed class GridSurface : Control, IGridHost
     private Control CreateEditor(EditorRequest request)
     {
         if (request.DateMode is not null) return DateEditors.Create(request, StyleEditor, StyleEditor);
+        if (request.Kind == EditorKind.Range)
+        {
+            // Upstream input type="range": min/max/step params (browser defaults 0, 100, 1). The border paints a
+            // background over the cell's own drawing and clips the slider, whose theme is taller than a row: the
+            // negative margin gives it room to centre its thumb on the row.
+            return new Border
+            {
+                Background = Brushes.White,
+                ClipToBounds = true,
+                Child = new Slider
+                {
+                Minimum = request.RangeMin,
+                Maximum = request.RangeMax,
+                SmallChange = request.RangeStep,
+                LargeChange = request.RangeStep,
+                TickFrequency = request.RangeStep,
+                IsSnapToTickEnabled = true,
+                Value = request.RangeValue,
+                MinHeight = 0,
+                Margin = new Thickness(6, -20, 6, -20),
+                VerticalAlignment = VerticalAlignment.Center,
+                },
+            };
+        }
 
         if (request.Kind == EditorKind.List && !request.AllowsFreeText)
         {
@@ -558,6 +584,7 @@ public sealed class GridSurface : Control, IGridHost
     private object? EditorValue() => _editor switch
     {
         { } dateEditor when _editorRequest?.DateMode is not null => DateEditors.GetValue(dateEditor, _editorRequest),
+        Border { Child: Slider slider } when _editorRequest is { } rangeRequest => rangeRequest.RangeValueOf(rangeRequest.RangeStepOf(slider.Value)),
         ComboBox { SelectedItem: ComboBoxItem item } => item.Tag,
         ComboBox => _editorRequest?.InitialValue,
         TextBox box => box.Text ?? string.Empty,

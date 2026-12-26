@@ -428,6 +428,7 @@ public class GridControl : Control, IGridHost
         if (_view is not null)
         {
             _view.HasFocus = _editor is not null && _editor.ContainsFocus;
+            if (!_view.HasFocus) _controller?.FocusLost();
             Invalidate();
         }
     }
@@ -592,7 +593,7 @@ public class GridControl : Control, IGridHost
     private void OnEditStarted(object? sender, EditorRequest request)
     {
         CloseEditor();
-        if (request.Kind == EditorKind.Toggle) return;
+        if (request.HasNoControl) return; // tickCross toggles; star and progress are drawn in the cell by Core
         _editorRequest = request;
         _editor = CreateEditor(request);
         _editor.Font = _resources.GetFont(_table!.Theme.CellFont.With(size: _table.Theme.CellFont.Size * DpiScale));
@@ -640,6 +641,19 @@ public class GridControl : Control, IGridHost
             case EditorKind.Time:
             case EditorKind.DateTime:
                 return CreateDatePicker(request);
+
+            case EditorKind.Range:
+                // Upstream input type="range". TrackBar takes whole numbers: its value is the step from min.
+                return new TrackBar
+                {
+                    Minimum = 0,
+                    Maximum = request.RangeStepCount,
+                    Value = request.RangeStepOf(request.RangeValue),
+                    SmallChange = 1,
+                    LargeChange = 1,
+                    TickStyle = TickStyle.None,
+                    AutoSize = false,
+                };
 
             case EditorKind.List:
                 var combo = new ComboBox
@@ -734,6 +748,7 @@ public class GridControl : Control, IGridHost
 
     private object? EditorValue()
     {
+        if (_editor is TrackBar track && _editorRequest is { } rangeRequest) return rangeRequest.RangeValueOf(track.Value);
         if (_editor is DateTimePicker picker && _editorRequest is { } dateRequest)
             return dateRequest.ValueFromPicker(picker.Checked ? picker.Value : null);
         switch (_editor)
