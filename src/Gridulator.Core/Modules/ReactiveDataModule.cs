@@ -33,6 +33,9 @@ internal sealed class ReactiveDataModule : GridModule
 
     private readonly Dictionary<object, Row> _rows = new(ReferenceComparer.Instance);
     private readonly HashSet<INotifyPropertyChanged> _watchedItems = new(ReferenceComparer.Instance);
+
+    // Data tree: each watched child collection and the row whose children it holds (upstream watchTreeChildren).
+    private readonly Dictionary<object, Row> _treeSources = new(ReferenceComparer.Instance);
     private readonly int _creationThread = Environment.CurrentManagedThreadId;
     private readonly object _pendingLock = new();
     private Dictionary<object, HashSet<string>?> _pendingItems = new(ReferenceComparer.Instance);
@@ -173,6 +176,7 @@ internal sealed class ReactiveDataModule : GridModule
 
         foreach (var item in _watchedItems) item.PropertyChanged -= OnItemPropertyChanged;
         _watchedItems.Clear();
+        foreach (var tree in _treeSources.Keys.ToList()) UnwatchTreeSource(tree);
         _shadow = null;
         _subscribed = false;
         lock (_pendingLock) _pendingItems.Clear();
@@ -197,6 +201,7 @@ internal sealed class ReactiveDataModule : GridModule
         if (_source is null) return;
         Subscribe();
         using (Block()) Resync();
+        RewatchTrees();
         Flush();
     }
 
@@ -225,6 +230,107 @@ internal sealed class ReactiveDataModule : GridModule
     {
         if (!_subscribed || data is not INotifyPropertyChanged npc) return;
         if (_watchedItems.Add(npc)) npc.PropertyChanged += OnItemPropertyChanged;
+    }
+
+    // ---------------------------------------------------------------- data tree (upstream watchTreeChildren)
+
+    // Upstream replaces push/unshift/shift/pop/splice of each row's child array and watches the child rows' data
+    // like the top-level rows. Here the child collection's change notifications (ObservableCollection, BindingList)
+    // rebuild the row's children, and the child items' property changes redraw their rows.
+
+    /// <summary>The child rows of <paramref name="parent"/> were (re)generated from <paramref name="source"/> (null: none).</summary>
+    internal void OnTreeChildrenGenerated(Row parent, object? source, IReadOnlyList<Row> children)
+    {
+        if (_source is null || !Table.Options.DataTree) return;
+        foreach (var watched in _treeSources.Where(kv => kv.Value == parent && !ReferenceEquals(kv.Key, source)).Select(kv => kv.Key).ToList())
+            UnwatchTreeSource(watched);
+        if (source is not null && _subscribed && !_treeSources.ContainsKey(source) && WatchTreeSource(source)) _treeSources[source] = parent;
+        var listReportsItems = source is IBindingList { SupportsChangeNotification: true };
+        foreach (var child in children)
+        {
+            _rows[child.Data] = child;
+            if (!listReportsItems) WatchItem(child.Data);
+        }
+    }
+
+    /// <summary>A child row left its parent (deleted, or its item left the child collection).</summary>
+    internal void OnTreeRowDropped(Row row)
+    {
+        if (_source is null) return;
+        if (_rows.TryGetValue(row.Data, out var r) && r == row) _rows.Remove(row.Data);
+        if (row.Data is INotifyPropertyChanged npc && _watchedItems.Remove(npc)) npc.PropertyChanged -= OnItemPropertyChanged;
+        foreach (var watched in _treeSources.Where(kv => kv.Value == row).Select(kv => kv.Key).ToList()) UnwatchTreeSource(watched);
+    }
+
+    private bool WatchTreeSource(object source)
+    {
+        switch (source)
+        {
+            case IBindingList { SupportsChangeNotification: true } list:
+                list.ListChanged += OnTreeListChanged;
+                return true;
+            case INotifyCollectionChanged incc:
+                incc.CollectionChanged += OnTreeCollectionChanged;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void UnwatchTreeSource(object source)
+    {
+        switch (source)
+        {
+            case IBindingList { SupportsChangeNotification: true } list:
+                list.ListChanged -= OnTreeListChanged;
+                break;
+            case INotifyCollectionChanged incc:
+                incc.CollectionChanged -= OnTreeCollectionChanged;
+                break;
+        }
+
+        _treeSources.Remove(source);
+    }
+
+    private void OnTreeCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => OnTreeSourceChanged(sender);
+
+    private void OnTreeListChanged(object? sender, ListChangedEventArgs e)
+    {
+        if (e.ListChangedType == ListChangedType.ItemChanged)
+        {
+            // A BindingList reports its items' property changes itself.
+            if (_blocked > 0 || sender is null || !_treeSources.TryGetValue(sender, out var parent)) return;
+            if (parent.TreeChildRows is { } rows && e.NewIndex >= 0 && e.NewIndex < rows.Count)
+                OnItemChanged(rows[e.NewIndex].Data, e.PropertyDescriptor?.Name);
+            return;
+        }
+
+        if (e.ListChangedType is ListChangedType.PropertyDescriptorAdded or ListChangedType.PropertyDescriptorDeleted or ListChangedType.PropertyDescriptorChanged) return;
+        OnTreeSourceChanged(sender);
+    }
+
+    private void OnTreeSourceChanged(object? sender)
+    {
+        if (_blocked > 0 || !_subscribed || sender is null || !_treeSources.TryGetValue(sender, out var parent)) return;
+        EnsureUiThread();
+        Table.DataTree.RebuildChildren(parent);
+    }
+
+    // After Resume: watch the child collections again and catch up with what changed while not listening.
+    private void RewatchTrees()
+    {
+        if (!Table.Options.DataTree) return;
+        var any = false;
+        foreach (var row in Table.RowManager.Rows.ToList()) any |= Rewatch(row);
+        if (any) Table.RowManager.RefreshActiveData(PipelineStage.Display);
+
+        bool Rewatch(Row row)
+        {
+            if (row.TreeChildRows is null) return false;
+            Table.DataTree.RebuildChildren(row, refresh: false);
+            foreach (var child in row.TreeChildRows ?? new List<Row>()) Rewatch(child);
+            return true;
+        }
     }
 
     // ---------------------------------------------------------------- grid -> source
@@ -628,10 +734,17 @@ internal sealed class ReactiveDataModule : GridModule
         }
 
         Table.OnRowRefreshedFromSource(row);
+
+        // The child field itself was set to another collection (or to null): the children follow.
+        if (Table.Options.DataTree && (properties is null || properties.Contains(Table.Options.DataTreeChildField))
+            && (row.TreeChildRows is not null || Table.DataTree.HasChildren(row)))
+        {
+            Table.DataTree.RebuildChildren(row);
+        }
     }
 
     /// <summary>Compares by reference: two equal records are still two rows.</summary>
-    private sealed class ReferenceComparer : IEqualityComparer<object>, IEqualityComparer<INotifyPropertyChanged>
+    internal sealed class ReferenceComparer : IEqualityComparer<object>, IEqualityComparer<INotifyPropertyChanged>
     {
         public static readonly ReferenceComparer Instance = new();
 

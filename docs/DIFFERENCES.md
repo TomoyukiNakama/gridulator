@@ -118,7 +118,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **書き出し:** `download` の関数形。計算の行（上流は既定で CSV・JSON・クリップボードに生の値で入れる。Gridulator は入れない）
 - **ポップアップ:** コードから開く（`component.popup()`）、表示する位置の指定、`onRendered`
 - **メニューの項目:** アイコン、チェック、ショートカットの表示
-- **データツリー:** `dataTreeSelectPropagate`、`dataTreeChildColumnCalcs`、独自の展開アイコン、子の配列の監視（`watchTreeChildren`）
+- **データツリー:** `dataTreeSelectPropagate`、`dataTreeChildColumnCalcs`、独自の展開アイコン
 
 ## 5. 上流と同じ動きの所（誤解しやすいもの）
 
@@ -137,8 +137,11 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - `"update"` で見つからない行は追加する。
   - 行ごとに貼り付ける動作で値が 1 つだけのときは、何もしない。
 - **固定した行と絞り込み:** 固定した行は、絞り込みで隠れる行でも出したまま。ページ分けとグループ化では数えない。計算の行には含める。
+- **データツリーの空の子の配列:** 空のコレクションでも子があるものとして、開くボタンを出す。子の行を全部消すと、子のプロパティを消す（`null` にする）。
+- **データツリーとすべて選ぶ:** `SelectAll`（Ctrl+A、見出しのチェックボックス）は、いちばん上の段の行だけを選ぶ。
 - **見出しのチェックボックス:** 1 行でも選択していれば解除し、1 行も選択していなければ全部選ぶ。
 - **行の高さ:** `RowHeight` を書かないと、折り返した文字（`textarea`、複数行の `json`）や画像に合わせて、その行だけ高くなる（上流の `normalizeHeight`）。`RowHeight` を書くと、どの行もその高さ。
+- **データツリーの子の一覧:** 子のコレクションが変わったとき、上流は子の行をすべて作り直す。Gridulator は残った子の行を使い回し、開閉の状態と選択を保つ。.NET では配列への追加を知る方法がないので、追うのは `ObservableCollection` と `BindingList`（上流は配列の push などを置き換えて追う）。
 - **計算の行の既定:** 既定の `ColumnCalcsMode.Group`（上流の `columnCalcs: true`）では、グループ化している間は表全体の計算の行を隠し、グループごとの計算の行だけを出す。グループ化を解除すると戻る。グループ化中も表全体の計算の行を出すには `ColumnCalcsMode.Both`。
 - **計算の行の表示:** 列の `Formatter` は使わない。`TopCalcFormatter`/`BottomCalcFormatter` がなければ値をそのまま文字にする。
 - **編集できるセルのダブルクリック:** 1 回目のクリックでエディタが開いても、`CellDoubleClick` と `RowDoubleClick` が起きる（上流では dblclick がエディタからセルに伝わる）。

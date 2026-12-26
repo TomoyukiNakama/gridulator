@@ -88,14 +88,29 @@ public sealed class DataTreeModule : GridModule
         return row.TreeChildRows!;
     }
 
+    // Rows of items that are still there are kept (with their expanded state and selection); the rows of items that
+    // are gone are dropped like deleted rows. Upstream rebuildTree() creates the child rows again.
     private void GenerateChildren(Row row, object source)
     {
         var items = source is IEnumerable e && source is not IDictionary<string, object?> && source is not string
             ? e.Cast<object?>().ToList()
             : new List<object?> { source };
+        var previous = new Dictionary<object, Row>(ReactiveDataModule.ReferenceComparer.Instance);
+        foreach (var old in row.TreeChildRows ?? new List<Row>())
+        {
+            if (!previous.ContainsKey(old.Data)) previous[old.Data] = old;
+        }
+
         var children = new List<Row>(items.Count);
         foreach (var item in items)
         {
+            if (item is not null && previous.TryGetValue(item, out var kept))
+            {
+                previous.Remove(item);
+                children.Add(kept);
+                continue;
+            }
+
             var child = Table.CreateRow(item ?? new Dictionary<string, object?>());
             child.TreeLevel = row.TreeLevel + 1;
             child.TreeParent = row;
@@ -105,6 +120,43 @@ public sealed class DataTreeModule : GridModule
 
         row.TreeChildRows = children;
         row.TreeChildSource = source;
+        foreach (var gone in previous.Values) DropRow(gone);
+        Table.ReactiveData.OnTreeChildrenGenerated(row, source, children);
+    }
+
+    /// <summary>A child row whose item left the child collection: removed as a deleted row is, with its descendants.</summary>
+    private void DropRow(Row row)
+    {
+        if (row.IsDeleted) return;
+        foreach (var child in row.TreeChildRows ?? new List<Row>()) DropRow(child);
+        if (Table.Edit.EditingCell?.Row == row) Table.Edit.Cancel();
+        Table.Selection.OnRowDeleted(row);
+        Table.FrozenRows.Detach(row);
+        Table.ReactiveData.OnTreeRowDropped(row);
+        row.IsDeleted = true;
+    }
+
+    /// <summary>
+    /// The row's child collection changed (items added, removed or replaced, or the child field set to another
+    /// collection): regenerates the child rows and redraws (upstream ReactiveData.rebuildTree).
+    /// </summary>
+    internal void RebuildChildren(Row row, bool refresh = true)
+    {
+        if (row.IsDeleted) return;
+        if (HasChildren(row)) GenerateChildren(row, ChildValue(row)!);
+        else if (row.TreeChildRows is { } old)
+        {
+            // Upstream initializeRow: no child array any more = no children and closed.
+            row.TreeChildRows = null;
+            row.TreeChildSource = null;
+            row.IsTreeExpanded = false;
+            foreach (var gone in old) DropRow(gone);
+            Table.ReactiveData.OnTreeChildrenGenerated(row, null, Array.Empty<Row>());
+        }
+
+        if (!refresh) return;
+        Table.RowManager.RefreshActiveData(PipelineStage.Display);
+        Table.RaiseDataChanged();
     }
 
     /// <summary>Visible descendants in display order: filtered and sorted per the options (upstream <c>getChildren</c>).</summary>
@@ -178,8 +230,11 @@ public sealed class DataTreeModule : GridModule
         var current = ChildValue(parent);
         if (current is IList { IsFixedSize: false, IsReadOnly: false } list)
         {
-            if (top) list.Insert(0, data);
-            else list.Add(data);
+            using (Table.ReactiveData.Block())
+            {
+                if (top) list.Insert(0, data);
+                else list.Add(data);
+            }
         }
         else
         {
@@ -188,12 +243,12 @@ public sealed class DataTreeModule : GridModule
             var copy = current is IEnumerable e and not string and not IDictionary<string, object?> ? e.Cast<object?>().ToList() : new List<object?>();
             if (top) copy.Insert(0, data);
             else copy.Add(data);
-            Accessor.SetValue(parent.Data, CreateChildCollection(parent, current, copy));
+            using (Table.ReactiveData.Block()) Accessor.SetValue(parent.Data, CreateChildCollection(parent, current, copy));
         }
 
-        parent.TreeChildRows = null;
         EnsureInitialized(parent);
-        var children = GetChildren(parent);
+        GenerateChildren(parent, ChildValue(parent)!); // keeps the rows of the other children
+        var children = parent.TreeChildRows!;
         Table.RowManager.RefreshActiveData(PipelineStage.Display);
         Table.RaiseDataChanged();
         return children[top ? 0 : children.Count - 1];
@@ -215,7 +270,7 @@ public sealed class DataTreeModule : GridModule
         int remainingCount;
         if (current is IList { IsFixedSize: false, IsReadOnly: false } list)
         {
-            list.RemoveAt(index);
+            using (Table.ReactiveData.Block()) list.RemoveAt(index);
             remainingCount = list.Count;
         }
         else
@@ -223,22 +278,33 @@ public sealed class DataTreeModule : GridModule
             var copy = ((IEnumerable)current!).Cast<object?>().ToList();
             copy.RemoveAt(index);
             remainingCount = copy.Count;
-            if (remainingCount > 0) Accessor.SetValue(parent.Data, CreateChildCollection(parent, current, copy));
+            if (remainingCount > 0)
+            {
+                using (Table.ReactiveData.Block()) Accessor.SetValue(parent.Data, CreateChildCollection(parent, current, copy));
+            }
         }
 
         // Upstream deletes the child field when the last child goes.
         if (remainingCount == 0)
         {
-            if (parent.Data is IDictionary<string, object?> dict) dict.Remove(ChildField);
-            else Accessor.SetValue(parent.Data, null);
+            using (Table.ReactiveData.Block())
+            {
+                if (parent.Data is IDictionary<string, object?> dict) dict.Remove(ChildField);
+                else Accessor.SetValue(parent.Data, null);
+            }
+
             parent.IsTreeExpanded = false;
             parent.TreeChildRows = null;
             parent.TreeChildSource = null;
+            Table.ReactiveData.OnTreeRowDropped(child);
+            Table.ReactiveData.OnTreeChildrenGenerated(parent, null, Array.Empty<Row>());
         }
         else
         {
             parent.TreeChildRows = siblings.Where(s => s != child).ToList();
             parent.TreeChildSource = ChildValue(parent);
+            Table.ReactiveData.OnTreeRowDropped(child);
+            Table.ReactiveData.OnTreeChildrenGenerated(parent, parent.TreeChildSource!, parent.TreeChildRows);
         }
     }
 

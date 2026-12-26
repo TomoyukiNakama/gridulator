@@ -103,9 +103,11 @@ This is the output of the two pieces of code above.
 - Sorting happens among the child rows that have the same parent.
 - `AddChild` does not expand the parent row. If the parent is collapsed, the new row is not visible.
 - When all child rows are deleted, the parent's property becomes `null` (for a dictionary, the key is removed), and the parent row is collapsed.
-- Changing the child collection directly (adding or removing) does not change the grid's rows. Changing a property of a child item does not redraw the grid right away.
-  Both behave differently from the top-level collection.
-  To add a child row, use `AddChild`; to delete one, use `Delete()`; to change values, use `Update` on the child row.
+- When the child collection is an `ObservableCollection<T>` or a `BindingList<T>`, adding, removing or replacing items in it changes the child rows right away. Changes of a child item's properties (`INotifyPropertyChanged`) are shown right away too, like for the top-level collection.
+  Setting the child property to another collection (with `INotifyPropertyChanged`) also changes the child rows.
+  The rows of the children that stay keep their expanded state and selection.
+  This needs `TableOptions.ReactiveData` (on by default) and a top-level collection that the grid follows (see [data binding](binding.md)).
+- Changing a `List<T>` or an array directly does not change the grid's rows. To add a child row, use `AddChild`; to delete one, use `Delete()`.
 - The number of displayed rows changes with the expanded state and the number of child rows. In [pagination](pagination.md), child rows count as one row each.
 - Child rows are not included in [calculation rows](calculations.md).
 - `Selection.SelectAll()` and Ctrl + A select only the top-level rows. Child rows can be selected by clicking.
