@@ -117,9 +117,9 @@ The `TopCalc` row is shown just below the group header, and the `BottomCalc` row
 
 | `ColumnCalcsMode` | Top and bottom of the grid | Inside groups |
 |---|---|---|
-| `Both` (default) | Shown | Shown |
+| `Both` | Shown | Shown |
 | `Table` | Shown | Not shown |
-| `Group` | Shown only when the grid is not grouped. They come back when you turn grouping off with `SetGroupBy()` | Shown |
+| `Group` (default) | Shown only when the grid is not grouped. They come back when you turn grouping off with `SetGroupBy()` | Shown |
 | `None` | Not shown | Not shown |
 
 ### Reading calculation values from code

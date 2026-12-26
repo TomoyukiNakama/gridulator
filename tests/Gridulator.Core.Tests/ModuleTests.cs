@@ -51,6 +51,7 @@ public class GroupTests
         var t = TestData.PeopleTable(o =>
         {
             o.GroupBy = new[] { "rating", "col" };
+            o.ColumnCalcs = ColumnCalcsMode.Both; // the table-level row too while grouped
             o.Columns[1].BottomCalc = "sum";
         });
         var four = t.Groups.Groups[1];
@@ -136,6 +137,17 @@ public class CalcGroupToggleTests
         o.Columns[1].TopCalc = "sum";
         o.Columns[1].BottomCalc = "max";
     });
+
+    [Fact]
+    public void Default_is_group_like_upstream_columnCalcs_true()
+    {
+        // Upstream ColumnCalcs.registerTableOption("columnCalcs", true): table calc rows are hidden while grouped.
+        Assert.Equal(ColumnCalcsMode.Group, new TableOptions().ColumnCalcs);
+        var t = TestData.PeopleTable(o => o.Columns[1].BottomCalc = "sum");
+        t.Groups.SetGroupBy("rating");
+        Assert.Null(t.Calcs.BottomRow);
+        Assert.NotNull(t.Groups.Groups[0].BottomCalc);
+    }
 
     [Fact]
     public void Group_mode_like_upstream_true_removes_table_calcs_while_grouped_and_restores_them_after_SetGroupBy()

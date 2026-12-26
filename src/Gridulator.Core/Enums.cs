@@ -133,7 +133,8 @@ public enum ColumnCalcsMode
     Table,
 
     /// <summary>
-    /// In groups while the table is grouped, at table level while it is not (upstream <c>columnCalcs: true</c>):
+    /// The default. In groups while the table is grouped, at table level while it is not (upstream
+    /// <c>columnCalcs: true</c>, the upstream default):
     /// turning grouping off with <see cref="Modules.GroupRowsModule.SetGroupBy()"/> brings the table-level rows back
     /// (upstream <c>reinitializeCalcs</c>).
     /// </summary>

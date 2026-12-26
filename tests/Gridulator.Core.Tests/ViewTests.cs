@@ -252,6 +252,7 @@ public class GridViewTests
         var t = TestData.PeopleTable(o =>
         {
             o.GroupBy = new[] { "rating" };
+            o.ColumnCalcs = ColumnCalcsMode.Both; // the table-level total ("196") too while grouped
             o.Columns[1].BottomCalc = "sum";
             o.Pagination = true;
             o.PaginationSize = 3;

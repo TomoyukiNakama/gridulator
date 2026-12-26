@@ -197,8 +197,12 @@ public class TableOptions
 
     // ---- calcs ----
 
-    /// <summary>Where column calculations are shown (<c>columnCalcs</c>).</summary>
-    public ColumnCalcsMode ColumnCalcs { get; set; } = ColumnCalcsMode.Both;
+    /// <summary>
+    /// Where column calculations are shown (<c>columnCalcs</c>). The default, <see cref="ColumnCalcsMode.Group"/>
+    /// (upstream <c>true</c>), hides the table-level calculation rows while the table is grouped; use
+    /// <see cref="ColumnCalcsMode.Both"/> to keep them.
+    /// </summary>
+    public ColumnCalcsMode ColumnCalcs { get; set; } = ColumnCalcsMode.Group;
 
     // ---- pagination ----
 
