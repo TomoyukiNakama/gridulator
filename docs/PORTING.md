@@ -71,7 +71,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Spreadsheet | `spreadsheet` | 0 | ⬜ |  |  |
 | Tooltip | `tooltip` | 0 | ✅ | GridView.GetTooltip + 各プラットフォームの標準ツールチップ | セル（関数 / `ColumnDefinition.ValueTooltip`=true 相当）、ヘッダ、ページボタン |
 | Validate | `validate` | 0 | ✅ | ValidateModule | blocking/highlight/manual |
-| SelectRange | `selectRange` | 1 | ⬜ |  | 未着手 |
+| SelectRange | `selectRange` | 1 | 🟡 | SelectRangeModule / CellRange / GridController / GridPainter | 1 段目: セルの範囲（クリック・Shift/Ctrl+クリック・ドラッグ、矢印・Shift/Ctrl/Ctrl+Shift+矢印、Tab の戻り位置、Enter で編集）、範囲のコピー・貼り付け（くり返し）、Delete/Backspace で消去、元に戻す（"rangeEdit"）、GetRanges/AddRange/GetRangesData、範囲の API、RangeAdded/Changed/Removed/Edited。未: 列・行の見出しでの選択と rowHeader、範囲の書き出し、フィルハンドル |
 
 ## 上流との差・Gridulator 独自の動き（不具合修正で決めたもの）
 

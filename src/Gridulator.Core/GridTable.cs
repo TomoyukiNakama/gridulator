@@ -44,6 +44,7 @@ public sealed class GridTable
         Clipboard = Add(new ClipboardModule(this));
         Export = Add(new ExportModule(this));
         Import = Add(new ImportModule(this));
+        SelectRange = Add(new SelectRangeModule(this));
         ReactiveData = Add(new ReactiveDataModule(this));
         Menu = Add(new MenuModule(this));
         Popup = Add(new PopupModule(this));
@@ -163,6 +164,9 @@ public sealed class GridTable
 
     /// <summary>Import: makes CSV or JSON text the table's data.</summary>
     public ImportModule Import { get; }
+
+    /// <summary>Selection of rectangular cell ranges (<see cref="TableOptions.SelectableRange"/>).</summary>
+    public SelectRangeModule SelectRange { get; }
 
     /// <summary>Follows the source collection's change notifications (<see cref="TableOptions.ReactiveData"/>).</summary>
     internal ReactiveDataModule ReactiveData { get; }
@@ -309,6 +313,9 @@ public sealed class GridTable
     // internal hooks for modules
     internal event Action? DataLoadingInternal;
 
+    /// <summary>Raised by every data load (SetData, ReplaceData, ClearData) once the rows are in place, before <see cref="DataLoaded"/>.</summary>
+    internal event Action? DataLoadedInternal;
+
     /// <summary>
     /// <see cref="SetData"/>, <see cref="ReplaceData"/> or <see cref="ClearData"/> made the table show (and, with
     /// <see cref="TableOptions.ReactiveData"/>, watch) another collection. Controls keep their ItemsSource/DataSource
@@ -392,6 +399,7 @@ public sealed class GridTable
         if (!replace) ScrollResetInternal?.Invoke();
         Invalidate(Options.LayoutColumnsOnNewData ? InvalidationKind.ColumnLayout | InvalidationKind.Layout : InvalidationKind.Rows);
         if (!intoSource) DataSourceChangedInternal?.Invoke(data);
+        DataLoadedInternal?.Invoke();
         if (IsBuilt || DataLoaded is not null) DataLoaded?.Invoke(this, EventArgs.Empty);
         DataChanged?.Invoke(this, EventArgs.Empty);
     }

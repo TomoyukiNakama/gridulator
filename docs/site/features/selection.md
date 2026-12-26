@@ -129,3 +129,4 @@ To change the color of selected rows, set `RowSelectedBackground` in `GridTable.
 - Sorting does not change the selection. `SelectedRows` is in the order the rows were selected, not the order in the grid.
 - If `SelectableRowsCheck` makes some rows unselectable, the header checkbox selects only the rows that can be selected.
   The header checkbox then shows a dash, not a check. Click it again to deselect the rows.
+- Row selection and [Range selection](ranges.md) cannot be used together. While `SelectableRows` is `true`, range selection is off.

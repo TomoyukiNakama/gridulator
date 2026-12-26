@@ -547,6 +547,7 @@ public class GridControl : Control, IGridHost
         Keys.Space => GridKey.Space,
         Keys.F2 => GridKey.F2,
         Keys.Delete => GridKey.Delete,
+        Keys.Back => GridKey.Backspace,
         Keys.A => GridKey.A,
         Keys.C => GridKey.C,
         Keys.V => GridKey.V,
@@ -771,7 +772,8 @@ public class GridControl : Control, IGridHost
         var list = _editor is ComboBox { DroppedDown: true };
         EditorExit? exit = e.KeyCode switch
         {
-            Keys.Enter when !multiline || e.Control => EditorExit.Commit,
+            Keys.Enter when e.Control => EditorExit.Commit,
+            Keys.Enter when !multiline => e.Shift ? EditorExit.ShiftEnter : EditorExit.Enter,
             Keys.Tab => e.Shift ? EditorExit.Previous : EditorExit.Next,
             Keys.Up when !multiline && !list && _editorRequest.Kind != EditorKind.List && !_editorRequest.ArrowsChangeValue => EditorExit.Up,
             Keys.Down when !multiline && !list && _editorRequest.Kind != EditorKind.List && !_editorRequest.ArrowsChangeValue => EditorExit.Down,

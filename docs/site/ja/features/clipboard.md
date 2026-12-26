@@ -162,6 +162,6 @@ P-001	77
   表が変えられるコレクション（読み取り専用でない `ObservableCollection`、`BindingList`、`BindingSource`、`DataView`）を追いかけているときは、そのコレクションの項目を貼り付けた行に入れ替えます。連動はそのまま続きます。
   それ以外のデータでは、コレクションを変えません。表は貼り付けた行を出し、`ItemsSource`（WinForms では `DataSource`）もそれに変わります。
   [データ連動](binding.md#コードからデータを入れ替える) を見てください。
-- セルの範囲（四角い範囲）を選んでコピーする機能は、未対応です。コピーできるのは、行か 1 つのセルです。
+- セルの範囲（四角い範囲）をコピー・貼り付けするには、[セルの範囲選択](ranges.md) を使います。範囲選択を使うと、Ctrl+C と Ctrl+V はアクティブな範囲に対して働き、`ClipboardCopyRowRange`、`ClipboardCopyHeader`、`ClipboardPasteAction` は使いません。
 - `ClipboardCopyRowRange` と `ClipboardPasteAction` に、表にない名前を書いても例外は起きません。
   `ClipboardCopyRowRange` は `"active"`、`ClipboardPasteAction` は `"insert"` として動きます。

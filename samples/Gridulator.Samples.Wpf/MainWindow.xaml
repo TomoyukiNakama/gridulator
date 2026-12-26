@@ -13,6 +13,7 @@
             <ToggleButton Content="Fit to data" Checked="OnFitData" Unchecked="OnFitData" x:Name="FitDataToggle" />
             <ToggleButton Content="Show notes" Checked="OnNotes" Unchecked="OnNotes" x:Name="NotesToggle" />
             <ToggleButton Content="Progress slider" Checked="OnProgressSlider" Unchecked="OnProgressSlider" />
+            <ToggleButton Content="Cell ranges" Checked="OnCellRanges" Unchecked="OnCellRanges" />
             <Separator />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />

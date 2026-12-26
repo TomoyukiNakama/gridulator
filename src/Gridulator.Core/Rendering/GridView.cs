@@ -182,6 +182,16 @@ internal sealed class GridView
         {
             if (_hasAutoHeights) _rowsDirty = true;
         };
+
+        // With range selection the focused cell is the active cell (the start of the active range).
+        Table.SelectRange.ActiveCellChangedInternal += SyncFocusToRange;
+        if (Table.SelectRange.IsEnabled) _focusedCell = Table.SelectRange.ActiveCell;
+    }
+
+    private void SyncFocusToRange()
+    {
+        if (!Table.SelectRange.IsEnabled) return;
+        FocusedCell = Table.SelectRange.ActiveCell;
     }
 
     /// <summary>The table.</summary>
@@ -482,6 +492,9 @@ internal sealed class GridView
         if (oldMaxX != MaxScrollX || oldMaxY != MaxScrollY) ScrollChanged?.Invoke(this, EventArgs.Empty);
         RenderRequested?.Invoke(this, EventArgs.Empty);
         if (lostFocus is not null) Table.RaiseFocusedCellChanged(lostFocus, null);
+
+        // Sorting or filtering puts other rows at the range's positions: the focus follows the active cell.
+        SyncFocusToRange();
     }
 
     /// <summary>Recomputes everything that is out of date. Cheap when nothing changed.</summary>

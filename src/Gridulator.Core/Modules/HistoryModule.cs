@@ -7,6 +7,8 @@ public sealed class HistoryModule : GridModule
     private readonly List<HistoryAction> _history = new();
     private int _index = -1;
     private bool _replaying;
+    private List<HistoryAction>? _group;
+    private int _groupDepth;
 
     internal HistoryModule(GridTable table)
         : base(table)
@@ -54,9 +56,53 @@ public sealed class HistoryModule : GridModule
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>
+    /// Collects the cell edits made until the returned object is disposed into one action, undone and redone in one step
+    /// (upstream SelectRange's "rangeEdit" action). Groups can nest; the outermost one records the action.
+    /// </summary>
+    internal IDisposable Group()
+    {
+        if (_groupDepth++ == 0) _group = new List<HistoryAction>();
+        return new GroupScope(this);
+    }
+
+    private void EndGroup()
+    {
+        if (--_groupDepth > 0) return;
+        var edits = _group!;
+        _group = null;
+        if (edits.Count == 0) return;
+        if (edits.Count == 1)
+        {
+            Record(edits[0]);
+            return;
+        }
+
+        Record(new HistoryAction(HistoryActionType.RangeEdit, edits[0].Row) { Edits = edits });
+    }
+
+    private sealed class GroupScope : IDisposable
+    {
+        private HistoryModule? _owner;
+
+        public GroupScope(HistoryModule owner) => _owner = owner;
+
+        public void Dispose()
+        {
+            _owner?.EndGroup();
+            _owner = null;
+        }
+    }
+
     private void Record(HistoryAction action)
     {
         if (!Table.Options.History || _replaying) return;
+        if (_group is not null && action.Type == HistoryActionType.CellEdit)
+        {
+            _group.Add(action);
+            return;
+        }
+
         if (_index < _history.Count - 1) _history.RemoveRange(_index + 1, _history.Count - _index - 1);
         _history.Add(action);
         _index = _history.Count - 1;
@@ -77,6 +123,9 @@ public sealed class HistoryModule : GridModule
             {
                 case HistoryActionType.CellEdit:
                     Table.SetCellValue(action.CurrentCell(), action.OldValue, CellChangeSource.History);
+                    break;
+                case HistoryActionType.RangeEdit:
+                    ReplayEdits(action, undo: true);
                     break;
                 case HistoryActionType.RowAdd:
                     Table.DeleteRowInternal(action.Row, recordHistory: false);
@@ -104,6 +153,9 @@ public sealed class HistoryModule : GridModule
                 case HistoryActionType.CellEdit:
                     Table.SetCellValue(action.CurrentCell(), action.NewValue, CellChangeSource.History);
                     break;
+                case HistoryActionType.RangeEdit:
+                    ReplayEdits(action, undo: false);
+                    break;
                 case HistoryActionType.RowAdd:
                     var row = Table.AddRowInternal(action.Data!, null, null, recordHistory: false, exactIndex: action.Position);
                     Rebind(action.Row, row);
@@ -115,6 +167,26 @@ public sealed class HistoryModule : GridModule
         }, () => _index--);
         Changed?.Invoke(this, EventArgs.Empty);
         return true;
+    }
+
+    // Upstream rangeEdit undo/redo: setValueProcessData on every cell. Undo goes backwards so a cell written twice ends
+    // with its first old value.
+    private void ReplayEdits(HistoryAction action, bool undo)
+    {
+        var edits = action.Edits!;
+        Table.BlockRedraw();
+        try
+        {
+            for (var i = 0; i < edits.Count; i++)
+            {
+                var e = edits[undo ? edits.Count - 1 - i : i];
+                Table.SetCellValue(e.CurrentCell(), undo ? e.OldValue : e.NewValue, CellChangeSource.History);
+            }
+        }
+        finally
+        {
+            Table.RestoreRedraw();
+        }
     }
 
     private void Replay(Action a, Action restoreIndex)
@@ -141,6 +213,11 @@ public sealed class HistoryModule : GridModule
         foreach (var h in _history)
         {
             if (h.Row == oldRow) h.Row = newRow;
+            if (h.Edits is null) continue;
+            foreach (var e in h.Edits)
+            {
+                if (e.Row == oldRow) e.Row = newRow;
+            }
         }
     }
 
@@ -149,6 +226,7 @@ public sealed class HistoryModule : GridModule
         CellEdit,
         RowAdd,
         RowDelete,
+        RangeEdit,
     }
 
     private sealed class HistoryAction
@@ -172,6 +250,8 @@ public sealed class HistoryModule : GridModule
         public object? Data { get; init; }
 
         public int Position { get; init; }
+
+        public List<HistoryAction>? Edits { get; init; }
 
         public Cell CurrentCell() => Row.GetCell(Cell!.Column);
     }

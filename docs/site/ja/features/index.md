@@ -24,6 +24,7 @@
 ### 行のまとめ方
 
 - [行の選択](selection.md)
+- [セルの範囲選択](ranges.md)
 - [グループ化](grouping.md)
 - [集計行](calculations.md)
 - [ページ分け](pagination.md)

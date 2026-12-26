@@ -114,6 +114,28 @@ public class TableOptions
     /// <summary>Decides if a row may be selected (<c>selectableRowsCheck</c>).</summary>
     public Func<Row, bool>? SelectableRowsCheck { get; set; }
 
+    // ---- range selection ----
+
+    /// <summary>
+    /// Select rectangular ranges of cells (<c>selectableRange</c>): the number of ranges that can be selected at once
+    /// (Ctrl+drag adds one; past the limit the oldest is dropped). 0 (default) turns range selection off;
+    /// <see cref="int.MaxValue"/> allows any number (upstream <c>true</c>). Range selection does not work together
+    /// with <see cref="SelectableRows"/>: while that is on, ranges stay off (and a warning is written).
+    /// </summary>
+    public int SelectableRange { get; set; }
+
+    /// <summary>Delete and Backspace clear the values of the active range (<c>selectableRangeClearCells</c>).</summary>
+    public bool SelectableRangeClearCells { get; set; }
+
+    /// <summary>The value Delete and <see cref="Modules.CellRange.ClearValues"/> write (<c>selectableRangeClearCellsValue</c>). Default null.</summary>
+    public object? SelectableRangeClearCellsValue { get; set; }
+
+    /// <summary>
+    /// When data is loaded, select the first cell as the range (<c>selectableRangeInitializeDefault</c>). Default true.
+    /// When false, there is no range until the user selects one.
+    /// </summary>
+    public bool SelectableRangeInitializeDefault { get; set; } = true;
+
     // ---- edit / history ----
 
     /// <summary>What starts editing (<c>editTriggerEvent</c>).</summary>

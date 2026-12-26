@@ -52,6 +52,9 @@ public partial class App : Application
                 case "midnight":
                     table.Theme = Rendering.GridTheme.Midnight;
                     break;
+                case "ranges":
+                    DemoData.ShowRangeExample(table);
+                    break;
                 case "select":
                     table.Selection.SelectRows(table.GetRows(RowRange.Display).Take(3));
                     table.Filter.SetHeaderFilterValue(table.GetColumn("name")!, "a");

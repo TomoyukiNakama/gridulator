@@ -40,6 +40,7 @@ public sealed class MainForm : Form
         }));
         tools.Items.Add(Toggle("Show notes", on => DemoData.SetNotesVisible(Grid, on)));
         tools.Items.Add(Toggle("Progress slider", on => DemoData.SetProgressSlider(Grid, on)));
+        tools.Items.Add(Toggle("Cell ranges", on => { DemoData.SetCellRanges(Grid, on); UpdateStatus(); }));
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Add row", () =>
         {
@@ -81,6 +82,8 @@ public sealed class MainForm : Form
         Grid.RowSelectionChanged += (_, _) => UpdateStatus();
         Grid.RowClick += (_, e) => { _clicked = e.Row; UpdateStatus(); };
         Grid.FocusedCellChanged += (_, e) => { _focused = e.NewCell; UpdateStatus(); };
+        Grid.SelectRange.RangeChanged += (_, _) => UpdateStatus();
+        Grid.SelectRange.RangeAdded += (_, _) => UpdateStatus();
         Grid.CellEdited += (_, e) => _status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
         Grid.CellDoubleClick += (_, e) => _status.Text = DemoData.DescribeDoubleClick(e.Cell);
         Grid.ValidationFailed += (_, e) => _status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";

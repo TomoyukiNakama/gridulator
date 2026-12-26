@@ -391,6 +391,7 @@ public sealed class GridSurface : Control, IGridHost
         Key.Space => GridKey.Space,
         Key.F2 => GridKey.F2,
         Key.Delete => GridKey.Delete,
+        Key.Back => GridKey.Backspace,
         Key.A => GridKey.A,
         Key.C => GridKey.C,
         Key.V => GridKey.V,
@@ -642,7 +643,8 @@ public sealed class GridSurface : Control, IGridHost
 
         EditorExit? exit = e.Key switch
         {
-            Key.Enter when (!multiline || ctrl) && !dropDownOpen => EditorExit.Commit,
+            Key.Enter when ctrl && !dropDownOpen => EditorExit.Commit,
+            Key.Enter when !multiline && !dropDownOpen => shift ? EditorExit.ShiftEnter : EditorExit.Enter,
             Key.Tab => shift ? EditorExit.Previous : EditorExit.Next,
             Key.Up when !multiline && !isList => EditorExit.Up,
             Key.Down when !multiline && !isList => EditorExit.Down,

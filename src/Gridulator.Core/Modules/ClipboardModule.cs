@@ -146,6 +146,13 @@ public sealed class ClipboardModule : GridModule
     public IReadOnlyList<Row> Paste(string text, Cell? focusedCell = null)
     {
         if (!Table.Options.ClipboardPaste || string.IsNullOrEmpty(text)) return Array.Empty<Row>();
+        if (Table.SelectRange.IsEnabled && Table.SelectRange.ActiveRange is { IsInitialized: true, IsRemoved: false } range)
+        {
+            var pasted = PasteIntoRange(text, range);
+            if (pasted.Count > 0) Pasted?.Invoke(this, pasted);
+            return pasted;
+        }
+
         var action = Table.Options.ClipboardPasteAction;
         if (!CanParse(text, action, focusedCell))
         {
@@ -236,6 +243,84 @@ public sealed class ClipboardModule : GridModule
             }
 
             affected.Add(row);
+        }
+
+        return affected;
+    }
+
+    /// <summary>
+    /// Text for copying a cell range: its rows and columns, tab separated, without a header row (upstream
+    /// clipboardCopyRowRange "range" with the column headers turned off). Raises <see cref="Copied"/>.
+    /// </summary>
+    internal string CopyRangeText(CellRange range)
+    {
+        var columns = range.GetColumns();
+        var sb = new StringBuilder();
+        foreach (var row in range.GetRows())
+        {
+            var data = Table.Mutator.GetAccessedData(row, "clipboard");
+            sb.Append(string.Join("\t", columns.Select(c =>
+                Escape(JsValue.ToDisplayString(c.Field is { } f && data.TryGetValue(f, out var v) ? v : null)))));
+            sb.Append('\n');
+        }
+
+        var text = sb.ToString().TrimEnd('\n');
+        Copied?.Invoke(this, text);
+        return text;
+    }
+
+    /// <summary>
+    /// Pastes into the active range (upstream pasteParsers.range and pasteActions.range). When the range is one cell
+    /// the pasted block keeps its own size from there; otherwise it fills the range, repeating the pasted rows and
+    /// values as often as needed. Columns without a field are skipped; text that cannot be converted to the cell's
+    /// type leaves the cell unchanged. One undo restores the whole paste.
+    /// </summary>
+    private IReadOnlyList<Row> PasteIntoRange(string text, CellRange range)
+    {
+        var data = ParseTsv(text);
+        var rows = Table.SelectRange.RangeRows();
+        var columns = Table.SelectRange.RangeColumns();
+        if (data.Count == 0 || range.Top >= rows.Count || range.Left >= columns.Count)
+        {
+            PasteError?.Invoke(this, text);
+            return Array.Empty<Row>();
+        }
+
+        var single = range.Top == range.Bottom && range.Left == range.Right;
+        var height = single ? data.Count : range.Bottom - range.Top + 1;
+        var width = single ? data[0].Count : range.Right - range.Left + 1;
+        var affected = new List<Row>();
+        Table.BlockRedraw();
+        try
+        {
+            using (Table.History.Group())
+            {
+                for (var i = 0; i < height && range.Top + i < rows.Count; i++)
+                {
+                    var row = rows[range.Top + i];
+                    var item = data[i % data.Count];
+                    for (var j = 0; j < width && range.Left + j < columns.Count; j++)
+                    {
+                        var column = columns[range.Left + j];
+                        if (column.Field is null || item.Count == 0) continue;
+                        var cell = row.GetCell(column);
+                        try
+                        {
+                            Table.SetCellValue(cell, ValueConverter.ConvertForField(item[j % item.Count], cell.Value?.GetType() ?? typeof(string)), CellChangeSource.Paste);
+                        }
+                        catch (ValueConversionException)
+                        {
+                            // Left unchanged, as with the "range" paste action.
+                        }
+                    }
+
+                    affected.Add(row);
+                }
+            }
+        }
+        finally
+        {
+            Table.RestoreRedraw();
         }
 
         return affected;

@@ -24,6 +24,7 @@ If you are new to Gridulator, read the tutorial for your UI first ([WinForms](..
 ### Working with rows
 
 - [Row selection](selection.md)
+- [Range selection](ranges.md)
 - [Grouping](grouping.md)
 - [Calculation rows](calculations.md)
 - [Pagination](pagination.md)

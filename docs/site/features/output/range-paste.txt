@@ -1,0 +1,6 @@
+Apple: stock 13
+Mandarin: stock 10
+Banana: stock 10
+Grapes: stock 10
+Peach: stock 10
+Strawberry: stock 38

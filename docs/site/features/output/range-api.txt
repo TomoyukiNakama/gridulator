@@ -1,0 +1,5 @@
+Apple: Fruit, 360
+Mandarin: Fruit, 180
+Banana: Fruit, 460
+RangeChanged: row positions 0-3, column positions 1-3
+Ranges: 2, cells in this range: 12

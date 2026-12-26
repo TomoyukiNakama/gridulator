@@ -23,6 +23,8 @@ public partial class MainWindow : Window
         Table.RowSelectionChanged += (_, _) => UpdateStatus();
         Table.RowClick += (_, e) => { _clicked = e.Row; UpdateStatus(); };
         Table.FocusedCellChanged += (_, e) => { _focused = e.NewCell; UpdateStatus(); };
+        Table.SelectRange.RangeChanged += (_, _) => UpdateStatus();
+        Table.SelectRange.RangeAdded += (_, _) => UpdateStatus();
         Table.CellEdited += (_, e) => Status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
         Table.CellDoubleClick += (_, e) => Status.Text = DemoData.DescribeDoubleClick(e.Cell);
         Table.ValidationFailed += (_, e) => Status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";
@@ -53,6 +55,12 @@ public partial class MainWindow : Window
     private void OnNotes(object sender, RoutedEventArgs e) => DemoData.SetNotesVisible(Table, IsOn(sender));
 
     private void OnProgressSlider(object sender, RoutedEventArgs e) => DemoData.SetProgressSlider(Table, IsOn(sender));
+
+    private void OnCellRanges(object sender, RoutedEventArgs e)
+    {
+        DemoData.SetCellRanges(Table, IsOn(sender));
+        UpdateStatus();
+    }
 
     private void OnFreeze(object sender, RoutedEventArgs e) => DemoData.SetTopRowsFrozen(Table, IsOn(sender));
 

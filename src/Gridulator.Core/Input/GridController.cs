@@ -35,6 +35,8 @@ internal sealed class GridController
     private Cell? _clickEditCell;
     private int _clickEditTick;
     private int? _doubleClickTick;
+    private bool _rangeDragged;
+    private int? _tabAnchorColumn;
 
     /// <summary>Creates a controller for a view.</summary>
     public GridController(GridView view, IGridHost host)
@@ -154,7 +156,19 @@ internal sealed class GridController
                 }
 
                 if (Table.Edit.EditingCell is not null && Table.Edit.EditingCell != cell && !FinishEditor()) return;
-                SetFocusedCell(cell, scroll: true);
+                _rangeDragged = false;
+                if (Ranges && clickCount < 2)
+                {
+                    // Upstream SelectRange newSelection: Shift extends the active range, Ctrl adds a range.
+                    _tabAnchorColumn = null;
+                    Table.SelectRange.NewSelection(cell, (modifiers & KeyModifiers.Shift) != 0, (modifiers & KeyModifiers.Control) != 0);
+                    View.ScrollToCell(cell);
+                }
+                else
+                {
+                    SetFocusedCell(cell, scroll: true);
+                }
+
                 if (clickCount >= 2)
                 {
                     RaiseDoubleClick(cell, modifiers);
@@ -317,6 +331,12 @@ internal sealed class GridController
 
         var hit = View.HitTest(x, y);
 
+        if (primaryDown && _pending == Pending.Cell && Ranges && _pressCell is not null)
+        {
+            DragRange(x, y, hit);
+            return;
+        }
+
         if (primaryDown && _dragSelectLast is not null && hit.Row is { } overRow && overRow != _dragSelectLast)
         {
             Table.Selection.DragSelectLeave(_dragSelectLast);
@@ -325,6 +345,28 @@ internal sealed class GridController
         }
 
         UpdateHover(hit);
+    }
+
+    // Dragging with the button held extends the active range to the cell under the pointer. Above or below the body
+    // (or left or right of it) the view scrolls one step per move and the range follows the edge cell.
+    private void DragRange(double x, double y, HitTestResult hit)
+    {
+        var cell = hit.Cell;
+        if (cell is null)
+        {
+            var body = View.BodyRect;
+            if (body.IsEmpty) return;
+            var dy = y < body.Y ? -View.RowHeight : y >= body.Bottom ? View.RowHeight : 0;
+            var dx = x < body.X ? -48 : x >= body.Right ? 48 : 0;
+            if (dx != 0 || dy != 0) View.ScrollBy(dx, dy);
+            var cx = Math.Max(body.X + 1, Math.Min(body.Right - 1, x));
+            var cy = Math.Max(body.Y + 1, Math.Min(body.Bottom - 1, y));
+            cell = View.HitTest(cx, cy).Cell;
+            if (cell is null) return;
+        }
+
+        if (cell != _pressCell) _rangeDragged = true;
+        Table.SelectRange.DragTo(cell);
     }
 
     private void UpdateHover(HitTestResult hit)
@@ -489,7 +531,7 @@ internal sealed class GridController
                 return;
 
             case Pending.Cell when hit.Cell is { } cell && cell == _pressCell:
-                OnCellClick(cell, modifiers, wasDragSelecting, shift, ctrl, x, y);
+                OnCellClick(cell, modifiers, wasDragSelecting || (Ranges && (_rangeDragged || shift || ctrl)), shift, ctrl, x, y);
                 return;
 
             case Pending.Group when hit.DisplayRow == _pressRow && _pressRow is GroupRow group:
@@ -524,7 +566,10 @@ internal sealed class GridController
         // Differs from Tabulator: upstream opens a click menu and the editor for the same click; Gridulator opens only the menu.
         if (OpenMenuOrPopup(MenuTrigger.Click, CellTargets(cell), x, y)) return;
 
-        if (!isSelectionColumn && Table.Options.EditTriggerEvent != EditTrigger.DoubleClick && Table.Edit.IsEditable(cell))
+        // Differs from upstream: with range selection, a Shift or Ctrl click and the end of a drag only change the
+        // ranges (upstream the click can also open the editor, which collapses the range to the cell).
+        var rangeGesture = Ranges && wasDragSelecting;
+        if (!isSelectionColumn && !rangeGesture && Table.Options.EditTriggerEvent != EditTrigger.DoubleClick && Table.Edit.IsEditable(cell))
         {
             if (BeginEdit(cell, null) && Table.Edit.EditingCell == cell)
             {
@@ -671,6 +716,8 @@ internal sealed class GridController
         var ctrl = (modifiers & KeyModifiers.Control) != 0;
         var shift = (modifiers & KeyModifiers.Shift) != 0;
 
+        if (Ranges && RangeKeyDown(key, ctrl, shift, out var rangeHandled)) return rangeHandled;
+
         if (ctrl)
         {
             switch (key)
@@ -761,6 +808,96 @@ internal sealed class GridController
         return false;
     }
 
+    private bool Ranges => Table.SelectRange.IsEnabled;
+
+    // Upstream SelectRange keybindings: arrows move the active range, Shift+arrows extend it, Ctrl+arrows jump to the
+    // edge of the filled cells and Ctrl+Shift+arrows extend to there. Tab moves right (Shift+Tab left) and remembers
+    // the column it started from: Enter in the editor goes back to it on the next row. Delete and Backspace clear the
+    // range with SelectableRangeClearCells. Returns true when the key belongs to range selection.
+    private bool RangeKeyDown(GridKey key, bool ctrl, bool shift, out bool handled)
+    {
+        handled = true;
+        var select = Table.SelectRange;
+        switch (key)
+        {
+            case GridKey.Up:
+            case GridKey.Down:
+            case GridKey.Left:
+            case GridKey.Right:
+                _tabAnchorColumn = null;
+                var dx = key == GridKey.Left ? -1 : key == GridKey.Right ? 1 : 0;
+                var dy = key == GridKey.Up ? -1 : key == GridKey.Down ? 1 : 0;
+                select.Navigate(dx, dy, jump: ctrl, expand: shift);
+                ScrollToRangeEnd();
+                return true;
+            case GridKey.PageUp:
+            case GridKey.PageDown:
+                _tabAnchorColumn = null;
+                MoveRange(select.ActiveRange is { } pr ? (shift ? pr.EndRow : pr.StartRow) + (key == GridKey.PageUp ? -PageRows() : PageRows()) : 0, null, shift);
+                return true;
+            case GridKey.Home:
+            case GridKey.End:
+                _tabAnchorColumn = null;
+                if (ctrl) MoveRange(key == GridKey.Home ? 0 : int.MaxValue, null, shift);
+                else MoveRange(null, key == GridKey.Home ? 0 : int.MaxValue, shift);
+                return true;
+            case GridKey.Tab:
+                if (select.ActiveRange is not { IsInitialized: true } tr) return handled = false;
+                if (!shift) _tabAnchorColumn ??= tr.StartColumn;
+                else _tabAnchorColumn = null;
+                // Upstream: when the range cannot move, the key is not used and the focus leaves the table.
+                handled = select.Navigate(shift ? -1 : 1, 0, jump: false, expand: false);
+                if (handled) ScrollToRangeEnd();
+                return true;
+            case GridKey.Delete:
+            case GridKey.Backspace:
+                if (!Table.Options.SelectableRangeClearCells || select.ActiveRange is not { IsInitialized: true } cr) return handled = false;
+                cr.ClearValues();
+                return true;
+        }
+
+        return false;
+    }
+
+    // Page Up/Down and Home/End: null keeps the row (or column) of the edge being moved.
+    private void MoveRange(int? row, int? column, bool expand)
+    {
+        var select = Table.SelectRange;
+        var range = select.ActiveRange;
+        if (range is not { IsInitialized: true })
+        {
+            select.ResetRanges();
+            return;
+        }
+
+        var r = row ?? (expand ? range.EndRow : range.StartRow);
+        var c = column ?? (expand ? range.EndColumn : range.StartColumn);
+        select.MoveTo(Math.Max(0, Math.Min(select.RangeRows().Count - 1, r)), c, expand);
+        ScrollToRangeEnd();
+    }
+
+    private void ScrollToRangeEnd()
+    {
+        if (Table.SelectRange.ActiveRange?.EndCell is { } end) View.ScrollToCell(end);
+        View.Invalidate();
+    }
+
+    // Upstream navigateToTabAnchor: after Tab, Enter in the editor goes to the column where the Tab run started, on
+    // the next row (Shift+Enter: the row above).
+    private void NavigateToTabAnchor(int dy)
+    {
+        var select = Table.SelectRange;
+        if (select.ActiveRange is not { IsInitialized: true } range) return;
+        if (_tabAnchorColumn is { } anchor)
+        {
+            range.Set(range.StartRow, anchor, range.StartRow, anchor);
+            _tabAnchorColumn = null;
+        }
+
+        select.Navigate(0, dy, jump: false, expand: false);
+        ScrollToRangeEnd();
+    }
+
     /// <summary>Printable text typed while the grid had focus: starts editing the focused cell with it.</summary>
     public bool TextInput(string text)
     {
@@ -774,7 +911,8 @@ internal sealed class GridController
     public void Copy()
     {
         string text;
-        if (Table.Selection.SelectedRows.Count > 0) text = Table.Clipboard.CopyText("selected");
+        if (Ranges && Table.SelectRange.ActiveRange is { IsInitialized: true } range) text = Table.Clipboard.CopyRangeText(range);
+        else if (Table.Selection.SelectedRows.Count > 0) text = Table.Clipboard.CopyText("selected");
         else if (View.FocusedCell is { } cell) text = Table.Clipboard.CopyCellText(cell);
         else text = Table.Clipboard.CopyText();
         _host.SetClipboardText(text);
@@ -960,6 +1098,35 @@ internal sealed class GridController
         var cell = Table.Edit.EditingCell;
         if (cell is null) return true;
         if (!Table.Edit.Commit(value)) return false;
+        if (Ranges)
+        {
+            // Range selection disables the editor's own navigation (upstream "edit-nav-disabled"): the keys move the
+            // active range instead and no other editor opens.
+            switch (exit)
+            {
+                case EditorExit.Next:
+                case EditorExit.Previous:
+                    if (exit == EditorExit.Next) _tabAnchorColumn ??= Table.SelectRange.ActiveRange?.StartColumn;
+                    else _tabAnchorColumn = null;
+                    Table.SelectRange.Navigate(exit == EditorExit.Next ? 1 : -1, 0, jump: false, expand: false);
+                    ScrollToRangeEnd();
+                    break;
+                case EditorExit.Up:
+                case EditorExit.Down:
+                    _tabAnchorColumn = null;
+                    Table.SelectRange.Navigate(0, exit == EditorExit.Up ? -1 : 1, jump: false, expand: false);
+                    ScrollToRangeEnd();
+                    break;
+                case EditorExit.Enter:
+                case EditorExit.ShiftEnter:
+                    NavigateToTabAnchor(exit == EditorExit.Enter ? 1 : -1);
+                    break;
+            }
+
+            _host.FocusGrid();
+            return true;
+        }
+
         switch (exit)
         {
             case EditorExit.Next:
@@ -1028,6 +1195,9 @@ internal sealed class GridController
     /// <summary>Sets the focused cell.</summary>
     public void SetFocusedCell(Cell? cell, bool scroll)
     {
+        // With range selection the focused cell is the active cell: moving the focus makes the cell the only range
+        // (upstream: starting to edit a cell sets the active range to it).
+        if (cell is not null && Ranges) Table.SelectRange.CollapseTo(cell);
         if (View.FocusedCell == cell)
         {
             if (cell is not null && scroll) View.ScrollToCell(cell);

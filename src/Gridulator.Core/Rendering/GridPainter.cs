@@ -149,6 +149,12 @@ internal static class GridPainter
         var theme = view.Theme;
         canvas.PushClip(clip);
         var content = view.Table.Format.Format(cell);
+        var select = view.Table.SelectRange;
+        var ranges = select.IsEnabled ? select.Ranges : null;
+
+        // Upstream .tabulator-cell.tabulator-range-selected (except when the only range is this one cell) has the
+        // selected-row background.
+        if (ranges is not null && InRangeBackground(ranges, cell)) canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.RowSelectedBackground);
         if (content.Background is { } bg) canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), bg);
         var contentRect = rect;
         var tree = view.Table.DataTree;
@@ -166,9 +172,15 @@ internal static class GridPainter
         canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), theme.RowBorder);
 
         if (!cell.IsValid) canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.Error, 1);
+        if (ranges is not null) PaintRangeEdges(canvas, view, ranges, cell, rect);
         if (view.Table.Edit.EditingCell == cell)
         {
             canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.EditBox, 2);
+        }
+        else if (ranges is not null && select.ActiveCell == cell)
+        {
+            // Upstream .tabulator-range-cell-active: shown whether or not the table has the keyboard focus.
+            canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.RangeBorder, 2);
         }
         else if (view.HasFocus && view.FocusedCell == cell)
         {
@@ -176,6 +188,41 @@ internal static class GridPainter
         }
 
         canvas.PopClip();
+    }
+
+    private static bool InRangeBackground(IReadOnlyList<CellRange> ranges, Cell cell)
+    {
+        if (ranges.Count == 1)
+        {
+            var only = ranges[0];
+            if (only.Top == only.Bottom && only.Left == only.Right) return false;
+        }
+
+        foreach (var range in ranges)
+        {
+            if (range.Occupies(cell)) return true;
+        }
+
+        return false;
+    }
+
+    // Upstream .tabulator-range: a 1px box around each range. Each cell draws the sides that lie on a range's edge,
+    // so the box is clipped like the cells (frozen columns, frozen rows, scrolling).
+    private static void PaintRangeEdges(IGridCanvas canvas, GridView view, IReadOnlyList<CellRange> ranges, Cell cell, GridRect rect)
+    {
+        var select = view.Table.SelectRange;
+        var row = select.RowPosition(cell.Row);
+        var column = select.ColumnPosition(cell.Column);
+        if (row < 0 || column < 0) return;
+        var color = view.Theme.RangeBorder;
+        foreach (var range in ranges)
+        {
+            if (row < range.Top || row > range.Bottom || column < range.Left || column > range.Right) continue;
+            if (row == range.Top) canvas.FillRectangle(new GridRect(rect.X, rect.Y, rect.Width, 1), color);
+            if (row == range.Bottom) canvas.FillRectangle(new GridRect(rect.X, rect.Bottom - 1, rect.Width, 1), color);
+            if (column == range.Left) canvas.FillRectangle(new GridRect(rect.X, rect.Y, 1, rect.Height), color);
+            if (column == range.Right) canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), color);
+        }
     }
 
     // Upstream .tabulator-data-tree-branch (└ in the row border colour) and .tabulator-data-tree-control (boxed +/−).
@@ -516,8 +563,11 @@ internal static class GridPainter
     private static void PaintHeaderCell(IGridCanvas canvas, GridView view, Column column, GridRect rect)
     {
         var theme = view.Theme;
-        canvas.FillRectangle(rect, theme.HeaderBackground);
+        // Upstream .tabulator-col.tabulator-range-highlight: the header of a column a range covers.
+        var highlighted = !column.IsGroup && view.Table.SelectRange.IsEnabled && view.Table.SelectRange.Ranges.Any(r => r.OccupiesColumn(column));
+        canvas.FillRectangle(rect, highlighted ? theme.RangeHeaderHighlightBackground : theme.HeaderBackground);
         if (view.HoverHeader == column && column.IsSortable) canvas.FillRectangle(rect, HoverOverlay);
+        var headerText = highlighted ? theme.RangeHeaderHighlightText : theme.HeaderText;
         var titleRect = new GridRect(rect.X, rect.Y, rect.Width, column.IsGroup ? rect.Height : view.HeaderRowHeight);
         var pad = theme.HeaderPadding;
 
@@ -532,7 +582,7 @@ internal static class GridPainter
             if (!button.IsEmpty) PaintHeaderMenuButton(canvas, theme, column, button);
             var textWidth = titleRect.Width - (2 * pad) - buttonWidth - (column.IsSortable ? theme.SortArrowWidth : 0) - 1;
             // Column groups use headerHozAlign too (upstream Column._buildGroupHeader sets titleElement textAlign; CSS default left).
-            canvas.DrawText(column.Title, theme.HeaderFont, theme.HeaderText, new GridRect(titleRect.X + pad + buttonWidth, titleRect.Y, textWidth, titleRect.Height), column.Definition.HeaderHozAlign, VerticalAlign.Middle);
+            canvas.DrawText(column.Title, theme.HeaderFont, headerText, new GridRect(titleRect.X + pad + buttonWidth, titleRect.Y, textWidth, titleRect.Height), column.Definition.HeaderHozAlign, VerticalAlign.Middle);
         }
 
         if (column.IsSortable)

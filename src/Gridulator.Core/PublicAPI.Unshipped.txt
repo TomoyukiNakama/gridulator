@@ -1174,3 +1174,68 @@ Gridulator.TableOptions.ImportValueTransform.get -> System.Func<object?, System.
 Gridulator.TableOptions.ImportValueTransform.set -> void
 override Gridulator.Modules.ImportModule.Name.get -> string!
 static Gridulator.Modules.ImportModule.Importers.get -> System.Collections.Generic.Dictionary<string!, System.Func<string!, System.Collections.IEnumerable?>!>!
+Gridulator.GridTable.SelectRange.get -> Gridulator.Modules.SelectRangeModule!
+Gridulator.Modules.CellRange
+Gridulator.Modules.CellRange.Bottom.get -> int
+Gridulator.Modules.CellRange.BottomRight.get -> Gridulator.Cell?
+Gridulator.Modules.CellRange.ClearValues() -> void
+Gridulator.Modules.CellRange.EndCell.get -> Gridulator.Cell?
+Gridulator.Modules.CellRange.EndColumn.get -> int
+Gridulator.Modules.CellRange.EndRow.get -> int
+Gridulator.Modules.CellRange.Fill(object? value) -> void
+Gridulator.Modules.CellRange.GetCells() -> System.Collections.Generic.IReadOnlyList<Gridulator.Cell!>!
+Gridulator.Modules.CellRange.GetColumns() -> System.Collections.Generic.IReadOnlyList<Gridulator.Column!>!
+Gridulator.Modules.CellRange.GetData() -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IDictionary<string!, object?>!>!
+Gridulator.Modules.CellRange.GetModifiedCells() -> System.Collections.Generic.IReadOnlyList<Gridulator.Cell!>!
+Gridulator.Modules.CellRange.GetRows() -> System.Collections.Generic.IReadOnlyList<Gridulator.Row!>!
+Gridulator.Modules.CellRange.GetStructuredCells() -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<Gridulator.Cell!>!>!
+Gridulator.Modules.CellRange.IsRemoved.get -> bool
+Gridulator.Modules.CellRange.Left.get -> int
+Gridulator.Modules.CellRange.Occupies(Gridulator.Cell! cell) -> bool
+Gridulator.Modules.CellRange.OccupiesColumn(Gridulator.Column! column) -> bool
+Gridulator.Modules.CellRange.OccupiesRow(Gridulator.Row! row) -> bool
+Gridulator.Modules.CellRange.Remove() -> void
+Gridulator.Modules.CellRange.Right.get -> int
+Gridulator.Modules.CellRange.SetBounds(Gridulator.Cell! start, Gridulator.Cell? end = null) -> void
+Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object?>!>! data) -> void
+Gridulator.Modules.CellRange.SetEndBound(Gridulator.Cell! end) -> void
+Gridulator.Modules.CellRange.SetStartBound(Gridulator.Cell! start) -> void
+Gridulator.Modules.CellRange.StartCell.get -> Gridulator.Cell?
+Gridulator.Modules.CellRange.StartColumn.get -> int
+Gridulator.Modules.CellRange.StartRow.get -> int
+Gridulator.Modules.CellRange.Top.get -> int
+Gridulator.Modules.CellRange.TopLeft.get -> Gridulator.Cell?
+Gridulator.Modules.CellRangeEventArgs
+Gridulator.Modules.CellRangeEventArgs.CellRangeEventArgs(Gridulator.Modules.CellRange! range) -> void
+Gridulator.Modules.CellRangeEventArgs.Range.get -> Gridulator.Modules.CellRange!
+Gridulator.Modules.SelectRangeModule
+Gridulator.Modules.SelectRangeModule.ActiveCell.get -> Gridulator.Cell?
+Gridulator.Modules.SelectRangeModule.ActiveRange.get -> Gridulator.Modules.CellRange?
+Gridulator.Modules.SelectRangeModule.AddRange(Gridulator.Cell! start, Gridulator.Cell? end = null) -> Gridulator.Modules.CellRange!
+Gridulator.Modules.SelectRangeModule.GetRanges(Gridulator.Cell! cell) -> System.Collections.Generic.IReadOnlyList<Gridulator.Modules.CellRange!>!
+Gridulator.Modules.SelectRangeModule.GetRanges(Gridulator.Column! column) -> System.Collections.Generic.IReadOnlyList<Gridulator.Modules.CellRange!>!
+Gridulator.Modules.SelectRangeModule.GetRanges(Gridulator.Row! row) -> System.Collections.Generic.IReadOnlyList<Gridulator.Modules.CellRange!>!
+Gridulator.Modules.SelectRangeModule.GetRangesData() -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IDictionary<string!, object?>!>!>!
+Gridulator.Modules.SelectRangeModule.IsEnabled.get -> bool
+Gridulator.Modules.SelectRangeModule.RangeAdded -> System.EventHandler<Gridulator.Modules.CellRangeEventArgs!>?
+Gridulator.Modules.SelectRangeModule.RangeChanged -> System.EventHandler<Gridulator.Modules.CellRangeEventArgs!>?
+Gridulator.Modules.SelectRangeModule.RangeEdited -> System.EventHandler<Gridulator.Modules.CellRangeEventArgs!>?
+Gridulator.Modules.SelectRangeModule.RangeRemoved -> System.EventHandler<Gridulator.Modules.CellRangeEventArgs!>?
+Gridulator.Modules.SelectRangeModule.Ranges.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Modules.CellRange!>!
+Gridulator.Modules.SelectRangeModule.ResetRanges() -> Gridulator.Modules.CellRange!
+Gridulator.Rendering.GridTheme.RangeBorder.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RangeBorder.set -> void
+Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground.set -> void
+Gridulator.Rendering.GridTheme.RangeHeaderHighlightText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RangeHeaderHighlightText.set -> void
+Gridulator.TableOptions.SelectableRange.get -> int
+Gridulator.TableOptions.SelectableRange.set -> void
+Gridulator.TableOptions.SelectableRangeClearCells.get -> bool
+Gridulator.TableOptions.SelectableRangeClearCells.set -> void
+Gridulator.TableOptions.SelectableRangeClearCellsValue.get -> object?
+Gridulator.TableOptions.SelectableRangeClearCellsValue.set -> void
+Gridulator.TableOptions.SelectableRangeInitializeDefault.get -> bool
+Gridulator.TableOptions.SelectableRangeInitializeDefault.set -> void
+override Gridulator.Modules.CellRange.ToString() -> string!
+override Gridulator.Modules.SelectRangeModule.Name.get -> string!

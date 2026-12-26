@@ -19,6 +19,7 @@
             <ToggleButton Content="Fit to data" IsCheckedChanged="OnFitData" />
             <ToggleButton Content="Show notes" IsCheckedChanged="OnNotes" />
             <ToggleButton Content="Progress slider" IsCheckedChanged="OnProgressSlider" />
+            <ToggleButton Content="Cell ranges" IsCheckedChanged="OnCellRanges" />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />
             <Button Content="Undo" Click="OnUndo" />

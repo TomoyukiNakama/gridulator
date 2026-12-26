@@ -34,6 +34,8 @@
       href: features/history.md
     - name: Row selection
       href: features/selection.md
+    - name: Range selection
+      href: features/ranges.md
     - name: Grouping
       href: features/grouping.md
     - name: Column calculations

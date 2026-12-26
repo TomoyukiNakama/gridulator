@@ -162,6 +162,6 @@ The names you can use for `ClipboardCopyRowRange`:
   When the table follows a collection that it can change (an `ObservableCollection`, `BindingList`, `BindingSource` or `DataView` that is not read-only), the pasted rows replace the items of that collection, and the binding keeps working.
   For other data, the collection is not changed. The table shows the pasted rows instead, and `ItemsSource` (`DataSource` in WinForms) changes to them.
   See [Data binding](binding.md#replacing-the-data-from-code).
-- Selecting and copying a block of cells (a rectangular range) is not supported. You can copy rows or one cell.
+- To copy and paste a block of cells (a rectangular range), use [Range selection](ranges.md). With range selection, Ctrl+C and Ctrl+V work on the active range, and `ClipboardCopyRowRange`, `ClipboardCopyHeader` and `ClipboardPasteAction` are not used.
 - If you write a name that does not exist for `ClipboardCopyRowRange` or `ClipboardPasteAction`, no exception is thrown.
   `ClipboardCopyRowRange` works as `"active"`, and `ClipboardPasteAction` as `"insert"`.

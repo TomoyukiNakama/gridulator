@@ -348,6 +348,32 @@ public static class DemoData
         return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : s;
     }
 
+    /// <summary>
+    /// Switches between row selection (the demo's default) and selecting rectangular cell ranges: drag, Shift+click
+    /// and Shift+arrows select a range, Ctrl+click adds one, Ctrl+C / Ctrl+V copy and paste it, Delete clears it.
+    /// </summary>
+    public static void SetCellRanges(GridTable table, bool on)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        table.Selection.DeselectAll();
+        table.Options.SelectableRows = !on;
+        table.Options.SelectableRange = on ? int.MaxValue : 0;
+        table.Options.SelectableRangeClearCells = on;
+        if (on) table.SelectRange.ResetRanges();
+        table.Redraw();
+    }
+
+    /// <summary>Turns on cell ranges and selects two of them (used for screenshots).</summary>
+    public static void ShowRangeExample(GridTable table)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        SetCellRanges(table, true);
+        var rows = table.GetRows(RowRange.Display);
+        var columns = table.GetColumns().Where(c => c.Visible).ToList();
+        table.SelectRange.ResetRanges().SetBounds(rows[1].GetCell(columns[2]), rows[4].GetCell(columns[4]));
+        table.SelectRange.AddRange(rows[6].GetCell(columns[3]), rows[7].GetCell(columns[3]));
+    }
+
     /// <summary>Switches between the demo layout (fit the columns to the width) and <see cref="LayoutMode.FitDataTable"/>.</summary>
     public static void SetFitDataTable(GridTable table, bool on)
     {
@@ -366,6 +392,12 @@ public static class DemoData
         var text = $"{table.GetDataCount(activeOnly: true)} of {table.GetDataCount()} rows, {table.Selection.SelectedRows.Count} selected";
         text += source is null ? " | Collection: none" : $" | Collection: {source.Count} items";
         if (focused is not null) text += $" | Focus: {focused.Column.Title} of row {focused.Row.GetValue("id")}";
+        if (table.SelectRange.IsEnabled && table.SelectRange.ActiveRange is { } range)
+        {
+            var count = table.SelectRange.Ranges.Count;
+            text += $" | Range: {range.Bottom - range.Top + 1} x {range.Right - range.Left + 1} cells" + (count > 1 ? $" ({count} ranges)" : "");
+        }
+
         if (clicked is not null) text += $" | Clicked: {clicked.GetValue("name")}";
         return text;
     }

@@ -34,6 +34,8 @@
       href: features/history.md
     - name: 行の選択
       href: features/selection.md
+    - name: セルの範囲選択
+      href: features/ranges.md
     - name: グループ化
       href: features/grouping.md
     - name: 集計行

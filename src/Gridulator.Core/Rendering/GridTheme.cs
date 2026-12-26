@@ -78,6 +78,15 @@ public sealed class GridTheme
     /// <summary>Focused cell outline ($rangeBorderColor).</summary>
     public GridColor FocusBorder { get; set; } = GridColor.Parse("#2975DD");
 
+    /// <summary>Border of a selected cell range and of its active cell ($rangeBorderColor).</summary>
+    public GridColor RangeBorder { get; set; } = GridColor.Parse("#2975DD");
+
+    /// <summary>Header background of the columns a cell range covers ($rangeHeaderHighlightBackground).</summary>
+    public GridColor RangeHeaderHighlightBackground { get; set; } = GridColor.Parse("#D6D6D6");
+
+    /// <summary>Header text of the columns a cell range covers ($rangeHeaderTextHighlightBackground).</summary>
+    public GridColor RangeHeaderHighlightText { get; set; } = GridColor.Parse("#000");
+
     /// <summary>Group header background.</summary>
     public GridColor GroupBackground { get; set; } = GridColor.Parse("#ccc");
 
@@ -164,5 +173,8 @@ public sealed class GridTheme
         SortArrowInactive = GridColor.Parse("#777"),
         PlaceholderText = GridColor.Parse("#888"),
         Link = GridColor.Parse("#8cc4ff"),
+        RangeBorder = GridColor.Parse("#ccc"),
+        RangeHeaderHighlightBackground = GridColor.Parse("#999"),
+        RangeHeaderHighlightText = GridColor.Parse("#000"),
     };
 }

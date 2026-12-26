@@ -80,6 +80,9 @@ internal enum GridKey
     /// <summary>Delete.</summary>
     Delete,
 
+    /// <summary>Backspace.</summary>
+    Backspace,
+
     /// <summary>A (select all with Ctrl).</summary>
     A,
 
@@ -132,6 +135,12 @@ internal enum EditorExit
 
     /// <summary>Down arrow: commit and edit the cell below.</summary>
     Down,
+
+    /// <summary>Enter: commit (with range selection, then move down, back to the column where a Tab run started).</summary>
+    Enter,
+
+    /// <summary>Shift+Enter: commit (with range selection, then move up).</summary>
+    ShiftEnter,
 }
 
 /// <summary>Services the platform control provides to the controller.</summary>

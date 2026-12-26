@@ -35,6 +35,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 | xlsx の書き出し（SheetJS を読み込んで使う） | Gridulator が自分で xlsx を書く（ほかのライブラリは要らない）。SheetJS の設定（`documentProcessing`、複数のシート `sheets`、`compress`、`writeOptions`）はない |
 | PDF の書き出し（jsPDF を読み込んで使う） | 書かない。`ExportModule.GetExportList` が見出し・グループ・計算の行を含む書き出す表を返すので、好きなライブラリに渡す |
 | `import()` がファイルを選ぶ画面を開いて読む | アプリがファイルを開き、`ImportModule.Import` に読んだ文字を渡す |
+| SelectRange の範囲の枠（重ねた div と CSS クラス） | `GridPainter` が範囲内のセルの背景、範囲の枠線、アクティブセルの枠、範囲がかかる列の見出しの色を描く。色は `GridTheme.RangeBorder`、`RangeHeaderHighlightBackground`、`RangeHeaderHighlightText` |
+| `selectableRange: true`（範囲の数に上限なし） | `SelectableRange = int.MaxValue`。`SelectableRange` は範囲の数（0 で使わない）なので、`true` の代わりに上限なしの値にした |
 | fitDataTable で表の要素が縮む | コントロールは自分で大きさを変えられないので、求める幅として返す（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` と `AutoSize`） |
 
 ## 2. 動きを変えた所
@@ -54,6 +56,18 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 ### 操作の違い
 
 - **キーボードと固定した行:** 上流では固定した行にキーボードで移れない。Gridulator では矢印キーや Tab で移れる。
+- **セルの範囲選択（SelectRange）:**
+  - 範囲の行の位置は、矢印キーと同じ順（固定した行 → 今のページの行）で数える。上流の範囲は固定した行を含められない。
+  - 範囲があるとき、Ctrl+C はアクティブな範囲を見出しなしのタブ区切りでコピーし、Ctrl+V はアクティブな範囲に貼る（1 セルなら貼る表の大きさで、広い範囲なら値をくり返して埋める）。上流では `clipboardCopyRowRange: "range"`、`clipboardPasteParser: "range"`、`clipboardPasteAction: "range"` を自分で設定する必要がある。
+  - 範囲への貼り付け、`ClearValues`、`SetData`、`Fill` は 1 回の元に戻すで全体が戻る。上流は `clearValues` と貼り付けをセルごとに履歴に入れる（`setData` は 1 つの "rangeEdit"）。
+  - Shift+クリック、Ctrl+クリック、ドラッグの終わりでは、`EditTriggerEvent` がクリックでもエディタを開かない（上流はクリックでエディタが開き、範囲がそのセルにまとまることがある）。
+  - フォーカスのあるセルは、いつもアクティブセル（アクティブな範囲の始まりのセル）。`FocusedCell` を書くと、そのセルだけの範囲になる。
+  - 範囲を動かす操作 1 回で `RangeChanged` は 1 回（上流は始まりと終わりを別々に動かすので 2 回のことがある）。
+  - 消えた範囲のメソッドを呼ぶと `InvalidOperationException`（上流は警告を出して何もしない）。
+  - Page Up / Page Down と Home / End も範囲を動かす（Shift で広げる、Ctrl+Home/End は先頭・最後の行）。上流の範囲選択はこれらのキーを扱わない。
+  - ドラッグ中にマウスが本体の外に出ると、マウスを動かすたびに 1 段ずつスクロールして範囲を広げる（上流は時間で自動スクロールする）。
+  - エディタで ↑↓ を押すと確定して範囲を上下に動かす（上流は範囲を動かさない）。
+  - 右クリックは範囲を変えない（上流はアクティブな範囲の外を右クリックすると、そのセルから新しい範囲を始める）。
 - **固定した行からの範囲操作:** "range" の貼り付けと Shift+クリックの範囲選択は、矢印キーと同じ順（固定した行 → スクロールする行）でたどる。上流では固定した行から始められない。
 - **ヘッダフィルタの Esc:** 文字・リスト・tickCross のヘッダフィルタで Esc を押すと、開いたときの値に戻す（上流は何もしない）。
 - **メニューとポップアップ:**
@@ -125,12 +139,13 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### モジュールごと
 
-- **未着手:** MoveRows（行のドラッグ移動）、ResizeRows、ResponsiveLayout、Spreadsheet、SelectRange（セルの範囲選択。範囲の矩形コピーもこれが要る）
+- **未着手:** MoveRows（行のドラッグ移動）、ResizeRows、ResponsiveLayout、Spreadsheet
 - **移植しない:** Ajax（`HttpClient` を使う別の設計にする予定）、HtmlTableImport、Print、Comms（上流の内部用）
 - **一部だけ:**
   - Download: CSV、JSON、JSON Lines、HTML、xlsx。PDF はない（`GetExportList` で代わりに書く）。`downloadToTab`、`downloadEncoder`、`downloadComplete` イベント、表の設定の `downloadConfig`/`downloadRowRange`/`htmlOutputConfig`（メソッドの引数の `ExportOptions` で渡す）、`groupHeaderDownload`、`rowFormatterHtmlOutput` などの書き出し用の書式、列の `htmlOutput`/`titleHtmlOutput` はない
   - Import: CSV と JSON の文字と、値の配列だけ。xlsx の取り込み、`importFormat`（`SetData` に文字を渡す）、`importReader`、`importFileValidator`、`importChoose`/`importImporting` イベント、`mutatorImport` はない
   - Localize: `default` と `ja` だけ
+  - SelectRange: セルの範囲（マウス・キー・コピー・貼り付け・消去・元に戻す・API・イベント）だけ。列の見出しや行の見出しで選ぶこと（`selectableRangeColumns`、`selectableRangeRows`、`rowHeader`）、範囲の書き出し（`clipboardCopyRowRange`/`downloadRowRange` の "range"）、フィルハンドル（`selectableRangeFill`）、`selectableRangeAutoFocus`、`selectableRangeBlurEditOnNavigate`/`selectableRangeCommitEditOnNavigate` はない
   - DataLoader: ローカルのデータだけ（Ajax なし）
 
 ### 機能ごと
