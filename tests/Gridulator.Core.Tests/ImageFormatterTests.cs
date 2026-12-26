@@ -62,7 +62,7 @@ public class ImageFormatterTests
     }
 
     [Fact]
-    public void Http_url_is_downloaded_in_the_background_and_repainted_when_loaded()
+    public async Task Http_url_is_downloaded_in_the_background_and_repainted_when_loaded()
     {
         var t = Table("photo.png", new ParamBag().With("urlPrefix", "https://example.test/img/"));
         var download = new TaskCompletionSource<byte[]>();
@@ -81,7 +81,7 @@ public class ImageFormatterTests
         Assert.DoesNotContain("https://example.test/img/photo.png", first.Texts); // nothing while loading, like an img
 
         download.SetResult(TwoByOne);
-        t.Images.WhenLoaded("https://example.test/img/photo.png").Wait();
+        await t.Images.WhenLoaded("https://example.test/img/photo.png");
         var repaints = 0;
         t.Invalidated += (_, _) => repaints++;
         foreach (var post in posted) post();
@@ -90,12 +90,12 @@ public class ImageFormatterTests
     }
 
     [Fact]
-    public void Failed_download_shows_the_source_in_gray()
+    public async Task Failed_download_shows_the_source_in_gray()
     {
         var t = Table("https://example.test/missing.png");
         t.Images.Download = _ => Task.FromException<byte[]>(new IOException("404"));
         Paint(t);
-        t.Images.WhenLoaded("https://example.test/missing.png").Wait();
+        await t.Images.WhenLoaded("https://example.test/missing.png");
         Assert.Contains("https://example.test/missing.png", Paint(t).Texts);
     }
 
@@ -129,7 +129,7 @@ public class ImageFormatterTests
     }
 
     [Fact]
-    public void Real_http_download_from_a_local_server()
+    public async Task Real_http_download_from_a_local_server()
     {
         // The shared HttpClient (also on .NET Framework, where Core's netstandard2.0 build binds to System.Net.Http).
         var port = new Random().Next(49152, 65000);
@@ -146,8 +146,9 @@ public class ImageFormatterTests
 
         var t = Table(prefix + "photo.png");
         Assert.Empty(Paint(t).Images);
-        Assert.True(t.Images.WhenLoaded(prefix + "photo.png").Wait(TimeSpan.FromSeconds(10)));
-        serve.Wait(TimeSpan.FromSeconds(10));
+        var loaded = t.Images.WhenLoaded(prefix + "photo.png");
+        Assert.Same(loaded, await Task.WhenAny(loaded, Task.Delay(TimeSpan.FromSeconds(10))));
+        await serve;
         Assert.Single(Paint(t).Images);
     }
 }

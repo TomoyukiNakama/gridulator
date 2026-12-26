@@ -21,6 +21,98 @@ public static class DemoData
 
     private static readonly string[] Colors = { "red", "green", "blue", "orange", "purple", "yellow", "pink", "teal" };
 
+    // Small round pictures for the "image" formatter, as data: URIs so the sample needs no files and no network.
+    private static readonly string[] Avatars =
+        new[] { 0xe74c3c, 0x3498db, 0x2ecc71, 0xf39c12, 0x9b59b6, 0x1abc9c }.Select(c => "data:image/png;base64," + Convert.ToBase64String(CirclePng(24, c))).ToArray();
+
+    /// <summary>Encodes a <paramref name="size"/> x <paramref name="size"/> PNG of a filled circle (anti-aliased edge).</summary>
+    private static byte[] CirclePng(int size, int rgb)
+    {
+        var raw = new byte[size * ((size * 4) + 1)];
+        var r = size / 2.0;
+        for (var y = 0; y < size; y++)
+        {
+            var o = y * ((size * 4) + 1); // each scanline starts with filter type 0
+            for (var x = 0; x < size; x++)
+            {
+                var d = Math.Sqrt(Math.Pow(x + 0.5 - r, 2) + Math.Pow(y + 0.5 - r, 2));
+                var alpha = Math.Max(0, Math.Min(1, r - d));
+                var p = o + 1 + (x * 4);
+                raw[p] = (byte)(rgb >> 16);
+                raw[p + 1] = (byte)(rgb >> 8);
+                raw[p + 2] = (byte)rgb;
+                raw[p + 3] = (byte)Math.Round(alpha * 255);
+            }
+        }
+
+        using var png = new System.IO.MemoryStream();
+        png.Write(new byte[] { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A }, 0, 8);
+        var header = new byte[13];
+        WriteInt(header, 0, size);
+        WriteInt(header, 4, size);
+        header[8] = 8; // bit depth
+        header[9] = 6; // RGBA
+        Chunk(png, "IHDR", header);
+        Chunk(png, "IDAT", Zlib(raw));
+        Chunk(png, "IEND", Array.Empty<byte>());
+        return png.ToArray();
+    }
+
+    private static byte[] Zlib(byte[] data)
+    {
+        using var output = new System.IO.MemoryStream();
+        output.WriteByte(0x78);
+        output.WriteByte(0x9C);
+        using (var deflate = new System.IO.Compression.DeflateStream(output, System.IO.Compression.CompressionLevel.Optimal, leaveOpen: true))
+        {
+            deflate.Write(data, 0, data.Length);
+        }
+
+        uint a = 1, b = 0; // Adler-32
+        foreach (var d in data)
+        {
+            a = (a + d) % 65521;
+            b = (b + a) % 65521;
+        }
+
+        var adler = new byte[4];
+        WriteInt(adler, 0, (int)((b << 16) | a));
+        output.Write(adler, 0, 4);
+        return output.ToArray();
+    }
+
+    private static void Chunk(System.IO.Stream png, string type, byte[] data)
+    {
+        var length = new byte[4];
+        WriteInt(length, 0, data.Length);
+        png.Write(length, 0, 4);
+        var body = System.Text.Encoding.ASCII.GetBytes(type).Concat(data).ToArray();
+        png.Write(body, 0, body.Length);
+        var crc = new byte[4];
+        WriteInt(crc, 0, (int)Crc32(body));
+        png.Write(crc, 0, 4);
+    }
+
+    private static uint Crc32(byte[] data)
+    {
+        var crc = 0xFFFFFFFFu;
+        foreach (var d in data)
+        {
+            crc ^= d;
+            for (var k = 0; k < 8; k++) crc = (crc & 1) != 0 ? 0xEDB88320u ^ (crc >> 1) : crc >> 1;
+        }
+
+        return ~crc;
+    }
+
+    private static void WriteInt(byte[] buffer, int offset, int value)
+    {
+        buffer[offset] = (byte)(value >> 24);
+        buffer[offset + 1] = (byte)(value >> 16);
+        buffer[offset + 2] = (byte)(value >> 8);
+        buffer[offset + 3] = (byte)value;
+    }
+
     /// <summary>Creates <paramref name="count"/> deterministic demo rows.</summary>
     public static List<Dictionary<string, object?>> CreateRows(int count = 1000)
     {
@@ -40,6 +132,7 @@ public static class DemoData
                 ["dob"] = dob.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture),
                 ["car"] = random.Next(3) != 0,
                 ["salary"] = Math.Round(20000 + (random.NextDouble() * 80000), 2),
+                ["avatar"] = Avatars[i % Avatars.Length],
             });
         }
 
@@ -77,6 +170,11 @@ public static class DemoData
                 {
                     HeaderMenu = HeaderMenu, Width = 180, Frozen = true, Editor = "input", HeaderFilter = "input", Tooltip = ColumnDefinition.ValueTooltip,
                     Validators = new List<string> { "required" },
+                },
+                new("Avatar", "avatar")
+                {
+                    // The "image" formatter: the value is a path or URL (here a data: URI). Not exported to CSV.
+                    HeaderMenu = HeaderMenu, Formatter = "image", HozAlign = HorizontalAlign.Center, Width = 70, HeaderSort = false, Download = false,
                 },
                 new("Progress", "progress")
                 {
