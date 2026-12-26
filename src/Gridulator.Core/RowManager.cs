@@ -229,6 +229,39 @@ internal sealed class RowManager
 
     internal void ResetPipelineCache() => _activeRowsPipeline.Clear();
 
+    /// <summary>
+    /// Moves a data row next to another (Tabulator <c>moveRowActual</c>): in the rows and in every data pipeline stage,
+    /// then reruns the display pipeline. Sorting and filtering do not rerun.
+    /// </summary>
+    internal void MoveRow(Row from, Row to, bool after)
+    {
+        if (from == to) return;
+        MoveRowInList(Rows, from, to, after);
+        foreach (var slot in _activeRowsPipeline) MoveRowInList(slot, from, to, after);
+        MoveRowInList(_activeRows, from, to, after);
+        Request(PipelineStage.Display, 0);
+    }
+
+    /// <summary>Moves a data row to an index of <see cref="Rows"/> (undo and redo of a row move).</summary>
+    internal void MoveRowToIndex(Row row, int index)
+    {
+        var others = Rows.Where(r => r != row).ToList();
+        if (others.Count == 0 || !Rows.Contains(row)) return;
+        if (index < others.Count) MoveRow(row, others[Math.Max(0, index)], after: false);
+        else MoveRow(row, others[others.Count - 1], after: true);
+    }
+
+    // Upstream moveRowInArray: a row whose target is not in the list goes back where it was.
+    private static void MoveRowInList(List<Row> rows, Row from, Row to, bool after)
+    {
+        var fromIndex = rows.IndexOf(from);
+        if (fromIndex < 0) return;
+        rows.RemoveAt(fromIndex);
+        var toIndex = rows.IndexOf(to);
+        if (toIndex < 0) rows.Insert(fromIndex, from);
+        else rows.Insert(after ? toIndex + 1 : toIndex, from);
+    }
+
     private static void StableSortByPriority<T>(List<T> list, Func<T, int> key)
     {
         var sorted = list.Select((x, i) => (x, i)).OrderBy(t => key(t.x)).ThenBy(t => t.i).Select(t => t.x).ToList();

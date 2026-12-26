@@ -14,6 +14,7 @@
             <ToggleButton Content="Show notes" Checked="OnNotes" Unchecked="OnNotes" x:Name="NotesToggle" />
             <ToggleButton Content="Progress slider" Checked="OnProgressSlider" Unchecked="OnProgressSlider" />
             <ToggleButton Content="Cell ranges" Checked="OnCellRanges" Unchecked="OnCellRanges" />
+            <ToggleButton Content="Move rows" Checked="OnMoveRows" Unchecked="OnMoveRows" />
             <Separator />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />

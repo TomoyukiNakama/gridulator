@@ -81,7 +81,34 @@ internal static class GridPainter
         }
 
         PaintFillHandle(canvas, view);
+        PaintRowDrag(canvas, view);
         canvas.PopClip();
+    }
+
+    // Upstream MoveRows shows an empty placeholder row where the row will go and the row itself following the pointer
+    // (.tabulator-moving: border top and bottom). Differs from Tabulator: the rows do not shift; the row's own place is
+    // dimmed and a line marks where it will go.
+    private static void PaintRowDrag(IGridCanvas canvas, GridView view)
+    {
+        if (view.RowDrag is not { } drag) return;
+        var theme = view.Theme;
+        var body = view.BodyRect;
+        var index = view.IndexOf(drag.Row);
+        var height = view.GetRowHeight(drag.Row);
+        if (index >= 0) canvas.FillRectangle(new GridRect(0, view.GetRowViewTop(index), RowWidth(view), height), theme.Background.WithAlpha(170));
+
+        if (drag.Target is { } target && view.IndexOf(target) is var t and >= 0)
+        {
+            var top = view.GetRowViewTop(t);
+            var y = drag.After ? top + view.GetRowHeight(target) : top;
+            canvas.FillRectangle(new GridRect(0, y - 1, RowWidth(view), 3), theme.FocusBorder);
+        }
+
+        var ghostY = Math.Max(body.Y, Math.Min(body.Bottom - height, drag.PointerY - drag.OffsetY));
+        var ghost = new GridRect(0, ghostY, RowWidth(view), height);
+        PaintDataRow(canvas, view, drag.Row, Math.Max(0, index), ghost);
+        canvas.FillRectangle(new GridRect(0, ghost.Y, ghost.Width, 1), theme.Border);
+        canvas.FillRectangle(new GridRect(0, ghost.Bottom - 1, ghost.Width, 1), theme.Border);
     }
 
     // Upstream .tabulator-range-fill-handle: a 6px dot in $rangeHandleColor centred on the bottom right corner of the

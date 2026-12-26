@@ -27,6 +27,10 @@ internal sealed class GridController
     private GroupRow? _contextGroup;
     private int _pressClickCount;
     private Cell? _hoverCell;
+    private int _pressTick;
+
+    // Upstream MoveRows checkPeriod: without a handle column, a press on a row becomes a row drag after this long.
+    private const int RowMoveDelay = 150;
     private Column? _hoverEventHeader;
     private DisplayRow? _pressRow;
     private FooterButton? _pressButton;
@@ -60,6 +64,7 @@ internal sealed class GridController
         HeaderMenuButton,
         InCellDrag,
         Fill,
+        RowMove,
     }
 
     /// <summary>The view.</summary>
@@ -104,6 +109,7 @@ internal sealed class GridController
         _pressX = x;
         _pressY = y;
         _pressClickCount = clickCount;
+        _pressTick = Clock();
 
         if (Ranges && IsOnFillHandle(x, y))
         {
@@ -361,6 +367,16 @@ internal sealed class GridController
 
         var hit = View.HitTest(x, y);
 
+        if (primaryDown && _pending == Pending.Cell && ShouldStartRowMove(x, y)) StartRowMove(y);
+
+        if (primaryDown && _pending == Pending.RowMove)
+        {
+            UpdateRowMoveTarget(x, y);
+            _host.SetCursor(GridCursor.Move);
+            View.Invalidate();
+            return;
+        }
+
         if (primaryDown && _pending == Pending.Cell && Ranges && _pressCell is not null)
         {
             DragRange(x, y, hit);
@@ -392,6 +408,75 @@ internal sealed class GridController
         if (DragCell(x, y, hit) is not { } cell) return;
         if (cell != _pressCell) _rangeDragged = true;
         Table.SelectRange.DragTo(cell);
+    }
+
+    // ---------------- moving rows ----------------
+
+    // Upstream MoveRows: a press on a handle cell (a column with rowHandle), or anywhere on the row when there is no
+    // handle column, held for checkPeriod (150 ms), starts the drag. Differs from Tabulator: the drag starts on the first
+    // move after that (upstream on the timer; nothing shows until the pointer moves either way), and a press on a handle
+    // cell starts it on the first move without waiting.
+    private bool ShouldStartRowMove(double x, double y)
+    {
+        var moves = Table.MoveRows;
+        if (!moves.IsEnabled || _pressCell is not { } cell || _dragSelectLast is not null || !moves.CanMove(cell.Row)) return false;
+        if (!View.BodyRect.Contains(_pressX, _pressY)) return false;
+        if (moves.HasHandle) return cell.Column.Definition.RowHandle && (Math.Abs(x - _pressX) > 0 || Math.Abs(y - _pressY) > 0);
+        return unchecked(Clock() - _pressTick) >= RowMoveDelay;
+    }
+
+    private void StartRowMove(double y)
+    {
+        var row = _pressCell!.Row;
+        if (Ranges) Table.SelectRange.DragTo(_pressCell); // a range drag begun before the row drag ends where it began
+        _pending = Pending.RowMove;
+        var top = View.GetRowViewTop(View.IndexOf(row));
+        View.RowDrag = new RowDragFeedback { Row = row, PointerY = y, OffsetY = _pressY - top };
+        Table.RaiseRowMoving(row);
+    }
+
+    // Upstream binds mousemove on each row: over the lower half the row goes below it, over the upper half above it.
+    // Outside the body the view scrolls one step per move (differs from Tabulator, which does not scroll).
+    private void UpdateRowMoveTarget(double x, double y)
+    {
+        var drag = View.RowDrag!;
+        drag.PointerY = y;
+        var body = View.BodyRect;
+        if (body.IsEmpty) return;
+        if (y < body.Y) View.ScrollBy(0, -View.RowHeight);
+        else if (y >= body.Bottom) View.ScrollBy(0, View.RowHeight);
+        var cy = Math.Max(body.Y + 1, Math.Min(body.Bottom - 1, y));
+        var over = View.HitTest(Math.Max(body.X + 1, Math.Min(body.Right - 1, x)), cy);
+        if (over.DisplayRow is not { } target || over.Area is not (HitArea.Cell or HitArea.GroupHeader)) return;
+        var index = View.IndexOf(target);
+        if (index < 0) return; // a frozen row
+        if (target == drag.Row)
+        {
+            drag.Target = null;
+            return;
+        }
+
+        var top = View.GetRowViewTop(index);
+        var after = cy - top > View.GetRowHeight(target) / 2;
+        if (Table.MoveRows.ResolveTarget(drag.Row, target, after) is null) return;
+        drag.Target = target;
+        drag.After = after;
+    }
+
+    private void EndRowMove()
+    {
+        var drag = View.RowDrag;
+        View.RowDrag = null;
+        View.Invalidate();
+        if (drag is null) return;
+        if (drag.Target is { } target && Table.MoveRows.ResolveTarget(drag.Row, target, drag.After) is { } to)
+        {
+            Table.MoveRows.MoveByUser(drag.Row, to.To, to.After);
+        }
+        else
+        {
+            Table.RaiseRowMoveCancelled(drag.Row);
+        }
     }
 
     // The cell under the pointer while dragging a range or the fill handle; outside the body, the view scrolls one step
@@ -591,6 +676,10 @@ internal sealed class GridController
 
             case Pending.Fill:
                 Table.SelectRange.EndFill();
+                return;
+
+            case Pending.RowMove:
+                EndRowMove();
                 return;
 
             case Pending.Resize:

@@ -50,6 +50,8 @@
       href: features/binding.md
     - name: Adding, deleting and updating rows
       href: features/rows.md
+    - name: Moving rows
+      href: features/move-rows.md
     - name: Clipboard
       href: features/clipboard.md
     - name: Export

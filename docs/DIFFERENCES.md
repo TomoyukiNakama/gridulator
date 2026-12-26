@@ -56,6 +56,15 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### 操作の違い
 
+- **行の移動（MoveRows）:**
+  - ドラッグ中、上流は空の行（placeholder）を入る位置に動かす。Gridulator はほかの行を動かさず、元の位置を薄くして、入る位置に線を描く。
+  - つまみの列（`RowHandle`）がないとき、上流は押してから 150 ms のタイマーでドラッグを始める。Gridulator は 150 ms 以上たってからの最初のマウスの移動で始める。つまみの列のセルでは、待たずに最初の移動で始める。
+  - 表の外までドラッグすると、1 段ずつスクロールする（上流はスクロールしない）。
+  - グループの見出しの下半分で離すと、そのグループの先頭に入る（上流はグループの最後に足す）。
+  - 固定した行とデータツリーの子の行は動かせない（上流はドラッグを始められ、次の再描画で元に戻ったり位置がずれたりする）。
+  - 元の位置で離したときと、動かした結果が同じ位置のときは、履歴に記録しない（上流は記録する）。
+  - 行の移動は、通知付きコレクション（`ItemsSource` など）に書き戻さない。表の行の順番だけが変わる。
+
 - **キーボードと固定した行:** 上流では固定した行にキーボードで移れない。Gridulator では矢印キーや Tab で移れる。
 - **セルの範囲選択（SelectRange）:**
   - 範囲の行の位置は、矢印キーと同じ順（固定した行 → 今のページの行）で数える。上流の範囲は固定した行を含められない。
@@ -148,7 +157,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### モジュールごと
 
-- **未着手:** MoveRows（行のドラッグ移動）、ResizeRows、ResponsiveLayout、Spreadsheet
+- **未着手:** ResizeRows、ResponsiveLayout、Spreadsheet
 - **移植しない:** Ajax（`HttpClient` を使う別の設計にする予定）、HtmlTableImport、Print、Comms（上流の内部用）
 - **一部だけ:**
   - Download: CSV、JSON、JSON Lines、HTML、xlsx。PDF はない（`GetExportList` で代わりに書く）。`downloadToTab`、`downloadEncoder`、`downloadComplete` イベント、表の設定の `downloadConfig`/`downloadRowRange`/`htmlOutputConfig`（メソッドの引数の `ExportOptions` で渡す）、`groupHeaderDownload`、`rowFormatterHtmlOutput` などの書き出し用の書式、列の `htmlOutput`/`titleHtmlOutput` はない
@@ -156,6 +165,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - Localize: `default` と `ja` だけ
   - SelectRange: `selectableRangeAutoFocus`、`selectableRangeBlurEditOnNavigate`/`selectableRangeCommitEditOnNavigate` はない。範囲の書き出しは `GetExportList`・`ToHtml`・`ToXlsx` の `ExportRowRange.Range` だけで、CSV/JSON（`ToCsv`/`ToJson`）とクリップボードの `clipboardCopyRowRange: "range"`（コピーの見出しや書式の設定）はない。コードから列を範囲の端にする `setBounds(column)` もない
   - DataLoader: ローカルのデータだけ（Ajax なし）
+  - MoveRows: ほかの表やコントロールとのやりとり（`movableRowsConnectedTables`、`movableRowsConnectedElements`、`movableRowsSender`、`movableRowsReceiver` と関係するイベント）、タッチでの移動
 
 ### 機能ごと
 
@@ -169,6 +179,9 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 ## 5. 上流と同じ動きの所（誤解しやすいもの）
 
 次の動きは上流と同じです。不具合に見えることがありますが、上流に合わせています。
+
+- **行の移動と並べ替え:** 行を動かしても並べ替え・絞り込みはやり直さない。次に並べ替えると、動かした行は並べ替えた順に戻る。
+- **コードからの行の移動:** `MoveRow` / `Row.Move` は履歴に入らず、`RowMoved` も起きない（上流の `row.move` も `moveRowActual` を直接呼ぶ）。ほかのグループへ動かすと、グループの列の値は変わる。
 
 - **並べ替え・絞り込みとページ:** 並べ替えや絞り込みをしても、今のページのまま。ページの数が減って今のページがなくなったときは、最後のページを出す。`PageLoaded` は起きない。
 - **1 ページ目に戻るとき:**

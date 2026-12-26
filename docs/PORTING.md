@@ -56,7 +56,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Localize | `localize` | 0 | 🟨 | LocalizeModule | default / ja のみ |
 | Menu | `menu` | 0 | ✅ | MenuModule (internal) / GridMenuItem / GridController | row/cell/header/group の Context・Click・DblClick メニューと headerMenu（見出しの左に ⋮ ボタンを GridPainter で描画、HeaderMenuIcon）。リストと関数形式（`*Function`、関数優先）。項目は label/LabelFunction・action・disabled/DisabledFunction・separator・submenu。MenuOpened/MenuClosed。表示は IGridHost.ShowMenu でネイティブメニュー（ContextMenuStrip / WPF ContextMenu / Avalonia ContextMenu）。差: 1 操作で開くのは 1 つ（セル→行、メニュー→ポップアップの順）、クリックのメニューを開いたら編集を始めない、Shift+F10/Apps キーで焦点セルのメニュー（上流なし）、label は HTML ではなく文字。未移植: tapHold、menuContainer（ネイティブメニューのため不要） |
 | MoveColumns | `moveColumn` | 0 | ✅ | GridController | ヘッダのドラッグ |
-| MoveRows | `moveRow` | 0 | ⬜ |  | 未着手 |
+| MoveRows | `moveRow` | 0 | 🟨 | MoveRowsModule (internal) / RowManager.MoveRow / GridController / GridPainter | movableRows、rowHandle、行のドラッグ（グループ間で値を合わせる）、rowMove の履歴、rowMoving/rowMoved/rowMoveCancelled、table.moveRow / row.move。未: 表どうしの接続（connectedTables/Elements, sender/receiver）、タッチ |
 | Mutator | `mutator` | 0 | ✅ | MutatorModule |  |
 | Page | `page` | 0 | ✅ | PageModule | ローカルのみ。カウンタ rows/pages |
 | Popup | `popup` | 0 | ✅ | PopupModule (internal) / GridController | row/cell/header/group の Context・Click・DblClick ポップアップと headerPopup（HeaderPopupIcon）。内容は HTML ではなく文字（固定の string または関数）か、関数が返す各 UI のコントロール（WinForms Control / WPF UIElement / Avalonia Control）。IGridHost.ShowPopup で light-dismiss のポップアップ。PopupOpened/PopupClosed。差: dblClickPopup はダブルクリックで開く（上流は cell-click に登録している誤り）。未移植: component.popup()（コードから開く）、表示位置の指定、onRendered、tapHold |

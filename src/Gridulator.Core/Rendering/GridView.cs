@@ -145,6 +145,25 @@ internal sealed class ColumnDragFeedback
     public double PointerX { get; internal set; }
 }
 
+/// <summary>A row being dragged to a new place (MoveRows), shown by the painter.</summary>
+internal sealed class RowDragFeedback
+{
+    /// <summary>The row being moved.</summary>
+    public Row Row { get; internal set; } = null!;
+
+    /// <summary>Pointer y; the dragged row follows it.</summary>
+    public double PointerY { get; internal set; }
+
+    /// <summary>Where the pointer was within the row when the drag started.</summary>
+    public double OffsetY { get; internal set; }
+
+    /// <summary>The display row the drop is next to, or null when the drop does not move the row.</summary>
+    public DisplayRow? Target { get; internal set; }
+
+    /// <summary>The drop goes below <see cref="Target"/> (else above).</summary>
+    public bool After { get; internal set; }
+}
+
 /// <summary>
 /// View state of a grid: viewport, scroll offsets, metrics, virtualization and hit testing.
 /// Platform controls own one, feed it size/scroll/measurer, and paint it with <see cref="GridPainter"/>.
@@ -391,6 +410,9 @@ internal sealed class GridView
 
     /// <summary>Column move/resize feedback, if dragging.</summary>
     public ColumnDragFeedback? ColumnDrag { get; internal set; }
+
+    /// <summary>Row move feedback, if dragging a row.</summary>
+    public RowDragFeedback? RowDrag { get; internal set; }
 
     /// <summary>True while the control has keyboard focus (focus outline is drawn only then). Losing it closes the page size list.</summary>
     public bool HasFocus

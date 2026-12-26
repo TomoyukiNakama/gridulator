@@ -66,6 +66,32 @@ public sealed class HistoryModule : GridModule
         return new GroupScope(this);
     }
 
+    /// <summary>Runs <paramref name="action"/> and returns the cell edits it made, without recording them.</summary>
+    internal object? CaptureEdits(Action action)
+    {
+        var saved = _group;
+        var depth = _groupDepth;
+        _group = new List<HistoryAction>();
+        _groupDepth = 1;
+        try
+        {
+            action();
+            return _group.Count > 0 ? _group : null;
+        }
+        finally
+        {
+            _group = saved;
+            _groupDepth = depth;
+        }
+    }
+
+    /// <summary>
+    /// Records a row move (upstream "rowMove"): the row's index in all rows before and after, with the cell edits that
+    /// changed its group values (from <see cref="CaptureEdits"/>), undone and redone in one step.
+    /// </summary>
+    internal void RecordRowMove(Row row, int from, int to, object? edits) =>
+        Record(new HistoryAction(HistoryActionType.RowMove, row) { Position = from, ToPosition = to, Edits = (List<HistoryAction>?)edits });
+
     private void EndGroup()
     {
         if (--_groupDepth > 0) return;
@@ -134,6 +160,10 @@ public sealed class HistoryModule : GridModule
                     var row = Table.AddRowInternal(action.Data!, null, null, recordHistory: false, exactIndex: action.Position);
                     Rebind(action.Row, row);
                     break;
+                case HistoryActionType.RowMove:
+                    Table.RowManager.MoveRowToIndex(action.Row, action.Position);
+                    if (action.Edits is not null) ReplayEdits(action, undo: true);
+                    break;
             }
         }, () => _index++);
         Changed?.Invoke(this, EventArgs.Empty);
@@ -162,6 +192,10 @@ public sealed class HistoryModule : GridModule
                     break;
                 case HistoryActionType.RowDelete:
                     Table.DeleteRowInternal(action.Row, recordHistory: false);
+                    break;
+                case HistoryActionType.RowMove:
+                    if (action.Edits is not null) ReplayEdits(action, undo: false);
+                    Table.RowManager.MoveRowToIndex(action.Row, action.ToPosition);
                     break;
             }
         }, () => _index--);
@@ -227,6 +261,7 @@ public sealed class HistoryModule : GridModule
         RowAdd,
         RowDelete,
         RangeEdit,
+        RowMove,
     }
 
     private sealed class HistoryAction
@@ -250,6 +285,8 @@ public sealed class HistoryModule : GridModule
         public object? Data { get; init; }
 
         public int Position { get; init; }
+
+        public int ToPosition { get; init; }
 
         public List<HistoryAction>? Edits { get; init; }
 

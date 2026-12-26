@@ -48,6 +48,7 @@ public sealed class GridTable
         ReactiveData = Add(new ReactiveDataModule(this));
         Menu = Add(new MenuModule(this));
         Popup = Add(new PopupModule(this));
+        MoveRows = Add(new MoveRowsModule(this));
         Images = new Rendering.ImageCache(this);
 
         _invalidateBlock++;
@@ -176,6 +177,8 @@ public sealed class GridTable
 
     /// <summary>Menus from the menu options (Tabulator "menu" module).</summary>
     internal MenuModule Menu { get; }
+
+    internal MoveRowsModule MoveRows { get; }
 
     /// <summary>Popups from the popup options (Tabulator "popup" module).</summary>
     internal PopupModule Popup { get; }
@@ -679,6 +682,42 @@ public sealed class GridTable
 
         return result;
     }
+
+    /// <summary>
+    /// Moves a row above or below another row (Tabulator <c>moveRow</c> / <c>row.move</c>). Moved into another group,
+    /// the row takes that group's values of the grouped fields. Works without <see cref="TableOptions.MovableRows"/>.
+    /// Like upstream, this is not recorded in the history and raises no <see cref="RowMoved"/>; sorting and filtering
+    /// are not run again (the next sort puts the row back in sorted order).
+    /// </summary>
+    /// <param name="row">The row to move.</param>
+    /// <param name="to">The row to move it next to.</param>
+    /// <param name="before">True to put it above <paramref name="to"/>, false (the default) below.</param>
+    /// <exception cref="ArgumentException">A row is not a data row of this table (child rows of a data tree cannot be moved).</exception>
+    public void MoveRow(Row row, Row to, bool before = false)
+    {
+        if (row is null) throw new ArgumentNullException(nameof(row));
+        if (to is null) throw new ArgumentNullException(nameof(to));
+        if (!RowManager.Rows.Contains(row)) throw new ArgumentException("The row is not a top-level row of this table.", nameof(row));
+        if (!RowManager.Rows.Contains(to)) throw new ArgumentException("The row is not a top-level row of this table.", nameof(to));
+        MoveRows.Move(row, to, after: !before);
+    }
+
+    /// <summary>The user started dragging a row (Tabulator <c>rowMoving</c>).</summary>
+    public event EventHandler<RowEventArgs>? RowMoving;
+
+    /// <summary>
+    /// The user dropped a dragged row and it was moved (Tabulator <c>rowMoved</c>). Not raised by <see cref="MoveRow"/>.
+    /// </summary>
+    public event EventHandler<RowEventArgs>? RowMoved;
+
+    /// <summary>The user dropped a dragged row where it does not move (Tabulator <c>rowMoveCancelled</c>).</summary>
+    public event EventHandler<RowEventArgs>? RowMoveCancelled;
+
+    internal void RaiseRowMoving(Row row) => RowMoving?.Invoke(this, new RowEventArgs(row));
+
+    internal void RaiseRowMoved(Row row) => RowMoved?.Invoke(this, new RowEventArgs(row));
+
+    internal void RaiseRowMoveCancelled(Row row) => RowMoveCancelled?.Invoke(this, new RowEventArgs(row));
 
     /// <summary>Deletes a row (Tabulator <c>row.delete</c>).</summary>
     public void DeleteRow(Row row) => DeleteRowInternal(row, recordHistory: true);

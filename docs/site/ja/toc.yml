@@ -50,6 +50,8 @@
       href: features/binding.md
     - name: 行の追加・削除・更新
       href: features/rows.md
+    - name: 行の移動
+      href: features/move-rows.md
     - name: クリップボード
       href: features/clipboard.md
     - name: 書き出し

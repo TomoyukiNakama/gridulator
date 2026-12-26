@@ -376,6 +376,22 @@ public static class DemoData
         table.Redraw();
     }
 
+    /// <summary>Lets rows be reordered by dragging the handle (≡) column added on the left.</summary>
+    public static void SetMovableRows(GridTable table, bool on)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        table.Options.MovableRows = on;
+        var columns = table.GetColumns(structured: true).Where(c => !c.IsRowHeader && !c.Definition.RowHandle).Select(c => c.Definition).ToList();
+        if (on)
+        {
+            // Rows are dragged by the cells of a column with RowHandle; the "handle" formatter draws the grip.
+            columns.Insert(0, new ColumnDefinition { RowHandle = true, Formatter = "handle", HeaderSort = false, Resizable = false, Frozen = true, Width = 30 });
+        }
+
+        table.SetColumns(columns);
+        table.Redraw();
+    }
+
     /// <summary>Turns on cell ranges and selects two of them (used for screenshots).</summary>
     public static void ShowRangeExample(GridTable table)
     {

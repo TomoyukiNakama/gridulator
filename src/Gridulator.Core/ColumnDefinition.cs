@@ -59,6 +59,12 @@ public class ColumnDefinition
     /// <summary>Relative shrink factor for fitColumns (<c>widthShrink</c>, default 0).</summary>
     public double WidthShrink { get; set; }
 
+    /// <summary>
+    /// With <see cref="TableOptions.MovableRows"/>, the cells of this column are the handles that rows are dragged by
+    /// (<c>rowHandle</c>). Usually combined with the <c>"handle"</c> formatter. Default false.
+    /// </summary>
+    public bool RowHandle { get; set; }
+
     /// <summary>Whether the user can resize the column (<c>resizable</c>).</summary>
     public bool Resizable { get; set; } = true;
 

@@ -58,6 +58,8 @@ public partial class MainWindow : Window
 
     private void OnProgressSlider(object sender, RoutedEventArgs e) => DemoData.SetProgressSlider(Table, IsOn(sender));
 
+    private void OnMoveRows(object sender, RoutedEventArgs e) => DemoData.SetMovableRows(Table, IsOn(sender));
+
     private void OnCellRanges(object sender, RoutedEventArgs e)
     {
         DemoData.SetCellRanges(Table, IsOn(sender));

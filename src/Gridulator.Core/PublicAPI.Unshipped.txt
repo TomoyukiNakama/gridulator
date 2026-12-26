@@ -1269,3 +1269,12 @@ Gridulator.GridTable.GroupDoubleClick -> System.EventHandler<Gridulator.GroupEve
 Gridulator.GridTable.GroupContextMenu -> System.EventHandler<Gridulator.GroupEventArgs!>?
 Gridulator.GridTable.GroupMouseEnter -> System.EventHandler<Gridulator.GroupEventArgs!>?
 Gridulator.GridTable.GroupMouseLeave -> System.EventHandler<Gridulator.GroupEventArgs!>?
+Gridulator.ColumnDefinition.RowHandle.get -> bool
+Gridulator.ColumnDefinition.RowHandle.set -> void
+Gridulator.GridTable.MoveRow(Gridulator.Row! row, Gridulator.Row! to, bool before = false) -> void
+Gridulator.GridTable.RowMoveCancelled -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.RowMoved -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.GridTable.RowMoving -> System.EventHandler<Gridulator.RowEventArgs!>?
+Gridulator.Row.Move(Gridulator.Row! to, bool before = false) -> void
+Gridulator.TableOptions.MovableRows.get -> bool
+Gridulator.TableOptions.MovableRows.set -> void

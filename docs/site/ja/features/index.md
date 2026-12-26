@@ -35,6 +35,7 @@
 
 - [データ連動](binding.md)
 - [行の追加・削除・更新](rows.md)
+- [行の移動](move-rows.md)
 - [クリップボード](clipboard.md)
 - [書き出し](export.md)
 - [取り込み](import.md)

@@ -52,6 +52,9 @@ public partial class App : Application
                 case "midnight":
                     table.Theme = Rendering.GridTheme.Midnight;
                     break;
+                case "moverows":
+                    DemoData.SetMovableRows(table, true);
+                    break;
                 case "ranges":
                     DemoData.ShowRangeExample(table);
                     break;

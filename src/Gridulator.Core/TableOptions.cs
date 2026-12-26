@@ -167,6 +167,15 @@ public class TableOptions
     /// </summary>
     public bool SelectableRangeFill { get; set; }
 
+    // ---- move rows ----
+
+    /// <summary>
+    /// Lets the user reorder rows by dragging them (<c>movableRows</c>). When a column has
+    /// <see cref="ColumnDefinition.RowHandle"/>, rows are dragged by the cells of that column; otherwise by pressing on
+    /// a row for a moment and then dragging. Default false.
+    /// </summary>
+    public bool MovableRows { get; set; }
+
     // ---- edit / history ----
 
     /// <summary>What starts editing (<c>editTriggerEvent</c>).</summary>

@@ -78,6 +78,9 @@ internal static class Snapshot
                 var tree = form.GridControl.Load(DemoData.CreateTreeOptions());
                 tree.GetRows()[0].TreeChildren[1].TreeCollapse();
                 break;
+            case "moverows":
+                DemoData.SetMovableRows(grid, true);
+                break;
             case "ranges":
                 DemoData.ShowRangeExample(grid);
                 break;

@@ -122,6 +122,11 @@ public sealed class Row : DisplayRow
     /// <summary>Deletes the row.</summary>
     public void Delete() => Table.DeleteRow(this);
 
+    /// <summary>Moves the row above or below another row (Tabulator <c>row.move</c>). See <see cref="GridTable.MoveRow"/>.</summary>
+    /// <param name="to">The row to move it next to.</param>
+    /// <param name="before">True to put it above <paramref name="to"/>, false (the default) below.</param>
+    public void Move(Row to, bool before = false) => Table.MoveRow(this, to, before);
+
     /// <summary>Selects the row.</summary>
     public void Select() => Table.Selection.Select(this);
 
