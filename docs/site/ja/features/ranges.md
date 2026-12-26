@@ -7,6 +7,7 @@
 - マウスのドラッグや、Shift キーと矢印キーで範囲を選びます。Ctrl キーを押しながら選ぶと、範囲をいくつも選べます。
 - 選んだ範囲を Ctrl+C でコピーし、Ctrl+V で範囲に貼り付けます。Delete キーで範囲の値を消すこともできます。
 - 列の見出しや行番号の列で、列全体や行全体を選べます。
+- 範囲の右下の点をドラッグして、値を隣のセルに広げられます。
 - 範囲を、コードから作ったり読んだり、範囲だけを書き出したりできます。範囲が変わったことを、イベントで知れます。
 
 範囲選択は、既定では使えません。`SelectableRange` を 1 以上にすると使えます。
@@ -100,6 +101,19 @@
 - 列のグループの見出しは書きません。
 - 範囲がないときは、行を書き出しません。CSV と JSON（`ToCsv`、`ToJson`）には、この設定はありません。
 
+### フィルハンドルで値を広げる
+
+`SelectableRangeFill` を `true` にすると、アクティブな範囲の右下に小さな点（**フィルハンドル**）が出ます。表計算ソフトと同じく、この点をドラッグすると、範囲の値を隣のセルに広げます。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/RangeExamples.cs#fill)]
+
+![2〜3 行目の分類を選び、右下に点が出た表](../images/features/range-fill.png)
+
+- 上下左右のどれか 1 つの向きにだけ広げます。マウスが縦と横の両方にはみ出したときは、遠く離れた向きです（同じなら縦）。
+- ドラッグ中は、広げる先が点線で囲まれます。マウスを離すと値が入り、広げた全体が 1 つの範囲になります。
+- 範囲の値を、模様のようにくり返して入れます。たとえば「1、2」の 2 つのセルを下へ広げると「1、2、1、2…」、上へ広げると「…2、1、2、1、2」です。数を 1 つずつ増やすことはしません。
+- 編集できないセル（`Editor` のない列など）には入れません。`History` が `true` なら、1 回の「元に戻す」で戻せます。値が変わると `RangeEdited` が起きます。
+
 ### 設定の一覧
 
 | `TableOptions` の設定 | 意味 | 既定値 |
@@ -110,6 +124,7 @@
 | `SelectableRangeInitializeDefault` | データを読み込んだとき、最初のセルを範囲にします。`false` なら、利用者が選ぶまで範囲はありません | `true` |
 | `SelectableRangeColumns` | 列の見出しのクリックで、列全体を選びます | `false` |
 | `SelectableRangeRows` | 表示している最初の列を行見出しにして、そのセルのクリックで行全体を選びます | `false` |
+| `SelectableRangeFill` | 範囲の右下にフィルハンドルを出します | `false` |
 | `RowHeader` | 左端に足す行見出しの列の設定（[列の設定](columns.md#行見出しの列)）。`null` なら足しません | `null` |
 
 範囲の色は `GridTheme` の `RangeBorder`（枠の線）、`RangeHeaderHighlightBackground` と `RangeHeaderHighlightText`（範囲がかかる列の見出しと行見出し）、`RangeHeaderSelectedBackground` と `RangeHeaderSelectedText`（全体を選んだ列の見出しと行見出し）で変えられます。範囲の中のセルの色は、行を選んだときと同じ `RowSelectedBackground` です。
@@ -156,4 +171,4 @@
 - Delete キー（`ClearValues()`）と貼り付けは、編集できないセルの値も変えます。編集できるセルだけを変えたいときは、コードから `SetData` か `Fill` を使ってください。
 - 消えた範囲（`IsRemoved` が `true`）のメソッドを呼ぶと、`InvalidOperationException` になります。
 - 列の見出しのクリックは、列を選んだうえで、並べ替えもします。`SelectableRangeColumns` を使う表では、列の `HeaderSort` を `false` にしてください。
-- 範囲の右下をドラッグして値を広げること（フィルハンドル）は、まだできません。
+- フィルハンドルの色は、範囲の枠と同じ `RangeBorder` です。フィルハンドルを表の外までドラッグすると、範囲のドラッグと同じく表がスクロールします。

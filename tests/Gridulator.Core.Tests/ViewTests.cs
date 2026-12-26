@@ -37,7 +37,9 @@ internal sealed class RecordingCanvas : IGridCanvas
 
     public void DrawPolygon(IReadOnlyList<GridPoint> points, GridColor color, double thickness) { }
 
-    public void FillEllipse(GridRect rect, GridColor color) { }
+    public List<(GridRect Rect, GridColor Color)> Ellipses { get; } = new();
+
+    public void FillEllipse(GridRect rect, GridColor color) => Ellipses.Add((rect, color));
 
     public void FillRoundedRectangle(GridRect rect, double radius, GridColor color) { }
 

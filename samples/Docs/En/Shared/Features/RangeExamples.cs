@@ -201,3 +201,41 @@ public sealed class RangeExport : DocExample
         return text.ToString();
     }
 }
+
+/// <summary>Range selection: fill cells with the fill handle.</summary>
+public sealed class RangeFill : DocExample
+{
+    public override string Name => "range-fill";
+
+    public override int Width => 500;
+
+    public override int Height => 200;
+
+    public override TableOptions CreateOptions()
+    {
+        // <fill>
+        var columns = ProductColumns();
+        columns[2].Editor = "input"; // Make the category column editable (cells that cannot be edited are not filled)
+
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = columns,
+            SelectableRange = int.MaxValue,
+            History = true,
+
+            // Show a dot at the bottom right of the range (the fill handle); drag it to fill cells
+            SelectableRangeFill = true,
+        };
+        // </fill>
+        return options;
+    }
+
+    // For the image: select the category of rows 2-3
+    public override void Prepare(GridTable table)
+    {
+        var rows = table.GetRows(RowRange.Display);
+        var category = table.GetColumn("Category")!;
+        table.SelectRange.ResetRanges().SetBounds(rows[1].GetCell(category), rows[2].GetCell(category));
+    }
+}

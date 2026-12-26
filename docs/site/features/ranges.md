@@ -7,6 +7,7 @@ Select rectangular ranges of cells, as in a spreadsheet.
 - Select a range by dragging the mouse, or with the Shift key and the arrow keys. Hold Ctrl to select more than one range.
 - Copy the selected range with Ctrl+C and paste into a range with Ctrl+V. The Delete key can clear the values of a range.
 - Select whole columns and rows with the column headers and a column of row numbers.
+- Drag the dot at the bottom right of a range to copy its values into the neighbouring cells.
 - Make and read ranges from code, and export only the range. Events tell you when a range changes.
 
 Range selection is off by default. Set `SelectableRange` to 1 or more to turn it on.
@@ -100,6 +101,19 @@ Set `ExportOptions.Range` of [Export](export.md) to `ExportRowRange.Range` to ex
 - Column group titles are not written.
 - Without a range, no rows are exported. CSV and JSON (`ToCsv`, `ToJson`) do not have this setting.
 
+### Filling cells with the fill handle
+
+Set `SelectableRangeFill` to `true` to show a small dot (the **fill handle**) at the bottom right corner of the active range. As in a spreadsheet, dragging the dot copies the values of the range into the neighbouring cells.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RangeExamples.cs#fill)]
+
+![A table with the category of rows 2 to 3 selected and a dot at the bottom right](../images/features/range-fill.png)
+
+- The fill grows in one direction only: up, down, left or right. When the mouse is outside the range both across and down, the direction it is further out wins (down or up when equal).
+- While dragging, the cells to fill have a dashed border. When the mouse is released, the values are written and the whole area becomes one range.
+- The values of the range repeat as a pattern. For example, filling the two cells "1, 2" down gives "1, 2, 1, 2...", and up gives "...2, 1, 2, 1, 2". Numbers are not counted up.
+- Cells that cannot be edited (columns without an `Editor`, for example) are not filled. When `History` is `true`, one undo restores them. `RangeEdited` is raised when values change.
+
 ### All settings
 
 | `TableOptions` setting | Meaning | Default |
@@ -110,6 +124,7 @@ Set `ExportOptions.Range` of [Export](export.md) to `ExportRowRange.Range` to ex
 | `SelectableRangeInitializeDefault` | When data is loaded, the first cell becomes the range. When `false`, there is no range until the user selects one | `true` |
 | `SelectableRangeColumns` | A click on a column header selects the whole column | `false` |
 | `SelectableRangeRows` | The first visible column becomes the row header; a click on its cells selects the whole row | `false` |
+| `SelectableRangeFill` | Shows the fill handle at the bottom right of the range | `false` |
 | `RowHeader` | Settings of a row header column added at the left edge ([Columns](columns.md#row-header-column)). `null` adds none | `null` |
 
 Change the range colors with `RangeBorder` (the border line), `RangeHeaderHighlightBackground` and `RangeHeaderHighlightText` (the headers of covered columns and the row headers of covered rows), and `RangeHeaderSelectedBackground` and `RangeHeaderSelectedText` (the headers of columns and rows selected whole) in `GridTheme`. Cells in a range use `RowSelectedBackground`, the color of selected rows.
@@ -156,4 +171,4 @@ The main members of a range (`CellRange`):
 - The Delete key (`ClearValues()`) and paste also change cells that cannot be edited. To change only editable cells, use `SetData` or `Fill` from code.
 - Calling a method of a removed range (`IsRemoved` is `true`) throws `InvalidOperationException`.
 - A click on a column header selects the column and also sorts it. On tables with `SelectableRangeColumns`, set `HeaderSort` of the columns to `false`.
-- Dragging the corner of a range to copy its values (a fill handle) is not supported yet.
+- The fill handle has the color of the range border, `RangeBorder`. Dragging it outside the table scrolls the table, as dragging a range does.

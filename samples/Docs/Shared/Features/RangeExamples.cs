@@ -195,3 +195,39 @@ public sealed class RangeExport : DocExample
         return text.ToString();
     }
 }
+
+/// <summary>セルの範囲選択: フィルハンドルで値を広げる。</summary>
+public sealed class RangeFill : DocExample
+{
+    public override string Name => "range-fill";
+
+    public override int Height => 200;
+
+    public override TableOptions CreateOptions()
+    {
+        // <fill>
+        var columns = ProductColumns();
+        columns[2].Editor = "input"; // 分類の列を編集できるようにする（編集できない列には入れない）
+
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = columns,
+            SelectableRange = int.MaxValue,
+            History = true,
+
+            // 範囲の右下に、ドラッグで値を広げる点（フィルハンドル）を出す
+            SelectableRangeFill = true,
+        };
+        // </fill>
+        return options;
+    }
+
+    // 画像のために、2〜3 行目の分類を選んだ状態を作る
+    public override void Prepare(GridTable table)
+    {
+        var rows = table.GetRows(RowRange.Display);
+        var category = table.GetColumn("Category")!;
+        table.SelectRange.ResetRanges().SetBounds(rows[1].GetCell(category), rows[2].GetCell(category));
+    }
+}

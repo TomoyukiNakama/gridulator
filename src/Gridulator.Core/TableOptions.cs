@@ -160,6 +160,13 @@ public class TableOptions
     /// </summary>
     public bool SelectableRangeRows { get; set; }
 
+    /// <summary>
+    /// Show a fill handle, a small dot at the bottom right corner of the active range (<c>selectableRangeFill</c>).
+    /// Dragging it down, up, left or right fills the cells passed over with the range's values, repeated as a pattern
+    /// (only cells that can be edited change; one undo restores them). Default false.
+    /// </summary>
+    public bool SelectableRangeFill { get; set; }
+
     // ---- edit / history ----
 
     /// <summary>What starts editing (<c>editTriggerEvent</c>).</summary>

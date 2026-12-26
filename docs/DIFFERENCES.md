@@ -74,6 +74,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - 列の見出しの上でドラッグして選んだときは、並べ替え（見出しのクリック）をしない。同じ見出しで押して離したときは、上流と同じく並べ替えもする。
   - `AddRange` と `CellRange.SetBounds` などのコードからの操作は、セルの位置そのままで範囲を作る。上流はマウスで最後に選んだ種類（行全体・列全体）を引き継ぎ、行見出しのセルから始めると次の列からにする。
   - 列全体を選んだ列の幅をそろえるのは、マウスで幅を変え終えたとき（上流は `column-resized` のたびで、コードからの幅の変更でもそろえる）。
+  - フィルハンドルを本体の外までドラッグすると、範囲のドラッグと同じく 1 段ずつスクロールして広げる（上流はセルの上でマウスを動かしたときだけ広がり、スクロールしない）。フィルハンドルは `GridPainter` が描く点（上流は範囲の div の中の div）。
 - **行見出しの列（`RowHeader`）:** 前に列を動かせない（上流は行見出しのドラッグだけを止める）。保存と復元（Persistence）では保存しない。貼り付け（"table" の位置合わせ）と取り込み（配列の位置合わせ）では数えない（上流は数えるので、値が 1 列ずれる）。
 - **固定した行からの範囲操作:** "range" の貼り付けと Shift+クリックの範囲選択は、矢印キーと同じ順（固定した行 → スクロールする行）でたどる。上流では固定した行から始められない。
 - **ヘッダフィルタの Esc:** 文字・リスト・tickCross のヘッダフィルタで Esc を押すと、開いたときの値に戻す（上流は何もしない）。
@@ -153,7 +154,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - Download: CSV、JSON、JSON Lines、HTML、xlsx。PDF はない（`GetExportList` で代わりに書く）。`downloadToTab`、`downloadEncoder`、`downloadComplete` イベント、表の設定の `downloadConfig`/`downloadRowRange`/`htmlOutputConfig`（メソッドの引数の `ExportOptions` で渡す）、`groupHeaderDownload`、`rowFormatterHtmlOutput` などの書き出し用の書式、列の `htmlOutput`/`titleHtmlOutput` はない
   - Import: CSV と JSON の文字と、値の配列だけ。xlsx の取り込み、`importFormat`（`SetData` に文字を渡す）、`importReader`、`importFileValidator`、`importChoose`/`importImporting` イベント、`mutatorImport` はない
   - Localize: `default` と `ja` だけ
-  - SelectRange: フィルハンドル（`selectableRangeFill`）、`selectableRangeAutoFocus`、`selectableRangeBlurEditOnNavigate`/`selectableRangeCommitEditOnNavigate` はない。範囲の書き出しは `GetExportList`・`ToHtml`・`ToXlsx` の `ExportRowRange.Range` だけで、CSV/JSON（`ToCsv`/`ToJson`）とクリップボードの `clipboardCopyRowRange: "range"`（コピーの見出しや書式の設定）はない。コードから列を範囲の端にする `setBounds(column)` もない
+  - SelectRange: `selectableRangeAutoFocus`、`selectableRangeBlurEditOnNavigate`/`selectableRangeCommitEditOnNavigate` はない。範囲の書き出しは `GetExportList`・`ToHtml`・`ToXlsx` の `ExportRowRange.Range` だけで、CSV/JSON（`ToCsv`/`ToJson`）とクリップボードの `clipboardCopyRowRange: "range"`（コピーの見出しや書式の設定）はない。コードから列を範囲の端にする `setBounds(column)` もない
   - DataLoader: ローカルのデータだけ（Ajax なし）
 
 ### 機能ごと

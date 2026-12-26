@@ -489,6 +489,104 @@ public sealed class SelectRangeModule : GridModule
 
     private static bool IsEmpty(object? value) => value is null || (value is string s && s.Length == 0);
 
+    // ---------------- fill handle (upstream FillHandle.js) ----------------
+
+    private RangeRect? _fillSource;
+    private int _fillRow;
+    private int _fillColumn;
+
+    /// <summary>The cell at the bottom right of the active range, where the fill handle is drawn; null when there is none.</summary>
+    internal Cell? FillHandleCell =>
+        Table.Options.SelectableRangeFill && IsEnabled && ActiveRange is { IsInitialized: true, IsRemoved: false } range
+            ? CellAt(range.Bottom, range.Right)
+            : null;
+
+    /// <summary>The cells a fill drag would cover (drawn with a dashed border), or null when no fill is in progress.</summary>
+    internal RangeRect? FillPreview { get; private set; }
+
+    /// <summary>The fill handle was pressed (upstream handleMouseDown): the active range is the source of the fill.</summary>
+    internal bool BeginFill()
+    {
+        if (FillHandleCell is null) return false;
+        var range = ActiveRange!;
+        _fillSource = new RangeRect(range.Top, range.Bottom, range.Left, range.Right);
+        _fillRow = range.Bottom;
+        _fillColumn = range.Right;
+        FillPreview = _fillSource;
+        Table.Invalidate(InvalidationKind.Render);
+        return true;
+    }
+
+    /// <summary>The pointer is over a cell while filling (upstream handleCellMouseMove).</summary>
+    internal void FillTo(Cell cell)
+    {
+        if (_fillSource is not { } source || cell.Column == RangeRowHeader) return;
+        var row = RowPosition(cell.Row);
+        var column = ColumnPosition(cell.Column);
+        if (row < 0 || column < 0 || (row == _fillRow && column == _fillColumn)) return;
+        _fillRow = row;
+        _fillColumn = column;
+        FillPreview = ExtendAlongAxis(source, row, column);
+        Table.Invalidate(InvalidationKind.Render);
+    }
+
+    /// <summary>
+    /// The button was released (upstream handleMouseUp): the ranges are replaced by one range over the filled cells, and
+    /// the source's values are written into it with <see cref="CellRange.SetData"/>.
+    /// </summary>
+    internal void EndFill()
+    {
+        if (_fillSource is not { } source) return;
+        var target = ExtendAlongAxis(source, _fillRow, _fillColumn);
+        var data = BuildFillData(source, _fillRow, _fillColumn);
+        _fillSource = null;
+        FillPreview = null;
+        Selecting = RangeSelecting.Cell;
+        ClearRanges();
+        var range = AddRange();
+        range.Set(target.Top, target.Left, target.Bottom, target.Right);
+        range.SetData(data);
+    }
+
+    /// <summary>
+    /// The cells a fill from <paramref name="source"/> covers when the pointer is over (<paramref name="row"/>,
+    /// <paramref name="column"/>). Like a spreadsheet, it grows along one axis only: the one the pointer is further out on
+    /// (rows when equal).
+    /// </summary>
+    internal static RangeRect ExtendAlongAxis(RangeRect source, int row, int column)
+    {
+        var rowDelta = row < source.Top ? source.Top - row : row > source.Bottom ? row - source.Bottom : 0;
+        var columnDelta = column < source.Left ? source.Left - column : column > source.Right ? column - source.Right : 0;
+        if (rowDelta > 0 && rowDelta >= columnDelta) return new RangeRect(Math.Min(source.Top, row), Math.Max(source.Bottom, row), source.Left, source.Right);
+        if (columnDelta > 0) return new RangeRect(source.Top, source.Bottom, Math.Min(source.Left, column), Math.Max(source.Right, column));
+        return source;
+    }
+
+    /// <summary>The values for every cell of the fill target, repeating the source as a pattern (also backwards, when filling up or left).</summary>
+    internal List<IReadOnlyList<object?>> BuildFillData(RangeRect source, int row, int column)
+    {
+        var target = ExtendAlongAxis(source, row, column);
+        var height = source.Bottom - source.Top + 1;
+        var width = source.Right - source.Left + 1;
+        var rows = RangeRows();
+        var columns = RangeColumns();
+        var data = new List<IReadOnlyList<object?>>();
+        for (var y = target.Top; y <= target.Bottom; y++)
+        {
+            var values = new List<object?>();
+            for (var x = target.Left; x <= target.Right; x++)
+            {
+                var sourceRow = source.Top + ((((y - source.Top) % height) + height) % height);
+                var sourceColumn = source.Left + ((((x - source.Left) % width) + width) % width);
+                values.Add(ValueOf(rows[sourceRow], columns[sourceColumn]));
+            }
+
+            data.Add(values);
+        }
+
+        return data;
+    }
+
     // ---------------- range list ----------------
 
     private CellRange AddRange()
@@ -531,6 +629,8 @@ public sealed class SelectRangeModule : GridModule
     private void SetDefaultRange()
     {
         Selecting = RangeSelecting.Cell;
+        _fillSource = null;
+        FillPreview = null;
         ClearRanges();
         if (Table.Options.SelectableRangeInitializeDefault) CreateDefaultRange();
         else SetActive(null);
@@ -573,6 +673,12 @@ public sealed class SelectRangeModule : GridModule
     }
 
     internal void RaiseEdited(CellRange range) => RangeEdited?.Invoke(this, new CellRangeEventArgs(range));
+}
+
+/// <summary>Range positions, as upstream's Rect: rows top to bottom and columns left to right, all inclusive.</summary>
+internal readonly record struct RangeRect(int Top, int Bottom, int Left, int Right)
+{
+    public bool Contains(int row, int column) => Top <= row && row <= Bottom && Left <= column && column <= Right;
 }
 
 /// <summary>What the last press selected (upstream SelectRange <c>selecting</c>).</summary>

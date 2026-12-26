@@ -363,6 +363,9 @@ public static class DemoData
         // Column headers select whole columns; a row number column selects whole rows (and its header every cell).
         table.Options.SelectableRangeColumns = on;
         table.Options.SelectableRangeRows = on;
+
+        // The dot at the bottom right of the range: drag it to fill neighbouring cells.
+        table.Options.SelectableRangeFill = on;
         table.Options.RowHeader = on
             ? new ColumnDefinition { Formatter = "rownum", HozAlign = HorizontalAlign.Center, HeaderSort = false, Resizable = false, Frozen = true, Width = 40 }
             : null;

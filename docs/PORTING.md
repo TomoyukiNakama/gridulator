@@ -71,7 +71,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Spreadsheet | `spreadsheet` | 0 | ⬜ |  |  |
 | Tooltip | `tooltip` | 0 | ✅ | GridView.GetTooltip + 各プラットフォームの標準ツールチップ | セル（関数 / `ColumnDefinition.ValueTooltip`=true 相当）、ヘッダ、ページボタン |
 | Validate | `validate` | 0 | ✅ | ValidateModule | blocking/highlight/manual |
-| SelectRange | `selectRange` | 1 | 🟡 | SelectRangeModule / CellRange / GridController / GridPainter | 1 段目: セルの範囲（クリック・Shift/Ctrl+クリック・ドラッグ、矢印・Shift/Ctrl/Ctrl+Shift+矢印、Tab の戻り位置、Enter で編集）、範囲のコピー・貼り付け（くり返し）、Delete/Backspace で消去、元に戻す（"rangeEdit"）、GetRanges/AddRange/GetRangesData、範囲の API、RangeAdded/Changed/Removed/Edited。2 段目: 列の見出し（selectableRangeColumns）・行見出し（selectableRangeRows）での列・行全体の選択と全選択、rowHeader の列、全体を選んだ列の幅そろえと移動、範囲の書き出し（ExportRowRange.Range）。未: フィルハンドル |
+| SelectRange | `selectRange` | 1 | 🟡 | SelectRangeModule / CellRange / GridController / GridPainter | 1 段目: セルの範囲（クリック・Shift/Ctrl+クリック・ドラッグ、矢印・Shift/Ctrl/Ctrl+Shift+矢印、Tab の戻り位置、Enter で編集）、範囲のコピー・貼り付け（くり返し）、Delete/Backspace で消去、元に戻す（"rangeEdit"）、GetRanges/AddRange/GetRangesData、範囲の API、RangeAdded/Changed/Removed/Edited。2 段目: 列の見出し（selectableRangeColumns）・行見出し（selectableRangeRows）での列・行全体の選択と全選択、rowHeader の列、全体を選んだ列の幅そろえと移動、範囲の書き出し（ExportRowRange.Range）。3 段目: フィルハンドル（selectableRangeFill）。未: selectableRangeAutoFocus、BlurEditOnNavigate/CommitEditOnNavigate |
 
 ## 上流との差・Gridulator 独自の動き（不具合修正で決めたもの）
 

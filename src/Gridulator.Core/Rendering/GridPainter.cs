@@ -80,8 +80,26 @@ internal static class GridPainter
             canvas.DrawText(view.Table.Options.Placeholder!, theme.CellFont.With(bold: true), theme.PlaceholderText, body.Deflate(10, 10), HorizontalAlign.Center, VerticalAlign.Middle);
         }
 
+        PaintFillHandle(canvas, view);
         canvas.PopClip();
     }
+
+    // Upstream .tabulator-range-fill-handle: a 6px dot in $rangeHandleColor centred on the bottom right corner of the
+    // active range. Drawn over the rows (it reaches 3px into the neighbouring cells), clipped like the corner cell.
+    private static void PaintFillHandle(IGridCanvas canvas, GridView view)
+    {
+        if (view.Table.SelectRange.FillHandleCell is not { } cell) return;
+        var rect = view.GetCellRect(cell);
+        if (rect.IsEmpty) return;
+        var handle = FillHandleRect(rect);
+        var scrolls = cell.Column.Frozen == FrozenSide.None;
+        if (scrolls) canvas.PushClip(view.ScrollingClip(handle.Y, handle.Height));
+        canvas.FillEllipse(handle, view.Theme.RangeBorder);
+        if (scrolls) canvas.PopClip();
+    }
+
+    /// <summary>Bounds of the fill handle for the bottom right cell of the active range.</summary>
+    internal static GridRect FillHandleRect(GridRect cellRect) => new(cellRect.Right - 4, cellRect.Bottom - 3, 6, 6);
 
     // Upstream draws the frozen rows in a holder inside the header, below the top calc row; they are styled by their
     // index among the frozen rows (rowManager.styleRow(row, i)).
@@ -103,6 +121,7 @@ internal static class GridPainter
         }
 
         canvas.FillRectangle(new GridRect(0, band.Bottom - 1, view.TableWidth, 1), theme.HeaderSeparator);
+        PaintFillHandle(canvas, view);
         canvas.PopClip();
     }
 
@@ -247,6 +266,29 @@ internal static class GridPainter
             if (row == range.Bottom) canvas.FillRectangle(new GridRect(rect.X, rect.Bottom - 1, rect.Width, 1), color);
             if (column == range.Left) canvas.FillRectangle(new GridRect(rect.X, rect.Y, 1, rect.Height), color);
             if (column == range.Right) canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), color);
+        }
+
+        // Upstream .tabulator-range-fill-preview: the cells a fill drag covers, with a dashed border.
+        if (select.FillPreview is { } p && p.Contains(row, column))
+        {
+            if (row == p.Top) DashedLine(canvas, rect.X, rect.Y, rect.Width, horizontal: true, color);
+            if (row == p.Bottom) DashedLine(canvas, rect.X, rect.Bottom - 1, rect.Width, horizontal: true, color);
+            if (column == p.Left) DashedLine(canvas, rect.X, rect.Y, rect.Height, horizontal: false, color);
+            if (column == p.Right) DashedLine(canvas, rect.Right - 1, rect.Y, rect.Height, horizontal: false, color);
+        }
+    }
+
+    // A 1px dashed line (3px on, 3px off), dashes aligned to the view so that they continue from cell to cell.
+    private static void DashedLine(IGridCanvas canvas, double x, double y, double length, bool horizontal, GridColor color)
+    {
+        var start = horizontal ? x : y;
+        var end = start + length;
+        for (var p = Math.Floor(start / 6) * 6; p < end; p += 6)
+        {
+            var a = Math.Max(p, start);
+            var b = Math.Min(p + 3, end);
+            if (b <= a) continue;
+            canvas.FillRectangle(horizontal ? new GridRect(a, y, b - a, 1) : new GridRect(x, a, 1, b - a), color);
         }
     }
 

@@ -116,6 +116,9 @@ internal enum GridCursor
 
     /// <summary>Move.</summary>
     Move,
+
+    /// <summary>Crosshair (the fill handle of a cell range).</summary>
+    Crosshair,
 }
 
 /// <summary>How an editor was left.</summary>

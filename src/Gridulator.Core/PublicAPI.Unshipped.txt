@@ -1256,3 +1256,5 @@ Gridulator.TableOptions.SelectableRangeRows.set -> void
 Gridulator.Modules.SelectRangeModule.SelectAll() -> Gridulator.Modules.CellRange!
 Gridulator.Modules.SelectRangeModule.SelectColumns(Gridulator.Column! first, Gridulator.Column? last = null) -> Gridulator.Modules.CellRange!
 Gridulator.Modules.SelectRangeModule.SelectRows(Gridulator.Row! first, Gridulator.Row? last = null) -> Gridulator.Modules.CellRange!
+Gridulator.TableOptions.SelectableRangeFill.get -> bool
+Gridulator.TableOptions.SelectableRangeFill.set -> void

@@ -864,6 +864,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
             GridCursor.Hand => Cursors.Hand,
             GridCursor.ResizeHorizontal => Cursors.SizeWE,
             GridCursor.Move => Cursors.SizeAll,
+            GridCursor.Crosshair => Cursors.Cross,
             _ => null,
         };
         if (Cursor != c) Cursor = c;

@@ -57,6 +57,7 @@ internal sealed class GridController
         Button,
         HeaderMenuButton,
         InCellDrag,
+        Fill,
     }
 
     /// <summary>The view.</summary>
@@ -101,6 +102,17 @@ internal sealed class GridController
         _pressX = x;
         _pressY = y;
         _pressClickCount = clickCount;
+
+        if (Ranges && IsOnFillHandle(x, y))
+        {
+            // Upstream FillHandle.handleMouseDown: the press starts a fill and does not reach the cell.
+            if (Table.Edit.EditingCell is not null && !FinishEditor()) return;
+            if (Table.SelectRange.BeginFill())
+            {
+                _pending = Pending.Fill;
+                return;
+            }
+        }
 
         switch (hit.Area)
         {
@@ -353,6 +365,14 @@ internal sealed class GridController
             return;
         }
 
+        if (primaryDown && _pending == Pending.Fill)
+        {
+            // Upstream the handle lies over the cells, so moving on the handle itself is not a move over a cell.
+            if (!IsOnFillHandle(x, y, 0) && DragCell(x, y, hit) is { } fillCell) Table.SelectRange.FillTo(fillCell);
+            _host.SetCursor(GridCursor.Crosshair);
+            return;
+        }
+
         if (primaryDown && _dragSelectLast is not null && hit.Row is { } overRow && overRow != _dragSelectLast)
         {
             Table.Selection.DragSelectLeave(_dragSelectLast);
@@ -360,29 +380,40 @@ internal sealed class GridController
             _dragSelectLast = overRow;
         }
 
-        UpdateHover(hit);
+        UpdateHover(hit, x, y);
     }
 
     // Dragging with the button held extends the active range to the cell under the pointer. Above or below the body
     // (or left or right of it) the view scrolls one step per move and the range follows the edge cell.
     private void DragRange(double x, double y, HitTestResult hit)
     {
-        var cell = hit.Cell;
-        if (cell is null)
-        {
-            var body = View.BodyRect;
-            if (body.IsEmpty) return;
-            var dy = y < body.Y ? -View.RowHeight : y >= body.Bottom ? View.RowHeight : 0;
-            var dx = x < body.X ? -48 : x >= body.Right ? 48 : 0;
-            if (dx != 0 || dy != 0) View.ScrollBy(dx, dy);
-            var cx = Math.Max(body.X + 1, Math.Min(body.Right - 1, x));
-            var cy = Math.Max(body.Y + 1, Math.Min(body.Bottom - 1, y));
-            cell = View.HitTest(cx, cy).Cell;
-            if (cell is null) return;
-        }
-
+        if (DragCell(x, y, hit) is not { } cell) return;
         if (cell != _pressCell) _rangeDragged = true;
         Table.SelectRange.DragTo(cell);
+    }
+
+    // The cell under the pointer while dragging a range or the fill handle; outside the body, the view scrolls one step
+    // and the cell at the nearest edge is used.
+    private Cell? DragCell(double x, double y, HitTestResult hit)
+    {
+        if (hit.Cell is { } cell) return cell;
+        var body = View.BodyRect;
+        if (body.IsEmpty) return null;
+        var dy = y < body.Y ? -View.RowHeight : y >= body.Bottom ? View.RowHeight : 0;
+        var dx = x < body.X ? -48 : x >= body.Right ? 48 : 0;
+        if (dx != 0 || dy != 0) View.ScrollBy(dx, dy);
+        var cx = Math.Max(body.X + 1, Math.Min(body.Right - 1, x));
+        var cy = Math.Max(body.Y + 1, Math.Min(body.Bottom - 1, y));
+        return View.HitTest(cx, cy).Cell;
+    }
+
+    // Over the fill handle of the active range (with SelectableRangeFill), where it is visible.
+    private bool IsOnFillHandle(double x, double y, double slop = 2)
+    {
+        if (Table.SelectRange.FillHandleCell is not { } cell) return false;
+        var rect = View.GetCellRect(cell);
+        if (rect.IsEmpty || !GridPainter.FillHandleRect(rect).Deflate(-slop, -slop).Contains(x, y)) return false;
+        return View.BodyRect.Contains(x, y) || View.FrozenRowsRect.Contains(x, y);
     }
 
     // A press on a column header with range selection (upstream handleColumnMouseDown). When columns can be moved and
@@ -402,7 +433,7 @@ internal sealed class GridController
         return true;
     }
 
-    private void UpdateHover(HitTestResult hit)
+    private void UpdateHover(HitTestResult hit, double x, double y)
     {
         var hoverRow = hit.Area is HitArea.Cell or HitArea.GroupHeader ? hit.DisplayRow : null;
         var hoverHeader = hit.Area == HitArea.Header ? hit.Column : null;
@@ -413,7 +444,7 @@ internal sealed class GridController
         View.HoverHeader = hoverHeader;
         View.HoverButton = hoverButton;
 
-        var cursor = hit.Area switch
+        var cursor = Ranges && IsOnFillHandle(x, y) ? GridCursor.Crosshair : hit.Area switch
         {
             HitArea.ColumnResizeHandle => GridCursor.ResizeHorizontal,
             HitArea.Header when hit.Column!.IsSortable => GridCursor.Hand,
@@ -526,6 +557,10 @@ internal sealed class GridController
                     CommitInCell(dragged);
                 }
 
+                return;
+
+            case Pending.Fill:
+                Table.SelectRange.EndFill();
                 return;
 
             case Pending.Resize:
