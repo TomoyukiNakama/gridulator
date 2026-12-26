@@ -127,13 +127,14 @@ If you register a formatter with the same name as a built-in one, it replaces th
 - HTML cannot be used. Formatters that return HTML (such as Tabulator formatters) do not work as they are. Rewrite them to return `CellContent`.
 - Writing a `Formatter` name that does not exist does not cause an error. The display is the same as `"plaintext"`.
   A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
-- Wrapping with `"textarea"` and others does not change the row height automatically. Only the part that fits in the current row height is visible. To make rows taller, set `TableOptions.RowHeight`.
+- A row grows to fit text wrapped by `"textarea"` or multiline `"json"`, and images from `"image"`. Other rows keep the normal height.
+  When `TableOptions.RowHeight` is set, every row has that height, and only the part that fits is visible.
 - `"image"` reads these sources: a file path on the PC (a relative path starts from the current directory), a `file://` URI, an `http://` or `https://` URL, and a `data:` URI with base64 content.
   - Images from `http://` and `https://` are downloaded in the background. The cell is empty until the download ends, and then the image appears.
   - When the image cannot be read, the source text is shown in gray.
   - Each image is read once per table. When the file or the image at the URL changes, it is not read again.
 - `width` and `height` of `"image"` are numbers (pixels). With only one of them, the other follows the shape of the image. With neither, the image is shown at its own size.
-  The row height does not grow to fit the image. An image that does not fit in the cell is made smaller, keeping its shape. To show large images, set `TableOptions.RowHeight`.
+  The row grows to fit the image. When `TableOptions.RowHeight` is set, an image that does not fit in the cell is made smaller, keeping its shape.
 - In `outputFormat` of `"datetime"`, `a` is replaced with AM/PM (`tt` in .NET). To show the letter `a`, put it in `'` quotes, like `'a'`.
 - With `"datetime"`, values that cannot be read as a date and time become empty (when `invalidPlaceholder` is not set).
 - The `"rownum"` number follows display order, so it changes when you sort or filter.

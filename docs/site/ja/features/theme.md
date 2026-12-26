@@ -103,8 +103,8 @@ WPF と Avalonia の大きさの単位と同じです。
 | `StripedRows` | 1 行おきに背景の色を変えるか | `true` |
 | `HoverHighlight` | マウスが乗っている行の色を変えるか | `true` |
 
-行の高さは、`CellFont` の高さと `CellPaddingY` から決まります。
-決まった高さにしたいときは、`TableOptions.RowHeight` を使います。
+行の高さは、`CellFont` の高さと `CellPaddingY` から決まります。折り返した文字や画像がある行は、それに合わせて高くなります。
+どの行も決まった高さにしたいときは、`TableOptions.RowHeight` を使います。
 
 `GridTheme.Midnight` は、`Background`、`Border`、見出し、行、グループ、集計、ページ切り替えの帯、並べ替えの三角、`PlaceholderText`、`Link` の色を暗い色にしたテーマです。
 文字と大きさは既定と同じです。

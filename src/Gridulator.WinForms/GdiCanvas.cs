@@ -44,6 +44,9 @@ internal sealed class GdiCanvas : IGridCanvas
     public double LineHeight(GridFont font) => _resources.LineHeight(font);
 
     /// <inheritdoc />
+    public double MeasureTextHeight(string text, GridFont font, double maxWidth) => _resources.MeasureTextHeight(text, font, maxWidth);
+
+    /// <inheritdoc />
     public void FillRectangle(GridRect rect, GridColor color)
     {
         if (color.IsTransparent || rect.Width <= 0 || rect.Height <= 0) return;
@@ -142,13 +145,7 @@ internal sealed class GdiCanvas : IGridCanvas
     }
 
     /// <inheritdoc />
-    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
-    {
-        var image = _resources.GetImage(key, data);
-        width = image?.Width ?? 0;
-        height = image?.Height ?? 0;
-        return image is not null;
-    }
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height) => _resources.TryGetImageSize(key, data, out width, out height);
 
     /// <inheritdoc />
     public void DrawImage(string key, byte[] data, GridRect bounds)
@@ -231,6 +228,24 @@ internal sealed class GdiResources : ITextMeasurer, IDisposable
         var f = GetFont(font);
         var family = f.FontFamily;
         return Math.Ceiling(f.Size * family.GetLineSpacing(f.Style) / family.GetEmHeight(f.Style));
+    }
+
+    /// <inheritdoc />
+    public double MeasureTextHeight(string text, GridFont font, double maxWidth)
+    {
+        if (string.IsNullOrEmpty(text)) return 0;
+        using var format = (StringFormat)StringFormat.GenericTypographic.Clone();
+        format.FormatFlags |= StringFormatFlags.MeasureTrailingSpaces;
+        return Math.Ceiling(_measureGraphics.MeasureString(text, GetFont(font), new SizeF((float)Math.Max(1, maxWidth), float.MaxValue), format).Height);
+    }
+
+    /// <inheritdoc />
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
+    {
+        var image = GetImage(key, data);
+        width = image?.Width ?? 0;
+        height = image?.Height ?? 0;
+        return image is not null;
     }
 
     /// <summary>Decodes (and caches by <paramref name="key"/>) the bytes of an image; null if GDI+ cannot read them.</summary>

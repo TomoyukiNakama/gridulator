@@ -132,11 +132,27 @@ public class ImageFormatterTests
     public async Task Real_http_download_from_a_local_server()
     {
         // The shared HttpClient (also on .NET Framework, where Core's netstandard2.0 build binds to System.Net.Http).
-        var port = new Random().Next(49152, 65000);
-        var prefix = $"http://localhost:{port}/";
-        using var listener = new System.Net.HttpListener();
-        listener.Prefixes.Add(prefix);
-        listener.Start();
+        // A random port can be in use: try others.
+        var random = new Random();
+        System.Net.HttpListener? started = null;
+        var prefix = "";
+        for (var attempt = 0; started is null; attempt++)
+        {
+            prefix = $"http://localhost:{random.Next(49152, 65000)}/";
+            var candidate = new System.Net.HttpListener();
+            candidate.Prefixes.Add(prefix);
+            try
+            {
+                candidate.Start();
+                started = candidate;
+            }
+            catch (System.Net.HttpListenerException) when (attempt < 20)
+            {
+                candidate.Close();
+            }
+        }
+
+        using var listener = started;
         var serve = Task.Run(() =>
         {
             var context = listener.GetContext();

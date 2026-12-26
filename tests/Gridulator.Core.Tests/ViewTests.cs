@@ -52,6 +52,8 @@ internal sealed class RecordingCanvas : IGridCanvas
 
     public void DrawImage(string key, byte[] data, GridRect bounds) => Images.Add((key, bounds));
 
+    public double MeasureTextHeight(string text, GridFont font, double maxWidth) => ApproximateTextMeasurer.Instance.MeasureTextHeight(text, font, maxWidth);
+
     public List<(string Key, GridRect Bounds)> Images { get; } = new();
 
     public void PushClip(GridRect rect)

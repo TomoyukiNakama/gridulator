@@ -47,6 +47,15 @@ internal interface ITextMeasurer
 
     /// <summary>Line height in DIPs.</summary>
     double LineHeight(GridFont font);
+
+    /// <summary>Height of <paramref name="text"/> wrapped at <paramref name="maxWidth"/>, as drawn with wrapping.</summary>
+    double MeasureTextHeight(string text, GridFont font, double maxWidth);
+
+    /// <summary>
+    /// Decodes an image (cached by <paramref name="key"/> until other <paramref name="data"/> is given for it) and
+    /// gets its size in pixels; returns false if the platform cannot decode it.
+    /// </summary>
+    bool TryGetImageSize(string key, byte[] data, out double width, out double height);
 }
 
 /// <summary>Approximate measurer used when no platform is attached (tests, headless).</summary>
@@ -66,4 +75,24 @@ internal sealed class ApproximateTextMeasurer : ITextMeasurer
 
     /// <inheritdoc />
     public double LineHeight(GridFont font) => Math.Ceiling(font.Size * 1.25);
+
+    /// <inheritdoc />
+    public double MeasureTextHeight(string text, GridFont font, double maxWidth)
+    {
+        if (string.IsNullOrEmpty(text)) return 0;
+        var lines = 0;
+        foreach (var line in text.Replace("\r\n", "\n").Split('\n'))
+        {
+            lines += maxWidth <= 0 ? 1 : Math.Max(1, (int)Math.Ceiling(MeasureWidth(line, font) / maxWidth));
+        }
+
+        return lines * LineHeight(font);
+    }
+
+    /// <inheritdoc />
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
+    {
+        width = height = 0;
+        return false;
+    }
 }

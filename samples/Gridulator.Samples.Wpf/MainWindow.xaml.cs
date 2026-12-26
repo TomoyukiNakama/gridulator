@@ -50,6 +50,8 @@ public partial class MainWindow : Window
 
     private void OnPaging(object sender, RoutedEventArgs e) => Table.Pages.SetEnabled(IsOn(sender));
 
+    private void OnNotes(object sender, RoutedEventArgs e) => DemoData.SetNotesVisible(Table, IsOn(sender));
+
     private void OnFreeze(object sender, RoutedEventArgs e) => DemoData.SetTopRowsFrozen(Table, IsOn(sender));
 
     private void OnFitData(object sender, RoutedEventArgs e)

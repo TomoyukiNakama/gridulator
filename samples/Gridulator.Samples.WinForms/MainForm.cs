@@ -38,6 +38,7 @@ public sealed class MainForm : Form
             _grid.Dock = on ? DockStyle.Left : DockStyle.Fill;
             _grid.AutoSize = on;
         }));
+        tools.Items.Add(Toggle("Show notes", on => DemoData.SetNotesVisible(Grid, on)));
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Add row", () =>
         {

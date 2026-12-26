@@ -158,6 +158,10 @@ internal sealed class GridView
     private double[] _frozenOffsets = { 0 };
     private readonly Dictionary<Column, double> _columnX = new();
     private bool _rowsDirty = true;
+
+    // Rows may carry Row.AutoHeight (see MeasureAutoHeights); text heights by (text, font, width).
+    private bool _hasAutoHeights;
+    private readonly Dictionary<(string Text, GridFont Font, double Width), double> _textHeights = new();
     private bool _columnsDirty = true;
     private bool _columnLayoutDirty = true;
     private bool _columnLayoutForced = true;
@@ -172,6 +176,12 @@ internal sealed class GridView
         Table = table ?? throw new ArgumentNullException(nameof(table));
         Table.Invalidated += (_, e) => OnInvalidated(e.Kind);
         Table.ScrollResetInternal += ResetScroll;
+
+        // A new value can need another row height; the repaint that follows the change measures it again.
+        Table.CellValueChangedInternal += _ =>
+        {
+            if (_hasAutoHeights) _rowsDirty = true;
+        };
     }
 
     /// <summary>The table.</summary>
@@ -510,11 +520,14 @@ internal sealed class GridView
             _columnLayoutDirty = false;
             _columnLayoutForced = false;
             _columnsDirty = true;
+            if (_hasAutoHeights) _rowsDirty = true; // wrapped text needs other heights at other widths
         }
 
         if (_rowsDirty)
         {
             _rows = Table.RowManager.DisplayRows;
+            _frozenRows = Table.FrozenRows.Rows.ToList();
+            MeasureAutoHeights(measurer);
             _rowIndex.Clear();
             _offsets = new double[_rows.Count + 1];
             double y = 0;
@@ -527,7 +540,6 @@ internal sealed class GridView
 
             _offsets[_rows.Count] = y;
 
-            _frozenRows = Table.FrozenRows.Rows.ToList();
             _frozenOffsets = new double[_frozenRows.Count + 1];
             y = 0;
             for (var i = 0; i < _frozenRows.Count; i++)
@@ -587,9 +599,73 @@ internal sealed class GridView
     {
         null => 0,
         { Height: { } h } => h,
+        { AutoHeight: { } a } => a,
         GroupRow => GroupRowHeight,
         _ => RowHeight,
     };
+
+    // Upstream Row.normalizeHeight(): without rowHeight a row is as tall as its tallest cell. Cells here are drawn
+    // one line high unless their content needs more: wrapped text (textarea, multiline json) and images. Only the
+    // columns that can produce such content are measured, so tables without them cost nothing.
+    // Differs from upstream: every row is measured when the rows change (upstream measures rows as they render).
+    private void MeasureAutoHeights(ITextMeasurer measurer)
+    {
+        var columns = Table.Options.RowHeight is null
+            ? Table.Columns.VisibleLeaves.Where(CanGrowRow).ToList()
+            : new List<Column>();
+        if (columns.Count == 0 && !_hasAutoHeights) return;
+        _hasAutoHeights = columns.Count > 0;
+        if (_textHeights.Count > 20000) _textHeights.Clear();
+        foreach (var row in _rows.Concat(_frozenRows))
+        {
+            if (row is not Row data) continue;
+            double needed = 0;
+            foreach (var column in columns)
+            {
+                var cell = data.GetCell(column);
+                if (cell is not null) needed = Math.Max(needed, MeasureCellHeight(cell, measurer));
+            }
+
+            data.AutoHeight = needed > RowHeight ? needed : null;
+        }
+    }
+
+    private static bool CanGrowRow(Column column)
+    {
+        var def = column.Definition;
+        if (def.FormatterFunction is not null) return true;
+        return def.Formatter is "textarea" or "json" or "image";
+    }
+
+    // The height the cell needs: content plus the padding, as RowHeight is a line plus the padding.
+    private double MeasureCellHeight(Cell cell, ITextMeasurer measurer)
+    {
+        var width = GetContentRect(new GridRect(0, 0, cell.Column.Width, RowHeight)).Width;
+        if (width <= 0) return 0;
+        double content;
+        switch (Table.Format.Format(cell))
+        {
+            case TextContent { Wrap: true } t when t.Text.Length > 0:
+                var font = Theme.CellFont.With(bold: t.Bold ? true : null, italic: t.Italic ? true : null);
+                var key = (t.Text, font, width);
+                if (!_textHeights.TryGetValue(key, out content))
+                {
+                    content = measurer.MeasureTextHeight(t.Text, font, width);
+                    _textHeights[key] = content;
+                }
+
+                break;
+            case ImageContent img:
+                if (Table.Images.Get(img.Source, out var bytes) != ImageLoadState.Loaded || bytes is null
+                    || !measurer.TryGetImageSize(img.Source, bytes, out var naturalWidth, out var naturalHeight)) return 0;
+                content = ImageCache.Fit(img.Width, img.Height, naturalWidth, naturalHeight, width, double.PositiveInfinity).Height;
+                break;
+            default:
+                return 0;
+        }
+
+        return Math.Ceiling(content + (2 * Theme.CellPaddingY) + 1);
+    }
 
     // ---- rows ----
 

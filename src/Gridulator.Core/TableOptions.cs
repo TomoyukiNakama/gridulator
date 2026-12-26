@@ -42,7 +42,12 @@ public class TableOptions
     /// <summary>Re-run the layout when new data is loaded (<c>layoutColumnsOnNewData</c>).</summary>
     public bool LayoutColumnsOnNewData { get; set; }
 
-    /// <summary>Fixed row height in DIPs; null uses the theme's height (<c>rowHeight</c>).</summary>
+    /// <summary>
+    /// Fixed row height in DIPs (<c>rowHeight</c>). When null, rows have the theme's height (a line of
+    /// <see cref="Rendering.GridTheme.CellFont"/> plus <see cref="Rendering.GridTheme.CellPaddingY"/>), and a row grows
+    /// when a cell needs more: text wrapped by the <c>textarea</c> or multiline <c>json</c> formatter, an image, or
+    /// such content returned by a <see cref="ColumnDefinition.FormatterFunction"/>.
+    /// </summary>
     public double? RowHeight { get; set; }
 
     /// <summary>Show the column headers (<c>headerVisible</c>).</summary>

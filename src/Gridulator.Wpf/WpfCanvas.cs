@@ -58,6 +58,9 @@ internal sealed class WpfCanvas : IGridCanvas
     public double LineHeight(GridFont font) => _resources.LineHeight(font);
 
     /// <inheritdoc />
+    public double MeasureTextHeight(string text, GridFont font, double maxWidth) => _resources.MeasureTextHeight(text, font, maxWidth);
+
+    /// <inheritdoc />
     public void FillRectangle(GridRect rect, GridColor color)
     {
         if (color.IsTransparent || rect.Width <= 0 || rect.Height <= 0) return;
@@ -138,13 +141,7 @@ internal sealed class WpfCanvas : IGridCanvas
     }
 
     /// <inheritdoc />
-    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
-    {
-        var image = _resources.Image(key, data);
-        width = image?.PixelWidth ?? 0;
-        height = image?.PixelHeight ?? 0;
-        return image is not null;
-    }
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height) => _resources.TryGetImageSize(key, data, out width, out height);
 
     /// <inheritdoc />
     public void DrawImage(string key, byte[] data, GridRect bounds)
@@ -219,6 +216,24 @@ internal sealed class WpfResources : ITextMeasurer
 
     /// <inheritdoc />
     public double LineHeight(GridFont font) => Math.Ceiling(Typeface(font).FontFamily.LineSpacing * font.Size);
+
+    /// <inheritdoc />
+    public double MeasureTextHeight(string text, GridFont font, double maxWidth)
+    {
+        if (string.IsNullOrEmpty(text)) return 0;
+        var ft = Format(text, font, Brushes.Black, PixelsPerDip);
+        ft.MaxTextWidth = Math.Max(1, maxWidth);
+        return Math.Ceiling(ft.Height);
+    }
+
+    /// <inheritdoc />
+    public bool TryGetImageSize(string key, byte[] data, out double width, out double height)
+    {
+        var image = Image(key, data);
+        width = image?.PixelWidth ?? 0;
+        height = image?.PixelHeight ?? 0;
+        return image is not null;
+    }
 
     /// <summary>Decodes (and caches by <paramref name="key"/>) the bytes of an image; null if WPF cannot read them.</summary>
     public BitmapSource? Image(string key, byte[] data)

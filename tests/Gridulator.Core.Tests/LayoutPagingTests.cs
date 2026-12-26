@@ -114,6 +114,8 @@ public class FitDataTableTests
 
         public void DrawImage(string key, byte[] data, GridRect bounds) { }
 
+        public double MeasureTextHeight(string text, GridFont font, double maxWidth) => ApproximateTextMeasurer.Instance.MeasureTextHeight(text, font, maxWidth);
+
         public void PushClip(GridRect rect) { }
 
         public void PopClip() { }

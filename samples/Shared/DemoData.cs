@@ -113,6 +113,16 @@ public static class DemoData
         buffer[offset + 3] = (byte)value;
     }
 
+    // Notes of different lengths for the "textarea" formatter: long ones wrap and make their row taller.
+    private static readonly string[] Notes =
+    {
+        "",
+        "Prefers email.",
+        "Joined the team in spring. Works on the reporting tools and the monthly figures, and helps new members get started.",
+        "Remote.",
+        "Line one of a note.\nLine two, after a line break.\nLine three.",
+    };
+
     /// <summary>Creates <paramref name="count"/> deterministic demo rows.</summary>
     public static List<Dictionary<string, object?>> CreateRows(int count = 1000)
     {
@@ -133,6 +143,7 @@ public static class DemoData
                 ["car"] = random.Next(3) != 0,
                 ["salary"] = Math.Round(20000 + (random.NextDouble() * 80000), 2),
                 ["avatar"] = Avatars[i % Avatars.Length],
+                ["notes"] = Notes[i % Notes.Length],
             });
         }
 
@@ -174,7 +185,15 @@ public static class DemoData
                 new("Avatar", "avatar")
                 {
                     // The "image" formatter: the value is a path or URL (here a data: URI). Not exported to CSV.
-                    HeaderMenu = HeaderMenu, Formatter = "image", HozAlign = HorizontalAlign.Center, Width = 70, HeaderSort = false, Download = false,
+                    // height 16 keeps the 24 px pictures within the normal row height (taller images make rows grow).
+                    HeaderMenu = HeaderMenu, Formatter = "image", FormatterParams = new ParamBag().With("height", 16),
+                    HozAlign = HorizontalAlign.Center, Width = 70, HeaderSort = false, Download = false,
+                },
+                new("Notes", "notes")
+                {
+                    // The "textarea" formatter wraps the text; the row grows to fit it (no RowHeight is set).
+                    // Hidden at first: the "Show notes" toggle shows it.
+                    HeaderMenu = HeaderMenu, Formatter = "textarea", Editor = "textarea", Width = 220, Visible = false, HeaderSort = false,
                 },
                 new("Progress", "progress")
                 {
@@ -258,6 +277,16 @@ public static class DemoData
         {
             foreach (var row in table.GetRows(RowRange.Display).Take(count).ToList()) row.Freeze();
         }
+    }
+
+    /// <summary>Shows or hides the Notes column (wrapped text that makes rows taller).</summary>
+    public static void SetNotesVisible(GridTable table, bool visible)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        var notes = table.GetColumn("notes");
+        if (notes is null) return;
+        if (visible) notes.Show();
+        else notes.Hide();
     }
 
     /// <summary>Switches between the demo layout (fit the columns to the width) and <see cref="LayoutMode.FitDataTable"/>.</summary>

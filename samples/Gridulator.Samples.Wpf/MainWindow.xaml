@@ -11,6 +11,7 @@
             <ToggleButton Content="日本語" Checked="OnLocale" Unchecked="OnLocale" x:Name="LocaleToggle" />
             <ToggleButton Content="Freeze top rows" Checked="OnFreeze" Unchecked="OnFreeze" x:Name="FreezeToggle" />
             <ToggleButton Content="Fit to data" Checked="OnFitData" Unchecked="OnFitData" x:Name="FitDataToggle" />
+            <ToggleButton Content="Show notes" Checked="OnNotes" Unchecked="OnNotes" x:Name="NotesToggle" />
             <Separator />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />

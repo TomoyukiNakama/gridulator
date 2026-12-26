@@ -67,8 +67,9 @@ internal sealed class ImageCache
     /// other follows the aspect ratio, none = the natural size.
     /// </summary>
     /// <remarks>
-    /// Differs from upstream: rows do not grow to fit the image (upstream calls row.normalizeHeight() when the image
-    /// loads), so an image larger than the content area is scaled down, keeping its aspect ratio, to fit in it.
+    /// Rows grow to fit images (upstream row.normalizeHeight() when the image loads), so <paramref name="maxHeight"/>
+    /// only limits an image when <see cref="TableOptions.RowHeight"/> fixes the row height; an image larger than the
+    /// content area is then scaled down, keeping its aspect ratio (upstream clips it).
     /// </remarks>
     internal static (double Width, double Height) Fit(double? width, double? height, double naturalWidth, double naturalHeight, double maxWidth, double maxHeight)
     {
@@ -130,7 +131,7 @@ internal sealed class ImageCache
         lock (_gate) Finish(entry, bytes);
 
         // Repaint on the UI thread (upstream: the img "load" event re-renders the row).
-        void Repaint() => _table.Invalidate(InvalidationKind.Render);
+        void Repaint() => _table.Invalidate(InvalidationKind.Rows); // Rows: the row can grow to the image
         if (_table.ReactiveData.PostToUi is { } post) post(Repaint);
     }
 

@@ -103,8 +103,8 @@ Font and size properties:
 | `StripedRows` | Whether to change the background color of every other row | `true` |
 | `HoverHighlight` | Whether to change the color of the row under the mouse | `true` |
 
-Row height is decided by the height of `CellFont` and `CellPaddingY`.
-For a fixed height, use `TableOptions.RowHeight`.
+Row height is decided by the height of `CellFont` and `CellPaddingY`. A row with wrapped text or an image is made taller to fit it.
+For a fixed height for every row, use `TableOptions.RowHeight`.
 
 `GridTheme.Midnight` is a theme with dark colors for `Background`, `Border`, the headers, rows, groups, calculations, pagination bar, sort triangles, `PlaceholderText` and `Link`.
 Fonts and sizes are the same as the default.

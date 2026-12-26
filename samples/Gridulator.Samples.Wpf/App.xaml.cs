@@ -30,6 +30,9 @@ public partial class App : Application
                     table.Pages.SetEnabled(true);
                     DemoData.SetTopRowsFrozen(table, true);
                     break;
+                case "notes":
+                    DemoData.SetNotesVisible(table, true);
+                    break;
                 case "fitdata":
                     DemoData.SetFitDataTable(table, true);
                     break;

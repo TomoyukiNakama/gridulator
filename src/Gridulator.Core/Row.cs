@@ -9,6 +9,12 @@ public abstract class DisplayRow
 
     /// <summary>Explicit height in DIPs, or null for the table default.</summary>
     public double? Height { get; set; }
+
+    /// <summary>
+    /// The height the content needs (wrapped text, images) when it is taller than the table default and
+    /// <see cref="TableOptions.RowHeight"/> is not set; computed by the view (upstream Row.normalizeHeight).
+    /// </summary>
+    internal double? AutoHeight { get; set; }
 }
 
 /// <summary>A data row.</summary>

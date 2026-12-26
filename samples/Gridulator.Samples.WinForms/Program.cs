@@ -52,6 +52,9 @@ internal static class Snapshot
                 grid.Pages.SetEnabled(true);
                 DemoData.SetTopRowsFrozen(grid, true);
                 break;
+            case "notes":
+                DemoData.SetNotesVisible(grid, true);
+                break;
             case "fitdata":
                 DemoData.SetFitDataTable(grid, true);
                 break;
