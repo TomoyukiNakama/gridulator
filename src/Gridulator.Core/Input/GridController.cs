@@ -128,7 +128,7 @@ internal sealed class GridController
             _pending = Pending.RowResize;
             _resizeRow = resizeRow;
             _resizeRowTop = RowViewTop(resizeRow);
-            _resizeStartHeight = View.GetRowHeight(resizeRow);
+            _resizeStartHeight = View.GetCellHeight(resizeRow);
             Table.RaiseRowResizing(resizeRow);
             if (Table.Options.ResizableRowGuide) View.RowResizeGuideY = _resizeRowTop + _resizeStartHeight;
             View.Invalidate();
@@ -193,6 +193,13 @@ internal sealed class GridController
                 {
                     // Upstream stops propagation on the tree control: it toggles without selecting or editing.
                     cell.Row.TreeToggle();
+                    return;
+                }
+
+                if (cell.Column.Definition.Formatter == ResponsiveLayoutModule.CollapseFormatter && Table.Options.ResponsiveLayout == ResponsiveLayoutMode.Collapse)
+                {
+                    // Upstream's toggle stops the click: it opens or closes the row's list without selecting or editing.
+                    Table.Responsive.Toggle(cell.Row);
                     return;
                 }
 
@@ -454,7 +461,7 @@ internal sealed class GridController
         var hit = View.HitTest(x, y);
         if (hit.Area is not (HitArea.Cell or HitArea.GroupHeader) || hit.DisplayRow is not { } over) return null;
         var top = RowViewTop(over);
-        var bottom = top + View.GetRowHeight(over);
+        var bottom = top + View.GetCellHeight(over);
         if (over is Row row && y >= bottom - RowResizeHandle) return row;
         if (y < top + RowResizeHandle)
         {

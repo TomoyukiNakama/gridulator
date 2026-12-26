@@ -29,6 +29,8 @@ internal static class ColumnLayout
 
         if (mode == LayoutMode.FitColumns)
         {
+            // Upstream fitColumns calls responsiveLayout.update(), which compares getFlexBaseWidth() with the table width.
+            if (table.Responsive.Update(tableWidth, () => FlexBaseWidth(table.Columns.VisibleLeaves, tableWidth))) columns = table.Columns.VisibleLeaves;
             FitColumns(table, columns, tableWidth, measurer);
             return;
         }
@@ -46,6 +48,22 @@ internal static class ColumnLayout
             if (c.WidthFixed) continue;
             if (force || c.Width <= 0 || (followPercent && c.Definition.Width is { IsPercent: true }))
                 c.Width = InitialWidth(table, c, basis, measurer);
+        }
+
+        // Upstream fitData / fitDataGeneral / fitDataStretch call responsiveLayout.update() after sizing the columns
+        // (fitDataStretch with the last column at its data width).
+        if (table.Options.ResponsiveLayout != ResponsiveLayoutMode.None || table.Responsive.HiddenColumns.Count > 0)
+        {
+            if (mode == LayoutMode.FitDataStretch && columns.Count > 0 && !columns[columns.Count - 1].WidthFixed)
+                columns[columns.Count - 1].Width = InitialWidth(table, columns[columns.Count - 1], basis, measurer);
+            if (table.Responsive.Update(tableWidth, () => table.Columns.VisibleLeaves.Sum(c => c.Width)))
+            {
+                columns = table.Columns.VisibleLeaves;
+                foreach (var c in columns)
+                {
+                    if (!c.WidthFixed && c.Width <= 0) c.Width = InitialWidth(table, c, basis, measurer);
+                }
+            }
         }
 
         if (mode == LayoutMode.FitDataStretch && columns.Count > 0)
@@ -150,6 +168,11 @@ internal static class ColumnLayout
         ImageContent i => i.Width ?? 50,
         _ => 0,
     };
+
+    // Upstream ColumnManager.getFlexBaseWidth: the width the visible columns need at least (their set width or their
+    // minimum width, whichever is larger).
+    private static double FlexBaseWidth(IReadOnlyList<Column> columns, double totalWidth) =>
+        columns.Sum(c => Math.Max(c.Definition.Width is { } w ? w.Resolve(totalWidth) : 0, c.MinWidth));
 
     private static void FitColumns(GridTable table, IReadOnlyList<Column> columns, double totalWidth, ITextMeasurer measurer)
     {

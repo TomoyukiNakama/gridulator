@@ -228,3 +228,35 @@ public sealed class LayoutResizableRows : DocExample
         // </row-resized>
     }
 }
+
+/// <summary>列の幅とレイアウト: 入らない列を隠して、行の下に並べる。</summary>
+public sealed class LayoutResponsive : DocExample
+{
+    public override string Name => "layout-responsive";
+
+    public override int Width => 360;
+
+    public override int Height => 260;
+
+    public override TableOptions CreateOptions()
+    {
+        // <responsive>
+        var columns = ProductColumns();
+        columns[1].Responsive = 0; // 商品名は隠さない
+        columns[2].Responsive = 2; // 分類を最初に隠す
+
+        // 行ごとに、隠した列の一覧を開け閉めするボタンの列（列が隠れている間だけ出る）
+        columns.Insert(0, new ColumnDefinition { Formatter = "responsiveCollapse", Responsive = 0, HeaderSort = false, Width = 30 });
+
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = columns,
+
+            // 表の幅に入らない列を隠し、その値を行の下に並べる
+            ResponsiveLayout = ResponsiveLayoutMode.Collapse,
+        };
+        // </responsive>
+        return options;
+    }
+}

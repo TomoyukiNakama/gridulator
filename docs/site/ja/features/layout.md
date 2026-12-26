@@ -7,6 +7,7 @@
 - 利用者は、見出しの右端をドラッグして列の幅を変えられます。ダブルクリックすると、値に合わせた幅に戻ります。
 - 設定すると、利用者は見出しをドラッグして列の順を変えられます。
 - 設定すると、利用者は行の下の境目をドラッグして、行の高さを変えられます。
+- 表の幅に入らない列を自動で隠せます。隠した列の値は、行の下に並べることもできます。
 - コードから、列の追加、削除、移動、幅の変更、表示の切り替えができます。
 
 ## 最小のコード
@@ -119,6 +120,26 @@
 
 `Movable = false` の列は、ドラッグしても動きません。ほかの列をその前後に置くことはできます。
 列グループの見出しをドラッグすると、グループごと動きます。
+
+### 表の幅に入らない列を隠す
+
+`ResponsiveLayout` を設定すると、列が表の幅に入らないあいだ、列を 1 つずつ隠します。表が広がって入るようになると、隠した列をまた出します。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/LayoutExamples.cs#responsive)]
+
+![幅の狭い表。分類と在庫の列が隠れ、その値が各行の下に並んでいる](../images/features/layout-responsive.png)
+
+| 設定 | 意味 | 既定値 |
+|---|---|---|
+| `TableOptions.ResponsiveLayout` | `None`: 隠さない。`Hide`: 入らない列を隠す。`Collapse`: 隠して、その値を行の下に並べる | `ResponsiveLayoutMode.None` |
+| `TableOptions.ResponsiveLayoutCollapseStartOpen` | `Collapse` のとき、行の下の一覧を最初から開いておくか | `true` |
+| `TableOptions.ResponsiveLayoutCollapseUseFormatters` | `Collapse` のとき、一覧の値を列の書式（`Formatter`）で描くか。`false` なら値をそのまま文字にします | `true` |
+| `ColumnDefinition.Responsive` | 隠す順番。数の大きい列から隠します。同じ数なら右の列からです。`0` の列は隠しません | `1` |
+
+- 書式 `"responsiveCollapse"` の列は、行ごとの開け閉めのボタン（＋／－）になります。この列は、隠した列があるあいだだけ表示されます。ボタンを押すと、その行の一覧が開いたり閉じたりします。
+- 一覧に並ぶのは、見出しの文字（`Title`）と `Field` のある列だけです。
+- `FitColumns` では、各列の幅（`Width` か `MinWidth` の大きい方）の合計が表に入らないときに隠します。ほかのレイアウトでは、今の列の幅の合計で決めます。
+- 隠すときと出すときに、`ColumnVisibilityChanged` が起きます。コードから `Show()` や `Hide()` を呼んだ列は、その後は自動では隠したり出したりしません。
 
 ### 利用者が行の高さを変える
 

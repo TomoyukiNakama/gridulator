@@ -65,6 +65,12 @@ public class ColumnDefinition
     /// </summary>
     public bool RowHandle { get; set; }
 
+    /// <summary>
+    /// With <see cref="TableOptions.ResponsiveLayout"/>, the order in which columns are hidden when they do not fit
+    /// (<c>responsive</c>): higher numbers are hidden first, 0 is never hidden. Default 1.
+    /// </summary>
+    public int Responsive { get; set; } = 1;
+
     /// <summary>Whether the user can resize the column (<c>resizable</c>).</summary>
     public bool Resizable { get; set; } = true;
 

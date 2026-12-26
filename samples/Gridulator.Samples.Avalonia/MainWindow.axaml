@@ -22,6 +22,7 @@
             <ToggleButton Content="Cell ranges" IsCheckedChanged="OnCellRanges" />
             <ToggleButton Content="Move rows" IsCheckedChanged="OnMoveRows" />
             <ToggleButton Content="Resize rows" IsCheckedChanged="OnResizeRows" />
+            <ToggleButton Content="Responsive" IsCheckedChanged="OnResponsive" />
             <Button Content="Add row" Click="OnAddRow" />
             <Button Content="Delete selected" Click="OnDeleteSelected" />
             <Button Content="Undo" Click="OnUndo" />

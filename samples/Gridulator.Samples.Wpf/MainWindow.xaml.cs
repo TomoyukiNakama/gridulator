@@ -60,6 +60,8 @@ public partial class MainWindow : Window
 
     private void OnResizeRows(object sender, RoutedEventArgs e) => Table.Options.ResizableRows = IsOn(sender);
 
+    private void OnResponsive(object sender, RoutedEventArgs e) => DemoData.SetResponsive(Table, IsOn(sender));
+
     private void OnMoveRows(object sender, RoutedEventArgs e) => DemoData.SetMovableRows(Table, IsOn(sender));
 
     private void OnCellRanges(object sender, RoutedEventArgs e)

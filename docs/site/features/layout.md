@@ -7,6 +7,7 @@
 - The user can change a column width by dragging the right edge of the header. Double-clicking returns it to a width that fits the values.
 - If you turn it on, the user can change the column order by dragging the headers.
 - If you turn it on, the user can change the height of a row by dragging its bottom edge.
+- Columns that do not fit the table width can be hidden automatically. The values of hidden columns can be listed under each row.
 - From code, you can add, delete and move columns, change their widths, and show or hide them.
 
 ## Minimal code
@@ -119,6 +120,26 @@ While dragging, a line shows where the column will be placed.
 
 A column with `Movable = false` does not move when dragged. Other columns can still be placed before or after it.
 Dragging a column group header moves the whole group.
+
+### Hiding columns that do not fit
+
+With `ResponsiveLayout` set, columns are hidden one by one while they do not fit the table width. When the table gets wider and they fit again, the hidden columns come back.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/LayoutExamples.cs#responsive)]
+
+![A narrow table. The category and stock columns are hidden, and their values are listed under each row](../images/features/layout-responsive.png)
+
+| Setting | Meaning | Default |
+|---|---|---|
+| `TableOptions.ResponsiveLayout` | `None`: do not hide. `Hide`: hide the columns that do not fit. `Collapse`: hide them and list their values under each row | `ResponsiveLayoutMode.None` |
+| `TableOptions.ResponsiveLayoutCollapseStartOpen` | With `Collapse`, whether the list under each row starts open | `true` |
+| `TableOptions.ResponsiveLayoutCollapseUseFormatters` | With `Collapse`, whether the values in the list are drawn with the column's `Formatter`. With `false`, the values are shown as plain text | `true` |
+| `ColumnDefinition.Responsive` | The order of hiding. Columns with higher numbers are hidden first; with the same number, the right-most first. Columns with `0` are never hidden | `1` |
+
+- A column with the `"responsiveCollapse"` formatter shows a button (+/-) on each row. The column is shown only while columns are hidden. Pressing the button opens or closes the list of that row.
+- The list contains only the columns that have a header text (`Title`) and a `Field`.
+- With `FitColumns`, columns are hidden when the total of their widths (the larger of `Width` and `MinWidth`) does not fit. With the other layouts, the current column widths are used.
+- `ColumnVisibilityChanged` is raised when a column is hidden or shown. A column that you show or hide from code with `Show()` or `Hide()` is no longer hidden or shown automatically.
 
 ### Changing row heights as a user
 

@@ -75,7 +75,8 @@ The second argument of the event is the URL text. Your app decides whether to op
 | `"image"` | Shows an image, using the value as a file path or URL | `urlPrefix`, `urlSuffix` (text added before and after the value), `width`, `height` |
 | `"buttonTick"` | Always shows a check mark. The value is not used | |
 | `"buttonCross"` | Always shows a cross. The value is not used | |
-| `"handle"` | Shows a three-line mark. The value is not used | |
+| `"handle"` | Shows a three-line mark. The value is not used. Use it for the column rows are dragged by ([Moving rows](move-rows.md)) | |
+| `"responsiveCollapse"` | Shows a round button (+/-) that opens and closes the list of hidden columns. The value is not used ([Column width and layout](layout.md#hiding-columns-that-do-not-fit)) | |
 | `"rowSelection"` | Shows a check box to select the row. When `TableOptions.SelectableRows = true`, clicking it selects the row | |
 
 Write colors as a name like `"red"`, as `"#rrggbb"`, or as `"rgb(r, g, b)"`.
@@ -139,7 +140,7 @@ If you register a formatter with the same name as a built-in one, it replaces th
 - With `"datetime"`, values that cannot be read as a date and time become empty (when `invalidPlaceholder` is not set).
 - The `"rownum"` number follows display order, so it changes when you sort or filter.
 - In editable cells, a click starts editing, so clicking a link does not raise `LinkClicked`.
-- `"handle"` only shows a mark. Moving rows by dragging is not supported.
+- `"handle"` only shows a mark. To let rows be dragged, also set `RowHandle = true` on the column ([Moving rows](move-rows.md)).
 - When the column width is fitted to the values, the width of the text after the formatter is measured. Shape formatters are measured with a fixed width (16 per star, and so on).
 - Formatter functions are called every time the table is drawn. Do not do heavy work in them.
 - `FormatModule.Formatters` is shared by the whole app. Register formatters before you create tables.

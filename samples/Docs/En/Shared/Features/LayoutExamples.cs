@@ -228,3 +228,35 @@ public sealed class LayoutResizableRows : DocExample
         // </row-resized>
     }
 }
+
+/// <summary>Column width and layout: hide columns that do not fit and list them under the rows.</summary>
+public sealed class LayoutResponsive : DocExample
+{
+    public override string Name => "layout-responsive";
+
+    public override int Width => 360;
+
+    public override int Height => 260;
+
+    public override TableOptions CreateOptions()
+    {
+        // <responsive>
+        var columns = ProductColumns();
+        columns[1].Responsive = 0; // Never hide the name
+        columns[2].Responsive = 2; // Hide the category first
+
+        // A column of buttons that open and close the list of hidden columns of each row (shown only while columns are hidden)
+        columns.Insert(0, new ColumnDefinition { Formatter = "responsiveCollapse", Responsive = 0, HeaderSort = false, Width = 30 });
+
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = columns,
+
+            // Hide the columns that do not fit the table width, and list their values under each row
+            ResponsiveLayout = ResponsiveLayoutMode.Collapse,
+        };
+        // </responsive>
+        return options;
+    }
+}

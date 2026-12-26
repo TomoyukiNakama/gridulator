@@ -55,6 +55,9 @@ public partial class App : Application
                 case "moverows":
                     DemoData.SetMovableRows(table, true);
                     break;
+                case "responsive":
+                    DemoData.SetResponsive(table, true);
+                    break;
                 case "ranges":
                     DemoData.ShowRangeExample(table);
                     break;

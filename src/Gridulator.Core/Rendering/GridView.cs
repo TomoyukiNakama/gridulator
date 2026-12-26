@@ -447,7 +447,9 @@ internal sealed class GridView
         ViewportWidth = Math.Max(0, width);
         ViewportHeight = Math.Max(0, height);
         OuterWidth = outerWidth;
-        if (widthChanged && Table.Options.Layout is LayoutMode.FitColumns or LayoutMode.FitDataStretch or LayoutMode.FitDataFill or LayoutMode.FitDataTable)
+        // Upstream's responsive layout updates on every table redraw (resize), whatever the layout mode.
+        if (widthChanged && (Table.Options.Layout is LayoutMode.FitColumns or LayoutMode.FitDataStretch or LayoutMode.FitDataFill or LayoutMode.FitDataTable
+            || Table.Options.ResponsiveLayout != ResponsiveLayoutMode.None))
             _columnLayoutDirty = true;
         _columnsDirty = true;
         Update();
@@ -551,6 +553,17 @@ internal sealed class GridView
                 || Table.Options.Layout is LayoutMode.FitColumns or LayoutMode.FitDataStretch)
             {
                 ColumnLayout.Apply(Table, width, measurer, _columnLayoutForced, PercentBaseWidth);
+                if (Table.Responsive.Changed)
+                {
+                    // The responsive layout showed or hid columns: other columns, other row heights (collapse lists).
+                    Table.Responsive.Changed = false;
+                    _rowsDirty = true;
+                    if (_focusedCell is { } focused && !Table.Columns.VisibleLeaves.Contains(focused.Column))
+                    {
+                        _focusedCell = null;
+                        Table.RaiseFocusedCellChanged(focused, null);
+                    }
+                }
             }
 
             _lastLayoutWidth = width;
@@ -565,6 +578,7 @@ internal sealed class GridView
         {
             _rows = Table.RowManager.DisplayRows;
             _frozenRows = Table.FrozenRows.Rows.ToList();
+            CollapsedColumns = Table.Responsive.CollapsedColumns;
             MeasureAutoHeights(measurer);
             _rowIndex.Clear();
             _offsets = new double[_rows.Count + 1];
@@ -632,8 +646,11 @@ internal sealed class GridView
         }
     }
 
-    /// <summary>Height of a display row.</summary>
-    public double GetRowHeight(DisplayRow row) => row switch
+    /// <summary>Height of a display row, with the list of hidden columns under it (responsive collapse).</summary>
+    public double GetRowHeight(DisplayRow row) => row is Row data ? GetCellHeight(data) + CollapseHeight(data) : GetCellHeight(row);
+
+    /// <summary>Height of the cells of a display row (the row without the list of hidden columns).</summary>
+    public double GetCellHeight(DisplayRow row) => row switch
     {
         null => 0,
         { Height: { } h } => h,
@@ -641,6 +658,16 @@ internal sealed class GridView
         GroupRow => GroupRowHeight,
         _ => RowHeight,
     };
+
+    // Upstream .tabulator-responsive-collapse: 5px padding and a border above and below, around a table of title and value.
+    internal const double CollapsePadding = 5;
+
+    /// <summary>The columns listed under each row in responsive collapse mode (updated with the rows).</summary>
+    internal IReadOnlyList<Column> CollapsedColumns { get; private set; } = Array.Empty<Column>();
+
+    /// <summary>Height of the list of hidden columns under a row, 0 when there is none or it is closed.</summary>
+    internal double CollapseHeight(Row row) =>
+        CollapsedColumns.Count == 0 || !Table.Responsive.IsOpen(row) ? 0 : (CollapsedColumns.Count * RowHeight) + (2 * CollapsePadding) + 1;
 
     // Upstream Row.normalizeHeight(): without rowHeight a row is as tall as its tallest cell. Cells here are drawn
     // one line high unless their content needs more: wrapped text (textarea, multiline json) and images. Only the
@@ -834,10 +861,10 @@ internal sealed class GridView
     {
         if (cell is null) throw new ArgumentNullException(nameof(cell));
         var i = IndexOf(cell.Row);
-        if (i >= 0) return new GridRect(GetColumnViewX(cell.Column), GetRowViewTop(i), cell.Column.Width, GetRowHeight(cell.Row));
+        if (i >= 0) return new GridRect(GetColumnViewX(cell.Column), GetRowViewTop(i), cell.Column.Width, GetCellHeight(cell.Row));
         var f = FrozenIndexOf(cell.Row);
         if (f < 0) return default;
-        return new GridRect(GetColumnViewX(cell.Column), GetFrozenRowViewTop(f), cell.Column.Width, GetRowHeight(cell.Row));
+        return new GridRect(GetColumnViewX(cell.Column), GetFrozenRowViewTop(f), cell.Column.Width, GetCellHeight(cell.Row));
     }
 
     /// <summary>A cell's content area: the cell minus padding and its right border (what formatters draw into).</summary>
@@ -943,8 +970,8 @@ internal sealed class GridView
             var fi = FrozenRowIndexAt(y);
             if (fi < 0) return new HitTestResult(HitArea.None);
             var frozen = _frozenRows[fi];
-            var frozenRect = new GridRect(0, GetFrozenRowViewTop(fi), TableWidth, GetRowHeight(frozen));
-            if (column is null) return new HitTestResult(HitArea.EmptyBody) { DisplayRow = frozen };
+            var frozenRect = new GridRect(0, GetFrozenRowViewTop(fi), TableWidth, GetCellHeight(frozen));
+            if (column is null || y >= frozenRect.Bottom) return new HitTestResult(HitArea.EmptyBody) { DisplayRow = frozen };
             return new HitTestResult(HitArea.Cell)
             {
                 DisplayRow = frozen,
@@ -965,12 +992,12 @@ internal sealed class GridView
                 return new HitTestResult(HitArea.CalcCell) { DisplayRow = row, Column = column, Bounds = rowRect };
         }
 
-        if (column is null) return new HitTestResult(HitArea.EmptyBody) { DisplayRow = row };
+        if (column is null || y >= rowRect.Y + GetCellHeight(row)) return new HitTestResult(HitArea.EmptyBody) { DisplayRow = row };
         return new HitTestResult(HitArea.Cell)
         {
             DisplayRow = row,
             Column = column,
-            Bounds = new GridRect(GetColumnViewX(column), rowRect.Y, column.Width, rowRect.Height),
+            Bounds = new GridRect(GetColumnViewX(column), rowRect.Y, column.Width, GetCellHeight(row)),
         };
     }
 

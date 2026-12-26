@@ -65,7 +65,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | ResizeColumns | `resizeColumns` | 0 | ✅ | GridController | ドラッグ、ダブルクリックで自動幅 |
 | ResizeRows | `resizeRows` | 0 | ✅ | GridController / GridPainter / DisplayRow.Height | resizableRows、resizableRowGuide、rowResizing/rowResized。下端と上端（前の行）の 5px の取っ手 |
 | ResizeTable | `resizeTable` | 0 | ✅ | 各 GridControl | サイズ変更で再レイアウト |
-| ResponsiveLayout | `responsiveLayout` | 0 | ⬜ |  |  |
+| ResponsiveLayout | `responsiveLayout` | 0 | ✅ | ResponsiveLayoutModule (internal) / ColumnLayout / GridView / GridPainter | hide / collapse、responsive（列の順番）、responsiveLayoutCollapseStartOpen / UseFormatters、responsiveCollapse の書式（＋／－）。未: responsiveLayoutCollapseFormatter |
 | SelectRow | `selectRow` | 0 | ✅ | SelectRowModule | click/drag モード、rowSelection 列 |
 | Sort | `sort` | 0 | ✅ | SortModule | 9 種、複数列、tristate |
 | Spreadsheet | `spreadsheet` | 0 | ⬜ |  |  |

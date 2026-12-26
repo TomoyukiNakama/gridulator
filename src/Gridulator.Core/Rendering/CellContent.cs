@@ -183,6 +183,12 @@ public enum GlyphKind
 
     /// <summary>Drag handle (three bars).</summary>
     Handle,
+
+    /// <summary>A round button with a plus: opens a list (the closed <c>responsiveCollapse</c> toggle).</summary>
+    Expand,
+
+    /// <summary>A round button with a minus: closes a list (the open <c>responsiveCollapse</c> toggle).</summary>
+    Collapse,
 }
 
 /// <summary>An image loaded from a URL or path (image formatter).</summary>

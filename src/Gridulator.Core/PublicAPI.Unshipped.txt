@@ -1284,3 +1284,17 @@ Gridulator.TableOptions.ResizableRowGuide.get -> bool
 Gridulator.TableOptions.ResizableRowGuide.set -> void
 Gridulator.TableOptions.ResizableRows.get -> bool
 Gridulator.TableOptions.ResizableRows.set -> void
+Gridulator.ColumnDefinition.Responsive.get -> int
+Gridulator.ColumnDefinition.Responsive.set -> void
+Gridulator.Rendering.GlyphKind.Collapse = 4 -> Gridulator.Rendering.GlyphKind
+Gridulator.Rendering.GlyphKind.Expand = 3 -> Gridulator.Rendering.GlyphKind
+Gridulator.ResponsiveLayoutMode
+Gridulator.ResponsiveLayoutMode.Collapse = 2 -> Gridulator.ResponsiveLayoutMode
+Gridulator.ResponsiveLayoutMode.Hide = 1 -> Gridulator.ResponsiveLayoutMode
+Gridulator.ResponsiveLayoutMode.None = 0 -> Gridulator.ResponsiveLayoutMode
+Gridulator.TableOptions.ResponsiveLayout.get -> Gridulator.ResponsiveLayoutMode
+Gridulator.TableOptions.ResponsiveLayout.set -> void
+Gridulator.TableOptions.ResponsiveLayoutCollapseStartOpen.get -> bool
+Gridulator.TableOptions.ResponsiveLayoutCollapseStartOpen.set -> void
+Gridulator.TableOptions.ResponsiveLayoutCollapseUseFormatters.get -> bool
+Gridulator.TableOptions.ResponsiveLayoutCollapseUseFormatters.set -> void

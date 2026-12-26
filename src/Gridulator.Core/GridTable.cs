@@ -49,6 +49,7 @@ public sealed class GridTable
         Menu = Add(new MenuModule(this));
         Popup = Add(new PopupModule(this));
         MoveRows = Add(new MoveRowsModule(this));
+        Responsive = Add(new ResponsiveLayoutModule(this));
         Images = new Rendering.ImageCache(this);
 
         _invalidateBlock++;
@@ -179,6 +180,8 @@ public sealed class GridTable
     internal MenuModule Menu { get; }
 
     internal MoveRowsModule MoveRows { get; }
+
+    internal ResponsiveLayoutModule Responsive { get; }
 
     /// <summary>Popups from the popup options (Tabulator "popup" module).</summary>
     internal PopupModule Popup { get; }
@@ -919,6 +922,25 @@ public sealed class GridTable
     // ---- refresh ----
 
     /// <summary>Requests a redraw; platforms listen to <see cref="Invalidated"/>.</summary>
+    /// <summary>
+    /// Runs <paramref name="action"/> without notifying the view (it is updating itself and takes the changes into
+    /// account). Used by the responsive layout, which shows and hides columns while the view lays out the columns.
+    /// </summary>
+    internal void WithoutInvalidation(Action action)
+    {
+        var pending = _pendingInvalidation;
+        _invalidateBlock++;
+        try
+        {
+            action();
+        }
+        finally
+        {
+            _invalidateBlock--;
+            _pendingInvalidation = pending;
+        }
+    }
+
     internal void Invalidate(InvalidationKind kind)
     {
         if (_invalidateBlock > 0)

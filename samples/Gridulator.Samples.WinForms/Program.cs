@@ -81,6 +81,10 @@ internal static class Snapshot
             case "moverows":
                 DemoData.SetMovableRows(grid, true);
                 break;
+            case "responsive":
+                form.Width = 700;
+                DemoData.SetResponsive(grid, true);
+                break;
             case "ranges":
                 DemoData.ShowRangeExample(grid);
                 break;

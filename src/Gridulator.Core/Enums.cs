@@ -13,6 +13,22 @@ public enum SortDirection
     Desc,
 }
 
+/// <summary>How columns that do not fit the table width are handled (Tabulator <c>responsiveLayout</c> option).</summary>
+public enum ResponsiveLayoutMode
+{
+    /// <summary>Columns are not hidden (upstream <c>false</c>).</summary>
+    None,
+
+    /// <summary>Columns that do not fit are hidden (upstream <c>"hide"</c>).</summary>
+    Hide,
+
+    /// <summary>
+    /// Columns that do not fit are hidden and their values are listed under each row (upstream <c>"collapse"</c>). A
+    /// column with the <c>"responsiveCollapse"</c> formatter shows a button that opens and closes the list of a row.
+    /// </summary>
+    Collapse,
+}
+
 /// <summary>Column layout mode (Tabulator <c>layout</c> option).</summary>
 public enum LayoutMode
 {

@@ -47,6 +47,9 @@ public sealed class FormatModule : GridModule
         ["toggle"] = Toggle,
         ["rownum"] = (c, p) => CellContent.FromText(c.Row.Position > 0 ? c.Row.Position.ToString(CultureInfo.InvariantCulture) : string.Empty),
         ["handle"] = (c, p) => new GlyphContent(GlyphKind.Handle),
+
+        // Upstream responsiveCollapse: a round toggle, minus while the row's list of hidden columns is open, plus when closed.
+        [ResponsiveLayoutModule.CollapseFormatter] = (c, p) => new GlyphContent(c.Row.Table.Responsive.IsOpen(c.Row) ? GlyphKind.Collapse : GlyphKind.Expand),
         ["array"] = ArrayFormatter,
         ["json"] = Json,
         ["adaptable"] = (c, p) => CellContent.FromText(JsValue.ToDisplayString(c.Value)),

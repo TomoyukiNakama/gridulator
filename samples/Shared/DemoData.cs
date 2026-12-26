@@ -392,6 +392,28 @@ public static class DemoData
         table.Redraw();
     }
 
+    /// <summary>
+    /// Hides columns that do not fit the window (narrow it to see) and lists their values under each row; the (+)/(-)
+    /// column on the left opens and closes a row's list.
+    /// </summary>
+    public static void SetResponsive(GridTable table, bool on)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        table.Options.ResponsiveLayout = on ? ResponsiveLayoutMode.Collapse : ResponsiveLayoutMode.None;
+        var columns = table.GetColumns(structured: true)
+            .Where(c => !c.IsRowHeader && c.Definition.Formatter != "responsiveCollapse")
+            .Select(c => c.Definition)
+            .ToList();
+        if (on)
+        {
+            // Responsive = 0: never hidden itself. It shows only while columns are hidden.
+            columns.Insert(0, new ColumnDefinition { Formatter = "responsiveCollapse", HeaderSort = false, Resizable = false, Responsive = 0, Width = 30 });
+        }
+
+        table.SetColumns(columns);
+        table.Redraw();
+    }
+
     /// <summary>Turns on cell ranges and selects two of them (used for screenshots).</summary>
     public static void ShowRangeExample(GridTable table)
     {

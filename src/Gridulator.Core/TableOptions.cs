@@ -176,6 +176,27 @@ public class TableOptions
     /// </summary>
     public bool MovableRows { get; set; }
 
+    // ---- responsive layout ----
+
+    /// <summary>
+    /// Hides columns, starting with the highest <see cref="ColumnDefinition.Responsive"/>, while the columns do not fit
+    /// the table width, and shows them again when there is room (<c>responsiveLayout</c>). Default
+    /// <see cref="ResponsiveLayoutMode.None"/>.
+    /// </summary>
+    public ResponsiveLayoutMode ResponsiveLayout { get; set; }
+
+    /// <summary>
+    /// With <see cref="ResponsiveLayoutMode.Collapse"/>, whether the values of hidden columns start shown under each row
+    /// (<c>responsiveLayoutCollapseStartOpen</c>). Default true.
+    /// </summary>
+    public bool ResponsiveLayoutCollapseStartOpen { get; set; } = true;
+
+    /// <summary>
+    /// With <see cref="ResponsiveLayoutMode.Collapse"/>, show the values of hidden columns as their formatters show them
+    /// (as text), rather than the raw values (<c>responsiveLayoutCollapseUseFormatters</c>). Default true.
+    /// </summary>
+    public bool ResponsiveLayoutCollapseUseFormatters { get; set; } = true;
+
     // ---- resize rows ----
 
     /// <summary>

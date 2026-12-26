@@ -16,6 +16,7 @@ internal static class GridPainter
     private static readonly GridColor StarInactive = GridColor.Parse("#D2D2D2");
     private static readonly GridColor StarInactiveStroke = GridColor.Parse("#686868");
     private static readonly GridColor ResizeGuide = GridColor.Parse("#999");
+    private static readonly GridColor ToggleBackground = GridColor.Parse("#666");
 
     /// <summary>Paints the whole grid.</summary>
     public static void Paint(IGridCanvas canvas, GridView view)
@@ -168,11 +169,43 @@ internal static class GridPainter
     {
         var background = RowBackground(view, row, index);
         canvas.FillRectangle(rect, background);
-        ForEachColumn(view, rect, (column, cellRect, clip) =>
+        var cells = new GridRect(rect.X, rect.Y, rect.Width, Math.Min(rect.Height, view.GetCellHeight(row)));
+        ForEachColumn(view, cells, (column, cellRect, clip) =>
         {
             if (column.Frozen != FrozenSide.None) canvas.FillRectangle(cellRect, background);
             PaintCell(canvas, view, row.GetCell(column), cellRect, clip);
         });
+
+        if (rect.Height > cells.Height) PaintCollapsed(canvas, view, row, new GridRect(rect.X, cells.Bottom, rect.Width, rect.Height - cells.Height));
+    }
+
+    // Upstream ResponsiveLayout formatCollapsedData: a table of the hidden columns, the title in bold and the value (as
+    // the column's formatter shows it, with ResponsiveLayoutCollapseUseFormatters), under the row's cells. It does not
+    // scroll sideways with the columns.
+    private static void PaintCollapsed(IGridCanvas canvas, GridView view, Row row, GridRect area)
+    {
+        var theme = view.Theme;
+        var columns = view.CollapsedColumns;
+        if (columns.Count == 0) return;
+        canvas.FillRectangle(new GridRect(area.X, area.Y, area.Width, 1), theme.RowBorder);
+        var bold = theme.CellFont.With(bold: true);
+        var titleWidth = columns.Max(c => view.Measurer.MeasureWidth(c.Title, bold)) + 10;
+        var visible = Math.Min(area.Width, view.ViewportWidth);
+        var y = area.Y + 1 + GridView.CollapsePadding;
+        foreach (var column in columns)
+        {
+            var line = new GridRect(area.X + GridView.CollapsePadding, y, Math.Max(0, visible - (2 * GridView.CollapsePadding)), view.RowHeight);
+            canvas.PushClip(line);
+            canvas.DrawText(column.Title, bold, theme.RowText, new GridRect(line.X, line.Y, titleWidth, line.Height), HorizontalAlign.Left, VerticalAlign.Middle);
+            var valueRect = new GridRect(line.X + titleWidth, line.Y, Math.Max(0, line.Width - titleWidth), line.Height);
+            var cell = row.GetCell(column);
+            if (view.Table.Options.ResponsiveLayoutCollapseUseFormatters)
+                PaintContent(canvas, view, view.Table.Format.Format(cell), valueRect, column, theme.RowText, theme.CellFont, VerticalAlign.Middle, HorizontalAlign.Left);
+            else
+                canvas.DrawText(JsValue.ToDisplayString(cell.Value), theme.CellFont, theme.RowText, valueRect, HorizontalAlign.Left, VerticalAlign.Middle);
+            canvas.PopClip();
+            y += view.RowHeight;
+        }
     }
 
     /// <summary>Calls <paramref name="paint"/> for each visible leaf column: scrolling columns first, frozen ones on top.</summary>
@@ -414,11 +447,11 @@ internal static class GridPainter
 
     // baseFont: the cell font (bold for calc rows); text content may add bold or italic to it.
     private static void PaintContent(IGridCanvas canvas, GridView view, CellContent content, GridRect cellRect, Column column, GridColor textColor,
-        GridFont baseFont, VerticalAlign vAlign)
+        GridFont baseFont, VerticalAlign vAlign, HorizontalAlign? hAlign = null)
     {
         var theme = view.Theme;
         var inner = Inner(view, cellRect);
-        var align = column.HozAlign;
+        var align = hAlign ?? column.HozAlign;
         switch (content)
         {
             case TextContent t:
@@ -471,6 +504,14 @@ internal static class GridPainter
                         break;
                     case GlyphKind.Handle:
                         for (var i = 0; i < 3; i++) canvas.FillRectangle(new GridRect(gbox.X + 1, gbox.Y + 3 + (i * 4), 12, 2), theme.RowText);
+                        break;
+                    case GlyphKind.Expand:
+                    case GlyphKind.Collapse:
+                        // Upstream .tabulator-responsive-collapse-toggle: a 15px #666 circle with a plus (closed) or minus (open).
+                        var circle = new GridRect(gbox.X, gbox.Y, 15, 15);
+                        canvas.FillEllipse(circle, ToggleBackground);
+                        canvas.FillRectangle(new GridRect(circle.X + 4, circle.Y + 6.5, 7, 2), theme.RowBackground);
+                        if (g.Kind == GlyphKind.Expand) canvas.FillRectangle(new GridRect(circle.X + 6.5, circle.Y + 4, 2, 7), theme.RowBackground);
                         break;
                 }
 
