@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFrameworks>net472;net8.0-windows;net10.0-windows</TargetFrameworks>
+    <Description>Data grid control for Windows Forms (.NET Framework 4.7.2+ and .NET 8+) with sorting, filtering, grouping, paging, editing, tree data and virtual scrolling. Modelled on Tabulator.</Description>
+    <PackageTags>winforms;datagrid;grid;table;control;tabulator</PackageTags>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>

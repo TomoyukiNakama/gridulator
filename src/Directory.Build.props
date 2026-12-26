@@ -1,6 +1,25 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
+  <!-- NuGet package metadata shared by the libraries. The four packages are always released with the same version. -->
+  <PropertyGroup>
+    <Version>0.1.0-preview.1</Version>
+    <Authors>TomoyukiNakama</Authors>
+    <Copyright>Copyright (c) 2026 TomoyukiNakama</Copyright>
+    <PackageProjectUrl>https://tomoyukinakama.github.io/gridulator/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/TomoyukiNakama/gridulator</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
   <!--
     Public API tracking for the libraries: every public symbol must be listed in PublicAPI.Shipped.txt or
     PublicAPI.Unshipped.txt next to the project (RS0016/RS0017 otherwise). Until the first release everything is

@@ -29,7 +29,7 @@ dotnet run --project samples/Gridulator.Samples.Wpf -f net10.0-windows
 dotnet run --project samples/Gridulator.Samples.Avalonia
 ```
 
-Porting status per Tabulator module: [docs/PORTING.md](docs/PORTING.md).
-License: [MIT](LICENSE). Third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Porting status per Tabulator module: [docs/PORTING.md](https://github.com/TomoyukiNakama/gridulator/blob/main/docs/PORTING.md).
+License: [MIT](https://github.com/TomoyukiNakama/gridulator/blob/main/LICENSE). Third-party notices: [THIRD-PARTY-NOTICES.md](https://github.com/TomoyukiNakama/gridulator/blob/main/THIRD-PARTY-NOTICES.md).
 
-Status: early development, not published to NuGet.
+Status: early development (preview). The public API may change between preview versions.
