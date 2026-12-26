@@ -46,6 +46,12 @@ public static class DemoData
         return rows;
     }
 
+    /// <summary>A new row for the "Add row" and "Add to collection" buttons.</summary>
+    public static Dictionary<string, object?> NewPerson(int id) => new()
+    {
+        ["id"] = id, ["name"] = "New person", ["progress"] = 0, ["rating"] = 0, ["car"] = false,
+    };
+
     /// <summary>Creates the demo table options.</summary>
     public static TableOptions CreateOptions(int rowCount = 1000)
     {
@@ -164,14 +170,25 @@ public static class DemoData
         table.Redraw(force: true);
     }
 
-    /// <summary>Text for the status bar: the row count, the selection, the focused cell and the last clicked row.</summary>
-    public static string Describe(GridTable table, Row? clicked, Cell? focused)
+    /// <summary>
+    /// Text for the status bar: the row count, the number of items in the bound collection, the selection, the
+    /// focused cell and the last clicked row.
+    /// </summary>
+    public static string Describe(GridTable table, Row? clicked, Cell? focused, System.Collections.IList? source = null)
     {
         if (table is null) throw new ArgumentNullException(nameof(table));
         var text = $"{table.GetDataCount(activeOnly: true)} of {table.GetDataCount()} rows, {table.Selection.SelectedRows.Count} selected";
+        text += source is null ? " | Collection: none" : $" | Collection: {source.Count} items";
         if (focused is not null) text += $" | Focus: {focused.Column.Title} of row {focused.Row.GetValue("id")}";
         if (clicked is not null) text += $" | Clicked: {clicked.GetValue("name")}";
         return text;
+    }
+
+    /// <summary>Text for the status bar after a double-click on a cell.</summary>
+    public static string DescribeDoubleClick(Cell cell)
+    {
+        if (cell is null) throw new ArgumentNullException(nameof(cell));
+        return $"Double-clicked {cell.Column.Title} of row {cell.Row.GetValue("id")}: {cell.Value}";
     }
 
     /// <summary>A small organisation chart for the data tree demo (<c>dataTree</c>).</summary>

@@ -1,3 +1,5 @@
+using System.Collections;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
@@ -19,6 +21,10 @@ public sealed class MainForm : Form
         StartPosition = FormStartPosition.CenterScreen;
         Grid = _grid.Load(DemoData.CreateOptions());
 
+        // The rows come from a BindingList bound through DataSource: changes to the list show in the grid.
+        // ClearData empties this list; ReplaceData switches DataSource to the new list.
+        _grid.DataSource = new BindingList<Dictionary<string, object?>>(DemoData.CreateRows());
+
         var tools = new ToolStrip { GripStyle = ToolStripGripStyle.Hidden };
         tools.Items.Add(Toggle("Group by gender", on => { if (on) Grid.Groups.SetGroupBy("gender"); else Grid.Groups.SetGroupBy(); }));
         tools.Items.Add(Toggle("Pagination", on => Grid.Pages.SetEnabled(on)));
@@ -35,7 +41,7 @@ public sealed class MainForm : Form
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Add row", () =>
         {
-            var row = Grid.AddRow(new Dictionary<string, object?> { ["id"] = Grid.GetDataCount() + 1, ["name"] = "New person", ["progress"] = 0, ["rating"] = 0, ["car"] = false }, top: true);
+            var row = Grid.AddRow(DemoData.NewPerson(Grid.GetDataCount() + 1), top: true);
             _grid.ScrollToRow(row);
         }));
         tools.Items.Add(Button("Delete selected", () =>
@@ -46,6 +52,20 @@ public sealed class MainForm : Form
         tools.Items.Add(Button("Redo", () => Grid.History.Redo()));
         tools.Items.Add(Button("Clear filters", () => { Grid.Filter.ClearHeaderFilter(); Grid.Filter.ClearFilter(); }));
         tools.Items.Add(Button("Export CSV...", ExportCsv));
+        tools.Items.Add(new ToolStripSeparator());
+        tools.Items.Add(Button("Clear data", () => { Grid.ClearData(); ResetStatus(); }));
+        tools.Items.Add(Button("Reload data", () =>
+        {
+            Grid.ReplaceData(new BindingList<Dictionary<string, object?>>(DemoData.CreateRows()));
+            ResetStatus();
+        }));
+        tools.Items.Add(Button("Add to collection", () =>
+        {
+            // Adds a row to the bound list itself, not through the grid: it shows only while the grid watches it.
+            if (_grid.DataSource is not IList list) return;
+            list.Insert(0, DemoData.NewPerson(list.Count + 1));
+            UpdateStatus();
+        }));
 
         var statusStrip = new StatusStrip();
         statusStrip.Items.Add(_status);
@@ -59,6 +79,7 @@ public sealed class MainForm : Form
         Grid.RowClick += (_, e) => { _clicked = e.Row; UpdateStatus(); };
         Grid.FocusedCellChanged += (_, e) => { _focused = e.NewCell; UpdateStatus(); };
         Grid.CellEdited += (_, e) => _status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
+        Grid.CellDoubleClick += (_, e) => _status.Text = DemoData.DescribeDoubleClick(e.Cell);
         Grid.ValidationFailed += (_, e) => _status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";
         _grid.LinkClicked += (_, url) =>
         {
@@ -74,7 +95,14 @@ public sealed class MainForm : Form
     private Row? _clicked;
     private Cell? _focused;
 
-    private void UpdateStatus() => _status.Text = DemoData.Describe(Grid, _clicked, _focused);
+    private void UpdateStatus() => _status.Text = DemoData.Describe(Grid, _clicked, _focused, _grid.DataSource as IList);
+
+    private void ResetStatus()
+    {
+        _clicked = null;
+        _focused = null;
+        UpdateStatus();
+    }
 
     private static ToolStripButton Toggle(string text, Action<bool> apply)
     {

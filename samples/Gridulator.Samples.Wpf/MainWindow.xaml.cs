@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls.Primitives;
@@ -13,11 +15,16 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Table = Grid.Load(DemoData.CreateOptions());
+
+        // The rows come from an ObservableCollection bound through ItemsSource: changes to the collection show in the
+        // grid. ClearData empties this collection; ReplaceData switches ItemsSource to the new collection.
+        Grid.ItemsSource = new ObservableCollection<Dictionary<string, object?>>(DemoData.CreateRows());
         Table.DataFiltered += (_, _) => UpdateStatus();
         Table.RowSelectionChanged += (_, _) => UpdateStatus();
         Table.RowClick += (_, e) => { _clicked = e.Row; UpdateStatus(); };
         Table.FocusedCellChanged += (_, e) => { _focused = e.NewCell; UpdateStatus(); };
         Table.CellEdited += (_, e) => Status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
+        Table.CellDoubleClick += (_, e) => Status.Text = DemoData.DescribeDoubleClick(e.Cell);
         Table.ValidationFailed += (_, e) => Status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";
         Grid.LinkClicked += (_, url) =>
         {
@@ -31,7 +38,7 @@ public partial class MainWindow : Window
     private Row? _clicked;
     private Cell? _focused;
 
-    private void UpdateStatus() => Status.Text = DemoData.Describe(Table, _clicked, _focused);
+    private void UpdateStatus() => Status.Text = DemoData.Describe(Table, _clicked, _focused, Grid.ItemsSource as IList);
 
     private static bool IsOn(object sender) => ((ToggleButton)sender).IsChecked == true;
 
@@ -58,13 +65,40 @@ public partial class MainWindow : Window
 
     private void OnAddRow(object sender, RoutedEventArgs e)
     {
-        var row = Table.AddRow(new Dictionary<string, object?> { ["id"] = Table.GetDataCount() + 1, ["name"] = "New person", ["progress"] = 0, ["rating"] = 0, ["car"] = false }, top: true);
+        var row = Table.AddRow(DemoData.NewPerson(Table.GetDataCount() + 1), top: true);
         Grid.ScrollToRow(row);
     }
 
     private void OnDeleteSelected(object sender, RoutedEventArgs e)
     {
         foreach (var row in Table.Selection.SelectedRows.ToList()) Table.DeleteRow(row);
+    }
+
+    private void OnClearData(object sender, RoutedEventArgs e)
+    {
+        Table.ClearData();
+        ResetStatus();
+    }
+
+    private void OnReloadData(object sender, RoutedEventArgs e)
+    {
+        Table.ReplaceData(new ObservableCollection<Dictionary<string, object?>>(DemoData.CreateRows()));
+        ResetStatus();
+    }
+
+    // Adds a row to the bound collection itself, not through the grid: it shows only while the grid watches it.
+    private void OnAddToCollection(object sender, RoutedEventArgs e)
+    {
+        if (Grid.ItemsSource is not IList list) return;
+        list.Insert(0, DemoData.NewPerson(list.Count + 1));
+        UpdateStatus();
+    }
+
+    private void ResetStatus()
+    {
+        _clicked = null;
+        _focused = null;
+        UpdateStatus();
     }
 
     private void OnUndo(object sender, RoutedEventArgs e) => Table.History.Undo();
