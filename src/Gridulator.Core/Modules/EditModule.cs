@@ -21,6 +21,15 @@ internal enum EditorKind
 
     /// <summary>Boolean toggle (no control: toggled in place).</summary>
     Toggle,
+
+    /// <summary>Date picker (<c>date</c>): see <see cref="EditorRequest.PickerValue"/>.</summary>
+    Date,
+
+    /// <summary>Time of day (<c>time</c>).</summary>
+    Time,
+
+    /// <summary>Date and time (<c>datetime</c>).</summary>
+    DateTime,
 }
 
 /// <summary>Describes the editor a platform should show for a cell.</summary>
@@ -68,8 +77,62 @@ internal sealed class EditorRequest
         "number" or "range" or "progress" or "star" => EditorKind.Number,
         "list" or "select" or "autocomplete" => EditorKind.List,
         "tickCross" => EditorKind.Toggle,
+        "date" => EditorKind.Date,
+        "time" => EditorKind.Time,
+        "datetime" => EditorKind.DateTime,
         _ => EditorKind.Text,
     };
+
+    /// <summary>The date, time or datetime editor's mode, or null for other editors.</summary>
+    public DateEditorMode? DateMode => DateEditorValue.ModeOf(Editor);
+
+    /// <summary>The initial value of a date or time picker on the local clock, or null to start empty.</summary>
+    public System.DateTime? PickerValue => DateMode is { } mode ? DateEditorValue.ToPicker(InitialValue, Params, mode) : null;
+
+    /// <summary>The earliest date a date picker accepts (<c>min</c>), or null.</summary>
+    public System.DateTime? MinDate => DateMode is { } mode ? DateEditorValue.Limit(Params, "min", mode) : null;
+
+    /// <summary>The latest date a date picker accepts (<c>max</c>), or null.</summary>
+    public System.DateTime? MaxDate => DateMode is { } mode ? DateEditorValue.Limit(Params, "max", mode) : null;
+
+    /// <summary>The value to commit for a picker's value (null: cleared), converted back like the initial value.</summary>
+    public object? ValueFromPicker(System.DateTime? picked) =>
+        DateMode is { } mode ? DateEditorValue.FromPicker(picked, InitialValue, Params, mode) : picked;
+
+    /// <summary>
+    /// True when the Up and Down keys change the editor's value instead of moving to the row above or below: the
+    /// date, time and datetime editors with <c>verticalNavigation</c> "editor" (upstream default for them).
+    /// </summary>
+    public bool ArrowsChangeValue =>
+        DateMode is not null && (Params.GetString("verticalNavigation") ?? "editor") == "editor";
+
+    /// <summary>
+    /// The text of a time box after Up (<paramref name="delta"/> 1) or Down (-1): the hour when the caret is before
+    /// the colon, else the minute, wrapping within the day, as a browser's time input steps its parts.
+    /// </summary>
+    public static string StepTime(string? text, int caret, int delta)
+    {
+        var t = TryParseTime(text, out var parsed) ? parsed : TimeSpan.Zero;
+        var colon = (text ?? string.Empty).IndexOf(':');
+        var onHour = colon >= 0 && caret <= colon;
+        var minutes = (int)t.TotalMinutes + (onHour ? 60 * delta : delta);
+        minutes = ((minutes % 1440) + 1440) % 1440;
+        return TimeSpan.FromMinutes(minutes).ToString(@"hh\:mm", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>
+    /// Reads a time of day typed as "HH:mm" (or "H:mm", "HH:mm:ss"; also "HHmm"). Used by the platforms' time boxes.
+    /// </summary>
+    public static bool TryParseTime(string? text, out TimeSpan time)
+    {
+        time = default;
+        var s = (text ?? string.Empty).Trim();
+        if (s.Length == 0) return false;
+        string[] forms = { "H:mm", "HH:mm", "H:mm:ss", "HH:mm:ss", "HHmm", "Hmm" };
+        if (!System.DateTime.TryParseExact(s, forms, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var dt)) return false;
+        time = dt.TimeOfDay;
+        return true;
+    }
 
     // Upstream Edit.editors (defaults/editors.js), plus the older "select" and "autocomplete" names that Gridulator
     // also accepts as list editors. "adaptable" edits as text.

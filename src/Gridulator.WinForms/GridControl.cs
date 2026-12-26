@@ -636,6 +636,11 @@ public class GridControl : Control, IGridHost
     {
         switch (request.Kind)
         {
+            case EditorKind.Date:
+            case EditorKind.Time:
+            case EditorKind.DateTime:
+                return CreateDatePicker(request);
+
             case EditorKind.List:
                 var combo = new ComboBox
                 {
@@ -681,8 +686,56 @@ public class GridControl : Control, IGridHost
         }
     }
 
+    /// <summary>
+    /// The date, time and datetime editors: a DateTimePicker. The check box clears the value (a browser's date input
+    /// can be emptied). Up and Down change the part at the caret, Alt+Down opens the calendar.
+    /// </summary>
+    private static DateTimePicker CreateDatePicker(EditorRequest request)
+    {
+        var culture = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat;
+        var picker = new DateTimePicker { ShowCheckBox = true };
+        switch (request.Kind)
+        {
+            case EditorKind.Date:
+                picker.Format = DateTimePickerFormat.Short;
+                break;
+            case EditorKind.Time:
+                picker.Format = DateTimePickerFormat.Custom;
+                picker.CustomFormat = "HH:mm";
+                picker.ShowUpDown = true;
+                break;
+            default:
+                picker.Format = DateTimePickerFormat.Custom;
+                picker.CustomFormat = culture.ShortDatePattern + " HH:mm";
+                break;
+        }
+
+        var value = request.PickerValue;
+        var inRange = value is not { } v
+            || ((request.MinDate is not { } min || v.Date >= min) && (request.MaxDate is not { } max || v.Date <= max));
+        if (inRange)
+        {
+            if (request.MinDate is { } lo && lo > DateTimePicker.MinimumDateTime) picker.MinDate = lo;
+            if (request.MaxDate is { } hi && hi < DateTimePicker.MaximumDateTime) picker.MaxDate = hi.Date.AddDays(1).AddTicks(-1);
+        }
+
+        if (value is { } start && start >= DateTimePicker.MinimumDateTime && start <= DateTimePicker.MaximumDateTime)
+        {
+            picker.Value = request.Kind == EditorKind.DateTime ? new DateTime(start.Year, start.Month, start.Day, start.Hour, start.Minute, 0) : start;
+            picker.Checked = true;
+        }
+        else
+        {
+            picker.Checked = false;
+        }
+
+        return picker;
+    }
+
     private object? EditorValue()
     {
+        if (_editor is DateTimePicker picker && _editorRequest is { } dateRequest)
+            return dateRequest.ValueFromPicker(picker.Checked ? picker.Value : null);
         switch (_editor)
         {
             case ComboBox combo:
@@ -705,8 +758,8 @@ public class GridControl : Control, IGridHost
         {
             Keys.Enter when !multiline || e.Control => EditorExit.Commit,
             Keys.Tab => e.Shift ? EditorExit.Previous : EditorExit.Next,
-            Keys.Up when !multiline && !list && _editorRequest.Kind != EditorKind.List => EditorExit.Up,
-            Keys.Down when !multiline && !list && _editorRequest.Kind != EditorKind.List => EditorExit.Down,
+            Keys.Up when !multiline && !list && _editorRequest.Kind != EditorKind.List && !_editorRequest.ArrowsChangeValue => EditorExit.Up,
+            Keys.Down when !multiline && !list && _editorRequest.Kind != EditorKind.List && !_editorRequest.ArrowsChangeValue => EditorExit.Down,
             _ => null,
         };
 

@@ -476,7 +476,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         editor.LostKeyboardFocus += (_, _) => Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() =>
         {
             if (_editorRequest != request || _committing) return;
-            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true }) return;
+            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true } || DateEditors.IsDropDownOpen(editor)) return;
 
             // Focus left the window (another application was activated): keep editing, as WinForms' Leave does.
             // WPF gives the editor its focus back when the window is activated again.
@@ -486,7 +486,22 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         AddChild(editor);
         PositionEditors();
         editor.Focus();
-        if (editor is TextBox box)
+        if (request.DateMode is not null && DateEditors.TextBoxOf(editor) is { } dateBox)
+        {
+            dateBox.Focus();
+
+            // Typing a character starts the edit with that text in the box, as in the text editors.
+            if (request.TypedText is not null)
+            {
+                dateBox.Text = request.TypedText;
+                dateBox.CaretIndex = dateBox.Text.Length;
+            }
+            else
+            {
+                dateBox.SelectAll();
+            }
+        }
+        else if (editor is TextBox box)
         {
             if (request.TypedText is not null) box.CaretIndex = box.Text.Length;
             else box.SelectAll();
@@ -501,6 +516,11 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     {
         switch (request.Kind)
         {
+            case EditorKind.Date:
+            case EditorKind.Time:
+            case EditorKind.DateTime:
+                return DateEditors.Create(request);
+
             case EditorKind.List:
                 var combo = new ComboBox { DisplayMemberPath = "Value", IsEditable = request.AllowsFreeText, IsTextSearchEnabled = true };
                 var values = request.ListValues();
@@ -535,6 +555,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
 
     private object? EditorValue()
     {
+        if (_editor is not null && _editorRequest?.DateMode is not null) return DateEditors.GetValue(_editor, _editorRequest);
         switch (_editor)
         {
             case ComboBox combo:
@@ -553,8 +574,42 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         var multiline = _editorRequest.Kind == EditorKind.MultilineText;
         var isList = _editorRequest.Kind == EditorKind.List;
         var dropDownOpen = _editor is ComboBox { IsDropDownOpen: true };
+
+        // The calendar of a date picker uses the keys itself (Enter picks the day, Escape closes it).
+        if (DateEditors.IsDropDownOpen(_editor)) return;
+        if (_editorRequest.ArrowsChangeValue && (e.Key is Key.Up or Key.Down) && _editor is { } stepped)
+        {
+            if (DateEditors.StepValue(stepped, e, e.Key == Key.Up ? 1 : -1)) e.Handled = true;
+            return;
+        }
+
         var ctrl = (ModifierSource() & ModifierKeys.Control) != 0;
         var shift = (ModifierSource() & ModifierKeys.Shift) != 0;
+
+        // Tab moves between the date and the time of the datetime editor before it leaves the cell.
+        if (e.Key == Key.Tab && _editor is DateTimeEditor both)
+        {
+            var inTime = both.Time.IsKeyboardFocusWithin;
+            if (!shift && !inTime)
+            {
+                e.Handled = true;
+                both.Time.Focus();
+                both.Time.SelectAll();
+                return;
+            }
+
+            if (shift && inTime)
+            {
+                e.Handled = true;
+                if (DateEditors.TextBoxOf(both.Date) is { } dateBox)
+                {
+                    dateBox.Focus();
+                    dateBox.SelectAll();
+                }
+
+                return;
+            }
+        }
 
         if (e.Key == Key.Escape)
         {

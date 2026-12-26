@@ -40,7 +40,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | Comms | `comms` | 0 | ➖ |  | 内部用。不要 |
 | DataTree | `dataTree` | 0 | ✅ | DataTreeModule | display priority 30。展開/折りたたみ、子の sort/filter、addTreeChild、子の削除。未: dataTreeSelectPropagate, dataTreeChildColumnCalcs, 独自の展開アイコン |
 | Download | `download` | 0 | 🟨 | ExportModule | CSV / JSON 文字列のみ。xlsx/pdf なし |
-| Edit | `edit` | 0 | ✅ | EditModule | input/number/textarea/list/tickCross 等。各プラットフォームでエディタ表示。項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で ValidationFailed（上流は型がないので C# 独自。ValidationMode に関係なくエディタを開いたまま） |
+| Edit | `edit` | 0 | ✅ | EditModule | input/number/textarea/list/tickCross/date/time/datetime 等。各プラットフォームでエディタ表示（date 系は各 UI の日付の部品、star/progress/range はまだ数値の入力欄）。項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で ValidationFailed（上流は型がないので C# 独自。ValidationMode に関係なくエディタを開いたまま） |
 | Export | `export` | 0 | 🟨 | ExportModule |  |
 | Filter | `filter` | 0 | ✅ | FilterModule | ヘッダフィルタ（テキスト/リスト/tickCross） |
 | Format | `format` | 0 | ✅ | FormatModule | HTML 系は CellContent に置換 |

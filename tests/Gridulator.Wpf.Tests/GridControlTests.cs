@@ -112,6 +112,49 @@ public class GridControlTests
     });
 
     [Fact]
+    public void Date_editor_is_a_date_picker_and_keeps_the_column_format() => Sta(() =>
+    {
+        // The sample's "dob" column: text "dd/MM/yyyy" with the date editor's format param.
+        var control = Create();
+        var cell = control.Table!.RowManager.DisplayRows.OfType<Row>().First().GetCell("dob")!;
+        var original = DateTime.ParseExact((string)cell.Value!, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        var picker = Children(control).OfType<DatePicker>().Single();
+        Assert.Equal(original, picker.SelectedDate);
+        picker.SelectedDate = original.AddDays(1);
+        Assert.True(((IGridHost)control.Surface!).CommitActiveEditor());
+        Assert.Equal(original.AddDays(1).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), cell.Value);
+        Assert.Empty(Children(control).OfType<DatePicker>());
+    });
+
+    [Fact]
+    public void Datetime_editor_has_a_date_picker_and_a_time_box_and_keeps_DateTime() => Sta(() =>
+    {
+        var control = new GridControl();
+        control.BeginInit();
+        control.EndInit();
+        control.Load(new TableOptions
+        {
+            Columns = { new ColumnDefinition("When", "when") { Editor = "datetime", Width = 220 } },
+            Data = new[] { new Dictionary<string, object?> { ["when"] = new DateTime(2026, 3, 4, 9, 30, 0) } },
+        });
+        control.Measure(new Size(600, 300));
+        control.Arrange(new Rect(0, 0, 600, 300));
+        control.UpdateLayout();
+        var cell = control.Table!.GetRows()[0].GetCell("when")!;
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        control.UpdateLayout();
+        var picker = Children(control).OfType<DatePicker>().Single();
+        var time = Children(control).OfType<TextBox>().Single(b => b is not DatePickerTextBox);
+        Assert.Equal(new DateTime(2026, 3, 4), picker.SelectedDate);
+        Assert.Equal("09:30", time.Text);
+        picker.SelectedDate = new DateTime(2026, 3, 10);
+        time.Text = "18:05";
+        Assert.True(((IGridHost)control.Surface!).CommitActiveEditor());
+        Assert.Equal(new DateTime(2026, 3, 10, 18, 5, 0), cell.Value);
+    });
+
+    [Fact]
     public void Default_template_provides_surface_and_scrollbars() => Sta(() =>
     {
         var control = Create();

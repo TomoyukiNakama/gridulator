@@ -33,6 +33,9 @@ public partial class App : Application
                 case "notes":
                     DemoData.SetNotesVisible(table, true);
                     break;
+                case "dateedit":
+                    table.Edit.BeginEdit(table.GetRows(RowRange.Display)[1].GetCell("dob")!);
+                    break;
                 case "fitdata":
                     DemoData.SetFitDataTable(table, true);
                     break;

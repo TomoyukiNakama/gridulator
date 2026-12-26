@@ -482,14 +482,29 @@ public sealed class GridSurface : Control, IGridHost
         editor.LostFocus += (_, _) => Dispatcher.UIThread.Post(() =>
         {
             if (_editorRequest != request || _committing) return;
-            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true }) return;
+            if (editor.IsKeyboardFocusWithin || editor is ComboBox { IsDropDownOpen: true } || DateEditors.IsDropDownOpen(editor)) return;
             if (FocusLeftWindow()) return; // another application was activated: keep editing
             CommitEditor(EditorExit.Commit);
         });
         AddChild(editor);
         InvalidateArrange();
         editor.Focus();
-        if (editor is TextBox box)
+        if (request.DateMode is not null && DateEditors.TextBoxOf(editor) is { } dateBox)
+        {
+            dateBox.Focus();
+
+            // Typing a character starts the edit with that text in the box, as in the text editors.
+            if (request.TypedText is not null)
+            {
+                dateBox.Text = request.TypedText;
+                dateBox.CaretIndex = dateBox.Text.Length;
+            }
+            else
+            {
+                dateBox.SelectAll();
+            }
+        }
+        else if (editor is TextBox box)
         {
             if (request.TypedText is not null) box.CaretIndex = box.Text?.Length ?? 0;
             else box.SelectAll();
@@ -508,6 +523,8 @@ public sealed class GridSurface : Control, IGridHost
 
     private Control CreateEditor(EditorRequest request)
     {
+        if (request.DateMode is not null) return DateEditors.Create(request, StyleEditor, StyleEditor);
+
         if (request.Kind == EditorKind.List && !request.AllowsFreeText)
         {
             var combo = StyleEditor(new ComboBox { HorizontalAlignment = HorizontalAlignment.Stretch });
@@ -540,6 +557,7 @@ public sealed class GridSurface : Control, IGridHost
 
     private object? EditorValue() => _editor switch
     {
+        { } dateEditor when _editorRequest?.DateMode is not null => DateEditors.GetValue(dateEditor, _editorRequest),
         ComboBox { SelectedItem: ComboBoxItem item } => item.Tag,
         ComboBox => _editorRequest?.InitialValue,
         TextBox box => box.Text ?? string.Empty,
@@ -554,6 +572,39 @@ public sealed class GridSurface : Control, IGridHost
         var dropDownOpen = _editor is ComboBox { IsDropDownOpen: true };
         var ctrl = (e.KeyModifiers & AvKeyModifiers.Control) != 0;
         var shift = (e.KeyModifiers & AvKeyModifiers.Shift) != 0;
+
+        // The calendar of a date picker uses the keys itself (Enter picks the day, Escape closes it).
+        if (DateEditors.IsDropDownOpen(_editor)) return;
+        if (_editorRequest.ArrowsChangeValue && (e.Key is Key.Up or Key.Down) && e.KeyModifiers == AvKeyModifiers.None && _editor is { } stepped)
+        {
+            if (DateEditors.StepValue(stepped, e, e.Key == Key.Up ? 1 : -1)) e.Handled = true;
+            return;
+        }
+
+        // Tab moves between the date and the time of the datetime editor before it leaves the cell.
+        if (e.Key == Key.Tab && _editor is DateTimeEditor both)
+        {
+            var inTime = both.Time.IsKeyboardFocusWithin;
+            if (!shift && !inTime)
+            {
+                e.Handled = true;
+                both.Time.Focus();
+                both.Time.SelectAll();
+                return;
+            }
+
+            if (shift && inTime)
+            {
+                e.Handled = true;
+                if (DateEditors.TextBoxOf(both.Date) is { } dateBox)
+                {
+                    dateBox.Focus();
+                    dateBox.SelectAll();
+                }
+
+                return;
+            }
+        }
 
         if (e.Key == Key.Escape)
         {

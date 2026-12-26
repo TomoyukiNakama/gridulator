@@ -39,6 +39,9 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | `"number"` | 数値の入力欄。入力した文字を数値にして、元の値と同じ型（`int`、`decimal` など）で入れます |
 | `"list"` | 一覧から選ぶ（ドロップダウン）。選べる値は `EditorParams` で決めます |
 | `"tickCross"` | エディタは出ません。クリックするか Space キーを押すと、true と false が切り替わります（`tristate` では空の状態も入ります） |
+| `"date"` | 日付の部品。カレンダーから選ぶか、日付を打ちます |
+| `"time"` | 時刻（時と分）。WinForms は ↑↓ のボタン付きの部品、WPF と Avalonia は `HH:mm` を打つ入力欄です |
+| `"datetime"` | 日付と時刻。WinForms は 1 つの部品、WPF と Avalonia は日付の部品と時刻の入力欄が横に並びます |
 
 `"select"` と `"autocomplete"` は `"list"` と同じです。`"autocomplete"` では、一覧にない値も入力できます。
 
@@ -46,10 +49,22 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 
 | 名前 | 今の版の動き | 未対応のこと |
 |---|---|---|
-| `"date"`、`"time"`、`"datetime"` | 文字の入力欄になります | 日付を選ぶ画面は出ません。最初は `2020-02-17T00:00:00.0000000` のような形（ISO 8601）で表示されます |
 | `"star"`、`"progress"`、`"range"` | `"number"` と同じ数値の入力欄になります | 星やスライダーは出ません。範囲（最小・最大）も守りません |
 
-`"date"` などの入力欄に入れた文字は、列の値が `DateTime` なら、OS の地域の設定に合わせて日時に変換します。
+日付と時刻のエディタが使う部品は次のとおりです。
+
+| エディタ | WinForms | WPF | Avalonia |
+|---|---|---|---|
+| `"date"` | `DateTimePicker` | `DatePicker` | `CalendarDatePicker` |
+| `"time"` | `DateTimePicker`（↑↓ のボタン付き） | 入力欄（`HH:mm`） | 入力欄（`HH:mm`） |
+| `"datetime"` | `DateTimePicker` | `DatePicker` と入力欄 | `CalendarDatePicker` と入力欄 |
+
+確定した値は、元の値と同じ形で入ります。
+
+- 値が `DateTime`、`DateTimeOffset`、`TimeSpan`（.NET 8 以降では `DateOnly`、`TimeOnly` も）なら、その型のまま入ります。
+  `"date"` で変えるのは日付だけで、時刻は元のまま残ります。`"time"` では日付が元のまま残ります。
+- 値が文字なら、`"date"` は `yyyy-MM-dd`、`"time"` は `HH:mm`、`"datetime"` は `yyyy-MM-ddTHH:mm` の形の文字になります。
+  ほかの形の文字の列では、`EditorParams` の `format` で形を決めます（下の表）。
 
 ここにない名前を書いても、例外は起きません。ただし、その列は編集できません。
 列を作るときに、`System.Diagnostics.Trace` で警告を書きます。Visual Studio のデバッガーの出力ウィンドウで見られます。
@@ -67,6 +82,9 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 | `values` | `"list"` | 選べる値。配列か、値と表示する文字の辞書（`Dictionary<string, object?>`） |
 | `valuesLookup` | `"list"` | true にすると、列にある値から一覧を作ります（`values` がないとき） |
 | `freetext` | `"list"` | true にすると、一覧にない値も入力できます |
+| `format` | `"date"`、`"time"`、`"datetime"` | 値が文字のときの形。`"dd/MM/yyyy"` のような書式、`"iso"`（ISO 8601）、`"x"`（1970 年からのミリ秒）。`yyyy`・`MM`・`dd`・`HH`・`mm`・`ss` が使えます |
+| `min`、`max` | `"date"` | 選べる最も早い日と遅い日。`format` と同じ形で書きます |
+| `verticalNavigation` | `"date"`、`"time"`、`"datetime"` | ↑↓ キーの使い方。既定の `"editor"` では値を変えます。`"table"` にすると上下のセルに移ります |
 
 `"tickCross"` には `trueValue` と `falseValue`（true と false の代わりに使う値）を渡せます。
 たとえば `trueValue` が `"Y"`、`falseValue` が `"N"` なら、セルは `"Y"` と `"N"` で切り替わります。
@@ -171,6 +189,13 @@ Enter キーを押すと、入力した値が行のデータ（この例では `
 - 項目の型に変換できない文字（`int`・`decimal`・`DateTime` のプロパティや、その型の `DataTable` の列に `abc` など）を入れて確定すると、値は変わりません。
   エディタは開いたままになり、セルに入力エラーの印が付き、エラー `"type"`（`EditModule.TypeError`）で `ValidationFailed` が起きます。
   値を保てないので、`ValidationMode` が何でもこうなります。文字を直すか、Esc でキャンセルしてください。
+- 日付の部品は、日付を OS の地域の形式（日本語の Windows なら `2026/12/26`）で出します。セルに出す形（`Formatter` や `format`）とは関係ありません。
+- 日付と時刻のエディタで ↑↓ キーを押すと、値が変わります。時刻の入力欄では、カーソルが `:` より前なら時、後なら分が変わります。日付では 1 日ずつ変わります。
+  `"datetime"` では、Tab キーで日付から時刻に移ります。時刻で Tab キーを押すと、次のセルに移ります。
+- 日付と時刻のエディタを空にして確定すると、値が文字の列には空の文字、それ以外の列には null が入ります。WinForms では、部品の左のチェックを外すと空になります。
+- 時刻のエディタは秒を出しません。時と分を変えなければ、秒は元のまま残ります。
+- `format` を書かずに、決まった形（`yyyy-MM-dd` など）でない文字の列を編集すると、エディタは空で開きます。
+- `min` と `max` は `"date"` だけで効きます。
 - 数値の列のエディタを空にして確定すると、0 が入ります（値が `int?` などの null にできる型なら null）。
 - 編集で値が変わっても、並べ替えと絞り込みはやり直しません。
 - 編集できるセルでは、1 回目のクリックでエディタが出て、2 回目のクリックはエディタに届きます。

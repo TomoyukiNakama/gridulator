@@ -133,6 +133,23 @@ public class GridControlTests
     });
 
     [Fact]
+    public void Date_editor_is_a_calendar_date_picker_and_keeps_the_column_format() => Ui(() =>
+    {
+        var (window, grid) = Create();
+        var cell = grid.View!.Rows.OfType<Row>().First().GetCell("dob")!;
+        var original = DateTime.ParseExact((string)cell.Value!, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        grid.Controller!.BeginEdit(cell, null);
+        Dispatcher.UIThread.RunJobs();
+        var picker = grid.GetVisualDescendants().OfType<CalendarDatePicker>().Single();
+        Assert.Equal(original, picker.SelectedDate);
+        picker.SelectedDate = original.AddDays(1);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(((IGridHost)grid.Surface!).CommitActiveEditor());
+        Assert.Equal(original.AddDays(1).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), cell.Value);
+        window.Close();
+    });
+
+    [Fact]
     public void Hovering_a_cell_sets_the_tooltip() => Ui(() =>
     {
         var (window, grid) = Create();

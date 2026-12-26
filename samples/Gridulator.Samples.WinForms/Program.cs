@@ -55,6 +55,9 @@ internal static class Snapshot
             case "notes":
                 DemoData.SetNotesVisible(grid, true);
                 break;
+            case "dateedit":
+                grid.Edit.BeginEdit(grid.GetRows(RowRange.Display)[1].GetCell("dob")!);
+                break;
             case "fitdata":
                 DemoData.SetFitDataTable(grid, true);
                 break;

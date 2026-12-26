@@ -97,8 +97,10 @@ public class InteractionTests
         Assert.Equal("dob", f.View.FocusedCell!.Column.Field);
 
         f.Key(Key.F2);
-        Assert.NotNull(f.Editor);
+        Assert.Single(f.Grid.GetVisualDescendants().OfType<CalendarDatePicker>()); // "dob" has the date editor
         f.Key(Key.Escape);
+        f.Key(Key.Left);
+        Assert.Equal("col", f.View.FocusedCell!.Column.Field);
 
         f.Type("Z"); // typing on a focused cell starts editing with the typed text
         Assert.Equal("Z", f.Editor!.Text);
@@ -107,6 +109,24 @@ public class InteractionTests
         f.Key(Key.Enter);
         Assert.Null(f.Editor);
         Assert.Equal("Z9", f.View.FocusedCell!.Value);
+    });
+
+    [Fact]
+    public void Up_and_Down_in_the_date_editor_change_the_day_instead_of_the_row() => Ui(() =>
+    {
+        // Upstream date editor: verticalNavigation "editor" by default, so the arrow keys belong to the input.
+        using var f = new Fixture();
+        var row = f.View.Rows.OfType<Row>().First();
+        var original = DateTime.ParseExact((string)row.GetValue("dob")!, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        f.Grid.Controller!.BeginEdit(row.GetCell("dob")!, null);
+        Dispatcher.UIThread.RunJobs();
+        f.Key(Key.Up);
+        f.Key(Key.Up);
+        f.Key(Key.Down);
+        Assert.Same(row, f.View.FocusedCell!.Row);
+        Assert.NotNull(f.Editor);
+        f.Key(Key.Enter);
+        Assert.Equal(original.AddDays(1).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), row.GetValue("dob"));
     });
 
     [Fact]

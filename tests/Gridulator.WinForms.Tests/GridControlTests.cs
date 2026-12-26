@@ -102,6 +102,42 @@ public class GridControlTests
     }
 
     [Fact]
+    public void Date_editor_is_a_DateTimePicker_and_keeps_the_column_format()
+    {
+        using var control = Create();
+        var cell = control.Table!.RowManager.DisplayRows.OfType<Row>().First().GetCell("dob")!;
+        var original = DateTime.ParseExact((string)cell.Value!, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        var picker = control.Controls.OfType<DateTimePicker>().Single();
+        Assert.True(picker.Checked);
+        Assert.Equal(original, picker.Value.Date);
+        picker.Value = original.AddDays(1);
+        Assert.True(((IGridHost)control).CommitActiveEditor());
+        Assert.Equal(original.AddDays(1).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), cell.Value);
+        Assert.Empty(control.Controls.OfType<DateTimePicker>());
+    }
+
+    [Fact]
+    public void Time_editor_is_a_DateTimePicker_with_up_down_and_keeps_TimeSpan()
+    {
+        using var control = new GridControl { Size = new Size(600, 300) };
+        control.Load(new TableOptions
+        {
+            Columns = { new ColumnDefinition("At", "at") { Editor = "time" } },
+            Data = new[] { new Dictionary<string, object?> { ["at"] = new TimeSpan(9, 30, 0) } },
+        });
+        var cell = control.Table!.GetRows()[0].GetCell("at")!;
+        Assert.True(control.Controller!.BeginEdit(cell, null));
+        var picker = control.Controls.OfType<DateTimePicker>().Single();
+        Assert.True(picker.ShowUpDown);
+        Assert.Equal("HH:mm", picker.CustomFormat);
+        Assert.Equal(new TimeSpan(9, 30, 0), picker.Value.TimeOfDay);
+        picker.Value = picker.Value.Date.AddHours(18);
+        Assert.True(((IGridHost)control).CommitActiveEditor());
+        Assert.Equal(new TimeSpan(18, 0, 0), cell.Value);
+    }
+
+    [Fact]
     public void Typing_starts_edit_with_typed_text()
     {
         using var control = Create();

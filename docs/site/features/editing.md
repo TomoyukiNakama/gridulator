@@ -39,6 +39,9 @@ These are the names you can use for `Editor`.
 | `"number"` | A number box. The entered text is converted to a number of the same type as the original value (`int`, `decimal` and so on) |
 | `"list"` | Choose from a list (drop-down). Set the choices with `EditorParams` |
 | `"tickCross"` | No editor appears. A click or the Space key switches between true and false (with `tristate`, also an empty state) |
+| `"date"` | A date picker. Choose from a calendar, or type a date |
+| `"time"` | A time (hours and minutes). WinForms uses a picker with up/down buttons; WPF and Avalonia use a text box where you type `HH:mm` |
+| `"datetime"` | A date and a time. WinForms uses one picker; WPF and Avalonia put a date picker and a time box side by side |
 
 `"select"` and `"autocomplete"` are the same as `"list"`. With `"autocomplete"`, you can also enter values that are not in the list.
 
@@ -46,10 +49,22 @@ The following names are **partly supported**.
 
 | Name | Behavior in this version | Not supported |
 |---|---|---|
-| `"date"`, `"time"`, `"datetime"` | A text box | No date picker appears. The value is first shown in a form like `2020-02-17T00:00:00.0000000` (ISO 8601) |
 | `"star"`, `"progress"`, `"range"` | The same number box as `"number"` | No stars or slider appear. The range (minimum and maximum) is not enforced |
 
-Text entered in a `"date"` (and similar) box is converted to a date and time using the OS regional settings, if the column value is a `DateTime`.
+The date and time editors use these controls:
+
+| Editor | WinForms | WPF | Avalonia |
+|---|---|---|---|
+| `"date"` | `DateTimePicker` | `DatePicker` | `CalendarDatePicker` |
+| `"time"` | `DateTimePicker` (with up/down buttons) | Text box (`HH:mm`) | Text box (`HH:mm`) |
+| `"datetime"` | `DateTimePicker` | `DatePicker` and a text box | `CalendarDatePicker` and a text box |
+
+The committed value has the same form as the original value.
+
+- If the value is a `DateTime`, `DateTimeOffset` or `TimeSpan` (also `DateOnly` and `TimeOnly` on .NET 8 and later), it stays that type.
+  `"date"` changes only the date and keeps the time of day. `"time"` keeps the date.
+- If the value is text, it becomes text in the form `yyyy-MM-dd` for `"date"`, `HH:mm` for `"time"` and `yyyy-MM-ddTHH:mm` for `"datetime"`.
+  For a column with text in another form, set the form with `format` in `EditorParams` (see the table below).
 
 If you write a name that is not listed here, no exception is thrown, but the column cannot be edited.
 A warning is written with `System.Diagnostics.Trace` when the column is created. You can see it in the Output window of the Visual Studio debugger.
@@ -67,6 +82,9 @@ The image below shows the Size column being edited. The value is `"M"`, but the 
 | `values` | `"list"` | The choices. An array, or a dictionary of values and display text (`Dictionary<string, object?>`) |
 | `valuesLookup` | `"list"` | If true, the list is made from the values in the column (when there is no `values`) |
 | `freetext` | `"list"` | If true, you can also enter values that are not in the list |
+| `format` | `"date"`, `"time"`, `"datetime"` | The form of a text value. A pattern such as `"dd/MM/yyyy"`, `"iso"` (ISO 8601) or `"x"` (milliseconds since 1970). You can use `yyyy`, `MM`, `dd`, `HH`, `mm` and `ss` |
+| `min`, `max` | `"date"` | The earliest and latest dates you can choose. Write them in the same form as `format` |
+| `verticalNavigation` | `"date"`, `"time"`, `"datetime"` | What the Up and Down keys do. With the default `"editor"`, they change the value. With `"table"`, they move to the cell above or below |
 
 `"tickCross"` takes `trueValue` and `falseValue` (values used instead of true and false).
 For example, with `trueValue` `"Y"` and `falseValue` `"N"`, the cell switches between `"Y"` and `"N"`.
@@ -171,6 +189,13 @@ Get a cell with `row.GetCell("field")`.
 - If you commit text that cannot be stored in the field's type (such as `abc` for an `int`, `decimal` or `DateTime` property, or a `DataTable` column of that type), the value is not set.
   The editor stays open, the cell is marked as invalid, and `ValidationFailed` is raised with the error `"type"` (`EditModule.TypeError`).
   This happens whatever `ValidationMode` is, because the value cannot be kept. Correct the text, or press Esc to cancel.
+- The date pickers show the date in the OS regional format (for example `12/26/2026` in US English). This does not depend on how the cell shows it (`Formatter` or `format`).
+- In the date and time editors, the Up and Down keys change the value. In a time box, they change the hour when the caret is before the `:`, and the minute after it. In a date, they change the day by one.
+  In `"datetime"`, the Tab key moves from the date to the time. Tab in the time moves to the next cell.
+- If you empty a date or time editor and commit, a text column gets empty text and other columns get null. In WinForms, clear the check box at the left of the picker to empty it.
+- The time editors do not show seconds. If you do not change the hours and minutes, the seconds stay as they were.
+- If you edit a column whose text is not in the fixed form (such as `yyyy-MM-dd`) without `format`, the editor opens empty.
+- `min` and `max` work only with `"date"`.
 - If you empty the editor of a number column and commit, 0 is set (null if the value type can be null, such as `int?`).
 - When a value changes by editing, the table is not sorted or filtered again.
 - In a cell that can be edited, the editor appears on the first click and the second click lands on the editor.

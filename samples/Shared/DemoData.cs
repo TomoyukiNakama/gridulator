@@ -215,8 +215,9 @@ public static class DemoData
                 new("Favourite Color", "col") { HeaderMenu = HeaderMenu, Editor = "input", HeaderFilter = "input" },
                 new("Date Of Birth", "dob")
                 {
-                    HeaderMenu = HeaderMenu, Sorter = "date", HozAlign = HorizontalAlign.Center, Editor = "input",
+                    HeaderMenu = HeaderMenu, Sorter = "date", HozAlign = HorizontalAlign.Center, Editor = "date",
                     SorterParams = new ParamBag().With("format", "dd/MM/yyyy"),
+                    EditorParams = new ParamBag().With("format", "dd/MM/yyyy"),
                 },
                 new("Driver", "car")
                 {

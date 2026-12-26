@@ -111,9 +111,11 @@ public class InteractionTests
         Assert.Equal("dob", f.View.FocusedCell!.Column.Field);
 
         f.Key(Key.F2);
-        Assert.IsType<TextBox>(f.Editor);
+        Assert.Single(Children(f.Grid).OfType<DatePicker>()); // "dob" has the date editor
         f.Key(Key.Escape);
         Assert.Null(f.Editor);
+        f.Key(Key.Left);
+        Assert.Equal("col", f.View.FocusedCell!.Column.Field);
 
         f.Type("Z");
         var box = Assert.IsType<TextBox>(f.Editor);
@@ -122,7 +124,7 @@ public class InteractionTests
         Assert.Equal("Z9", box.Text);
         f.Key(Key.Enter);
         Assert.Null(f.Editor);
-        Assert.Equal("Z9", f.View.Rows[1] is Row r ? r.GetValue("dob") : null);
+        Assert.Equal("Z9", f.View.Rows[1] is Row r ? r.GetValue("col") : null);
     });
 
     [Fact]
@@ -178,7 +180,24 @@ public class InteractionTests
         f.Key(Key.Tab);
         Assert.Equal("teal", row.GetValue("col"));
         Assert.Equal("dob", f.View.FocusedCell!.Column.Field);
-        Assert.IsType<TextBox>(f.Editor);
+        Assert.Single(Children(f.Grid).OfType<DatePicker>()); // the next cell's date editor
+    });
+
+    [Fact]
+    public void Up_and_Down_in_the_date_editor_change_the_day_instead_of_the_row() => Sta(() =>
+    {
+        // Upstream date editor: verticalNavigation "editor" by default, so the arrow keys belong to the input.
+        using var f = new Fixture();
+        var row = f.View.Rows.OfType<Row>().First();
+        var original = DateTime.ParseExact((string)row.GetValue("dob")!, "dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+        f.Grid.Controller!.BeginEdit(row.GetCell("dob")!, null);
+        f.Key(Key.Up);
+        f.Key(Key.Up);
+        f.Key(Key.Down);
+        Assert.Same(row, f.View.FocusedCell!.Row);
+        Assert.NotNull(f.Editor);
+        f.Key(Key.Enter);
+        Assert.Equal(original.AddDays(1).ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture), row.GetValue("dob"));
     });
 
     [Fact]

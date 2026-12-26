@@ -28,6 +28,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 | ポップアップの中身（HTML か要素） | 文字列か、関数が返す各 UI のコントロール（WinForms `Control`、WPF `UIElement`、Avalonia `Control`） |
 | `locale: true`（ブラウザーの言語） | `Locale = TableOptions.SystemLocale`（`"system"`）。OS の表示言語（`CultureInfo.CurrentUICulture`）を使う。`Locale` は文字列なので `true` の代わりに決まった値にした |
 | 配列を見張る reactiveData | `INotifyCollectionChanged`、`IBindingList`、`INotifyPropertyChanged` を購読する |
+| ブラウザーの日付・時刻の入力（`date`、`time`、`datetime` エディタ） | 各 UI の部品。WinForms は `DateTimePicker`（時刻は ↑↓ のボタン付き）。WPF は `DatePicker`、Avalonia は `CalendarDatePicker`。WPF と Avalonia の時刻は `HH:mm` を打つ入力欄で、`datetime` は日付の部品と時刻の入力欄を横に並べる。日付は OS の地域の形式で出る（ブラウザーも同じ） |
 | fitDataTable で表の要素が縮む | コントロールは自分で大きさを変えられないので、求める幅として返す（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` と `AutoSize`） |
 
 ## 2. 動きを変えた所
@@ -41,6 +42,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **貼り付け:** 項目の型に変換できない値は、そのセルだけ飛ばす。
 - **`"in"`（絞り込みと入力チェック）:** 数どうしは、.NET の型（`int`、`double`、`decimal` など）が違っても値で比べる（JavaScript の数は 1 種類なので、上流でも同じ値なら合う）。文字と数は上流と同じく別物。
 - **AutoColumns:** 日時の列は `yyyy-MM-dd`（時刻があれば `yyyy-MM-dd HH:mm:ss`）で表示する。クリップボードと書き出しは元の値のまま。
+- **`date`・`time`・`datetime` エディタ:** 値が `DateTime`、`DateTimeOffset`、`TimeSpan`（.NET では `DateOnly`、`TimeOnly` も）なら、その型のまま入れる。`date` は時刻を、`time` は日付を、元の値のまま残す（上流は文字か、`format: true` のときの luxon の DateTime）。
 - **tickCross の tristate:** C# に `undefined` がないので、`null` は常に「空」の状態として扱う。
 
 ### 操作の違い
@@ -56,6 +58,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **クリックのイベント:** エディタを開くクリックでも `CellClick` と `RowClick` は起きる。
 - **`EditTrigger.Focus`:** クリック、Tab/Shift+Tab、`FocusedCell` の設定で編集を始める。矢印キー・Page Up/Down・Home/End でセルを移っても編集しない（上流ではこれらのキーはフォーカスを動かさない）。マウスでは離したときに開く（上流は押したとき）。tickCross のセルはフォーカスが移っても切り替えない。
 - **エディタの上のダブルクリック:** `CellDoubleClick` と `RowDoubleClick` は起きるが、ダブルクリックのメニューとポップアップは開かない（上流は開く）。
+- **`date`・`time`・`datetime` エディタの ↑↓:** 時刻の入力欄では、カーソルが `:` より前なら時、後なら分を 1 つ増減する。日付の部品では日を 1 日増減する（ブラウザーは年・月・日のうちカーソルのある所を増減する）。`datetime` では Tab で日付から時刻に移り、時刻で Tab を押すと次のセルに移る。
+- **時刻の秒:** エディタは分までを出す。分が変わっていなければ、秒は元の値のまま残す。
 - **tickCross の編集:** エディタを出さないので、上流の「エディタの中で Enter を押す」ときの癖は移していない。Enter と F2 も、クリックと同じように値を 1 つ進める。
 
 ### データとイベントの違い
@@ -81,10 +85,15 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### 表示とレイアウトの違い
 
-- **計算の行のモード:** 上流の `"group"`（グループ化していなくても表全体の計算の行を出さない）に当たる値はない。
 - **利用者が変えた列の幅:** FitDataFill と FitDataTable で利用者が変えた幅は、表の幅が変わっても戻さない（上流は表の幅が変わるたびに戻す）。
 - **FitDataTable で幅を広げたとき:** コントロールを列より広く置いたときは、縦のスクロールバーがコントロールの右端に出る。
 - **見出しのメニューボタン:** `HeaderMenu` と `HeaderPopup` の両方がある列では、ボタンを 1 つだけ描き、メニューを開く。
+- **`RowHeight` を決めたときの画像:** セルに入らない画像は、縦横の比を保って縮める（上流ははみ出した分を切る）。
+- **行の高さを測る時:** 行が変わったとき（並べ替え、絞り込み、データの変更、列の幅の変更）に、伸びる列（`textarea`、複数行の `json`、`image`、`FormatterFunction` の列）を全部の行で測る。上流は描いた行から測る。伸びる列がない表では測らない。
+- **セルの縦の位置:** `VertAlign` の既定は `Middle`。上流は `vertAlign` を書かないと上に寄る。高くなった行で、ほかのセルの文字が上流は上、Gridulator は真ん中に出る。
+- **画像の `width`/`height`:** 数（ピクセル）だけ。上流は CSS の文字（`"50%"`、`"3em"` など）も受ける。
+- **読めない画像:** 上流はブラウザーの壊れた画像の印を出す。Gridulator はパスや URL の文字を灰色で出す。
+- **画像の読み直し:** 画像は表ごとに 1 回だけ読む（ブラウザーのキャッシュに当たる）。相対パスは今のフォルダーから（上流はページの URL から）。
 
 ## 3. Gridulator にだけある機能
 
@@ -96,13 +105,6 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **ページサイズの選択欄の `0`:** 一覧に 0 を入れると「All」（すべての行）になる。空の一覧は、上流の `true`（今の行数の 1〜4 倍）と同じ
 
 ## 4. まだ移植していない機能
-
-- **`RowHeight` を決めたときの画像:** セルに入らない画像は、縦横の比を保って縮める（上流ははみ出した分を切る）。
-- **行の高さを測る時:** 行が変わったとき（並べ替え、絞り込み、データの変更、列の幅の変更）に、伸びる列（`textarea`、複数行の `json`、`image`、`FormatterFunction` の列）を全部の行で測る。上流は描いた行から測る。伸びる列がない表では測らない。
-- **セルの縦の位置:** `VertAlign` の既定は `Middle`。上流は `vertAlign` を書かないと上に寄る。高くなった行で、ほかのセルの文字が上流は上、Gridulator は真ん中に出る。
-- **画像の `width`/`height`:** 数（ピクセル）だけ。上流は CSS の文字（`"50%"`、`"3em"` など）も受ける。
-- **読めない画像:** 上流はブラウザーの壊れた画像の印を出す。Gridulator はパスや URL の文字を灰色で出す。
-- **画像の読み直し:** 画像は表ごとに 1 回だけ読む（ブラウザーのキャッシュに当たる）。相対パスは今のフォルダーから（上流はページの URL から）。
 
 ### モジュールごと
 
@@ -139,6 +141,9 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - `"update"` で見つからない行は追加する。
   - 行ごとに貼り付ける動作で値が 1 つだけのときは、何もしない。
 - **固定した行と絞り込み:** 固定した行は、絞り込みで隠れる行でも出したまま。ページ分けとグループ化では数えない。計算の行には含める。
+- **`date` エディタの `min`/`max`:** `date` だけで効く。`time` と `datetime` では効かない。
+- **`format` のない `date` エディタ:** 値が `yyyy-MM-dd`（`time` は `HH:mm`、`datetime` は `yyyy-MM-ddTHH:mm`）でない文字なら、空の状態で開く。確定した値もその形の文字になる。
+- **`date`・`time`・`datetime` エディタの ↑↓:** 既定（`verticalNavigation` が `"editor"`）では値を変え、上下のセルには移らない。`"table"` にすると上下のセルに移る。
 - **`"float"` の入力チェック:** 小数部分がある数だけを通し、整数（`5`）は通さない。小数と整数の両方を通すのは `"numeric"`。
 - **`"in"` の入力チェック:** `"in:1|2"` の候補は文字なので、数の値（数値のエディタで入れた `1`）は通らない。
 - **`"in"` の絞り込みに配列でないもの:** どの行も通さず、警告を書く（Gridulator は絞り込みを決めたときに 1 回、上流は行ごと）。
