@@ -141,6 +141,27 @@ internal static class JsValue
         return m.ToString("F" + digits.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
     }
 
+    /// <summary>
+    /// JavaScript strict equality <c>a === b</c> as .NET types need it: equal objects, or two numbers of any numeric
+    /// types (int, long, double, decimal...) with the same value. JavaScript has one number type, so <c>100</c> and
+    /// <c>100.0</c> are the same value there; a number and a text are still different.
+    /// </summary>
+    public static bool StrictEquals(object? a, object? b)
+    {
+        if (a is null || b is null) return a is null && b is null;
+        if (a.Equals(b)) return true;
+        if (!ValueConverter.IsNumericType(a.GetType()) || !ValueConverter.IsNumericType(b.GetType())) return false;
+        try
+        {
+            return Convert.ToDecimal(a, CultureInfo.InvariantCulture) == Convert.ToDecimal(b, CultureInfo.InvariantCulture);
+        }
+        catch (OverflowException)
+        {
+            // Out of decimal's range (or NaN/infinity): compare as doubles.
+            return Convert.ToDouble(a, CultureInfo.InvariantCulture) == Convert.ToDouble(b, CultureInfo.InvariantCulture);
+        }
+    }
+
     /// <summary>JavaScript loose equality <c>a == b</c> for primitives.</summary>
     public static bool LooseEquals(object? a, object? b)
     {

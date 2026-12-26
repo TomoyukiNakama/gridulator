@@ -72,8 +72,9 @@ internal static class BuiltInFilters
         if (filterVal is IEnumerable e && filterVal is not string)
         {
             var list = e.Cast<object?>().ToList();
-            // indexOf uses strict equality.
-            return list.Count == 0 || list.Any(x => Equals(x, rowVal) || (x is string xs && rowVal is string rs && xs == rs));
+            // indexOf uses strict equality. Differs from upstream only by .NET's numeric types: numbers are compared by
+            // value whatever their type (an int[] filter matches a decimal column), as JavaScript has one number type.
+            return list.Count == 0 || list.Any(x => JsValue.StrictEquals(x, rowVal) || (x is string xs && rowVal is string rs && xs == rs));
         }
 
         return false;

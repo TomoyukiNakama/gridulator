@@ -219,6 +219,7 @@ Get a column with `table.GetColumn("field")`.
   - An unknown `HeaderFilter` name gives no input box.
   - An unknown `HeaderFilterFunc` name uses the filter type from the table in [header filters](#filter-with-input-boxes-under-the-headers-header-filters).
   - A condition in `InitialFilter` with an unknown filter type is left out.
-- Write an array for the value of `"in"`. If you write text such as `"Drinks|Snacks"`, no rows remain.
+- Write an array for the value of `"in"`. If you write text such as `"Drinks|Snacks"`, no rows remain, and a warning is written with `System.Diagnostics.Trace`.
+- `"in"` compares numbers by value, whatever their type: `new[] { 100, 200 }` (`int`) matches `100m` in a `decimal` column. Text and numbers are different: `new[] { "100" }` does not match the number `100`.
 - If you write a field that does not exist, no exception is thrown. It is compared as if there were no value.
 - Filtering only hides rows in the table. The contents of the `ItemsSource` or `DataSource` collection do not change.

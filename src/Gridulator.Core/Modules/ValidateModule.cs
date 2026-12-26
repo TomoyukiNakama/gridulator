@@ -44,7 +44,9 @@ public sealed class ValidateModule : GridModule
         IEnumerable<object?> items = parameter is string s
             ? s.Split('|')
             : parameter is System.Collections.IEnumerable e ? e.Cast<object?>() : Array.Empty<object?>();
-        return items.Any(x => Equals(x, value));
+        // Upstream parameters.indexOf(value): strict equality, so the text "1" does not match the number 1. Numbers of
+        // different .NET types are compared by value (JavaScript has one number type).
+        return items.Any(x => JsValue.StrictEquals(x, value));
     }
 
     private static bool Unique(Cell cell, object? value, object? parameter)

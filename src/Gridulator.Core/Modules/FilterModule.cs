@@ -104,6 +104,17 @@ public sealed class FilterModule : GridModule
 
         if (f.Function is null && (f.Type is null || !Filters.ContainsKey(f.Type)))
             throw new ArgumentException($"No such filter type: '{f.Type}'.", nameof(f));
+        WarnIfInValueIsNotList(f, "SetFilter");
+    }
+
+    // Upstream filters "in": console.warn("Filter Error - filter value is not an array") and no row passes. Warned
+    // once, when the filter is set (upstream warns for each row).
+    private static void WarnIfInValueIsNotList(FilterSpec f, string source)
+    {
+        if (f.Function is null && f.Type == "in" && (f.Value is not System.Collections.IEnumerable || f.Value is string))
+        {
+            GridWarnings.Warn($"The value of an \"in\" filter is not a list ({source}, field '{f.Field}'): no row passes. Give an array or a list, such as new[] {{ \"a\", \"b\" }}.");
+        }
     }
 
     /// <summary>
@@ -120,7 +131,12 @@ public sealed class FilterModule : GridModule
             return valid.Count == 0 ? null : FilterSpec.Or(valid.ToArray());
         }
 
-        if (f.Function is not null || (f.Type is not null && Filters.ContainsKey(f.Type))) return f;
+        if (f.Function is not null || (f.Type is not null && Filters.ContainsKey(f.Type)))
+        {
+            WarnIfInValueIsNotList(f, "InitialFilter");
+            return f;
+        }
+
         GridWarnings.Warn($"No such filter type found: '{f.Type}' (InitialFilter, field '{f.Field}'). The filter is ignored.");
         return null;
     }
