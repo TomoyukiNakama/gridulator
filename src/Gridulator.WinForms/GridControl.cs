@@ -53,9 +53,11 @@ public class GridControl : Control, IGridHost
         _hScroll.ValueChanged += (_, _) => OnScrollBar();
         _filterTimer.Tick += (_, _) => ApplyHeaderFilter();
 
-        // The UI thread and its synchronization context (installed by the first control created on the thread).
+        // The UI thread and a context that posts to its message loop. The first control created on a thread usually
+        // installs a WindowsFormsSynchronizationContext; when another context is current (a host, a test runner),
+        // posting to it could run the work on another thread, so a WinForms context for this thread is made instead.
         _uiThread = Environment.CurrentManagedThreadId;
-        _uiContext = SynchronizationContext.Current;
+        _uiContext = SynchronizationContext.Current as WindowsFormsSynchronizationContext ?? new WindowsFormsSynchronizationContext();
     }
 
     private readonly int _uiThread;
