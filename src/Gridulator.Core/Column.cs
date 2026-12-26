@@ -8,9 +8,10 @@ public sealed class Column
 {
     private readonly List<Column> _children = new();
 
-    internal Column(GridTable table, ColumnDefinition definition, Column? parent)
+    internal Column(GridTable table, ColumnDefinition definition, Column? parent, bool rowHeader = false)
     {
         Table = table;
+        IsRowHeader = rowHeader;
         Definition = definition;
         Parent = parent;
         Field = string.IsNullOrEmpty(definition.Field) ? null : definition.Field;
@@ -32,6 +33,9 @@ public sealed class Column
 
     /// <summary>Child columns (for groups).</summary>
     public IReadOnlyList<Column> Children => _children;
+
+    /// <summary>True for the row header column made from <see cref="TableOptions.RowHeader"/>.</summary>
+    public bool IsRowHeader { get; }
 
     /// <summary>True if this is a column group.</summary>
     public bool IsGroup => _children.Count > 0;

@@ -87,6 +87,15 @@ public sealed class GridTheme
     /// <summary>Header text of the columns a cell range covers ($rangeHeaderTextHighlightBackground).</summary>
     public GridColor RangeHeaderHighlightText { get; set; } = GridColor.Parse("#000");
 
+    /// <summary>
+    /// Header background of the columns selected whole, and range row header cells of rows selected whole
+    /// ($rangeHeaderSelectedBackground).
+    /// </summary>
+    public GridColor RangeHeaderSelectedBackground { get; set; } = GridColor.Parse("#3876ca");
+
+    /// <summary>Header text of the columns and rows selected whole ($rangeHeaderSelectedTextColor).</summary>
+    public GridColor RangeHeaderSelectedText { get; set; } = GridColor.Parse("#FFFFFF");
+
     /// <summary>Group header background.</summary>
     public GridColor GroupBackground { get; set; } = GridColor.Parse("#ccc");
 
@@ -176,5 +185,7 @@ public sealed class GridTheme
         RangeBorder = GridColor.Parse("#ccc"),
         RangeHeaderHighlightBackground = GridColor.Parse("#999"),
         RangeHeaderHighlightText = GridColor.Parse("#000"),
+        RangeHeaderSelectedBackground = GridColor.Parse("#ccc"),
+        RangeHeaderSelectedText = GridColor.Parse("#333"),
     };
 }

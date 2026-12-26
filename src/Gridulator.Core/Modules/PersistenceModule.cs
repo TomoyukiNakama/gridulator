@@ -103,7 +103,8 @@ public sealed class PersistenceModule : GridModule
                 : null,
             PageSize = Has(PersistenceParts.Page) ? Table.Pages.Size : null,
             Page = Has(PersistenceParts.Page) ? Table.Pages.Page : null,
-            Columns = Has(PersistenceParts.Columns) ? Table.Columns.Roots.Select(SaveColumn).ToList() : null,
+            // Differs from upstream: the row header column (TableOptions.RowHeader) is not saved; it is made again from the option.
+            Columns = Has(PersistenceParts.Columns) ? Table.Columns.DataRoots.Select(SaveColumn).ToList() : null,
         };
     }
 
@@ -140,7 +141,7 @@ public sealed class PersistenceModule : GridModule
                 var sorters = Table.Sort.GetSorters().ToList();
                 var headerValues = Table.Columns.Leaves.Where(c => c.Field is not null && c.HeaderFilterValue is not null)
                     .Select(c => (Field: c.Field!, Value: c.HeaderFilterValue)).ToList();
-                Table.Columns.SetColumns(Merge(Table.Columns.Roots.Select(c => c.Definition).ToList(), columns));
+                Table.Columns.SetColumns(Merge(Table.Columns.DataRoots.Select(c => c.Definition).ToList(), columns));
                 if (!(Has(PersistenceParts.Sort) && s.Sort is not null))
                     Table.Sort.SetSort(sorters.Where(x => Table.Columns.FindColumn(x.Field) is not null).ToList());
                 if (!(Has(PersistenceParts.HeaderFilter) && s.HeaderFilter is not null))

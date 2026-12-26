@@ -21,7 +21,13 @@ internal sealed class RecordingCanvas : IGridCanvas
 
     public double LineHeight(GridFont font) => ApproximateTextMeasurer.Instance.LineHeight(font);
 
-    public void FillRectangle(GridRect rect, GridColor color) => Fills++;
+    public List<(GridRect Rect, GridColor Color)> FillList { get; } = new();
+
+    public void FillRectangle(GridRect rect, GridColor color)
+    {
+        Fills++;
+        FillList.Add((rect, color));
+    }
 
     public void DrawRectangle(GridRect rect, GridColor color, double thickness) { }
 

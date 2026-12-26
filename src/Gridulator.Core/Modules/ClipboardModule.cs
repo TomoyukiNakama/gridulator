@@ -354,7 +354,8 @@ public sealed class ClipboardModule : GridModule
             headerFound = map.All(c => c is not null);
         }
 
-        if (!headerFound) map = Table.Columns.VisibleLeaves.Cast<Column?>().ToList();
+        // Differs from upstream: values pasted by position skip the row header column (upstream counts it).
+        if (!headerFound) map = Table.Columns.VisibleLeaves.Where(c => !c.IsRowHeader).Cast<Column?>().ToList();
         if (headerFound) data.RemoveAt(0);
 
         return data.Select(item =>

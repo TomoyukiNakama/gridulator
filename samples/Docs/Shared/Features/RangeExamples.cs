@@ -46,7 +46,7 @@ public sealed class RangeApi : DocExample
     public override string? Output(GridTable table)
     {
         var log = new System.Text.StringBuilder();
-        table.SelectRange.RangeChanged += (sender, e) => log.AppendLine($"RangeChanged: 行の位置 {e.Range.Top}〜{e.Range.Bottom}、列の位置 {e.Range.Left}〜{e.Range.Right}");
+        table.SelectRange.RangeChanged += (sender, e) => log.AppendLine("RangeChanged: 行の位置 " + e.Range.Top + "〜" + e.Range.Bottom + "、列の位置 " + e.Range.Left + "〜" + e.Range.Right);
 
         // <api>
         var rows = table.GetRows(RowRange.Display);
@@ -59,14 +59,14 @@ public sealed class RangeApi : DocExample
         // 範囲の値を、行ごとに「項目名 → 値」の辞書で読む
         foreach (var data in range.GetData())
         {
-            log.AppendLine($"{data["Name"]}: {data["Category"]}, {data["Price"]} 円");
+            log.AppendLine(data["Name"] + ": " + data["Category"] + ", " + data["Price"] + " 円");
         }
 
         // 範囲の終わりを 4 行目に動かす
         range.SetEndBound(rows[3].GetCell(price));
         // </api>
 
-        log.AppendLine($"範囲の数: {table.SelectRange.Ranges.Count}、セルの数: {range.GetCells().Count}");
+        log.AppendLine("範囲の数: " + table.SelectRange.Ranges.Count + "、セルの数: " + range.GetCells().Count);
         return log.ToString();
     }
 }
@@ -110,5 +110,88 @@ public sealed class RangePaste : DocExample
     {
         var rows = table.GetRows(RowRange.Display);
         return string.Join("\n", rows.Take(6).Select(r => $"{r.GetValue("Name")}: 在庫 {r.GetValue("Stock")}")) + "\n";
+    }
+}
+
+/// <summary>セルの範囲選択: 見出しで列や行を選ぶ。</summary>
+public sealed class RangeHeaders : DocExample
+{
+    public override string Name => "range-headers";
+
+    public override int Height => 230;
+
+    public override TableOptions CreateOptions()
+    {
+        // <headers>
+        var columns = ProductColumns();
+        foreach (var column in columns)
+        {
+            // 見出しのクリックで並べ替えないようにする（列を選ぶクリックと重なるため）
+            column.HeaderSort = false;
+        }
+
+        var options = new TableOptions
+        {
+            Data = ProductCatalog.Create(),
+            Columns = columns,
+            SelectableRange = int.MaxValue,
+
+            // 先頭に行番号の列（行見出し）を足す
+            RowHeader = new ColumnDefinition
+            {
+                Formatter = "rownum",
+                HozAlign = HorizontalAlign.Center,
+                HeaderSort = false,
+                Resizable = false,
+                Frozen = true,
+                Width = 40,
+            },
+
+            // 列の見出しを押すと、列全体を選ぶ
+            SelectableRangeColumns = true,
+            // 行見出しのセルを押すと、行全体を選ぶ
+            SelectableRangeRows = true,
+        };
+        // </headers>
+        return options;
+    }
+
+    // 画像のために、行見出しの 2 行目から 4 行目までをドラッグした状態を作る
+    public override void Prepare(GridTable table)
+    {
+        var rows = table.GetRows(RowRange.Display);
+        table.SelectRange.SelectRows(rows[1], rows[3]);
+    }
+}
+
+/// <summary>セルの範囲選択: 範囲だけを書き出す。</summary>
+public sealed class RangeExport : DocExample
+{
+    public override string Name => "range-export";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns(), SelectableRange = int.MaxValue };
+
+    public override string? Output(GridTable table)
+    {
+        var rows = table.GetRows(RowRange.Display);
+        table.SelectRange.AddRange(rows[1].GetCell(table.GetColumn("Name")!), rows[2].GetCell(table.GetColumn("Price")!));
+
+        // <export>
+        // アクティブな範囲の行と列だけを書き出す
+        var options = new ExportOptions { Range = ExportRowRange.Range };
+        string html = table.Export.ToHtml(options);
+        byte[] xlsx = table.Export.ToXlsx(options);
+        IReadOnlyList<ExportRow> list = table.Export.GetExportList(options);
+        // </export>
+
+        var text = new System.Text.StringBuilder();
+        foreach (var row in list)
+        {
+            text.AppendLine(row.Kind + ": " + string.Join(" | ", row.Cells.Select(c => c?.Text)));
+        }
+
+        return text.ToString();
     }
 }

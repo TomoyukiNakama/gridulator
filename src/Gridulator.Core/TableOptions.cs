@@ -18,6 +18,15 @@ public class TableOptions
     public bool AutoColumns { get; set; }
 
     /// <summary>
+    /// A row header column (<c>rowHeader</c>): an extra column, always first, drawn in the colours of the column
+    /// headers. Typical settings: <c>Formatter = "rownum"</c> (row numbers), <c>HeaderSort = false</c>,
+    /// <c>Resizable = false</c>, <c>Frozen = true</c>. Null (default) adds none; upstream <c>true</c> is an empty
+    /// <c>new ColumnDefinition()</c>. Columns cannot be moved in front of it, and it is not saved by persistence.
+    /// With <see cref="SelectableRangeRows"/>, a press on it selects whole rows.
+    /// </summary>
+    public ColumnDefinition? RowHeader { get; set; }
+
+    /// <summary>
     /// Follow the data's change notifications (Tabulator <c>reactiveData</c>; default true here, false upstream).
     /// Items added to, removed from or moved in an <see cref="System.Collections.Specialized.INotifyCollectionChanged"/>
     /// or <see cref="System.ComponentModel.IBindingList"/> appear in the grid, item property changes
@@ -135,6 +144,21 @@ public class TableOptions
     /// When false, there is no range until the user selects one.
     /// </summary>
     public bool SelectableRangeInitializeDefault { get; set; } = true;
+
+    /// <summary>
+    /// A press on a column header selects the whole column, and dragging over the headers selects several columns
+    /// (<c>selectableRangeColumns</c>). Shift and Ctrl work as on cells. Default false. The header click still sorts
+    /// when the column is sortable, so set <see cref="ColumnDefinition.HeaderSort"/> to false on such tables.
+    /// </summary>
+    public bool SelectableRangeColumns { get; set; }
+
+    /// <summary>
+    /// The first visible column becomes the range row header (<c>selectableRangeRows</c>): a press on one of its
+    /// cells selects the whole row, dragging down it selects several rows, and its column header selects every cell
+    /// (with <see cref="SelectableRangeColumns"/>). Ranges never start in that column. Default false. Use it with
+    /// <see cref="RowHeader"/>, which adds such a first column.
+    /// </summary>
+    public bool SelectableRangeRows { get; set; }
 
     // ---- edit / history ----
 

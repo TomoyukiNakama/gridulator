@@ -21,7 +21,27 @@ public sealed class ExportModule : GridModule
     // Upstream Export.columnVisCheck(column) with colVisProp "download": download === true or false decides;
     // otherwise the column must be visible and have a field. Columns keep their order (columnsByIndex).
     private List<Column> ExportColumns() =>
-        Table.Columns.Leaves.Where(c => c.Definition.Download ?? (c.Visible && c.Field is not null)).ToList();
+        Table.Columns.Leaves.Where(ColumnVisCheck).ToList();
+
+    private static bool ColumnVisCheck(Column c) => c.Definition.Download ?? (c.Visible && c.Field is not null);
+
+    // Upstream generateExportList: the "range" column lookup (SelectRange selectedColumns, with the row header first)
+    // replaces the table's columns; config.rowHeaders false leaves out the row header everywhere.
+    private List<Column> ExportColumns(ExportOptions options)
+    {
+        IEnumerable<Column> columns = ExportColumns();
+        if (options.Range == ExportRowRange.Range)
+        {
+            var range = Table.SelectRange.IsEnabled ? Table.SelectRange.ActiveRange : null;
+            var selected = range is { IsRemoved: false } ? range.GetColumns().ToList() : new List<Column>();
+            if (Table.Columns.RowHeader is { } rowHeader && !selected.Contains(rowHeader)) selected.Insert(0, rowHeader);
+            // In the order of the other exports (the header rows are laid out in that order).
+            columns = Table.Columns.Leaves.Where(c => selected.Contains(c) && ColumnVisCheck(c));
+        }
+
+        if (!options.RowHeaders) columns = columns.Where(c => !c.IsRowHeader);
+        return columns.ToList();
+    }
 
     // Upstream Export.processColumnGroup: title = definition.titleDownload || definition.title.
     private static string ExportTitle(Column c) =>
@@ -129,9 +149,11 @@ public sealed class ExportModule : GridModule
     {
         options ??= new ExportOptions();
         Table.ReactiveData.Flush();
-        var columns = ExportColumns();
+        var columns = ExportColumns(options);
         var list = new List<ExportRow>();
-        if (options.ColumnHeaders) list.AddRange(HeaderRows(columns, options.ColumnGroups));
+
+        // Upstream: the "range" lookup gives leaf columns, so no column group titles are written.
+        if (options.ColumnHeaders) list.AddRange(HeaderRows(columns, options.ColumnGroups && options.Range != ExportRowRange.Range));
         list.AddRange(BodyRows(columns, options));
         return list.AsReadOnly();
     }
@@ -245,6 +267,11 @@ public sealed class ExportModule : GridModule
                 return Table.RowManager.Rows.Cast<DisplayRow>().ToList();
             case ExportRowRange.Selected:
                 return Table.Selection.SelectedRows.Cast<DisplayRow>().ToList();
+            case ExportRowRange.Range:
+                // Upstream rowLookups.range: the rows of the active range.
+                return Table.SelectRange.IsEnabled && Table.SelectRange.ActiveRange is { IsRemoved: false } active
+                    ? active.GetRows().Cast<DisplayRow>().ToList()
+                    : new List<DisplayRow>();
             case ExportRowRange.Display:
                 // Differs from upstream: "visible" is the rows rendered in the viewport. Here it is the current page,
                 // with the frozen rows first.

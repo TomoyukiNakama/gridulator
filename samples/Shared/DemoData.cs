@@ -359,6 +359,16 @@ public static class DemoData
         table.Options.SelectableRows = !on;
         table.Options.SelectableRange = on ? int.MaxValue : 0;
         table.Options.SelectableRangeClearCells = on;
+
+        // Column headers select whole columns; a row number column selects whole rows (and its header every cell).
+        table.Options.SelectableRangeColumns = on;
+        table.Options.SelectableRangeRows = on;
+        table.Options.RowHeader = on
+            ? new ColumnDefinition { Formatter = "rownum", HozAlign = HorizontalAlign.Center, HeaderSort = false, Resizable = false, Frozen = true, Width = 40 }
+            : null;
+
+        // The row header is made with the columns, so build them again.
+        table.SetColumns(table.GetColumns(structured: true).Where(c => !c.IsRowHeader).Select(c => c.Definition).ToList());
         if (on) table.SelectRange.ResetRanges();
         table.Redraw();
     }
@@ -369,7 +379,7 @@ public static class DemoData
         if (table is null) throw new ArgumentNullException(nameof(table));
         SetCellRanges(table, true);
         var rows = table.GetRows(RowRange.Display);
-        var columns = table.GetColumns().Where(c => c.Visible).ToList();
+        var columns = table.GetColumns().Where(c => c.Visible && !c.IsRowHeader).ToList();
         table.SelectRange.ResetRanges().SetBounds(rows[1].GetCell(columns[2]), rows[4].GetCell(columns[4]));
         table.SelectRange.AddRange(rows[6].GetCell(columns[3]), rows[7].GetCell(columns[3]));
     }

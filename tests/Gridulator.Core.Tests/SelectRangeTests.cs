@@ -47,7 +47,7 @@ public class SelectRangeTests
         var (t, v, _, _) = Setup();
         var range = Assert.Single(t.SelectRange.Ranges);
         Assert.Equal((0, 0, 0, 0), Box(range));
-        Assert.Same(t.GetRow(1)!.GetCell("name"), t.SelectRange.ActiveCell);
+        Assert.Same(t.GetRow(1)!.GetCell("name")!, t.SelectRange.ActiveCell);
         Assert.Same(t.SelectRange.ActiveCell, v.FocusedCell);
     }
 
@@ -64,7 +64,7 @@ public class SelectRangeTests
     public void New_data_replaces_the_ranges_with_the_default_range()
     {
         var (t, _, c, _) = Setup();
-        var v2 = t.SelectRange.AddRange(t.GetRow(2)!.GetCell("age"), t.GetRow(3)!.GetCell("col"));
+        var v2 = t.SelectRange.AddRange(t.GetRow(2)!.GetCell("age")!, t.GetRow(3)!.GetCell("col")!);
         var removed = new List<CellRange>();
         t.SelectRange.RangeRemoved += (_, e) => removed.Add(e.Range);
         t.SetData(TestData.People());
@@ -80,7 +80,7 @@ public class SelectRangeTests
         var (t, _, _, _) = Setup(o => o.SelectableRows = true);
         Assert.False(t.SelectRange.IsEnabled);
         Assert.Empty(t.SelectRange.Ranges);
-        Assert.Throws<InvalidOperationException>(() => t.SelectRange.AddRange(t.GetRow(1)!.GetCell("name")));
+        Assert.Throws<InvalidOperationException>(() => t.SelectRange.AddRange(t.GetRow(1)!.GetCell("name")!));
     }
 
     // ---- mouse (newSelection) ----
@@ -91,18 +91,18 @@ public class SelectRangeTests
         var (t, v, c, _) = Setup();
         Click(c, v, 1, 1);
         Assert.Equal((1, 1, 1, 1), Box(t.SelectRange.ActiveRange!));
-        Assert.Same(t.GetRow(2)!.GetCell("age"), v.FocusedCell);
+        Assert.Same(t.GetRow(2)!.GetCell("age")!, v.FocusedCell);
 
         // Shift extends the active range; the active cell stays where it started.
         Click(c, v, 3, 2, KeyModifiers.Shift);
         Assert.Equal((1, 1, 3, 2), Box(Assert.Single(t.SelectRange.Ranges)));
-        Assert.Same(t.GetRow(2)!.GetCell("age"), v.FocusedCell);
+        Assert.Same(t.GetRow(2)!.GetCell("age")!, v.FocusedCell);
 
         // Ctrl adds a range, which becomes active.
         Click(c, v, 0, 4, KeyModifiers.Control);
         Assert.Equal(2, t.SelectRange.Ranges.Count);
         Assert.Equal((0, 4, 0, 4), Box(t.SelectRange.ActiveRange!));
-        Assert.Same(t.GetRow(1)!.GetCell("rating"), v.FocusedCell);
+        Assert.Same(t.GetRow(1)!.GetCell("rating")!, v.FocusedCell);
 
         // A plain click leaves one range.
         Click(c, v, 2, 0);
@@ -171,11 +171,11 @@ public class SelectRangeTests
         c.KeyDown(GridKey.Down, KeyModifiers.None);
         c.KeyDown(GridKey.Right, KeyModifiers.None);
         Assert.Equal((1, 1, 1, 1), Box(t.SelectRange.ActiveRange!));
-        Assert.Same(t.GetRow(2)!.GetCell("age"), v.FocusedCell);
+        Assert.Same(t.GetRow(2)!.GetCell("age")!, v.FocusedCell);
         c.KeyDown(GridKey.Down, KeyModifiers.Shift);
         c.KeyDown(GridKey.Right, KeyModifiers.Shift);
         Assert.Equal((1, 1, 2, 2), Box(t.SelectRange.ActiveRange!));
-        Assert.Same(t.GetRow(2)!.GetCell("age"), v.FocusedCell);
+        Assert.Same(t.GetRow(2)!.GetCell("age")!, v.FocusedCell);
         c.KeyDown(GridKey.Up, KeyModifiers.None);
         Assert.Equal((0, 1, 0, 1), Box(t.SelectRange.ActiveRange!));
     }
@@ -195,7 +195,7 @@ public class SelectRangeTests
         // Upstream findJumpItem: from a filled cell next to a filled one, go to the last filled cell; from a filled
         // cell next to an empty one (or from an empty cell), go to the next filled cell, or the edge.
         var (t, v, c, _) = Setup();
-        t.GetRow(3)!.GetCell("name").SetValue(null);
+        t.GetRow(3)!.GetCell("name")!.SetValue(null);
         c.KeyDown(GridKey.Down, KeyModifiers.Control);
         Assert.Equal(1, t.SelectRange.ActiveRange!.StartRow); // rows 0-1 filled, row 2 empty
         c.KeyDown(GridKey.Down, KeyModifiers.Control);
@@ -231,9 +231,9 @@ public class SelectRangeTests
         Assert.Null(t.Edit.EditingCell); // Tab does not edit while ranges are on
 
         Assert.True(c.KeyDown(GridKey.Enter, KeyModifiers.None));
-        Assert.Same(t.GetRow(1)!.GetCell("dob"), t.Edit.EditingCell);
+        Assert.Same(t.GetRow(1)!.GetCell("dob")!, t.Edit.EditingCell);
         Assert.True(c.CommitEditor("x", EditorExit.Enter));
-        Assert.Equal("x", t.GetRow(1)!.GetCell("dob").Value);
+        Assert.Equal("x", t.GetRow(1)!.GetCell("dob")!.Value);
         Assert.Equal((1, 1, 1, 1), Box(t.SelectRange.ActiveRange!));
         Assert.Null(t.Edit.EditingCell);
     }
@@ -262,7 +262,7 @@ public class SelectRangeTests
         // Upstream handleEditingCell: activeRange.setBounds(cell).
         var (t, v, c, _) = Setup();
         Click(c, v, 2, 2, KeyModifiers.Shift);
-        c.BeginEdit(t.GetRow(4)!.GetCell("col"), null);
+        c.BeginEdit(t.GetRow(4)!.GetCell("col")!, null);
         Assert.Equal((3, 2, 3, 2), Box(Assert.Single(t.SelectRange.Ranges)));
     }
 
@@ -284,11 +284,11 @@ public class SelectRangeTests
         var (t, v, c, _) = Setup();
         Click(c, v, 1, 1);
         c.PasteText("7\tpink\n8\tgrey");
-        Assert.Equal(7, t.GetRow(2)!.GetCell("age").Value);
-        Assert.Equal("pink", t.GetRow(2)!.GetCell("col").Value);
-        Assert.Equal(8, t.GetRow(3)!.GetCell("age").Value);
-        Assert.Equal("grey", t.GetRow(3)!.GetCell("col").Value);
-        Assert.Equal("orange", t.GetRow(4)!.GetCell("col").Value);
+        Assert.Equal(7, t.GetRow(2)!.GetCell("age")!.Value);
+        Assert.Equal("pink", t.GetRow(2)!.GetCell("col")!.Value);
+        Assert.Equal(8, t.GetRow(3)!.GetCell("age")!.Value);
+        Assert.Equal("grey", t.GetRow(3)!.GetCell("col")!.Value);
+        Assert.Equal("orange", t.GetRow(4)!.GetCell("col")!.Value);
     }
 
     [Fact]
@@ -301,11 +301,11 @@ public class SelectRangeTests
         c.PasteText("a");
         foreach (var id in new[] { 1, 2, 3, 4 })
         {
-            Assert.Equal("a", t.GetRow(id)!.GetCell("col").Value);
-            Assert.Equal("a", t.GetRow(id)!.GetCell("dob").Value);
+            Assert.Equal("a", t.GetRow(id)!.GetCell("col")!.Value);
+            Assert.Equal("a", t.GetRow(id)!.GetCell("dob")!.Value);
         }
 
-        Assert.Equal("yellow", t.GetRow(5)!.GetCell("col").Value);
+        Assert.Equal("yellow", t.GetRow(5)!.GetCell("col")!.Value);
     }
 
     [Fact]
@@ -317,10 +317,10 @@ public class SelectRangeTests
         c.PasteText("p\tq");
         Assert.Equal(1, t.History.UndoSize);
         t.History.Undo();
-        Assert.Equal("red", t.GetRow(1)!.GetCell("col").Value);
-        Assert.Equal("14/05/1982", t.GetRow(2)!.GetCell("dob").Value);
+        Assert.Equal("red", t.GetRow(1)!.GetCell("col")!.Value);
+        Assert.Equal("14/05/1982", t.GetRow(2)!.GetCell("dob")!.Value);
         t.History.Redo();
-        Assert.Equal("q", t.GetRow(2)!.GetCell("dob").Value);
+        Assert.Equal("q", t.GetRow(2)!.GetCell("dob")!.Value);
     }
 
     // ---- clearing (selectableRangeClearCells) ----
@@ -332,7 +332,7 @@ public class SelectRangeTests
         Click(c, v, 0, 2);
         Click(c, v, 1, 2, KeyModifiers.Shift);
         Assert.False(c.KeyDown(GridKey.Delete, KeyModifiers.None));
-        Assert.Equal("red", t.GetRow(1)!.GetCell("col").Value);
+        Assert.Equal("red", t.GetRow(1)!.GetCell("col")!.Value);
 
         var (t2, v2, c2, _) = Setup(o =>
         {
@@ -343,11 +343,11 @@ public class SelectRangeTests
         Click(c2, v2, 0, 2);
         Click(c2, v2, 1, 2, KeyModifiers.Shift);
         Assert.True(c2.KeyDown(GridKey.Backspace, KeyModifiers.None));
-        Assert.Equal("", t2.GetRow(1)!.GetCell("col").Value);
-        Assert.Equal("", t2.GetRow(2)!.GetCell("col").Value);
+        Assert.Equal("", t2.GetRow(1)!.GetCell("col")!.Value);
+        Assert.Equal("", t2.GetRow(2)!.GetCell("col")!.Value);
         t2.History.Undo();
-        Assert.Equal("red", t2.GetRow(1)!.GetCell("col").Value);
-        Assert.Equal("blue", t2.GetRow(2)!.GetCell("col").Value);
+        Assert.Equal("red", t2.GetRow(1)!.GetCell("col")!.Value);
+        Assert.Equal("blue", t2.GetRow(2)!.GetCell("col")!.Value);
     }
 
     // ---- range API (RangeComponent) ----
@@ -356,11 +356,11 @@ public class SelectRangeTests
     public void Range_data_cells_rows_and_columns()
     {
         var (t, _, _, _) = Setup();
-        var range = t.SelectRange.AddRange(t.GetRow(2)!.GetCell("col"), t.GetRow(1)!.GetCell("age"));
+        var range = t.SelectRange.AddRange(t.GetRow(2)!.GetCell("col")!, t.GetRow(1)!.GetCell("age")!);
         Assert.Equal((0, 1, 1, 2), Box(range));
-        Assert.Same(t.GetRow(2)!.GetCell("col"), range.StartCell);
-        Assert.Same(t.GetRow(1)!.GetCell("age"), range.TopLeft);
-        Assert.Same(t.GetRow(2)!.GetCell("col"), range.BottomRight);
+        Assert.Same(t.GetRow(2)!.GetCell("col")!, range.StartCell);
+        Assert.Same(t.GetRow(1)!.GetCell("age")!, range.TopLeft);
+        Assert.Same(t.GetRow(2)!.GetCell("col")!, range.BottomRight);
         Assert.Equal(new[] { "age", "col" }, range.GetColumns().Select(col => col.Field));
         Assert.Equal(new object?[] { 1, 2 }, range.GetRows().Select(r => r.Index));
         Assert.Equal(4, range.GetCells().Count);
@@ -368,7 +368,7 @@ public class SelectRangeTests
         Assert.Equal(12, data[0]["age"]);
         Assert.Equal("blue", data[1]["col"]);
         Assert.Equal(2, t.SelectRange.GetRangesData().Count);
-        Assert.Single(t.SelectRange.GetRanges(t.GetRow(2)!.GetCell("age")));
+        Assert.Single(t.SelectRange.GetRanges(t.GetRow(2)!.GetCell("age")!));
         Assert.Equal(2, t.SelectRange.GetRanges(t.GetRow(1)!).Count);
         Assert.Empty(t.SelectRange.GetRanges(t.Columns.Leaves[4]));
     }
@@ -381,19 +381,19 @@ public class SelectRangeTests
             o.History = true;
             o.Columns[2].Editor = null;
         });
-        var range = t.SelectRange.AddRange(t.GetRow(1)!.GetCell("age"), t.GetRow(2)!.GetCell("col"));
+        var range = t.SelectRange.AddRange(t.GetRow(1)!.GetCell("age")!, t.GetRow(2)!.GetCell("col")!);
         CellRange? edited = null;
         t.SelectRange.RangeEdited += (_, e) => edited = e.Range;
         range.SetData(new[] { new object?[] { 30, "x" }, new object?[] { 40 } });
         Assert.Same(range, edited);
-        Assert.Equal(30, t.GetRow(1)!.GetCell("age").Value);
-        Assert.Equal(40, t.GetRow(2)!.GetCell("age").Value);
-        Assert.Equal("red", t.GetRow(1)!.GetCell("col").Value);
+        Assert.Equal(30, t.GetRow(1)!.GetCell("age")!.Value);
+        Assert.Equal(40, t.GetRow(2)!.GetCell("age")!.Value);
+        Assert.Equal("red", t.GetRow(1)!.GetCell("col")!.Value);
         Assert.Equal(2, range.GetModifiedCells().Count);
         Assert.Equal(1, t.History.UndoSize);
         t.History.Undo();
-        Assert.Equal(12, t.GetRow(1)!.GetCell("age").Value);
-        Assert.Equal(1, t.GetRow(2)!.GetCell("age").Value);
+        Assert.Equal(12, t.GetRow(1)!.GetCell("age")!.Value);
+        Assert.Equal(1, t.GetRow(2)!.GetCell("age")!.Value);
     }
 
     [Fact]
@@ -401,10 +401,10 @@ public class SelectRangeTests
     {
         var (t, _, _, _) = Setup();
         var first = t.SelectRange.ActiveRange!;
-        var second = t.SelectRange.AddRange(t.GetRow(3)!.GetCell("age"));
+        var second = t.SelectRange.AddRange(t.GetRow(3)!.GetCell("age")!);
         second.Remove();
         Assert.Same(first, t.SelectRange.ActiveRange);
-        Assert.Throws<InvalidOperationException>(() => second.SetBounds(t.GetRow(1)!.GetCell("age")));
+        Assert.Throws<InvalidOperationException>(() => second.SetBounds(t.GetRow(1)!.GetCell("age")!));
         first.Remove();
         Assert.Equal((0, 0, 0, 0), Box(Assert.Single(t.SelectRange.Ranges)));
     }
@@ -417,7 +417,7 @@ public class SelectRangeTests
         Click(c, v, 0, 1);
         t.Sort.SetSort("age", SortDirection.Desc);
         Assert.Equal((0, 1, 0, 1), Box(t.SelectRange.ActiveRange!));
-        Assert.Same(t.GetRow(4)!.GetCell("age"), t.SelectRange.ActiveCell);
+        Assert.Same(t.GetRow(4)!.GetCell("age")!, t.SelectRange.ActiveCell);
         Assert.Same(t.SelectRange.ActiveCell, v.FocusedCell);
     }
 
@@ -427,9 +427,9 @@ public class SelectRangeTests
         var (t, v, c, _) = Setup();
         t.GetRow(3)!.Freeze();
         v.Update();
-        Assert.Same(t.GetRow(3)!.GetCell("name"), t.SelectRange.ActiveCell);
+        Assert.Same(t.GetRow(3)!.GetCell("name")!, t.SelectRange.ActiveCell);
         c.KeyDown(GridKey.Down, KeyModifiers.None);
-        Assert.Same(t.GetRow(1)!.GetCell("name"), t.SelectRange.ActiveCell);
+        Assert.Same(t.GetRow(1)!.GetCell("name")!, t.SelectRange.ActiveCell);
     }
 
     [Fact]
@@ -437,7 +437,7 @@ public class SelectRangeTests
     {
         var (t, v, c, _) = Setup();
         Click(c, v, 2, 2, KeyModifiers.Shift);
-        c.FocusCell(t.GetRow(5)!.GetCell("rating"));
+        c.FocusCell(t.GetRow(5)!.GetCell("rating")!);
         Assert.Equal((4, 4, 4, 4), Box(Assert.Single(t.SelectRange.Ranges)));
     }
 

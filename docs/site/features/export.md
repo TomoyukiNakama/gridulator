@@ -146,7 +146,8 @@ Settings for `GetExportList`, `ToHtml` and `ToXlsx`.
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `Range` | The rows to export: `Active` (rows that pass the filter, on every page), `Display` (the rows of the current page), `Selected` (the selected rows) or `All` (every row, filtered or not) | `Active` |
+| `Range` | The rows to export: `Active` (rows that pass the filter, on every page), `Display` (the rows of the current page), `Selected` (the selected rows), `All` (every row, filtered or not) or `Range` (the rows and columns of the active range of [range selection](ranges.md)) | `Active` |
+| `RowHeaders` | Include the row header column (`TableOptions.RowHeader`). Like other columns, it is exported only when it has a `Field` or its `Download` is `true` | `true` |
 | `ColumnHeaders` | Include the header rows | `true` |
 | `ColumnGroups` | Include the column group titles. When `false`, there is one line of column titles | `true` |
 | `RowGroups` | Include the group header rows | `true` |

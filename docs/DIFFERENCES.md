@@ -35,7 +35,8 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 | xlsx の書き出し（SheetJS を読み込んで使う） | Gridulator が自分で xlsx を書く（ほかのライブラリは要らない）。SheetJS の設定（`documentProcessing`、複数のシート `sheets`、`compress`、`writeOptions`）はない |
 | PDF の書き出し（jsPDF を読み込んで使う） | 書かない。`ExportModule.GetExportList` が見出し・グループ・計算の行を含む書き出す表を返すので、好きなライブラリに渡す |
 | `import()` がファイルを選ぶ画面を開いて読む | アプリがファイルを開き、`ImportModule.Import` に読んだ文字を渡す |
-| SelectRange の範囲の枠（重ねた div と CSS クラス） | `GridPainter` が範囲内のセルの背景、範囲の枠線、アクティブセルの枠、範囲がかかる列の見出しの色を描く。色は `GridTheme.RangeBorder`、`RangeHeaderHighlightBackground`、`RangeHeaderHighlightText` |
+| SelectRange の範囲の枠（重ねた div と CSS クラス） | `GridPainter` が範囲内のセルの背景、範囲の枠線、アクティブセルの枠、範囲がかかる列の見出しと行見出しの色、全体を選んだ列・行の見出しの色を描く。色は `GridTheme.RangeBorder`、`RangeHeaderHighlightBackground`、`RangeHeaderHighlightText`、`RangeHeaderSelectedBackground`、`RangeHeaderSelectedText` |
+| `rowHeader: true`（空の行見出し） | `TableOptions.RowHeader = new ColumnDefinition()`。`RowHeader` は列の設定（`null` で足さない）なので、`true` の代わりに空の設定を渡す |
 | `selectableRange: true`（範囲の数に上限なし） | `SelectableRange = int.MaxValue`。`SelectableRange` は範囲の数（0 で使わない）なので、`true` の代わりに上限なしの値にした |
 | fitDataTable で表の要素が縮む | コントロールは自分で大きさを変えられないので、求める幅として返す（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` と `AutoSize`） |
 
@@ -68,6 +69,12 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - ドラッグ中にマウスが本体の外に出ると、マウスを動かすたびに 1 段ずつスクロールして範囲を広げる（上流は時間で自動スクロールする）。
   - エディタで ↑↓ を押すと確定して範囲を上下に動かす（上流は範囲を動かさない）。
   - 右クリックは範囲を変えない（上流はアクティブな範囲の外を右クリックすると、そのセルから新しい範囲を始める）。
+  - セルのドラッグが行見出し（`SelectableRangeRows` の最初の列）に入っても、範囲は行見出しの次の列で止まる（上流は範囲が行見出しの列まで広がる）。
+  - 列の見出しを押して選んだ後にドラッグすると、列の選択を広げる（列を動かさない）。`MovableColumns` で列を動かすのは、全体を選んである列の見出しをドラッグしたとき。上流は押したときに選び、同時に列の移動も始まりうる。
+  - 列の見出しの上でドラッグして選んだときは、並べ替え（見出しのクリック）をしない。同じ見出しで押して離したときは、上流と同じく並べ替えもする。
+  - `AddRange` と `CellRange.SetBounds` などのコードからの操作は、セルの位置そのままで範囲を作る。上流はマウスで最後に選んだ種類（行全体・列全体）を引き継ぎ、行見出しのセルから始めると次の列からにする。
+  - 列全体を選んだ列の幅をそろえるのは、マウスで幅を変え終えたとき（上流は `column-resized` のたびで、コードからの幅の変更でもそろえる）。
+- **行見出しの列（`RowHeader`）:** 前に列を動かせない（上流は行見出しのドラッグだけを止める）。保存と復元（Persistence）では保存しない。貼り付け（"table" の位置合わせ）と取り込み（配列の位置合わせ）では数えない（上流は数えるので、値が 1 列ずれる）。
 - **固定した行からの範囲操作:** "range" の貼り付けと Shift+クリックの範囲選択は、矢印キーと同じ順（固定した行 → スクロールする行）でたどる。上流では固定した行から始められない。
 - **ヘッダフィルタの Esc:** 文字・リスト・tickCross のヘッダフィルタで Esc を押すと、開いたときの値に戻す（上流は何もしない）。
 - **メニューとポップアップ:**
@@ -134,6 +141,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **キーボードでメニューを開く:** Shift+F10 かアプリケーションキーで、フォーカスのあるセルのメニューを開く
 - **グループ化をやめる:** `GroupRowsModule.SetGroupBy()`（引数なし）
 - **ページサイズの選択欄の `0`:** 一覧に 0 を入れると「All」（すべての行）になる。空の一覧は、上流の `true`（今の行数の 1〜4 倍）と同じ
+- **コードから列・行全体を選ぶ:** `SelectRangeModule.SelectColumns`、`SelectRows`、`SelectAll`（上流はマウスでだけ選べる）
 
 ## 4. まだ移植していない機能
 
@@ -145,7 +153,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - Download: CSV、JSON、JSON Lines、HTML、xlsx。PDF はない（`GetExportList` で代わりに書く）。`downloadToTab`、`downloadEncoder`、`downloadComplete` イベント、表の設定の `downloadConfig`/`downloadRowRange`/`htmlOutputConfig`（メソッドの引数の `ExportOptions` で渡す）、`groupHeaderDownload`、`rowFormatterHtmlOutput` などの書き出し用の書式、列の `htmlOutput`/`titleHtmlOutput` はない
   - Import: CSV と JSON の文字と、値の配列だけ。xlsx の取り込み、`importFormat`（`SetData` に文字を渡す）、`importReader`、`importFileValidator`、`importChoose`/`importImporting` イベント、`mutatorImport` はない
   - Localize: `default` と `ja` だけ
-  - SelectRange: セルの範囲（マウス・キー・コピー・貼り付け・消去・元に戻す・API・イベント）だけ。列の見出しや行の見出しで選ぶこと（`selectableRangeColumns`、`selectableRangeRows`、`rowHeader`）、範囲の書き出し（`clipboardCopyRowRange`/`downloadRowRange` の "range"）、フィルハンドル（`selectableRangeFill`）、`selectableRangeAutoFocus`、`selectableRangeBlurEditOnNavigate`/`selectableRangeCommitEditOnNavigate` はない
+  - SelectRange: フィルハンドル（`selectableRangeFill`）、`selectableRangeAutoFocus`、`selectableRangeBlurEditOnNavigate`/`selectableRangeCommitEditOnNavigate` はない。範囲の書き出しは `GetExportList`・`ToHtml`・`ToXlsx` の `ExportRowRange.Range` だけで、CSV/JSON（`ToCsv`/`ToJson`）とクリップボードの `clipboardCopyRowRange: "range"`（コピーの見出しや書式の設定）はない。コードから列を範囲の端にする `setBounds(column)` もない
   - DataLoader: ローカルのデータだけ（Ajax なし）
 
 ### 機能ごと

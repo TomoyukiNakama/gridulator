@@ -6,7 +6,8 @@
 
 - マウスのドラッグや、Shift キーと矢印キーで範囲を選びます。Ctrl キーを押しながら選ぶと、範囲をいくつも選べます。
 - 選んだ範囲を Ctrl+C でコピーし、Ctrl+V で範囲に貼り付けます。Delete キーで範囲の値を消すこともできます。
-- 範囲を、コードから作ったり読んだりできます。範囲が変わったことを、イベントで知れます。
+- 列の見出しや行番号の列で、列全体や行全体を選べます。
+- 範囲を、コードから作ったり読んだり、範囲だけを書き出したりできます。範囲が変わったことを、イベントで知れます。
 
 範囲選択は、既定では使えません。`SelectableRange` を 1 以上にすると使えます。
 
@@ -45,6 +46,30 @@
 - 編集中に Enter キーで確定すると、下のセルへ動きます。Tab キーで右へ動きながら入力した後なら、Tab キーを押し始めた列の、次の行へ戻ります。Shift + Enter キーなら上へ動きます。
 - 編集中に Tab キー、↑↓ キーで確定すると、範囲がその向きに動きます。次のセルの編集は始まりません。
 
+### 見出しで列や行を選ぶ
+
+`SelectableRangeColumns` と `SelectableRangeRows` を `true` にすると、見出しで列全体や行全体を選べます。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/RangeExamples.cs#headers)]
+
+次は、行見出し（左端の行番号の列）を 2 行目から 4 行目までドラッグした後の状態です。選んだ行の行見出しは青くなります。
+
+![2〜4 行目の全体を選んだ表](../images/features/range-headers.png)
+
+| 操作 | 結果 |
+|---|---|
+| 列の見出しをクリック | その列の全体（すべての行）を選びます。選んだ列の見出しは青くなります |
+| 列の見出しの上をドラッグ | 押した列から、マウスの下の列までを選びます |
+| 行見出しのセルをクリック、ドラッグ | その行の全体（行見出しの後のすべての列）を選びます |
+| 行見出しの列の見出しをクリック | すべてのセルを選びます（`SelectableRangeColumns` も `true` のとき） |
+| Shift キー、Ctrl キーを押しながら | セルと同じく、範囲を広げる、範囲を足す、になります |
+
+- `SelectableRangeRows` が `true` のとき、表示している最初の列が行見出しになります。`RowHeader` で足した列がなければ、ふつうのデータの列が行見出しになります。範囲は行見出しの列から始まりません。
+- 行全体を選んだ後の Shift + ←→、列全体を選んだ後の Shift + ↑↓ では、範囲は変わりません。
+- 列全体を選んでいるあいだに、選んだ列の 1 つの幅を変えると、選んだ列がすべて同じ幅になります。
+- `MovableColumns` が `true` のとき、選んである列の見出しをドラッグすると、列を動かします。動かした列が選ばれます。
+- コードからは `SelectColumns`、`SelectRows`、`SelectAll` で選べます。
+
 ### コピー、貼り付け、消去
 
 [!code-csharp[](../../../../samples/Docs/Shared/Features/RangeExamples.cs#paste)]
@@ -63,6 +88,18 @@
 - **Delete、Backspace:** `SelectableRangeClearCells` が `true` のとき、アクティブな範囲の値を `SelectableRangeClearCellsValue` にします。
 - `History` が `true` なら、貼り付けや消去を 1 回の「元に戻す」（Ctrl+Z）で範囲ごと戻せます。
 
+### 範囲を書き出す
+
+[書き出し](export.md) の `ExportOptions.Range` を `ExportRowRange.Range` にすると、アクティブな範囲の行と列だけを書き出します。
+
+[!code-csharp[](../../../../samples/Docs/Shared/Features/RangeExamples.cs#export)]
+
+[!code-text[](output/range-export.txt)]
+
+- 行見出しの列（`RowHeader`）を書き出す設定にしているときは、その列を先頭に足します。外すには `ExportOptions.RowHeaders` を `false` にします。
+- 列のグループの見出しは書きません。
+- 範囲がないときは、行を書き出しません。CSV と JSON（`ToCsv`、`ToJson`）には、この設定はありません。
+
 ### 設定の一覧
 
 | `TableOptions` の設定 | 意味 | 既定値 |
@@ -71,8 +108,11 @@
 | `SelectableRangeClearCells` | Delete キーと Backspace キーで、アクティブな範囲の値を消します | `false` |
 | `SelectableRangeClearCellsValue` | 消したセルに入れる値 | `null` |
 | `SelectableRangeInitializeDefault` | データを読み込んだとき、最初のセルを範囲にします。`false` なら、利用者が選ぶまで範囲はありません | `true` |
+| `SelectableRangeColumns` | 列の見出しのクリックで、列全体を選びます | `false` |
+| `SelectableRangeRows` | 表示している最初の列を行見出しにして、そのセルのクリックで行全体を選びます | `false` |
+| `RowHeader` | 左端に足す行見出しの列の設定（[列の設定](columns.md#行見出しの列)）。`null` なら足しません | `null` |
 
-範囲の色は `GridTheme` の `RangeBorder`（枠の線）、`RangeHeaderHighlightBackground` と `RangeHeaderHighlightText`（範囲がかかる列の見出し）で変えられます。範囲の中のセルの色は、行を選んだときと同じ `RowSelectedBackground` です。
+範囲の色は `GridTheme` の `RangeBorder`（枠の線）、`RangeHeaderHighlightBackground` と `RangeHeaderHighlightText`（範囲がかかる列の見出しと行見出し）、`RangeHeaderSelectedBackground` と `RangeHeaderSelectedText`（全体を選んだ列の見出しと行見出し）で変えられます。範囲の中のセルの色は、行を選んだときと同じ `RowSelectedBackground` です。
 
 ### コードから範囲を扱う
 
@@ -88,6 +128,7 @@
 | `ActiveRange`、`ActiveCell` | アクティブな範囲と、アクティブセル |
 | `AddRange(start, end)` | 範囲を足して、アクティブな範囲にします |
 | `ResetRanges()` | すべての範囲を消して、最初のセルを範囲にします |
+| `SelectColumns(first, last)`、`SelectRows(first, last)`、`SelectAll()` | 列全体、行全体、すべてのセルを選びます。ほかの範囲は消えます |
 | `GetRangesData()` | すべての範囲の値 |
 | `GetRanges(cell)`、`GetRanges(row)`、`GetRanges(column)` | そのセル・行・列にかかる範囲 |
 | `RangeAdded`、`RangeChanged`、`RangeRemoved` | 範囲ができた、大きさや位置が変わった、消えたときのイベント |
@@ -114,4 +155,5 @@
 - Shift キーや Ctrl キーを押しながらのクリックと、ドラッグの終わりでは、編集を始めません。
 - Delete キー（`ClearValues()`）と貼り付けは、編集できないセルの値も変えます。編集できるセルだけを変えたいときは、コードから `SetData` か `Fill` を使ってください。
 - 消えた範囲（`IsRemoved` が `true`）のメソッドを呼ぶと、`InvalidOperationException` になります。
-- 列の見出しや行の見出しをクリックして列・行全体を選ぶこと、範囲の右下をドラッグして値を広げること（フィルハンドル）は、まだできません。
+- 列の見出しのクリックは、列を選んだうえで、並べ替えもします。`SelectableRangeColumns` を使う表では、列の `HeaderSort` を `false` にしてください。
+- 範囲の右下をドラッグして値を広げること（フィルハンドル）は、まだできません。

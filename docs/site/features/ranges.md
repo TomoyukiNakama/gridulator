@@ -6,7 +6,8 @@ Select rectangular ranges of cells, as in a spreadsheet.
 
 - Select a range by dragging the mouse, or with the Shift key and the arrow keys. Hold Ctrl to select more than one range.
 - Copy the selected range with Ctrl+C and paste into a range with Ctrl+V. The Delete key can clear the values of a range.
-- Make and read ranges from code. Events tell you when a range changes.
+- Select whole columns and rows with the column headers and a column of row numbers.
+- Make and read ranges from code, and export only the range. Events tell you when a range changes.
 
 Range selection is off by default. Set `SelectableRange` to 1 or more to turn it on.
 
@@ -45,6 +46,30 @@ This picture shows the table after dragging from the name in row 2 to the price 
 - Pressing Enter to commit an edit moves down. After typing along a row with Tab, Enter goes back to the column where you started pressing Tab, on the next row. Shift+Enter moves up.
 - Committing an edit with Tab or the Up and Down keys moves the range that way. No new editor opens.
 
+### Selecting columns and rows with the headers
+
+Set `SelectableRangeColumns` and `SelectableRangeRows` to `true` to select whole columns and whole rows with the headers.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RangeExamples.cs#headers)]
+
+This is the table after dragging down the row header (the column of row numbers at the left) from row 2 to row 4. The row headers of the selected rows turn blue.
+
+![A table with rows 2 to 4 selected whole](../images/features/range-headers.png)
+
+| Action | Result |
+|---|---|
+| Click a column header | Selects the whole column (every row). The headers of selected columns turn blue |
+| Drag over the column headers | Selects from the pressed column to the column under the mouse |
+| Click or drag row header cells | Selects the whole row (every column after the row header) |
+| Click the column header of the row header | Selects every cell (when `SelectableRangeColumns` is also `true`) |
+| Hold Shift or Ctrl | Extends the range or adds a range, as on cells |
+
+- When `SelectableRangeRows` is `true`, the first visible column is the row header. Without a column added with `RowHeader`, an ordinary data column is the row header. Ranges never start in the row header column.
+- After selecting whole rows, Shift + Left/Right do not change the range; after selecting whole columns, Shift + Up/Down do not.
+- While whole columns are selected, resizing one of them gives every selected column the same width.
+- When `MovableColumns` is `true`, dragging the header of a selected column moves the column, and the moved column is selected.
+- From code, use `SelectColumns`, `SelectRows` and `SelectAll`.
+
 ### Copy, paste and clear
 
 [!code-csharp[](../../../samples/Docs/En/Shared/Features/RangeExamples.cs#paste)]
@@ -63,6 +88,18 @@ This is the table after selecting the stock of rows 2 to 5 and pasting "10":
 - **Delete, Backspace:** When `SelectableRangeClearCells` is `true`, the values of the active range become `SelectableRangeClearCellsValue`.
 - With `History` set to `true`, one undo (Ctrl+Z) restores a whole paste or clear.
 
+### Exporting the range
+
+Set `ExportOptions.Range` of [Export](export.md) to `ExportRowRange.Range` to export only the rows and columns of the active range.
+
+[!code-csharp[](../../../samples/Docs/En/Shared/Features/RangeExamples.cs#export)]
+
+[!code-text[](output/range-export.txt)]
+
+- When the row header column (`RowHeader`) is set to be exported, it is added first. Set `ExportOptions.RowHeaders` to `false` to leave it out.
+- Column group titles are not written.
+- Without a range, no rows are exported. CSV and JSON (`ToCsv`, `ToJson`) do not have this setting.
+
 ### All settings
 
 | `TableOptions` setting | Meaning | Default |
@@ -71,8 +108,11 @@ This is the table after selecting the stock of rows 2 to 5 and pasting "10":
 | `SelectableRangeClearCells` | Delete and Backspace clear the values of the active range | `false` |
 | `SelectableRangeClearCellsValue` | The value written into cleared cells | `null` |
 | `SelectableRangeInitializeDefault` | When data is loaded, the first cell becomes the range. When `false`, there is no range until the user selects one | `true` |
+| `SelectableRangeColumns` | A click on a column header selects the whole column | `false` |
+| `SelectableRangeRows` | The first visible column becomes the row header; a click on its cells selects the whole row | `false` |
+| `RowHeader` | Settings of a row header column added at the left edge ([Columns](columns.md#row-header-column)). `null` adds none | `null` |
 
-Change the range colors with `RangeBorder` (the border line), `RangeHeaderHighlightBackground` and `RangeHeaderHighlightText` (the headers of covered columns) in `GridTheme`. Cells in a range use `RowSelectedBackground`, the color of selected rows.
+Change the range colors with `RangeBorder` (the border line), `RangeHeaderHighlightBackground` and `RangeHeaderHighlightText` (the headers of covered columns and the row headers of covered rows), and `RangeHeaderSelectedBackground` and `RangeHeaderSelectedText` (the headers of columns and rows selected whole) in `GridTheme`. Cells in a range use `RowSelectedBackground`, the color of selected rows.
 
 ### Working with ranges from code
 
@@ -88,6 +128,7 @@ Range operations are in `GridTable.SelectRange`.
 | `ActiveRange`, `ActiveCell` | The active range and the active cell |
 | `AddRange(start, end)` | Adds a range and makes it the active range |
 | `ResetRanges()` | Removes every range and makes the first cell the range |
+| `SelectColumns(first, last)`, `SelectRows(first, last)`, `SelectAll()` | Select whole columns, whole rows or every cell. Other ranges are removed |
 | `GetRangesData()` | The values of every range |
 | `GetRanges(cell)`, `GetRanges(row)`, `GetRanges(column)` | The ranges that cover a cell, row or column |
 | `RangeAdded`, `RangeChanged`, `RangeRemoved` | Events for a new range, a range that moved or changed size, and a removed range |
@@ -114,4 +155,5 @@ The main members of a range (`CellRange`):
 - A Shift+click, a Ctrl+click and the end of a drag do not start editing.
 - The Delete key (`ClearValues()`) and paste also change cells that cannot be edited. To change only editable cells, use `SetData` or `Fill` from code.
 - Calling a method of a removed range (`IsRemoved` is `true`) throws `InvalidOperationException`.
-- Selecting whole columns or rows by clicking their headers, and dragging the corner of a range to copy its values (a fill handle), are not supported yet.
+- A click on a column header selects the column and also sorts it. On tables with `SelectableRangeColumns`, set `HeaderSort` of the columns to `false`.
+- Dragging the corner of a range to copy its values (a fill handle) is not supported yet.

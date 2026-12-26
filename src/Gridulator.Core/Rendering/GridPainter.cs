@@ -151,6 +151,31 @@ internal static class GridPainter
         var content = view.Table.Format.Format(cell);
         var select = view.Table.SelectRange;
         var ranges = select.IsEnabled ? select.Ranges : null;
+        var textColor = theme.RowText;
+
+        // Upstream .tabulator-cell.tabulator-row-header: the row header column has the header background.
+        if (cell.Column.IsRowHeader) canvas.FillRectangle(rect, theme.HeaderBackground);
+
+        if (ranges is not null && cell.Column == select.RangeRowHeader)
+        {
+            // Upstream .tabulator-row.tabulator-range-highlight / .tabulator-range-selected .tabulator-range-row-header:
+            // the range row header of a row a range covers, and of a row selected whole (or of every row, after the
+            // row header's column header selected all).
+            var selected = select.Selecting == RangeSelecting.All
+                || (select.Selecting == RangeSelecting.Row && ranges.Any(r => r.OccupiesRow(cell.Row)));
+            if (selected)
+            {
+                canvas.FillRectangle(rect, theme.RangeHeaderSelectedBackground);
+                textColor = theme.RangeHeaderSelectedText;
+            }
+            else if (ranges.Any(r => r.OccupiesRow(cell.Row)))
+            {
+                canvas.FillRectangle(rect, theme.RangeHeaderHighlightBackground);
+                textColor = theme.RangeHeaderHighlightText;
+            }
+
+            ranges = null;
+        }
 
         // Upstream .tabulator-cell.tabulator-range-selected (except when the only range is this one cell) has the
         // selected-row background.
@@ -166,10 +191,10 @@ internal static class GridPainter
         }
 
         if (view.Table.Edit.Current?.InCell is { } inCell && inCell.Request.Cell == cell) PaintInCellEditor(canvas, view, inCell, contentRect);
-        else PaintContent(canvas, view, content, contentRect, cell.Column, theme.RowText);
+        else PaintContent(canvas, view, content, contentRect, cell.Column, textColor);
 
-        // right border
-        canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), theme.RowBorder);
+        // right border (upstream draws the row header's in $borderColor)
+        canvas.FillRectangle(new GridRect(rect.Right - 1, rect.Y, 1, rect.Height), cell.Column.IsRowHeader ? theme.Border : theme.RowBorder);
 
         if (!cell.IsValid) canvas.DrawRectangle(new GridRect(rect.X, rect.Y, rect.Width - 1, rect.Height), theme.Error, 1);
         if (ranges is not null) PaintRangeEdges(canvas, view, ranges, cell, rect);
@@ -563,11 +588,15 @@ internal static class GridPainter
     private static void PaintHeaderCell(IGridCanvas canvas, GridView view, Column column, GridRect rect)
     {
         var theme = view.Theme;
-        // Upstream .tabulator-col.tabulator-range-highlight: the header of a column a range covers.
-        var highlighted = !column.IsGroup && view.Table.SelectRange.IsEnabled && view.Table.SelectRange.Ranges.Any(r => r.OccupiesColumn(column));
-        canvas.FillRectangle(rect, highlighted ? theme.RangeHeaderHighlightBackground : theme.HeaderBackground);
+        // Upstream .tabulator-col.tabulator-range-highlight: the header of a column a range covers;
+        // .tabulator-range-selected: of a column selected whole (every column after selecting all).
+        var select = view.Table.SelectRange;
+        var highlighted = !column.IsGroup && select.IsEnabled && select.Ranges.Any(r => r.OccupiesColumn(column));
+        var selected = !column.IsGroup && select.IsEnabled
+            && (select.Selecting == RangeSelecting.All || (select.Selecting == RangeSelecting.Column && highlighted));
+        canvas.FillRectangle(rect, selected ? theme.RangeHeaderSelectedBackground : highlighted ? theme.RangeHeaderHighlightBackground : theme.HeaderBackground);
         if (view.HoverHeader == column && column.IsSortable) canvas.FillRectangle(rect, HoverOverlay);
-        var headerText = highlighted ? theme.RangeHeaderHighlightText : theme.HeaderText;
+        var headerText = selected ? theme.RangeHeaderSelectedText : highlighted ? theme.RangeHeaderHighlightText : theme.HeaderText;
         var titleRect = new GridRect(rect.X, rect.Y, rect.Width, column.IsGroup ? rect.Height : view.HeaderRowHeight);
         var pad = theme.HeaderPadding;
 

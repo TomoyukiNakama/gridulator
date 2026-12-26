@@ -18,6 +18,13 @@ public enum ExportRowRange
 
     /// <summary>All data rows in load order, also filtered out ones. No group rows.</summary>
     All,
+
+    /// <summary>
+    /// The active cell range (<see cref="SelectRangeModule.ActiveRange"/>): its rows, and only its columns (plus the row
+    /// header column, see <see cref="ExportOptions.RowHeaders"/>). Column group titles are not written. Nothing is
+    /// exported when range selection is off or there is no range.
+    /// </summary>
+    Range,
 }
 
 /// <summary>The kind of an <see cref="ExportRow"/>.</summary>
@@ -45,6 +52,12 @@ public sealed class ExportOptions
 
     /// <summary>Include the column title rows. Default true.</summary>
     public bool ColumnHeaders { get; set; } = true;
+
+    /// <summary>
+    /// Include the row header column (<see cref="TableOptions.RowHeader"/>), when it is exported at all: like other
+    /// columns it needs a field, or <see cref="ColumnDefinition.Download"/> = true. Default true.
+    /// </summary>
+    public bool RowHeaders { get; set; } = true;
 
     /// <summary>Include column group titles as extra header rows. When false, only the columns' own titles are used. Default true.</summary>
     public bool ColumnGroups { get; set; } = true;

@@ -81,6 +81,14 @@ You can also put a column group inside a column group. The number of header rows
 The header of a column that is not in a group (Category in this example) spans all header rows.
 The header text of a column group is aligned to the left, like other headers. To change it, set `HeaderHozAlign` on the column group (Sales in this example is centered).
 
+### Row header column
+
+Give column settings to `TableOptions.RowHeader` to add a **row header** column at the left edge of the table. It is drawn in the background color of the column headers. It is often used with the `"rownum"` formatter, which shows row numbers (see the example in [Range selection](ranges.md#selecting-columns-and-rows-with-the-headers)).
+
+- The row header column is always first. It cannot be dragged, and other columns cannot be moved in front of it.
+- `GetColumns()` includes it. Use `Column.IsRowHeader` to tell it apart.
+- [Persistence](persistence.md) does not save it.
+
 ### Creating columns from the data
 
 If you set `TableOptions.AutoColumns` to `true` and leave `Columns` empty, the columns are created from the data of the first row.

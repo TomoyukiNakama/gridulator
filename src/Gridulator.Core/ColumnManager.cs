@@ -21,6 +21,12 @@ internal sealed class ColumnManager
     /// <summary>Visible leaf columns, in display order (left frozen, normal, right frozen).</summary>
     public IReadOnlyList<Column> VisibleLeaves { get; private set; } = Array.Empty<Column>();
 
+    /// <summary>The row header column (<see cref="TableOptions.RowHeader"/>), always the first root, or null.</summary>
+    public Column? RowHeader { get; private set; }
+
+    /// <summary>The top-level columns without the row header: the columns made from the user's definitions.</summary>
+    public IEnumerable<Column> DataRoots => _roots.Where(c => !c.IsRowHeader);
+
     /// <summary>Number of header rows (depth of column groups among visible columns).</summary>
     public int HeaderDepth { get; private set; } = 1;
 
@@ -29,6 +35,10 @@ internal sealed class ColumnManager
     {
         if (definitions is null) throw new ArgumentNullException(nameof(definitions));
         _roots.Clear();
+
+        // Upstream ColumnManager.setColumns: the row header column is created first, from options.rowHeader.
+        RowHeader = _table.Options.RowHeader is { } rowHeader ? new Column(_table, rowHeader, null, rowHeader: true) : null;
+        if (RowHeader is not null) _roots.Add(RowHeader);
         foreach (var def in definitions) _roots.Add(Create(def, null));
         Rebuild();
         _table.OnColumnsChanged();
@@ -57,6 +67,9 @@ internal sealed class ColumnManager
         var parent = relativeTo?.Parent;
         var col = Create(definition, parent);
         var list = parent is null ? _roots : (List<Column>)parent.Children;
+
+        // Upstream _addColumn: a column is never added in front of the row header.
+        if (relativeTo is not null && relativeTo.IsRowHeader && before) before = false;
         if (relativeTo is null)
         {
             list.Add(col);
@@ -78,6 +91,7 @@ internal sealed class ColumnManager
         if (column is null) throw new ArgumentNullException(nameof(column));
         var list = column.Parent is null ? _roots : (List<Column>)column.Parent.Children;
         if (!list.Remove(column)) return false;
+        if (column == RowHeader) RowHeader = null;
         foreach (var row in _table.RowManager.Rows)
         {
             foreach (var leaf in column.GetLeaves()) row.ForgetCell(leaf);
@@ -97,6 +111,10 @@ internal sealed class ColumnManager
         if (from is null) throw new ArgumentNullException(nameof(from));
         if (to is null) throw new ArgumentNullException(nameof(to));
         if (from == to) return;
+
+        // Upstream MoveColumns never drags the row header; Gridulator also keeps other columns behind it.
+        if (from.IsRowHeader) return;
+        if (to.IsRowHeader) after = true;
         if (from.Parent != to.Parent) throw new InvalidOperationException("Columns must share the same parent to be moved.");
         var list = from.Parent is null ? _roots : (List<Column>)from.Parent.Children;
         list.Remove(from);

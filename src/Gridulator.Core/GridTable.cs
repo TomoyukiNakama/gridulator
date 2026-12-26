@@ -378,7 +378,7 @@ public sealed class GridTable
         else ReactiveData.OnDataLoading(data);
         var items = data?.Cast<object?>().Where(x => x is not null).Cast<object>().ToList() ?? new List<object>();
 
-        if (!replace && Options.AutoColumns && Columns.Leaves.Count == 0)
+        if (!replace && Options.AutoColumns && Columns.Leaves.All(c => c.IsRowHeader))
         {
             if (items.Count > 0) Columns.SetColumns(ColumnManager.GenerateAutoColumns(items[0]));
             else if (data is ITypedList typed) Columns.SetColumns(ColumnManager.GenerateAutoColumns(typed.GetItemProperties(null)));

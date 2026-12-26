@@ -1239,3 +1239,20 @@ Gridulator.TableOptions.SelectableRangeInitializeDefault.get -> bool
 Gridulator.TableOptions.SelectableRangeInitializeDefault.set -> void
 override Gridulator.Modules.CellRange.ToString() -> string!
 override Gridulator.Modules.SelectRangeModule.Name.get -> string!
+Gridulator.Column.IsRowHeader.get -> bool
+Gridulator.Modules.ExportOptions.RowHeaders.get -> bool
+Gridulator.Modules.ExportOptions.RowHeaders.set -> void
+Gridulator.Modules.ExportRowRange.Range = 4 -> Gridulator.Modules.ExportRowRange
+Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground.set -> void
+Gridulator.Rendering.GridTheme.RangeHeaderSelectedText.get -> Gridulator.Rendering.GridColor
+Gridulator.Rendering.GridTheme.RangeHeaderSelectedText.set -> void
+Gridulator.TableOptions.RowHeader.get -> Gridulator.ColumnDefinition?
+Gridulator.TableOptions.RowHeader.set -> void
+Gridulator.TableOptions.SelectableRangeColumns.get -> bool
+Gridulator.TableOptions.SelectableRangeColumns.set -> void
+Gridulator.TableOptions.SelectableRangeRows.get -> bool
+Gridulator.TableOptions.SelectableRangeRows.set -> void
+Gridulator.Modules.SelectRangeModule.SelectAll() -> Gridulator.Modules.CellRange!
+Gridulator.Modules.SelectRangeModule.SelectColumns(Gridulator.Column! first, Gridulator.Column? last = null) -> Gridulator.Modules.CellRange!
+Gridulator.Modules.SelectRangeModule.SelectRows(Gridulator.Row! first, Gridulator.Row? last = null) -> Gridulator.Modules.CellRange!

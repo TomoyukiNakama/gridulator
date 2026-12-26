@@ -80,6 +80,7 @@ public sealed class SelectRangeModule : GridModule
     {
         if (start is null) throw new ArgumentNullException(nameof(start));
         CheckEnabled();
+        Selecting = RangeSelecting.Cell;
         var range = AddRange();
         range.SetBounds(start, end);
         return range;
@@ -104,9 +105,87 @@ public sealed class SelectRangeModule : GridModule
     public CellRange ResetRanges()
     {
         CheckEnabled();
+        Selecting = RangeSelecting.Cell;
+        return Reset();
+    }
+
+    /// <summary>
+    /// Selects whole columns, from <paramref name="first"/> to <paramref name="last"/> (or the one column), as a press on
+    /// a column header and a drag to another does: the range covers every row, and the column headers are drawn as
+    /// selected. Other ranges are removed. Gridulator addition: upstream selects columns only with the mouse.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Range selection is off.</exception>
+    /// <exception cref="ArgumentException">A column is not shown by the table.</exception>
+    public CellRange SelectColumns(Column first, Column? last = null)
+    {
+        if (first is null) throw new ArgumentNullException(nameof(first));
+        CheckEnabled();
+        var c1 = ColumnPosition(first);
+        var c2 = last is null ? c1 : ColumnPosition(last);
+        if (first.Table != Table || c1 < 0) throw new ArgumentException("The column is not shown by the table.", nameof(first));
+        if (last is not null && (last.Table != Table || c2 < 0)) throw new ArgumentException("The column is not shown by the table.", nameof(last));
+        Selecting = RangeSelecting.Column;
+        var range = Reset();
+        if (RangeRows().Count > 0) range.Set(0, c1, RangeRows().Count - 1, c2);
+        return range;
+    }
+
+    /// <summary>
+    /// Selects whole rows, from <paramref name="first"/> to <paramref name="last"/> (or the one row), as a press on the
+    /// range row header does (<see cref="TableOptions.SelectableRangeRows"/>): the range covers every column after the
+    /// row header. Other ranges are removed. Gridulator addition.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Range selection is off.</exception>
+    /// <exception cref="ArgumentException">A row is not shown by the table (filtered out, or on another page).</exception>
+    public CellRange SelectRows(Row first, Row? last = null)
+    {
+        if (first is null) throw new ArgumentNullException(nameof(first));
+        CheckEnabled();
+        var r1 = RowPosition(first);
+        var r2 = last is null ? r1 : RowPosition(last);
+        if (r1 < 0) throw new ArgumentException("The row is not shown by the table.", nameof(first));
+        if (r2 < 0) throw new ArgumentException("The row is not shown by the table.", nameof(last));
+        Selecting = RangeSelecting.Row;
+        var range = Reset();
+        if (FirstColumn < RangeColumns().Count) range.Set(r1, FirstColumn, r2, RangeColumns().Count - 1);
+        return range;
+    }
+
+    /// <summary>
+    /// Selects every cell (after the range row header), as a press on the row header's column header does. Other ranges
+    /// are removed. Gridulator addition.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Range selection is off.</exception>
+    public CellRange SelectAll()
+    {
+        CheckEnabled();
+        Selecting = RangeSelecting.All;
+        var range = Reset();
+        if (RangeRows().Count > 0 && FirstColumn < RangeColumns().Count) range.Set(0, FirstColumn, RangeRows().Count - 1, RangeColumns().Count - 1);
+        return range;
+    }
+
+    private CellRange Reset()
+    {
         ClearRanges();
         return CreateDefaultRange();
     }
+
+    /// <summary>
+    /// What the last press selected (upstream <c>selecting</c>): cells, whole columns (column header), whole rows
+    /// (range row header) or every cell (the row header's column header). Decides how dragging and Shift extend the
+    /// range and which headers are drawn as selected.
+    /// </summary>
+    internal RangeSelecting Selecting { get; private set; }
+
+    /// <summary>
+    /// The range row header (upstream <c>rowHeader</c> of SelectRange): with <see cref="TableOptions.SelectableRangeRows"/>,
+    /// the first visible column. Its cells select whole rows, and ranges never start in it.
+    /// </summary>
+    internal Column? RangeRowHeader => Table.Options.SelectableRangeRows && RangeColumns() is { Count: > 0 } columns ? columns[0] : null;
+
+    // The first column position a range can use.
+    private int FirstColumn => RangeRowHeader is null ? 0 : 1;
 
     // ---------------- positions ----------------
 
@@ -158,23 +237,132 @@ public sealed class SelectRangeModule : GridModule
     /// <summary>A press on a cell (upstream newSelection): Shift extends the active range, Ctrl adds a range, otherwise the cell becomes the only range.</summary>
     internal void NewSelection(Cell cell, bool shift, bool ctrl)
     {
-        if (shift && ActiveRange is { IsInitialized: true } active) active.SetEndBound(cell);
-        else if (ctrl) AddRange().SetBounds(cell);
-        else ResetRanges().SetBounds(cell);
+        if (RowPosition(cell.Row) < 0 || ColumnPosition(cell.Column) < 0) return;
+
+        // A press on the range row header selects whole rows (upstream selecting "row").
+        Selecting = cell.Column == RangeRowHeader ? RangeSelecting.Row : RangeSelecting.Cell;
+        if (shift && ActiveRange is { IsInitialized: true } active)
+        {
+            var (er, ec) = EndPosition(cell);
+            active.Set(active.StartRow, active.StartColumn, er, ec);
+            return;
+        }
+
+        var range = ctrl ? AddRange() : Reset();
+        var (sr, sc) = StartPosition(cell);
+        var (r, c) = EndPosition(cell);
+        range.Set(sr, sc, r, c);
+    }
+
+    /// <summary>
+    /// A press on a column header (upstream newSelection for a column), when <see cref="TableOptions.SelectableRangeColumns"/>
+    /// is on: the column is selected from the first row to the last. Shift extends the active range to the column, Ctrl
+    /// adds a range. The column header of the range row header selects every cell. Returns false when nothing changed.
+    /// </summary>
+    internal bool NewColumnSelection(Column column, bool shift, bool ctrl)
+    {
+        if (!Table.Options.SelectableRangeColumns) return false;
+        var col = ColumnPosition(column);
+        var last = RangeRows().Count - 1;
+        if (col < 0 || last < 0) return false;
+        if (column == RangeRowHeader)
+        {
+            SelectAll();
+            return true;
+        }
+
+        Selecting = RangeSelecting.Column;
+        if (shift && ActiveRange is { IsInitialized: true } active)
+        {
+            active.Set(active.StartRow, active.StartColumn, last, col);
+            return true;
+        }
+
+        (ctrl ? AddRange() : Reset()).Set(0, col, last, col);
+        return true;
+    }
+
+    /// <summary>Dragging over a column header after a press on one: the active range ends at that column (upstream handleColumnMouseMove).</summary>
+    internal void DragToColumn(Column column)
+    {
+        if (Selecting != RangeSelecting.Column || column == RangeRowHeader || ActiveRange is not { IsInitialized: true } active) return;
+        var col = ColumnPosition(column);
+        if (col < 0) return;
+        active.Set(active.StartRow, active.StartColumn, RangeRows().Count - 1, col);
     }
 
     /// <summary>Dragging over a cell with the button held: the active range ends there.</summary>
     internal void DragTo(Cell cell)
     {
-        if (ActiveRange is { IsInitialized: true } active) active.SetEndBound(cell);
+        if (Selecting == RangeSelecting.All || ActiveRange is not { IsInitialized: true } active) return;
+        if (RowPosition(cell.Row) < 0 || ColumnPosition(cell.Column) < 0) return;
+        var (r, c) = EndPosition(cell);
+        active.Set(active.StartRow, active.StartColumn, r, c);
+    }
+
+    // Upstream Range.setStartBound for a cell: a range never starts in the range row header.
+    private (int Row, int Column) StartPosition(Cell cell)
+    {
+        var row = RowPosition(cell.Row);
+        return (row, cell.Column == RangeRowHeader ? FirstColumn : ColumnPosition(cell.Column));
+    }
+
+    // Upstream Range.setEndBound for a cell: whole rows end in the last column, whole columns in the last row.
+    private (int Row, int Column) EndPosition(Cell cell)
+    {
+        var row = RowPosition(cell.Row);
+        var col = ColumnPosition(cell.Column);
+        return Selecting switch
+        {
+            RangeSelecting.Row => (row, RangeColumns().Count - 1),
+
+            // Differs from upstream: dragging cells into the range row header stops at the first column after it
+            // (upstream the range then takes in the row header column).
+            _ when cell.Column == RangeRowHeader => (row, FirstColumn),
+            RangeSelecting.Column => (RangeRows().Count - 1, col),
+            _ => (row, col),
+        };
+    }
+
+    /// <summary>
+    /// A column was resized with the mouse (upstream handleColumnResized): while whole columns are selected and the
+    /// column is one of them, every selected column gets its width.
+    /// </summary>
+    internal void ColumnResized(Column column)
+    {
+        if (Selecting is not (RangeSelecting.Column or RangeSelecting.All)) return;
+        if (!_ranges.Any(r => r.OccupiesColumn(column))) return;
+        foreach (var other in _ranges.SelectMany(r => r.GetColumns()).Distinct().Where(c => c != column).ToList())
+        {
+            Table.Columns.SetWidth(other, column.Width);
+        }
+    }
+
+    /// <summary>A column was dragged to a new place (upstream handleColumnMoving / handleColumnMoved): with column selection on, it becomes the selected column.</summary>
+    internal void ColumnMoved(Column column)
+    {
+        if (!Table.Options.SelectableRangeColumns) return;
+        var col = ColumnPosition(column);
+        var last = RangeRows().Count - 1;
+        if (col < 0 || last < 0) return;
+        Selecting = RangeSelecting.Column;
+        Reset().Set(0, col, last, col);
     }
 
     /// <summary>The focus was moved to a cell some other way (code, editing, a click on an open editor): the cell becomes the only range.</summary>
     internal void CollapseTo(Cell cell)
     {
-        if (ActiveCell == cell && _ranges.Count == 1 && ActiveRange!.Top == ActiveRange.Bottom && ActiveRange.Left == ActiveRange.Right) return;
         if (RowPosition(cell.Row) < 0 || ColumnPosition(cell.Column) < 0) return;
-        ResetRanges().SetBounds(cell);
+        var (r, c) = StartPosition(cell);
+        if (c >= RangeColumns().Count) return;
+        if (_ranges.Count == 1 && ActiveRange is { IsInitialized: true } only && only.StartRow == r && only.StartColumn == c
+            && only.Top == only.Bottom && only.Left == only.Right)
+        {
+            return;
+        }
+
+        Selecting = RangeSelecting.Cell;
+        Reset().Set(r, c, r, c);
     }
 
     /// <summary>
@@ -220,12 +408,17 @@ public sealed class SelectRangeModule : GridModule
         }
         else
         {
+            // Upstream: whole rows do not grow sideways, whole columns do not grow up or down.
+            if (expand && ((Selecting == RangeSelecting.Row && dx != 0) || (Selecting == RangeSelecting.Column && dy != 0))) return false;
             nextColumn = Math.Max(0, Math.Min(columns.Count - 1, nextColumn + dx));
             nextRow = Math.Max(0, Math.Min(rows.Count - 1, nextRow + dy));
         }
 
+        if (RangeRowHeader is not null && nextColumn == 0) nextColumn = FirstColumn;
+        if (nextColumn >= columns.Count) return false;
         if (expand) range.Set(range.StartRow, range.StartColumn, nextRow, nextColumn);
         else range.Set(nextRow, nextColumn, nextRow, nextColumn);
+        if (!expand) Selecting = RangeSelecting.Cell;
         return top != range.Top || bottom != range.Bottom || left != range.Left || right != range.Right;
     }
 
@@ -236,7 +429,8 @@ public sealed class SelectRangeModule : GridModule
         var columns = RangeColumns();
         if (rows.Count == 0 || columns.Count == 0) return;
         row = Math.Max(0, Math.Min(rows.Count - 1, row));
-        column = Math.Max(0, Math.Min(columns.Count - 1, column));
+        column = Math.Max(FirstColumn, Math.Min(columns.Count - 1, column));
+        if (column >= columns.Count) return;
         if (expand && ActiveRange is { IsInitialized: true } active)
         {
             active.Set(active.StartRow, active.StartColumn, row, column);
@@ -253,7 +447,7 @@ public sealed class SelectRangeModule : GridModule
         var row = RangeRows()[rowPos];
         var columns = RangeColumns();
         var items = new List<int>();
-        for (var c = colPos + step; c >= 0 && c < columns.Count; c += step) items.Add(c);
+        for (var c = colPos + step; c >= FirstColumn && c < columns.Count; c += step) items.Add(c);
         var startEmpty = IsEmpty(ValueOf(row, columns[colPos]));
         var sideEmpty = items.Count > 0 && IsEmpty(ValueOf(row, columns[items[0]]));
         return FindJumpItem(startEmpty, sideEmpty, items, c => ValueOf(row, columns[c])) ?? colPos;
@@ -322,7 +516,7 @@ public sealed class SelectRangeModule : GridModule
     private CellRange CreateDefaultRange()
     {
         var range = AddRange();
-        if (CellAt(0, 0) is { } first) range.SetBounds(first);
+        if (CellAt(0, FirstColumn) is not null) range.Set(0, FirstColumn, 0, FirstColumn);
         return range;
     }
 
@@ -336,6 +530,7 @@ public sealed class SelectRangeModule : GridModule
 
     private void SetDefaultRange()
     {
+        Selecting = RangeSelecting.Cell;
         ClearRanges();
         if (Table.Options.SelectableRangeInitializeDefault) CreateDefaultRange();
         else SetActive(null);
@@ -378,6 +573,22 @@ public sealed class SelectRangeModule : GridModule
     }
 
     internal void RaiseEdited(CellRange range) => RangeEdited?.Invoke(this, new CellRangeEventArgs(range));
+}
+
+/// <summary>What the last press selected (upstream SelectRange <c>selecting</c>).</summary>
+internal enum RangeSelecting
+{
+    /// <summary>Cells.</summary>
+    Cell,
+
+    /// <summary>Whole columns, from a column header.</summary>
+    Column,
+
+    /// <summary>Whole rows, from the range row header.</summary>
+    Row,
+
+    /// <summary>Every cell, from the column header of the range row header.</summary>
+    All,
 }
 
 /// <summary>Event data naming a cell range.</summary>

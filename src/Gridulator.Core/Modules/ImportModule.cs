@@ -135,7 +135,9 @@ public sealed class ImportModule : GridModule
     // values to the columns (getColumns(): all leaf columns, hidden ones too) by position.
     private List<IDictionary<string, object?>> ArrayToColumns(List<List<object?>> rows)
     {
-        var columns = Table.Columns.Leaves;
+        // Differs from upstream: the row header column is not counted (upstream getColumns() includes it, so values
+        // shift by one column).
+        var columns = Table.Columns.Leaves.Where(c => !c.IsRowHeader).ToList();
         var firstRow = TransformHeader(rows[0]);
 
         // Differs from upstream: when every header names a column (by title, else by field), values go to the named

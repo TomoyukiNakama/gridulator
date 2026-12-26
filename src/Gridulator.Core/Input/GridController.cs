@@ -36,6 +36,7 @@ internal sealed class GridController
     private int _clickEditTick;
     private int? _doubleClickTick;
     private bool _rangeDragged;
+    private bool _rangeHeaderSelect;
     private int? _tabAnchorColumn;
 
     /// <summary>Creates a controller for a view.</summary>
@@ -126,6 +127,8 @@ internal sealed class GridController
             case HitArea.Header:
                 _pending = Pending.Header;
                 _pressColumn = hit.Column;
+                _rangeDragged = false;
+                _rangeHeaderSelect = Ranges && RangeHeaderPress(hit.Column!, modifiers);
                 return;
 
             case HitArea.HeaderMenuButton:
@@ -315,8 +318,21 @@ internal sealed class GridController
             return;
         }
 
+        if (primaryDown && _pending == Pending.Header && _rangeHeaderSelect)
+        {
+            // Upstream handleColumnMouseMove: dragging over the headers after selecting a column selects more columns.
+            var over = View.HitTest(x, y);
+            if (over.Column is { IsGroup: false } overColumn && over.Area is HitArea.Header or HitArea.HeaderMenuButton or HitArea.ColumnResizeHandle)
+            {
+                if (overColumn != _pressColumn) _rangeDragged = true;
+                Table.SelectRange.DragToColumn(overColumn);
+            }
+
+            return;
+        }
+
         if (primaryDown && _pending == Pending.Header && _pressColumn is not null && Table.Options.MovableColumns
-            && _pressColumn.Definition.Movable && Math.Abs(x - _pressX) > DragThreshold)
+            && _pressColumn.Definition.Movable && !_pressColumn.IsRowHeader && Math.Abs(x - _pressX) > DragThreshold)
         {
             _pending = Pending.HeaderMove;
         }
@@ -367,6 +383,23 @@ internal sealed class GridController
 
         if (cell != _pressCell) _rangeDragged = true;
         Table.SelectRange.DragTo(cell);
+    }
+
+    // A press on a column header with range selection (upstream handleColumnMouseDown). When columns can be moved and
+    // the column is already selected whole, the press keeps the selection so that dragging moves the columns.
+    // Returns true when the press selected columns, so that dragging selects more columns instead of moving them.
+    private bool RangeHeaderPress(Column column, KeyModifiers modifiers)
+    {
+        if (column.IsGroup) return false;
+        var select = Table.SelectRange;
+        if (Table.Options.MovableColumns && select.Selecting == RangeSelecting.Column && select.ActiveRange is { } active && active.OccupiesColumn(column))
+        {
+            return false;
+        }
+
+        if (!select.NewColumnSelection(column, (modifiers & KeyModifiers.Shift) != 0, (modifiers & KeyModifiers.Control) != 0)) return false;
+        _tabAnchorColumn = null;
+        return true;
     }
 
     private void UpdateHover(HitTestResult hit)
@@ -497,17 +530,23 @@ internal sealed class GridController
 
             case Pending.Resize:
                 View.ColumnDrag = null;
+                if (Ranges && _pressColumn is not null) Table.SelectRange.ColumnResized(_pressColumn);
                 View.Invalidate();
                 return;
 
             case Pending.HeaderMove:
                 View.ColumnDrag = null;
-                if (_moveTarget is not null && _moveTarget != _pressColumn) Table.Columns.MoveColumn(_pressColumn!, _moveTarget, _moveAfter);
+                if (_moveTarget is not null && _moveTarget != _pressColumn)
+                {
+                    Table.Columns.MoveColumn(_pressColumn!, _moveTarget, _moveAfter);
+                    if (Ranges) Table.SelectRange.ColumnMoved(_pressColumn!);
+                }
+
                 _moveTarget = null;
                 View.Invalidate();
                 return;
 
-            case Pending.Header when hit.Area == HitArea.Header && hit.Column == _pressColumn:
+            case Pending.Header when hit.Area == HitArea.Header && hit.Column == _pressColumn && !(_rangeHeaderSelect && _rangeDragged):
                 var column = _pressColumn!;
                 if (column.Definition.Formatter == "rowSelection" && Table.Selection.IsEnabled)
                 {
@@ -568,7 +607,7 @@ internal sealed class GridController
 
         // Differs from upstream: with range selection, a Shift or Ctrl click and the end of a drag only change the
         // ranges (upstream the click can also open the editor, which collapses the range to the cell).
-        var rangeGesture = Ranges && wasDragSelecting;
+        var rangeGesture = Ranges && (wasDragSelecting || cell.Column == Table.SelectRange.RangeRowHeader);
         if (!isSelectionColumn && !rangeGesture && Table.Options.EditTriggerEvent != EditTrigger.DoubleClick && Table.Edit.IsEditable(cell))
         {
             if (BeginEdit(cell, null) && Table.Edit.EditingCell == cell)

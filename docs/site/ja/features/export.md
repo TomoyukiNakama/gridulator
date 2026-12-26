@@ -146,7 +146,8 @@ PDF のように Gridulator が書かない形式は、これを好きなライ�
 
 | 設定 | 意味 | 既定値 |
 |---|---|---|
-| `Range` | 書き出す行。`Active`（絞り込みを通ったすべてのページの行）、`Display`（今のページの行）、`Selected`（選んだ行）、`All`（絞り込みに関係なくすべての行） | `Active` |
+| `Range` | 書き出す行。`Active`（絞り込みを通ったすべてのページの行）、`Display`（今のページの行）、`Selected`（選んだ行）、`All`（絞り込みに関係なくすべての行）、`Range`（[セルの範囲選択](ranges.md)のアクティブな範囲の行と列） | `Active` |
+| `RowHeaders` | 行見出しの列（`TableOptions.RowHeader`）を含めるか。行見出しの列も、ほかの列と同じく、項目名（`Field`）があるか `Download` が `true` のときだけ書き出します | `true` |
 | `ColumnHeaders` | 見出しの行を含めるか | `true` |
 | `ColumnGroups` | 列のグループの見出しを含めるか。`false` なら、列の題名の 1 行だけにします | `true` |
 | `RowGroups` | グループの見出しの行を含めるか | `true` |
