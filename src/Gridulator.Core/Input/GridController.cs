@@ -26,6 +26,8 @@ internal sealed class GridController
     private Column? _contextColumn;
     private GroupRow? _contextGroup;
     private int _pressClickCount;
+    private Cell? _hoverCell;
+    private Column? _hoverEventHeader;
     private DisplayRow? _pressRow;
     private FooterButton? _pressButton;
     private double _resizeStartWidth;
@@ -458,13 +460,39 @@ internal sealed class GridController
         _host.SetCursor(cursor);
         if (changed) View.Invalidate();
         if (oldRow != hoverRow) RaiseRowHover(oldRow, hoverRow);
+        SetEventHover(hit.Area == HitArea.Cell ? hit.Cell : null, IsHeaderEventArea(hit.Area) ? hit.Column : null);
     }
 
-    // Upstream rowMouseEnter / rowMouseLeave: data rows only (group headers have their own events upstream).
+    private static bool IsHeaderEventArea(HitArea area) =>
+        area is HitArea.Header or HitArea.HeaderMenuButton or HitArea.HeaderFilter or HitArea.ColumnResizeHandle;
+
+    // Upstream cellMouseEnter/Leave and headerMouseEnter/Leave: leave is raised before enter.
+    private void SetEventHover(Cell? cell, Column? header)
+    {
+        if (cell != _hoverCell)
+        {
+            var left = _hoverCell;
+            _hoverCell = cell;
+            if (left is not null && !left.Row.IsDeleted) Table.RaiseCellMouseLeave(left);
+            if (cell is not null) Table.RaiseCellMouseEnter(cell);
+        }
+
+        if (header != _hoverEventHeader)
+        {
+            var left = _hoverEventHeader;
+            _hoverEventHeader = header;
+            if (left is not null) Table.RaiseHeaderMouseLeave(left);
+            if (header is not null) Table.RaiseHeaderMouseEnter(header);
+        }
+    }
+
+    // Upstream rowMouseEnter / rowMouseLeave for data rows, groupMouseEnter / groupMouseLeave for group headers.
     private void RaiseRowHover(DisplayRow? oldRow, DisplayRow? newRow)
     {
         if (oldRow is Row left && !left.IsDeleted) Table.RaiseRowMouseLeave(left);
+        else if (oldRow is GroupRow leftGroup) Table.RaiseGroupMouseLeave(leftGroup);
         if (newRow is Row entered) Table.RaiseRowMouseEnter(entered);
+        else if (newRow is GroupRow enteredGroup) Table.RaiseGroupMouseEnter(enteredGroup);
     }
 
     private void UpdateMoveTarget(double x)
@@ -529,10 +557,12 @@ internal sealed class GridController
             }
             else if (pressedColumn is not null && IsHeaderArea(pressedArea) && IsHeaderArea(released.Area) && released.Column == pressedColumn)
             {
+                Table.RaiseHeaderContextMenu(pressedColumn);
                 OpenMenuOrPopup(MenuTrigger.Context, new[] { GridComponent.ForColumn(pressedColumn) }, x, y);
             }
             else if (pressedGroup is not null && pressedArea == HitArea.GroupHeader && released.Group == pressedGroup)
             {
+                Table.RaiseGroupContextMenu(pressedGroup);
                 OpenMenuOrPopup(MenuTrigger.Context, new[] { GridComponent.ForGroup(pressedGroup) }, x, y);
             }
 
@@ -597,6 +627,7 @@ internal sealed class GridController
                 }
 
                 Table.RaiseHeaderClick(new HeaderClickEventArgs(column));
+                if (_pressClickCount >= 2) Table.RaiseHeaderDoubleClick(column);
                 OpenClickMenuOrPopup(new[] { GridComponent.ForColumn(column) }, x, y);
                 return;
 
@@ -611,6 +642,8 @@ internal sealed class GridController
             case Pending.Group when hit.DisplayRow == _pressRow && _pressRow is GroupRow group:
                 // Upstream toggles the group from its own click listener and opens groupClickMenu from group-click: both happen.
                 if (Table.Options.GroupToggleOnHeaderClick) group.Toggle();
+                Table.RaiseGroupClick(group);
+                if (_pressClickCount >= 2) Table.RaiseGroupDoubleClick(group);
                 OpenClickMenuOrPopup(new[] { GridComponent.ForGroup(group) }, x, y);
                 return;
 
@@ -753,6 +786,7 @@ internal sealed class GridController
     /// <summary>The pointer left the control.</summary>
     public void PointerLeave()
     {
+        SetEventHover(null, null);
         if (View.HoverRow is null && View.HoverHeader is null && View.HoverButton is null) return;
         var oldRow = View.HoverRow;
         View.HoverRow = null;

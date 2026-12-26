@@ -50,7 +50,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | History | `history` | 0 | ✅ | HistoryModule | cellEdit/rowAdd/rowDelete。Ctrl+Z/Y |
 | HtmlTableImport | `htmlTableImport` | 0 | ➖ |  | 移植しない |
 | Import | `import` | 0 | 🟨 | ImportModule | csv / json / 配列の importer、structureData、importHeaderTransform / importValueTransform / importDataValidator、Imported / ImportError。ファイル選択・xlsx・importFormat・importReader・importFileValidator なし |
-| Interaction | `interaction` | 0 | 🟨 | GridController | cellClick/cellDblClick/headerClick イベント |
+| Interaction | `interaction` | 0 | 🟨 | GridController | cell/row/header/group の Click・DblClick・Context・MouseEnter・MouseLeave。未: タッチ、mouseOver/Out/Move/Down/Up |
 | Keybindings | `keybindings` | 0 | ✅ | GridController.KeyDown | デスクトップ向けに拡張 |
 | Layout | `layout` | 0 | ✅ | ColumnLayout | fitData 系 / fitColumns |
 | Localize | `localize` | 0 | 🟨 | LocalizeModule | default / ja のみ |

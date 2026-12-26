@@ -1258,3 +1258,14 @@ Gridulator.Modules.SelectRangeModule.SelectColumns(Gridulator.Column! first, Gri
 Gridulator.Modules.SelectRangeModule.SelectRows(Gridulator.Row! first, Gridulator.Row? last = null) -> Gridulator.Modules.CellRange!
 Gridulator.TableOptions.SelectableRangeFill.get -> bool
 Gridulator.TableOptions.SelectableRangeFill.set -> void
+Gridulator.GridTable.HeaderDoubleClick -> System.EventHandler<Gridulator.Input.HeaderClickEventArgs!>?
+Gridulator.GridTable.HeaderContextMenu -> System.EventHandler<Gridulator.Input.HeaderClickEventArgs!>?
+Gridulator.GridTable.HeaderMouseEnter -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.GridTable.HeaderMouseLeave -> System.EventHandler<Gridulator.ColumnEventArgs!>?
+Gridulator.GridTable.CellMouseEnter -> System.EventHandler<Gridulator.CellEventArgs!>?
+Gridulator.GridTable.CellMouseLeave -> System.EventHandler<Gridulator.CellEventArgs!>?
+Gridulator.GridTable.GroupClick -> System.EventHandler<Gridulator.GroupEventArgs!>?
+Gridulator.GridTable.GroupDoubleClick -> System.EventHandler<Gridulator.GroupEventArgs!>?
+Gridulator.GridTable.GroupContextMenu -> System.EventHandler<Gridulator.GroupEventArgs!>?
+Gridulator.GridTable.GroupMouseEnter -> System.EventHandler<Gridulator.GroupEventArgs!>?
+Gridulator.GridTable.GroupMouseLeave -> System.EventHandler<Gridulator.GroupEventArgs!>?

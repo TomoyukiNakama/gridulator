@@ -166,6 +166,70 @@ public class InteractionEventTests
     }
 
     [Fact]
+    public void Header_events_double_click_right_click_and_hover()
+    {
+        // Upstream headerClick (each click), headerDblClick, headerContext, headerMouseEnter/Leave.
+        var (t, v, c, _) = Setup();
+        var log = new List<string>();
+        t.HeaderClick += (_, e) => log.Add("click:" + e.Column.Field);
+        t.HeaderDoubleClick += (_, e) => log.Add("dbl:" + e.Column.Field);
+        t.HeaderContextMenu += (_, e) => log.Add("context:" + e.Column.Field);
+        t.HeaderMouseEnter += (_, e) => log.Add("enter:" + e.Column.Field);
+        t.HeaderMouseLeave += (_, e) => log.Add("leave:" + e.Column.Field);
+
+        c.PointerMove(50, 5, false, KeyModifiers.None);
+        c.PointerDown(50, 5, PointerButton.Left, KeyModifiers.None, 1);
+        c.PointerUp(50, 5, PointerButton.Left, KeyModifiers.None);
+        c.PointerDown(50, 5, PointerButton.Left, KeyModifiers.None, 2);
+        c.PointerUp(50, 5, PointerButton.Left, KeyModifiers.None);
+        Click(c, 150, 5, PointerButton.Right); // no move between: the hover follows the move only
+        c.PointerMove(150, 5, false, KeyModifiers.None);
+        c.PointerMove(50, RowY(v, 0), false, KeyModifiers.None);
+
+        Assert.Equal(new[] { "enter:name", "click:name", "click:name", "dbl:name", "context:age", "leave:name", "enter:age", "leave:age" }, log);
+    }
+
+    [Fact]
+    public void CellMouseEnter_and_CellMouseLeave_follow_the_pointer()
+    {
+        var (t, v, c, _) = Setup();
+        var log = new List<string>();
+        t.CellMouseEnter += (_, e) => log.Add("enter:" + e.Cell.Field);
+        t.CellMouseLeave += (_, e) => log.Add("leave:" + e.Cell.Field);
+
+        c.PointerMove(50, RowY(v, 0), false, KeyModifiers.None);
+        c.PointerMove(60, RowY(v, 0), false, KeyModifiers.None); // same cell
+        c.PointerMove(150, RowY(v, 0), false, KeyModifiers.None);
+        c.PointerLeave();
+
+        Assert.Equal(new[] { "enter:name", "leave:name", "enter:age", "leave:age" }, log);
+    }
+
+    [Fact]
+    public void Group_events_click_double_click_right_click_and_hover()
+    {
+        // Upstream groupClick, groupDblClick, groupContext, groupMouseEnter/Leave.
+        var (t, v, c, _) = Setup(o => o.GroupBy = new[] { "rating" });
+        var log = new List<string>();
+        t.GroupClick += (_, e) => log.Add("click:" + e.Group.Key);
+        t.GroupDoubleClick += (_, e) => log.Add("dbl:" + e.Group.Key);
+        t.GroupContextMenu += (_, e) => log.Add("context:" + e.Group.Key);
+        t.GroupMouseEnter += (_, e) => log.Add("enter:" + e.Group.Key);
+        t.GroupMouseLeave += (_, e) => log.Add("leave:" + e.Group.Key);
+        var key = ((GroupRow)v.Rows[0]).Key;
+
+        c.PointerMove(50, RowY(v, 0), false, KeyModifiers.None);
+        c.PointerDown(50, RowY(v, 0), PointerButton.Left, KeyModifiers.None, 1);
+        c.PointerUp(50, RowY(v, 0), PointerButton.Left, KeyModifiers.None);
+        c.PointerDown(50, RowY(v, 0), PointerButton.Left, KeyModifiers.None, 2);
+        c.PointerUp(50, RowY(v, 0), PointerButton.Left, KeyModifiers.None);
+        Click(c, 50, RowY(v, 0), PointerButton.Right);
+        c.PointerLeave();
+
+        Assert.Equal(new[] { "enter:" + key, "click:" + key, "click:" + key, "dbl:" + key, "context:" + key, "leave:" + key }, log);
+    }
+
+    [Fact]
     public void FocusedCellChanged_reports_old_and_new_cell()
     {
         var (t, v, c, _) = Setup();

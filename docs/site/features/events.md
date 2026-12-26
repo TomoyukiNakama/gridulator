@@ -2,7 +2,7 @@
 
 ## What you can do
 
-- Get events for cell clicks, cell double-clicks, right-clicks and header clicks.
+- Get events for clicks, double-clicks and right-clicks on cells, headers and group headers, and for the mouse moving over them.
 - Get events for row clicks, and for the mouse moving onto and off a row. Show your own context menu for a row (the table can also show menus for you: [Menus and popups](menus.md)).
 - Find the cell, row or column at a point, such as the mouse position.
 - Know when the focused cell changes, and move the focus from code.
@@ -38,6 +38,8 @@ An image of link cells is in "[Link clicks](#link-clicks)" below.
 | `CellDoubleClick` | When a cell is double-clicked (on the second press) | Same as `CellClick` |
 | `CellContextMenu` | When the right mouse button is pressed on a cell and released on the same cell | Same as `CellClick` |
 | `HeaderClick` | When the left mouse button is pressed on a header and released on the same header | `e.Column` (the column) |
+| `HeaderDoubleClick` | When a header is double-clicked (right after the second `HeaderClick`) | `e.Column` (the column) |
+| `HeaderContextMenu` | When the right mouse button is pressed on a header and released on the same header | `e.Column` (the column) |
 
 `e.Modifiers` is a combination of `KeyModifiers`. Check it like `(e.Modifiers & KeyModifiers.Control) != 0`.
 
@@ -54,6 +56,30 @@ The order of the events, and when they are not raised:
   Clicking a header that can be sorted does not sort and does not raise `HeaderClick`.
 - The right button raises only `CellContextMenu` (and `RowContextMenu` below). It does not select rows, move the focus or start editing.
 - The middle button does not raise any of these events.
+
+### Mouse hover events
+
+| Event | When it is raised | Arguments |
+|---|---|---|
+| `CellMouseEnter` | When the mouse moves onto a cell | `e.Cell` (the cell) |
+| `CellMouseLeave` | When the mouse moves off a cell, or leaves the control | `e.Cell` (the cell) |
+| `HeaderMouseEnter` | When the mouse moves onto a header (including its filter box and its ⋮ button) | `e.Column` (the column) |
+| `HeaderMouseLeave` | When the mouse moves off a header | `e.Column` (the column) |
+
+- The leave event comes before the next enter event.
+- They are raised when the mouse moves. When scrolling changes the cell under the mouse, nothing is raised until the mouse moves.
+
+### Group header events
+
+Events for the group header rows of a [grouped](grouping.md) table. `e.Group` is the group (`e.Group.Key` is the value the rows were grouped by, `e.Group.AllRows` the rows in it).
+
+| Event | When it is raised |
+|---|---|
+| `GroupClick` | When a group header is clicked (after it opens or closes) |
+| `GroupDoubleClick` | When it is double-clicked (right after the second `GroupClick`) |
+| `GroupContextMenu` | When the right button is pressed on it and released on the same header |
+| `GroupMouseEnter` | When the mouse moves onto a group header |
+| `GroupMouseLeave` | When the mouse moves off a group header |
 
 ### Row events
 
@@ -141,11 +167,8 @@ Read and set the focused cell with the control's `FocusedCell`. The code is the 
 
 The following events are **not supported**:
 
-- Events that tell when the mouse moves over a cell or a header. Use `GetCellAt` or `GetColumnAt` in the control's mouse move event instead.
-- Right-click events for headers and group headers
-- Click events for group headers
-
-A menu or popup can still be opened on headers and group headers ([Menus and popups](menus.md)).
+- Touch events (tap, long press)
+- Events for pressing, releasing or moving the mouse over a cell or a header. Use `GetCellAt` or `GetColumnAt` in the control's mouse events instead.
 
 ### Link clicks
 

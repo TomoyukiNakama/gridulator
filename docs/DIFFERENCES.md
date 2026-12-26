@@ -159,7 +159,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### 機能ごと
 
-- **イベント:** セル・見出しにマウスが乗ったときのイベント、`headerContext`/`headerDblClick` のイベント、グループのイベント、タッチ（tap、tapHold）、`pageSizeChanged`
+- **イベント:** タッチ（tap、tapHold など）、セル・行・見出しの mouseOver/mouseOut/mouseMove/mouseDown/mouseUp、`pageSizeChanged`
 - **ページ分け:** `paginationAddRow`
 - **書き出し:** `download` の関数形。クリップボードの計算の行とグループの行（上流はコピーに入れる。Gridulator は入れない）
 - **ポップアップ:** コードから開く（`component.popup()`）、表示する位置の指定、`onRendered`

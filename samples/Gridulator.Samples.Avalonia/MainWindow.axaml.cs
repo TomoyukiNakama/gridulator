@@ -29,6 +29,8 @@ public partial class MainWindow : Window
         Table.SelectRange.RangeAdded += (_, _) => UpdateStatus();
         Table.CellEdited += (_, e) => Status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
         Table.CellDoubleClick += (_, e) => Status.Text = DemoData.DescribeDoubleClick(e.Cell);
+        Table.HeaderDoubleClick += (_, e) => Status.Text = $"Header double-clicked: {e.Column.Title}";
+        Table.GroupContextMenu += (_, e) => Status.Text = $"Group right-clicked: {e.Group.Key} ({e.Group.AllRows.Count()} rows)";
         Table.ValidationFailed += (_, e) => Status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";
         Grid.LinkClicked += (_, url) =>
         {

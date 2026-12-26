@@ -290,6 +290,64 @@ public sealed class GridTable
 
     internal void RaiseHeaderClick(Input.HeaderClickEventArgs e) => HeaderClick?.Invoke(this, e);
 
+    /// <summary>
+    /// A column header was double-clicked (Tabulator <c>headerDblClick</c>). Raised on the second click, right after
+    /// <see cref="HeaderClick"/> (which is raised for each click).
+    /// </summary>
+    public event EventHandler<Input.HeaderClickEventArgs>? HeaderDoubleClick;
+
+    /// <summary>A column header was right-clicked (Tabulator <c>headerContext</c>), when the right button is released.</summary>
+    public event EventHandler<Input.HeaderClickEventArgs>? HeaderContextMenu;
+
+    /// <summary>The mouse pointer moved onto a column header, its filter or its menu button (Tabulator <c>headerMouseEnter</c>).</summary>
+    public event EventHandler<ColumnEventArgs>? HeaderMouseEnter;
+
+    /// <summary>The mouse pointer left a column header (Tabulator <c>headerMouseLeave</c>).</summary>
+    public event EventHandler<ColumnEventArgs>? HeaderMouseLeave;
+
+    /// <summary>The mouse pointer moved onto a cell (Tabulator <c>cellMouseEnter</c>).</summary>
+    public event EventHandler<CellEventArgs>? CellMouseEnter;
+
+    /// <summary>The mouse pointer left a cell (Tabulator <c>cellMouseLeave</c>).</summary>
+    public event EventHandler<CellEventArgs>? CellMouseLeave;
+
+    /// <summary>A group header row was clicked (Tabulator <c>groupClick</c>). Raised for each click.</summary>
+    public event EventHandler<GroupEventArgs>? GroupClick;
+
+    /// <summary>A group header row was double-clicked (Tabulator <c>groupDblClick</c>), right after the second <see cref="GroupClick"/>.</summary>
+    public event EventHandler<GroupEventArgs>? GroupDoubleClick;
+
+    /// <summary>A group header row was right-clicked (Tabulator <c>groupContext</c>), when the right button is released.</summary>
+    public event EventHandler<GroupEventArgs>? GroupContextMenu;
+
+    /// <summary>The mouse pointer moved onto a group header row (Tabulator <c>groupMouseEnter</c>).</summary>
+    public event EventHandler<GroupEventArgs>? GroupMouseEnter;
+
+    /// <summary>The mouse pointer left a group header row (Tabulator <c>groupMouseLeave</c>).</summary>
+    public event EventHandler<GroupEventArgs>? GroupMouseLeave;
+
+    internal void RaiseHeaderDoubleClick(Column column) => HeaderDoubleClick?.Invoke(this, new Input.HeaderClickEventArgs(column));
+
+    internal void RaiseHeaderContextMenu(Column column) => HeaderContextMenu?.Invoke(this, new Input.HeaderClickEventArgs(column));
+
+    internal void RaiseHeaderMouseEnter(Column column) => HeaderMouseEnter?.Invoke(this, new ColumnEventArgs(column));
+
+    internal void RaiseHeaderMouseLeave(Column column) => HeaderMouseLeave?.Invoke(this, new ColumnEventArgs(column));
+
+    internal void RaiseCellMouseEnter(Cell cell) => CellMouseEnter?.Invoke(this, new CellEventArgs(cell));
+
+    internal void RaiseCellMouseLeave(Cell cell) => CellMouseLeave?.Invoke(this, new CellEventArgs(cell));
+
+    internal void RaiseGroupClick(GroupRow group) => GroupClick?.Invoke(this, new GroupEventArgs(group));
+
+    internal void RaiseGroupDoubleClick(GroupRow group) => GroupDoubleClick?.Invoke(this, new GroupEventArgs(group));
+
+    internal void RaiseGroupContextMenu(GroupRow group) => GroupContextMenu?.Invoke(this, new GroupEventArgs(group));
+
+    internal void RaiseGroupMouseEnter(GroupRow group) => GroupMouseEnter?.Invoke(this, new GroupEventArgs(group));
+
+    internal void RaiseGroupMouseLeave(GroupRow group) => GroupMouseLeave?.Invoke(this, new GroupEventArgs(group));
+
     /// <summary>A menu from the menu options (such as <see cref="TableOptions.RowContextMenu"/>) was opened (Tabulator <c>menuOpened</c>).</summary>
     public event EventHandler<GridComponentEventArgs>? MenuOpened;
 

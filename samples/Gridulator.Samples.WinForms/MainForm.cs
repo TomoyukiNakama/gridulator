@@ -86,6 +86,8 @@ public sealed class MainForm : Form
         Grid.SelectRange.RangeAdded += (_, _) => UpdateStatus();
         Grid.CellEdited += (_, e) => _status.Text = $"Edited {e.Cell.Field}: {e.Cell.OldValue} → {e.Cell.Value}";
         Grid.CellDoubleClick += (_, e) => _status.Text = DemoData.DescribeDoubleClick(e.Cell);
+        Grid.HeaderDoubleClick += (_, e) => _status.Text = $"Header double-clicked: {e.Column.Title}";
+        Grid.GroupContextMenu += (_, e) => _status.Text = $"Group right-clicked: {e.Group.Key} ({e.Group.AllRows.Count()} rows)";
         Grid.ValidationFailed += (_, e) => _status.Text = $"Invalid {e.Cell.Field}: {string.Join(", ", e.Errors)}";
         _grid.LinkClicked += (_, url) =>
         {
