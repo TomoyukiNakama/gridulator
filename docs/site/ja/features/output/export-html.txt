@@ -1,0 +1,5 @@
+<table class="tabulator-print-table"><thead>
+<tr><th>コード</th><th>商品名</th><th>分類</th><th>価格</th><th>在庫</th></tr></thead><tbody>
+<tr class="tabulator-print-table-row"><td>P-001</td><td>りんご</td><td>果物</td><td>360</td><td>13</td></tr>
+<tr class="tabulator-print-table-row"><td>P-002</td><td>みかん</td><td>果物</td><td>180</td><td>26</td></tr>
+</tbody></table>

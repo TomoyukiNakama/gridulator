@@ -1,4 +1,7 @@
 // Shared by the WinForms, WPF and Avalonia samples (linked into each project).
+using System.Globalization;
+using System.IO;
+using System.Text;
 using Gridulator;
 using Gridulator.Data;
 
@@ -174,6 +177,9 @@ public static class DemoData
             PaginationSizeSelector = new List<int> { 10, 20, 50, 100, 0 }, // 0 = "All"
             RowContextMenu = CreateRowMenu(),
             InitialSort = new List<SortSpec> { new("name", SortDirection.Asc) },
+
+            // CSV holds only text: turn "true"/"false" and numbers back into values when importing.
+            ImportValueTransform = (value, row) => ImportValue(value),
             Columns = new List<ColumnDefinition>
             {
                 new() { Formatter = "rowSelection", Width = 40, HozAlign = HorizontalAlign.Center, HeaderSort = false, Frozen = true, Resizable = false },
@@ -295,6 +301,51 @@ public static class DemoData
     {
         if (table is null) throw new ArgumentNullException(nameof(table));
         if (table.GetColumn("progress") is { } progress) progress.Definition.Editor = slider ? "range" : "progress";
+    }
+
+    /// <summary>File types for the "Export..." button's save dialog (WinForms/WPF filter syntax).</summary>
+    public const string ExportFilter = "CSV|*.csv|Excel|*.xlsx|HTML|*.html|JSON Lines|*.jsonl";
+
+    /// <summary>File types for the "Import..." button's open dialog (WinForms/WPF filter syntax).</summary>
+    public const string ImportFilter = "CSV or JSON|*.csv;*.json|CSV|*.csv|JSON|*.json";
+
+    /// <summary>Writes the table to <paramref name="stream"/> in the format of the file name's extension.</summary>
+    public static void Export(GridTable table, Stream stream, string fileName)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        if (stream is null) throw new ArgumentNullException(nameof(stream));
+        var extension = Path.GetExtension(fileName).ToLowerInvariant();
+        if (extension == ".xlsx")
+        {
+            table.Export.WriteXlsx(stream, sheetName: "People");
+            return;
+        }
+
+        var text = extension switch
+        {
+            ".html" => "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>People</title></head><body>\n"
+                + table.Export.ToHtml() + "\n</body></html>\n",
+            ".jsonl" => table.Export.ToJsonLines(),
+            _ => table.Export.ToCsv(bom: true),
+        };
+        var bytes = new UTF8Encoding(false).GetBytes(text);
+        stream.Write(bytes, 0, bytes.Length);
+    }
+
+    /// <summary>Replaces the table's data with a CSV or JSON file's text. Returns false when it cannot be read.</summary>
+    public static bool Import(GridTable table, string text, string fileName)
+    {
+        if (table is null) throw new ArgumentNullException(nameof(table));
+        var json = Path.GetExtension(fileName).Equals(".json", StringComparison.OrdinalIgnoreCase);
+        return table.Import.Import(text, json ? "json" : "csv");
+    }
+
+    private static object? ImportValue(object? value)
+    {
+        if (value is not string s) return value;
+        if (s == "true") return true;
+        if (s == "false") return false;
+        return double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : s;
     }
 
     /// <summary>Switches between the demo layout (fit the columns to the width) and <see cref="LayoutMode.FitDataTable"/>.</summary>

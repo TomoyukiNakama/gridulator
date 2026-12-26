@@ -31,6 +31,10 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 | ブラウザーの日付・時刻の入力（`date`、`time`、`datetime` エディタ） | 各 UI の部品。WinForms は `DateTimePicker`（時刻は ↑↓ のボタン付き）。WPF は `DatePicker`、Avalonia は `CalendarDatePicker`。WPF と Avalonia の時刻は `HH:mm` を打つ入力欄で、`datetime` は日付の部品と時刻の入力欄を横に並べる。日付は OS の地域の形式で出る（ブラウザーも同じ） |
 | `star`・`progress` エディタ（セルの中の SVG と div） | Core の `GridPainter` が描き、`GridController` がマウスとキーを受ける。3 つの UI で同じ動き |
 | `range` エディタ（ブラウザーの `input type="range"`） | 各 UI のスライダー（WinForms `TrackBar`、WPF/Avalonia `Slider`）。`TrackBar` は整数だけなので、`min` からの刻みの数で持つ |
+| `download()` でブラウザーがファイルを保存する | `ExportModule` が文字かバイト列を返し、保存はアプリが行う |
+| xlsx の書き出し（SheetJS を読み込んで使う） | Gridulator が自分で xlsx を書く（ほかのライブラリは要らない）。SheetJS の設定（`documentProcessing`、複数のシート `sheets`、`compress`、`writeOptions`）はない |
+| PDF の書き出し（jsPDF を読み込んで使う） | 書かない。`ExportModule.GetExportList` が見出し・グループ・計算の行を含む書き出す表を返すので、好きなライブラリに渡す |
+| `import()` がファイルを選ぶ画面を開いて読む | アプリがファイルを開き、`ImportModule.Import` に読んだ文字を渡す |
 | fitDataTable で表の要素が縮む | コントロールは自分で大きさを変えられないので、求める幅として返す（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` と `AutoSize`） |
 
 ## 2. 動きを変えた所
@@ -81,6 +85,13 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - `SetData`・`ReplaceData` などで表が別のデータに切り替わると、コントロールの `ItemsSource`（WPF/Avalonia は `SetCurrentValue` なのでバインディングは残る）と `DataSource` もそのデータに変わる。`ItemsSource`/`DataSource` を使っていないときは変えない。
 - **クリップボードに入れる列:** 上流の `clipboard` 列オプションの代わりに、`Download != false` で表示中の列を使う。`Download = true` でも、隠した列は入れない。
 - **書き出しの見出し:** `TitleDownload` は CSV の見出しにだけ効く。上流の JSON も実際には常に field 名を使う。
+- **書き出しと固定した行:** `GetExportList`、`ToHtml`、`ToXlsx` は、固定した行を先頭に入れる。上流は FrozenRows が固定した行を表示の行から外すので、書き出しに入らない。
+- **書き出す行 `Display`:** 今のページの行すべて（固定した行が先頭）。上流の `"visible"` は、画面に描いている行だけ。
+- **HTML の書き出し:** セルの文字は HTML にエンコードする（上流は formatter が返した HTML をそのまま入れる。Gridulator の formatter は `CellContent` を返すため）。ツリーの開閉ボタンの印は入れない。上流の `getHtml` の `style` 引数（表の見た目を写す）はない。
+- **取り込みの列の割り当て:** 1 行目のすべての値が列の題名（なければ項目名）なら、見出しの名前で値を入れる列を決める。上流は常に位置で決め、最初の値が最初の列の題名のときだけ 1 行目を飛ばす。上流のままだと、隠した列や項目名のない列（チェックボックスの列など）がある表では、書き出した CSV を読み戻すと値がずれるため。
+- **取り込んだ行の型:** 行は `GridTable.CreateDataObject` で作る。クラスの表では同じクラスのオブジェクトになり、文字をプロパティの型に変える。上流は JS のオブジェクトのまま `setData` する。
+- **取り込みの結果:** `Import` は成功したかを `bool` で返し、失敗は `ImportError` イベントで知らせる（上流は Promise を reject し、表に 3 秒エラーを出す）。`ImportDataValidator` は `null` で受け入れ、文字を返すと断る（上流は `true` で受け入れ、ほかの値で断る）。`Imported` はデータを置き換えた後に起きる（上流は `setData` の前）。
+- **CSV の取り込みと BOM:** 先頭の BOM を読み飛ばす。上流は 1 つ目の見出しに BOM が残り、`ToCsv(bom: true)` で書いたファイルの見出しを見つけられない。行の最後の空の値（`a,`）も空の文字として読む（上流は値を作らない）。
 
 ### 存在しない名前
 
@@ -114,10 +125,11 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 ### モジュールごと
 
-- **未着手:** MoveRows（行のドラッグ移動）、ResizeRows、ResponsiveLayout、Spreadsheet、SelectRange（セルの範囲選択）、Import
+- **未着手:** MoveRows（行のドラッグ移動）、ResizeRows、ResponsiveLayout、Spreadsheet、SelectRange（セルの範囲選択。範囲の矩形コピーもこれが要る）
 - **移植しない:** Ajax（`HttpClient` を使う別の設計にする予定）、HtmlTableImport、Print、Comms（上流の内部用）
 - **一部だけ:**
-  - Download: CSV と JSON の文字列だけ（xlsx と pdf はない）
+  - Download: CSV、JSON、JSON Lines、HTML、xlsx。PDF はない（`GetExportList` で代わりに書く）。`downloadToTab`、`downloadEncoder`、`downloadComplete` イベント、表の設定の `downloadConfig`/`downloadRowRange`/`htmlOutputConfig`（メソッドの引数の `ExportOptions` で渡す）、`groupHeaderDownload`、`rowFormatterHtmlOutput` などの書き出し用の書式、列の `htmlOutput`/`titleHtmlOutput` はない
+  - Import: CSV と JSON の文字と、値の配列だけ。xlsx の取り込み、`importFormat`（`SetData` に文字を渡す）、`importReader`、`importFileValidator`、`importChoose`/`importImporting` イベント、`mutatorImport` はない
   - Localize: `default` と `ja` だけ
   - DataLoader: ローカルのデータだけ（Ajax なし）
 
@@ -125,7 +137,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 
 - **イベント:** セル・見出しにマウスが乗ったときのイベント、`headerContext`/`headerDblClick` のイベント、グループのイベント、タッチ（tap、tapHold）、`pageSizeChanged`
 - **ページ分け:** `paginationAddRow`
-- **書き出し:** `download` の関数形。計算の行（上流は既定で CSV・JSON・クリップボードに生の値で入れる。Gridulator は入れない）
+- **書き出し:** `download` の関数形。クリップボードの計算の行とグループの行（上流はコピーに入れる。Gridulator は入れない）
 - **ポップアップ:** コードから開く（`component.popup()`）、表示する位置の指定、`onRendered`
 - **メニューの項目:** アイコン、チェック、ショートカットの表示
 - **データツリー:** `dataTreeSelectPropagate`、`dataTreeChildColumnCalcs`、独自の展開アイコン
@@ -163,4 +175,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 - **計算の行の既定:** 既定の `ColumnCalcsMode.Group`（上流の `columnCalcs: true`）では、グループ化している間は表全体の計算の行を隠し、グループごとの計算の行だけを出す。グループ化を解除すると戻る。グループ化中も表全体の計算の行を出すには `ColumnCalcsMode.Both`。
 - **計算の行の表示:** 列の `Formatter` は使わない。`TopCalcFormatter`/`BottomCalcFormatter` がなければ値をそのまま文字にする。
 - **編集できるセルのダブルクリック:** 1 回目のクリックでエディタが開いても、`CellDoubleClick` と `RowDoubleClick` が起きる（上流では dblclick がエディタからセルに伝わる）。
+- **CSV・JSON・JSON Lines とグループ・計算の行:** グループの見出しの行と計算の行は書かない（上流も警告を出して飛ばす）。入るのは HTML と xlsx（と `GetExportList`）だけ。
+- **xlsx のグループの行:** セルの値はグループの値（`"Fruit"`）で、`(2 items)` などの見出しの文字ではない。HTML はグループの見出しの文字を書く。
+- **取り込みはデータを置き換える:** `Import` は `SetData` と同じく今の行を置き換える。辞書の表では CSV の値は文字のまま入る。
 - **`EditTrigger.Focus` と `Click` の違い:** `Focus` はフォーカスが移ったとき（Tab など）にも編集を始め、`Click` はクリックのときだけ。

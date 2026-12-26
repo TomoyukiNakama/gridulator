@@ -53,6 +53,16 @@ internal sealed class RowManager
     public IReadOnlyList<DisplayRow> GetDisplayRows(int index) =>
         index >= 0 && index < _displayRows.Count ? _displayRows[index] : DisplayRows;
 
+    /// <summary>
+    /// Display rows before the display handlers with <paramref name="priority"/> or higher ran (Tabulator
+    /// <c>getDisplayRows(displayRows.length - 2)</c> skips the page stage this way).
+    /// </summary>
+    internal IReadOnlyList<DisplayRow> DisplayRowsBefore(int priority)
+    {
+        var index = _displayPipeline.FindLastIndex(h => h.Priority < priority);
+        return index < 0 ? _activeRows : GetDisplayRows(index);
+    }
+
     /// <summary>Raised after the pipelines ran.</summary>
     public event EventHandler? DataRefreshed;
 

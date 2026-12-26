@@ -12,6 +12,10 @@
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <!-- The xlsx tests read the zip with ZipArchive, which .NET Framework keeps in its own assembly. -->
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Gridulator.Core\Gridulator.Core.csproj" />
   </ItemGroup>

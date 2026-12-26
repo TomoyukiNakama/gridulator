@@ -1,0 +1,2 @@
+{"Code":"P-001","Name":"Apple","Category":"Fruit","Price":360,"Stock":13}
+{"Code":"P-002","Name":"Mandarin","Category":"Fruit","Price":180,"Stock":26}

@@ -122,11 +122,55 @@ public partial class MainWindow : Window
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             SuggestedFileName = "data.csv",
-            FileTypeChoices = new[] { new FilePickerFileType("CSV") { Patterns = new[] { "*.csv" } } },
+            DefaultExtension = "csv",
+            FileTypeChoices = new[]
+            {
+                new FilePickerFileType("CSV") { Patterns = new[] { "*.csv" } },
+                new FilePickerFileType("Excel") { Patterns = new[] { "*.xlsx" } },
+                new FilePickerFileType("HTML") { Patterns = new[] { "*.html" } },
+                new FilePickerFileType("JSON Lines") { Patterns = new[] { "*.jsonl" } },
+            },
         });
         if (file is null) return;
         await using var stream = await file.OpenWriteAsync();
-        await using var writer = new StreamWriter(stream);
-        await writer.WriteAsync(Table.Export.ToCsv(bom: true));
+        DemoData.Export(Table, stream, file.Name);
+    }
+
+    private async void OnImport(object? sender, RoutedEventArgs e)
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            FileTypeFilter = new[] { new FilePickerFileType("CSV or JSON") { Patterns = new[] { "*.csv", "*.json" } } },
+        });
+        if (files.Count == 0) return;
+        string text;
+        await using (var stream = await files[0].OpenReadAsync())
+        using (var reader = new StreamReader(stream))
+        {
+            text = await reader.ReadToEndAsync();
+        }
+
+        string? error = null;
+        void OnError(object? s, string message) => error = message;
+        Table.Import.ImportError += OnError;
+        try
+        {
+            if (!DemoData.Import(Table, text, files[0].Name))
+            {
+                var dialog = new Window
+                {
+                    Title = "Import",
+                    Width = 420,
+                    SizeToContent = SizeToContent.Height,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                    Content = new TextBlock { Text = error, Margin = new global::Avalonia.Thickness(16), TextWrapping = global::Avalonia.Media.TextWrapping.Wrap },
+                };
+                await dialog.ShowDialog(this);
+            }
+        }
+        finally
+        {
+            Table.Import.ImportError -= OnError;
+        }
     }
 }

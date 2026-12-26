@@ -117,7 +117,29 @@ public partial class MainWindow : Window
 
     private void OnExport(object sender, RoutedEventArgs e)
     {
-        var dialog = new SaveFileDialog { Filter = "CSV|*.csv", FileName = "data.csv" };
-        if (dialog.ShowDialog(this) == true) System.IO.File.WriteAllText(dialog.FileName, Table.Export.ToCsv(bom: true));
+        var dialog = new SaveFileDialog { Filter = DemoData.ExportFilter, FileName = "data.csv" };
+        if (dialog.ShowDialog(this) != true) return;
+        using var stream = System.IO.File.Create(dialog.FileName);
+        DemoData.Export(Table, stream, dialog.FileName);
+    }
+
+    private void OnImport(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFileDialog { Filter = DemoData.ImportFilter };
+        if (dialog.ShowDialog(this) != true) return;
+        string? error = null;
+        void OnError(object? s, string message) => error = message;
+        Table.Import.ImportError += OnError;
+        try
+        {
+            if (!DemoData.Import(Table, System.IO.File.ReadAllText(dialog.FileName), dialog.FileName))
+            {
+                MessageBox.Show(this, error, "Import", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+        finally
+        {
+            Table.Import.ImportError -= OnError;
+        }
     }
 }

@@ -1,0 +1,2 @@
+{"Code":"P-001","Name":"りんご","Category":"果物","Price":360,"Stock":13}
+{"Code":"P-002","Name":"みかん","Category":"果物","Price":180,"Stock":26}

@@ -43,6 +43,7 @@ public sealed class GridTable
         Calcs = Add(new ColumnCalcsModule(this));
         Clipboard = Add(new ClipboardModule(this));
         Export = Add(new ExportModule(this));
+        Import = Add(new ImportModule(this));
         ReactiveData = Add(new ReactiveDataModule(this));
         Menu = Add(new MenuModule(this));
         Popup = Add(new PopupModule(this));
@@ -159,6 +160,9 @@ public sealed class GridTable
 
     /// <summary>CSV/JSON export.</summary>
     public ExportModule Export { get; }
+
+    /// <summary>Import: makes CSV or JSON text the table's data.</summary>
+    public ImportModule Import { get; }
 
     /// <summary>Follows the source collection's change notifications (<see cref="TableOptions.ReactiveData"/>).</summary>
     internal ReactiveDataModule ReactiveData { get; }

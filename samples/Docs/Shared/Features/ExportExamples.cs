@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.IO;
 using Gridulator.Data;
+using Gridulator.Modules;
 
 namespace Gridulator.Docs.Features;
 
@@ -136,4 +137,104 @@ public sealed class ExportJsonColumns : DocExample
 
     public override string? Output(GridTable table) =>
         "ToCsv:\n" + table.Export.ToCsv(table.GetRows().Take(1)) + "\nToJson:\n" + table.Export.ToJson(table.GetRows().Take(1), indent: false) + "\n";
+}
+
+/// <summary>書き出し: Excel（xlsx）のファイル。</summary>
+public sealed class ExportXlsx : DocExample
+{
+    public override string Name => "export-xlsx";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override string? Output(GridTable table)
+    {
+        var path = Path.Combine(Path.GetTempPath(), "gridulator-docs-export.xlsx");
+        Save(table, path);
+        var bytes = File.ReadAllBytes(path);
+        File.Delete(path);
+        return $"ファイルの先頭の 2 バイト: {bytes[0]:X2} {bytes[1]:X2}（xlsx は zip の形式）\n";
+    }
+
+    private static void Save(GridTable table, string path)
+    {
+        // <xlsx>
+        // シートの名前を付けて、Excel のファイルにする
+        byte[] xlsx = table.Export.ToXlsx(sheetName: "商品");
+        File.WriteAllBytes(path, xlsx);
+        // </xlsx>
+    }
+}
+
+/// <summary>書き出し: HTML の表。</summary>
+public sealed class ExportHtml : DocExample
+{
+    public override string Name => "export-html";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override void AfterLoad(GridTable table) => table.Filter.SetFilter("Code", "in", new[] { "P-001", "P-002" });
+
+    public override string? Output(GridTable table)
+    {
+        // <html>
+        // 絞り込みの後の行（ここでは 2 行）を、HTML の <table> にする
+        string html = table.Export.ToHtml();
+        // </html>
+        return html.Replace("<tr", "\n<tr").Replace("</tbody>", "\n</tbody>") + "\n";
+    }
+}
+
+/// <summary>書き出し: JSON Lines。</summary>
+public sealed class ExportJsonLines : DocExample
+{
+    public override string Name => "export-jsonl";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override string? Output(GridTable table)
+    {
+        // <jsonl>
+        // 1 行に 1 つの JSON オブジェクトを書く
+        string lines = table.Export.ToJsonLines(table.GetRows(RowRange.Active).Take(2));
+        // </jsonl>
+        return lines + "\n";
+    }
+}
+
+/// <summary>書き出し: 書き出す表のデータを受け取り、好きな形式で書く。</summary>
+public sealed class ExportList : DocExample
+{
+    public override string Name => "export-list";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new()
+    {
+        Data = ProductCatalog.Create(),
+        Columns = ProductColumns(),
+        GroupBy = new List<string> { "Category" },
+    };
+
+    public override void AfterLoad(GridTable table) => table.Filter.SetFilter("Code", "in", new[] { "P-001", "P-002", "P-009" });
+
+    public override string? Output(GridTable table)
+    {
+        // <list>
+        var text = new System.Text.StringBuilder();
+        foreach (ExportRow row in table.Export.GetExportList())
+        {
+            // Text は画面に出る形の文字。並んだセルを「|」でつなぐ。
+            // ほかのセルにまたがって覆われた所は null になる
+            var cells = row.Cells.Select(cell => cell?.Text ?? "");
+            text.AppendLine(row.Kind + ": " + string.Join(" | ", cells));
+        }
+        // </list>
+        return text.ToString();
+    }
 }

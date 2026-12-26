@@ -1,0 +1,6 @@
+Header: Code | Name | Category | Price | Stock
+Group: Fruit (2 items) |  |  |  | 
+Row: P-001 | Apple | Fruit | 360 | 13
+Row: P-002 | Mandarin | Fruit | 180 | 26
+Group: Vegetables (1 item) |  |  |  | 
+Row: P-009 | Cabbage | Vegetables | 300 | 37

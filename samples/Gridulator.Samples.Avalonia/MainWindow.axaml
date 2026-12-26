@@ -4,7 +4,13 @@
         x:Class="Gridulator.Samples.Avalonia.MainWindow"
         Title="Gridulator - Avalonia" Width="1100" Height="650" WindowStartupLocation="CenterScreen">
     <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="4">
+        <!-- WrapPanel: the buttons go on to a second line when the window is narrow. -->
+        <WrapPanel DockPanel.Dock="Top" Margin="4,4,0,0">
+            <WrapPanel.Styles>
+                <Style Selector="WrapPanel > :is(Button)">
+                    <Setter Property="Margin" Value="0,0,4,4" />
+                </Style>
+            </WrapPanel.Styles>
             <ToggleButton Content="Group by gender" IsCheckedChanged="OnGroup" />
             <ToggleButton Content="Pagination" IsCheckedChanged="OnPaging" />
             <ToggleButton Content="Midnight theme" IsCheckedChanged="OnTheme" />
@@ -18,11 +24,12 @@
             <Button Content="Undo" Click="OnUndo" />
             <Button Content="Redo" Click="OnRedo" />
             <Button Content="Clear filters" Click="OnClearFilters" />
-            <Button Content="Export CSV..." Click="OnExport" />
+            <Button Content="Export..." Click="OnExport" />
+            <Button Content="Import..." Click="OnImport" />
             <Button Content="Clear data" Click="OnClearData" />
             <Button Content="Reload data" Click="OnReloadData" />
             <Button Content="Add to collection" Click="OnAddToCollection" />
-        </StackPanel>
+        </WrapPanel>
         <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="6,3" />
         <g:GridControl x:Name="Grid" />
     </DockPanel>

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.IO;
 using Gridulator.Data;
+using Gridulator.Modules;
 
 namespace Gridulator.Docs.Features;
 
@@ -139,4 +140,104 @@ public sealed class ExportJsonColumns : DocExample
 
     public override string? Output(GridTable table) =>
         "ToCsv:\n" + table.Export.ToCsv(table.GetRows().Take(1)) + "\nToJson:\n" + table.Export.ToJson(table.GetRows().Take(1), indent: false) + "\n";
+}
+
+/// <summary>Export: an Excel (xlsx) file.</summary>
+public sealed class ExportXlsx : DocExample
+{
+    public override string Name => "export-xlsx";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override string? Output(GridTable table)
+    {
+        var path = Path.Combine(Path.GetTempPath(), "gridulator-docs-export.xlsx");
+        Save(table, path);
+        var bytes = File.ReadAllBytes(path);
+        File.Delete(path);
+        return $"First 2 bytes of the file: {bytes[0]:X2} {bytes[1]:X2} (an xlsx file is a zip file)\n";
+    }
+
+    private static void Save(GridTable table, string path)
+    {
+        // <xlsx>
+        // Name the sheet and make an Excel file
+        byte[] xlsx = table.Export.ToXlsx(sheetName: "Products");
+        File.WriteAllBytes(path, xlsx);
+        // </xlsx>
+    }
+}
+
+/// <summary>Export: an HTML table.</summary>
+public sealed class ExportHtml : DocExample
+{
+    public override string Name => "export-html";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override void AfterLoad(GridTable table) => table.Filter.SetFilter("Code", "in", new[] { "P-001", "P-002" });
+
+    public override string? Output(GridTable table)
+    {
+        // <html>
+        // Turn the rows after filtering (2 rows here) into an HTML <table>
+        string html = table.Export.ToHtml();
+        // </html>
+        return html.Replace("<tr", "\n<tr").Replace("</tbody>", "\n</tbody>") + "\n";
+    }
+}
+
+/// <summary>Export: JSON Lines.</summary>
+public sealed class ExportJsonLines : DocExample
+{
+    public override string Name => "export-jsonl";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new() { Data = ProductCatalog.Create(), Columns = ProductColumns() };
+
+    public override string? Output(GridTable table)
+    {
+        // <jsonl>
+        // Write one JSON object per line
+        string lines = table.Export.ToJsonLines(table.GetRows(RowRange.Active).Take(2));
+        // </jsonl>
+        return lines + "\n";
+    }
+}
+
+/// <summary>Export: get the rows to export and write them in any format.</summary>
+public sealed class ExportList : DocExample
+{
+    public override string Name => "export-list";
+
+    public override bool HasImage => false;
+
+    public override TableOptions CreateOptions() => new()
+    {
+        Data = ProductCatalog.Create(),
+        Columns = ProductColumns(),
+        GroupBy = new List<string> { "Category" },
+    };
+
+    public override void AfterLoad(GridTable table) => table.Filter.SetFilter("Code", "in", new[] { "P-001", "P-002", "P-009" });
+
+    public override string? Output(GridTable table)
+    {
+        // <list>
+        var text = new System.Text.StringBuilder();
+        foreach (ExportRow row in table.Export.GetExportList())
+        {
+            // Text is the text as the table shows it. Join the cells with "|".
+            // A slot covered by a cell that spans over it is null
+            var cells = row.Cells.Select(cell => cell?.Text ?? "");
+            text.AppendLine(row.Kind + ": " + string.Join(" | ", cells));
+        }
+        // </list>
+        return text.ToString();
+    }
 }

@@ -1,0 +1,2 @@
+ImportError: JSON Import Error - File contents is invalid JSON: expected ',' or '}' at position 30
+戻り値: False、行の数: 26（元のまま）

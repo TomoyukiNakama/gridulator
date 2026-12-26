@@ -52,6 +52,8 @@
       href: features/clipboard.md
     - name: 書き出し
       href: features/export.md
+    - name: 取り込み
+      href: features/import.md
     - name: 状態の保存と復元
       href: features/persistence.md
     - name: 見た目（テーマ）

@@ -263,6 +263,26 @@ public class TableOptions
     /// <summary>Allow pasting (Tabulator <c>clipboard: true</c> or <c>"paste"</c>).</summary>
     public bool ClipboardPaste { get; set; } = true;
 
+    // ---- import ----
+
+    /// <summary>
+    /// Changes each header of imported CSV or array data (<c>importHeaderTransform</c>). Called with the header and
+    /// the whole header row; returns the new header.
+    /// </summary>
+    public Func<object?, IReadOnlyList<object?>, object?>? ImportHeaderTransform { get; set; }
+
+    /// <summary>
+    /// Changes each value of imported CSV or array data (<c>importValueTransform</c>). Called with the value and the
+    /// whole row; returns the new value.
+    /// </summary>
+    public Func<object?, IReadOnlyList<object?>, object?>? ImportValueTransform { get; set; }
+
+    /// <summary>
+    /// Checks imported rows before they replace the table's data (<c>importDataValidator</c>). Called with the rows as
+    /// field-to-value dictionaries; returns null to accept them, or an error message to reject the import.
+    /// </summary>
+    public Func<IReadOnlyList<IDictionary<string, object?>>, string?>? ImportDataValidator { get; set; }
+
     /// <summary>Enable keyboard navigation and shortcuts (<c>keybindings</c>).</summary>
     public bool Keybindings { get; set; } = true;
 

@@ -36,6 +36,7 @@ If you are new to Gridulator, read the tutorial for your UI first ([WinForms](..
 - [Adding, deleting and updating rows](rows.md)
 - [Clipboard](clipboard.md)
 - [Export](export.md)
+- [Import](import.md)
 - [Saving and restoring state](persistence.md)
 
 ### Appearance and more

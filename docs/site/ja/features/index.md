@@ -36,6 +36,7 @@
 - [行の追加・削除・更新](rows.md)
 - [クリップボード](clipboard.md)
 - [書き出し](export.md)
+- [取り込み](import.md)
 - [状態の保存と復元](persistence.md)
 
 ### 見た目とそのほか

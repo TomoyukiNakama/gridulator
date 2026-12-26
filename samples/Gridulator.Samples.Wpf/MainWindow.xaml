@@ -19,7 +19,8 @@
             <Button Content="Undo" Click="OnUndo" />
             <Button Content="Redo" Click="OnRedo" />
             <Button Content="Clear filters" Click="OnClearFilters" />
-            <Button Content="Export CSV..." Click="OnExport" />
+            <Button Content="Export..." Click="OnExport" />
+            <Button Content="Import..." Click="OnImport" />
             <Separator />
             <Button Content="Clear data" Click="OnClearData" />
             <Button Content="Reload data" Click="OnReloadData" />

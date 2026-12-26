@@ -53,7 +53,8 @@ public sealed class MainForm : Form
         tools.Items.Add(Button("Undo", () => Grid.History.Undo()));
         tools.Items.Add(Button("Redo", () => Grid.History.Redo()));
         tools.Items.Add(Button("Clear filters", () => { Grid.Filter.ClearHeaderFilter(); Grid.Filter.ClearFilter(); }));
-        tools.Items.Add(Button("Export CSV...", ExportCsv));
+        tools.Items.Add(Button("Export...", ExportFile));
+        tools.Items.Add(Button("Import...", ImportFile));
         tools.Items.Add(new ToolStripSeparator());
         tools.Items.Add(Button("Clear data", () => { Grid.ClearData(); ResetStatus(); }));
         tools.Items.Add(Button("Reload data", () =>
@@ -120,9 +121,31 @@ public sealed class MainForm : Form
         return button;
     }
 
-    private void ExportCsv()
+    private void ExportFile()
     {
-        using var dialog = new SaveFileDialog { Filter = "CSV|*.csv", FileName = "data.csv" };
-        if (dialog.ShowDialog(this) == DialogResult.OK) File.WriteAllText(dialog.FileName, Grid.Export.ToCsv(bom: true));
+        using var dialog = new SaveFileDialog { Filter = DemoData.ExportFilter, FileName = "data.csv" };
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        using var stream = File.Create(dialog.FileName);
+        DemoData.Export(Grid, stream, dialog.FileName);
+    }
+
+    private void ImportFile()
+    {
+        using var dialog = new OpenFileDialog { Filter = DemoData.ImportFilter };
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        string? error = null;
+        void OnError(object? sender, string message) => error = message;
+        Grid.Import.ImportError += OnError;
+        try
+        {
+            if (!DemoData.Import(Grid, File.ReadAllText(dialog.FileName), dialog.FileName))
+            {
+                MessageBox.Show(this, error, "Import", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+        finally
+        {
+            Grid.Import.ImportError -= OnError;
+        }
     }
 }

@@ -1117,3 +1117,60 @@ Gridulator.ColumnDefinition.TopCalcFormatterFunction.set -> void
 Gridulator.ColumnDefinition.TopCalcFormatterParams.get -> Gridulator.Data.ParamBag?
 Gridulator.ColumnDefinition.TopCalcFormatterParams.set -> void
 Gridulator.Modules.FormatModule.FormatCalc(Gridulator.CalcRow! calc, Gridulator.Column! column) -> Gridulator.Rendering.CellContent!
+Gridulator.GridTable.Import.get -> Gridulator.Modules.ImportModule!
+Gridulator.Modules.ExportCell
+Gridulator.Modules.ExportCell.Column.get -> Gridulator.Column?
+Gridulator.Modules.ExportCell.ColumnSpan.get -> int
+Gridulator.Modules.ExportCell.Depth.get -> int
+Gridulator.Modules.ExportCell.RowSpan.get -> int
+Gridulator.Modules.ExportCell.Text.get -> string!
+Gridulator.Modules.ExportCell.Value.get -> object?
+Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions? options = null) -> System.Collections.Generic.IReadOnlyList<Gridulator.Modules.ExportRow!>!
+Gridulator.Modules.ExportModule.ToHtml(Gridulator.Modules.ExportOptions? options = null) -> string!
+Gridulator.Modules.ExportModule.ToJsonLines(System.Collections.Generic.IEnumerable<Gridulator.Row!>? rows = null) -> string!
+Gridulator.Modules.ExportModule.ToXlsx(Gridulator.Modules.ExportOptions? options = null, string! sheetName = "Sheet1") -> byte[]!
+Gridulator.Modules.ExportModule.WriteXlsx(System.IO.Stream! output, Gridulator.Modules.ExportOptions? options = null, string! sheetName = "Sheet1") -> void
+Gridulator.Modules.ExportOptions
+Gridulator.Modules.ExportOptions.ColumnCalcs.get -> bool
+Gridulator.Modules.ExportOptions.ColumnCalcs.set -> void
+Gridulator.Modules.ExportOptions.ColumnGroups.get -> bool
+Gridulator.Modules.ExportOptions.ColumnGroups.set -> void
+Gridulator.Modules.ExportOptions.ColumnHeaders.get -> bool
+Gridulator.Modules.ExportOptions.ColumnHeaders.set -> void
+Gridulator.Modules.ExportOptions.DataTree.get -> bool
+Gridulator.Modules.ExportOptions.DataTree.set -> void
+Gridulator.Modules.ExportOptions.ExportOptions() -> void
+Gridulator.Modules.ExportOptions.FormatCells.get -> bool
+Gridulator.Modules.ExportOptions.FormatCells.set -> void
+Gridulator.Modules.ExportOptions.Range.get -> Gridulator.Modules.ExportRowRange
+Gridulator.Modules.ExportOptions.Range.set -> void
+Gridulator.Modules.ExportOptions.RowGroups.get -> bool
+Gridulator.Modules.ExportOptions.RowGroups.set -> void
+Gridulator.Modules.ExportRow
+Gridulator.Modules.ExportRow.Cells.get -> System.Collections.Generic.IReadOnlyList<Gridulator.Modules.ExportCell?>!
+Gridulator.Modules.ExportRow.Indent.get -> int
+Gridulator.Modules.ExportRow.Kind.get -> Gridulator.Modules.ExportRowKind
+Gridulator.Modules.ExportRow.Source.get -> Gridulator.DisplayRow?
+Gridulator.Modules.ExportRowKind
+Gridulator.Modules.ExportRowKind.Calc = 2 -> Gridulator.Modules.ExportRowKind
+Gridulator.Modules.ExportRowKind.Group = 1 -> Gridulator.Modules.ExportRowKind
+Gridulator.Modules.ExportRowKind.Header = 0 -> Gridulator.Modules.ExportRowKind
+Gridulator.Modules.ExportRowKind.Row = 3 -> Gridulator.Modules.ExportRowKind
+Gridulator.Modules.ExportRowRange
+Gridulator.Modules.ExportRowRange.Active = 0 -> Gridulator.Modules.ExportRowRange
+Gridulator.Modules.ExportRowRange.All = 3 -> Gridulator.Modules.ExportRowRange
+Gridulator.Modules.ExportRowRange.Display = 1 -> Gridulator.Modules.ExportRowRange
+Gridulator.Modules.ExportRowRange.Selected = 2 -> Gridulator.Modules.ExportRowRange
+Gridulator.Modules.ImportModule
+Gridulator.Modules.ImportModule.Import(string! content, string! format = "csv") -> bool
+Gridulator.Modules.ImportModule.ImportArray(System.Collections.Generic.IEnumerable<System.Collections.Generic.IEnumerable<object?>!>! rows) -> bool
+Gridulator.Modules.ImportModule.ImportError -> System.EventHandler<string!>?
+Gridulator.Modules.ImportModule.Imported -> System.EventHandler<System.Collections.Generic.IReadOnlyList<object!>!>?
+Gridulator.TableOptions.ImportDataValidator.get -> System.Func<System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IDictionary<string!, object?>!>!, string?>?
+Gridulator.TableOptions.ImportDataValidator.set -> void
+Gridulator.TableOptions.ImportHeaderTransform.get -> System.Func<object?, System.Collections.Generic.IReadOnlyList<object?>!, object?>?
+Gridulator.TableOptions.ImportHeaderTransform.set -> void
+Gridulator.TableOptions.ImportValueTransform.get -> System.Func<object?, System.Collections.Generic.IReadOnlyList<object?>!, object?>?
+Gridulator.TableOptions.ImportValueTransform.set -> void
+override Gridulator.Modules.ImportModule.Name.get -> string!
+static Gridulator.Modules.ImportModule.Importers.get -> System.Collections.Generic.Dictionary<string!, System.Func<string!, System.Collections.IEnumerable?>!>!

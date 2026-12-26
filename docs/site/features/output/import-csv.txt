@@ -1,0 +1,2 @@
+N-001 Roasted tea 150 (type of Price: Decimal)
+N-002 Pancake, red bean 220 (type of Price: Decimal)

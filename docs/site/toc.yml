@@ -52,6 +52,8 @@
       href: features/clipboard.md
     - name: Export
       href: features/export.md
+    - name: Import
+      href: features/import.md
     - name: Saving and restoring state
       href: features/persistence.md
     - name: Appearance (themes)

@@ -39,9 +39,9 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | ColumnCalcs | `columnCalcs` | 0 | ✅ | ColumnCalcsModule | 表・グループの top/bottom。topCalcFormatter/bottomCalcFormatter（+Params、名前か関数）は FormatModule.FormatCalc で CellContent に。未設定なら plaintext（列の Formatter は使わない。上流と同じ） |
 | Comms | `comms` | 0 | ➖ |  | 内部用。不要 |
 | DataTree | `dataTree` | 0 | ✅ | DataTreeModule | display priority 30。展開/折りたたみ、子の sort/filter、addTreeChild、子の削除。未: dataTreeSelectPropagate, dataTreeChildColumnCalcs, 独自の展開アイコン |
-| Download | `download` | 0 | 🟨 | ExportModule | CSV / JSON 文字列のみ。xlsx/pdf なし |
+| Download | `download` | 0 | 🟨 | ExportModule / XlsxWriter (internal) | CSV / JSON / JSON Lines / HTML の文字列と xlsx（自前の SpreadsheetML、依存なし）。pdf なし（GetExportList で代替） |
 | Edit | `edit` | 0 | ✅ | EditModule | input/number/textarea/list/tickCross/date/time/datetime 等。各プラットフォームでエディタ表示（date 系は各 UI の日付の部品、star/progress は Core がセルの中に描く、range は各 UI のスライダー）。項目の型に変換できない値（int に "abc" など）は確定を拒否し、エラー "type" で ValidationFailed（上流は型がないので C# 独自。ValidationMode に関係なくエディタを開いたまま） |
-| Export | `export` | 0 | 🟨 | ExportModule |  |
+| Export | `export` | 0 | 🟨 | ExportModule / ExportRow / ExportCell / ExportOptions | generateExportList（見出しの段・グループ・計算・ツリー）、getHtml（スタイルの写しなし） |
 | Filter | `filter` | 0 | ✅ | FilterModule | ヘッダフィルタ（テキスト/リスト/tickCross） |
 | Format | `format` | 0 | ✅ | FormatModule | HTML 系は CellContent に置換 |
 | FrozenColumns | `frozenColumns` | 0 | ✅ | ColumnManager / GridView | 左右凍結 |
@@ -49,7 +49,7 @@ Core で ✅ の機能は 3 プラットフォームすべてで動く（エデ�
 | GroupRows | `groupRows` | 0 | ✅ | GroupRowsModule | 複数段、開閉、グループ計算行 |
 | History | `history` | 0 | ✅ | HistoryModule | cellEdit/rowAdd/rowDelete。Ctrl+Z/Y |
 | HtmlTableImport | `htmlTableImport` | 0 | ➖ |  | 移植しない |
-| Import | `import` | 0 | ⬜ |  | 未着手（ClipboardModule.ParseTable で一部代替） |
+| Import | `import` | 0 | 🟨 | ImportModule | csv / json / 配列の importer、structureData、importHeaderTransform / importValueTransform / importDataValidator、Imported / ImportError。ファイル選択・xlsx・importFormat・importReader・importFileValidator なし |
 | Interaction | `interaction` | 0 | 🟨 | GridController | cellClick/cellDblClick/headerClick イベント |
 | Keybindings | `keybindings` | 0 | ✅ | GridController.KeyDown | デスクトップ向けに拡張 |
 | Layout | `layout` | 0 | ✅ | ColumnLayout | fitData 系 / fitColumns |
