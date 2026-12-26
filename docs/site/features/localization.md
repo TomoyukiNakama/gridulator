@@ -32,6 +32,7 @@ Without `Locale`, the text is English:
 |---|---|
 | `null` (default), `"default"` | English |
 | `"ja"` | Japanese |
+| `TableOptions.SystemLocale` (`"system"`) | The display language of Windows (or of the OS), from `CultureInfo.CurrentUICulture`. On a Japanese OS it is Japanese; for a language that has no translation, it is English |
 
 - For a name with a `-`, such as `"ja-JP"`, the part before the `-` (`"ja"`) is used.
 - Upper and lower case are not distinguished.
@@ -94,5 +95,6 @@ Use `Localize` on `GridTable`. When you switch, the grid's text changes right aw
 
 ## Notes
 
-- Without `Locale`, the text is English even if the computer's language is Japanese. To use Japanese, always write `Locale = "ja"`.
+- Without `Locale`, the text is English even if the computer's language is Japanese. To follow the computer's language, write `Locale = TableOptions.SystemLocale`. To always use Japanese, write `Locale = "ja"`.
+- `TableOptions.SystemLocale` reads the language when the table is created (or when `SetLocale` is called). Changing the Windows language later does not change the grid.
 - The display language does not change how numbers and dates are formatted.

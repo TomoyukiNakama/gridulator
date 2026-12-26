@@ -26,6 +26,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
 | `RowComponent` などのラッパー | `Row`、`Cell`、`Column` を直接公開する |
 | メニュー | 各 UI のネイティブメニュー（WinForms `ContextMenuStrip`、WPF/Avalonia `ContextMenu`）。項目の名前は HTML ではなく文字 |
 | ポップアップの中身（HTML か要素） | 文字列か、関数が返す各 UI のコントロール（WinForms `Control`、WPF `UIElement`、Avalonia `Control`） |
+| `locale: true`（ブラウザーの言語） | `Locale = TableOptions.SystemLocale`（`"system"`）。OS の表示言語（`CultureInfo.CurrentUICulture`）を使う。`Locale` は文字列なので `true` の代わりに決まった値にした |
 | 配列を見張る reactiveData | `INotifyCollectionChanged`、`IBindingList`、`INotifyPropertyChanged` を購読する |
 | fitDataTable で表の要素が縮む | コントロールは自分で大きさを変えられないので、求める幅として返す（WPF/Avalonia: Measure、WinForms: `GetPreferredSize` と `AutoSize`） |
 

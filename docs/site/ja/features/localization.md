@@ -32,6 +32,7 @@
 |---|---|
 | `null`（既定）、`"default"` | 英語 |
 | `"ja"` | 日本語 |
+| `TableOptions.SystemLocale`（`"system"`） | Windows（OS）の表示言語。`CultureInfo.CurrentUICulture` から決めます。日本語の OS なら日本語、訳のない言語なら英語になります |
 
 - `"ja-JP"` のように `-` の付いた名前は、`-` の前の部分（`"ja"`）を使います。
 - 大文字と小文字は区別しません。
@@ -93,5 +94,6 @@
 
 ## 注意点
 
-- `Locale` を書かないと、パソコンの言語が日本語でも英語になります。日本語にするときは、必ず `Locale = "ja"` を書いてください。
+- `Locale` を書かないと、パソコンの言語が日本語でも英語になります。パソコンの言語に合わせるときは `Locale = TableOptions.SystemLocale`、いつも日本語にするときは `Locale = "ja"` を書いてください。
+- `TableOptions.SystemLocale` は、表を作ったとき（または `SetLocale` を呼んだとき）の言語を読みます。あとで Windows の言語を変えても、表は変わりません。
 - 表示言語は、数値や日付の表示の形を変えません。

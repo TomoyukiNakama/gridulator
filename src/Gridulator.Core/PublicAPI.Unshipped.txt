@@ -778,6 +778,7 @@ Gridulator.TableOptions.LayoutColumnsOnNewData.get -> bool
 Gridulator.TableOptions.LayoutColumnsOnNewData.set -> void
 Gridulator.TableOptions.Locale.get -> string?
 Gridulator.TableOptions.Locale.set -> void
+const Gridulator.TableOptions.SystemLocale = "system" -> string!
 Gridulator.TableOptions.MovableColumns.get -> bool
 Gridulator.TableOptions.MovableColumns.set -> void
 Gridulator.TableOptions.NestedFieldSeparator.get -> string?

@@ -82,12 +82,23 @@ public sealed class LocalizeModule : GridModule
     /// <inheritdoc />
     internal override void Initialize() => SetLocale(Table.Options.Locale ?? "default", raise: false);
 
-    /// <summary>Sets the locale (Tabulator <c>setLocale</c>); "default" for English. Falls back from "ja-JP" to "ja".</summary>
+    /// <summary>
+    /// Sets the locale (Tabulator <c>setLocale</c>); "default" for English, <see cref="TableOptions.SystemLocale"/> for
+    /// the operating system's display language. Falls back from "ja-JP" to "ja".
+    /// </summary>
     public void SetLocale(string locale) => SetLocale(locale, raise: true);
 
     private void SetLocale(string locale, bool raise)
     {
         if (string.IsNullOrEmpty(locale)) locale = "default";
+
+        // Upstream locale === true: navigator.language. The invariant culture (no name) means no language: English.
+        if (string.Equals(locale, TableOptions.SystemLocale, StringComparison.OrdinalIgnoreCase))
+        {
+            locale = CultureInfo.CurrentUICulture.Name;
+            if (locale.Length == 0) locale = "default";
+        }
+
         if (!Languages.ContainsKey(locale))
         {
             var prefix = locale.Split('-')[0];

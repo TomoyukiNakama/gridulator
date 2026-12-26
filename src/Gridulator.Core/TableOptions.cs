@@ -268,8 +268,17 @@ public class TableOptions
 
     // ---- localization ----
 
-    /// <summary>Locale code such as "en" or "ja" (<c>locale</c>).</summary>
+    /// <summary>
+    /// Language of the grid's own text, such as "ja" (<c>locale</c>). Null or "default" is English (upstream
+    /// <c>locale: false</c>); <see cref="SystemLocale"/> follows the operating system's display language.
+    /// </summary>
     public string? Locale { get; set; }
+
+    /// <summary>
+    /// The <see cref="Locale"/> value that uses the display language of the operating system
+    /// (<see cref="System.Globalization.CultureInfo.CurrentUICulture"/>), like upstream <c>locale: true</c>.
+    /// </summary>
+    public const string SystemLocale = "system";
 
     // ---- menu ----
 
