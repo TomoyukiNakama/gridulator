@@ -1,0 +1,1485 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  id: Row
+  parent: Gridulator
+  children:
+  - Gridulator.Row.Data
+  - Gridulator.Row.Delete
+  - Gridulator.Row.Deselect
+  - Gridulator.Row.Freeze
+  - Gridulator.Row.GetCell(Gridulator.Column)
+  - Gridulator.Row.GetCell(System.String)
+  - Gridulator.Row.GetData
+  - Gridulator.Row.GetValue(System.String)
+  - Gridulator.Row.Group
+  - Gridulator.Row.HasTreeChildren
+  - Gridulator.Row.Index
+  - Gridulator.Row.IsDeleted
+  - Gridulator.Row.IsFrozen
+  - Gridulator.Row.IsSelected
+  - Gridulator.Row.IsTreeExpanded
+  - Gridulator.Row.Kind
+  - Gridulator.Row.Move(Gridulator.Row,System.Boolean)
+  - Gridulator.Row.Position
+  - Gridulator.Row.Select
+  - Gridulator.Row.Table
+  - Gridulator.Row.ToggleSelect
+  - Gridulator.Row.ToString
+  - Gridulator.Row.TreeChildren
+  - Gridulator.Row.TreeCollapse
+  - Gridulator.Row.TreeExpand
+  - Gridulator.Row.TreeLevel
+  - Gridulator.Row.TreeParent
+  - Gridulator.Row.TreeToggle
+  - Gridulator.Row.Unfreeze
+  - Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+  langs:
+  - csharp
+  - vb
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A data row.
+  example: []
+  syntax:
+    content: 'public sealed class Row : DisplayRow'
+    content.vb: Public NotInheritable Class Row Inherits DisplayRow
+  inheritance:
+  - System.Object
+  - Gridulator.DisplayRow
+  inheritedMembers:
+  - Gridulator.DisplayRow.Height
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: Gridulator.Row.Kind
+  commentId: P:Gridulator.Row.Kind
+  id: Kind
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Kind
+  nameWithType: Row.Kind
+  fullName: Gridulator.Row.Kind
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The kind of row.
+  example: []
+  syntax:
+    content: public override DisplayRowKind Kind { get; }
+    parameters: []
+    return:
+      type: Gridulator.DisplayRowKind
+    content.vb: Public Overrides ReadOnly Property Kind As DisplayRowKind
+  overridden: Gridulator.DisplayRow.Kind
+  overload: Gridulator.Row.Kind*
+- uid: Gridulator.Row.Table
+  commentId: P:Gridulator.Row.Table
+  id: Table
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Table
+  nameWithType: Row.Table
+  fullName: Gridulator.Row.Table
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The owning table.
+  example: []
+  syntax:
+    content: public GridTable Table { get; }
+    parameters: []
+    return:
+      type: Gridulator.GridTable
+    content.vb: Public ReadOnly Property Table As GridTable
+  overload: Gridulator.Row.Table*
+- uid: Gridulator.Row.Data
+  commentId: P:Gridulator.Row.Data
+  id: Data
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Data
+  nameWithType: Row.Data
+  fullName: Gridulator.Row.Data
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The row's data object (dictionary or plain object).
+  example: []
+  syntax:
+    content: public object Data { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public Property Data As Object
+  overload: Gridulator.Row.Data*
+- uid: Gridulator.Row.Position
+  commentId: P:Gridulator.Row.Position
+  id: Position
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Position
+  nameWithType: Row.Position
+  fullName: Gridulator.Row.Position
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 1-based position among the displayed data rows, 0 if not displayed.
+  example: []
+  syntax:
+    content: public int Position { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Position As Integer
+  overload: Gridulator.Row.Position*
+- uid: Gridulator.Row.IsSelected
+  commentId: P:Gridulator.Row.IsSelected
+  id: IsSelected
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: IsSelected
+  nameWithType: Row.IsSelected
+  fullName: Gridulator.Row.IsSelected
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if selected.
+  example: []
+  syntax:
+    content: public bool IsSelected { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsSelected As Boolean
+  overload: Gridulator.Row.IsSelected*
+- uid: Gridulator.Row.Group
+  commentId: P:Gridulator.Row.Group
+  id: Group
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: Row.Group
+  fullName: Gridulator.Row.Group
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The innermost group containing the row, if grouping is on.
+  example: []
+  syntax:
+    content: public GroupRow? Group { get; }
+    parameters: []
+    return:
+      type: Gridulator.GroupRow
+    content.vb: Public Property Group As GroupRow
+  overload: Gridulator.Row.Group*
+- uid: Gridulator.Row.IsDeleted
+  commentId: P:Gridulator.Row.IsDeleted
+  id: IsDeleted
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: IsDeleted
+  nameWithType: Row.IsDeleted
+  fullName: Gridulator.Row.IsDeleted
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True once deleted from the table.
+  example: []
+  syntax:
+    content: public bool IsDeleted { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsDeleted As Boolean
+  overload: Gridulator.Row.IsDeleted*
+- uid: Gridulator.Row.Index
+  commentId: P:Gridulator.Row.Index
+  id: Index
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Index
+  nameWithType: Row.Index
+  fullName: Gridulator.Row.Index
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The value of the table's index field.
+  example: []
+  syntax:
+    content: public object? Index { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public ReadOnly Property Index As Object
+  overload: Gridulator.Row.Index*
+- uid: Gridulator.Row.TreeLevel
+  commentId: P:Gridulator.Row.TreeLevel
+  id: TreeLevel
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: TreeLevel
+  nameWithType: Row.TreeLevel
+  fullName: Gridulator.Row.TreeLevel
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Depth in the data tree (0 for top-level rows).
+  example: []
+  syntax:
+    content: public int TreeLevel { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property TreeLevel As Integer
+  overload: Gridulator.Row.TreeLevel*
+- uid: Gridulator.Row.TreeParent
+  commentId: P:Gridulator.Row.TreeParent
+  id: TreeParent
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: TreeParent
+  nameWithType: Row.TreeParent
+  fullName: Gridulator.Row.TreeParent
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Parent row in the data tree, or null for top-level rows.
+  example: []
+  syntax:
+    content: public Row? TreeParent { get; }
+    parameters: []
+    return:
+      type: Gridulator.Row
+    content.vb: Public Property TreeParent As Row
+  overload: Gridulator.Row.TreeParent*
+- uid: Gridulator.Row.IsTreeExpanded
+  commentId: P:Gridulator.Row.IsTreeExpanded
+  id: IsTreeExpanded
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: IsTreeExpanded
+  nameWithType: Row.IsTreeExpanded
+  fullName: Gridulator.Row.IsTreeExpanded
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if the row's children are shown (data tree).
+  example: []
+  syntax:
+    content: public bool IsTreeExpanded { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsTreeExpanded As Boolean
+  overload: Gridulator.Row.IsTreeExpanded*
+- uid: Gridulator.Row.HasTreeChildren
+  commentId: P:Gridulator.Row.HasTreeChildren
+  id: HasTreeChildren
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: HasTreeChildren
+  nameWithType: Row.HasTreeChildren
+  fullName: Gridulator.Row.HasTreeChildren
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if the row has a child field (data tree), even an empty one.
+  example: []
+  syntax:
+    content: public bool HasTreeChildren { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property HasTreeChildren As Boolean
+  overload: Gridulator.Row.HasTreeChildren*
+- uid: Gridulator.Row.TreeChildren
+  commentId: P:Gridulator.Row.TreeChildren
+  id: TreeChildren
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: TreeChildren
+  nameWithType: Row.TreeChildren
+  fullName: Gridulator.Row.TreeChildren
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Child rows (data tree), unfiltered and unsorted.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> TreeChildren { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public ReadOnly Property TreeChildren As IReadOnlyList(Of Row)
+  overload: Gridulator.Row.TreeChildren*
+- uid: Gridulator.Row.TreeExpand
+  commentId: M:Gridulator.Row.TreeExpand
+  id: TreeExpand
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: TreeExpand()
+  nameWithType: Row.TreeExpand()
+  fullName: Gridulator.Row.TreeExpand()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Expands the row's children (Tabulator <code>treeExpand</code>).
+  example: []
+  syntax:
+    content: public void TreeExpand()
+    content.vb: Public Sub TreeExpand()
+  overload: Gridulator.Row.TreeExpand*
+- uid: Gridulator.Row.TreeCollapse
+  commentId: M:Gridulator.Row.TreeCollapse
+  id: TreeCollapse
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: TreeCollapse()
+  nameWithType: Row.TreeCollapse()
+  fullName: Gridulator.Row.TreeCollapse()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Collapses the row's children (Tabulator <code>treeCollapse</code>).
+  example: []
+  syntax:
+    content: public void TreeCollapse()
+    content.vb: Public Sub TreeCollapse()
+  overload: Gridulator.Row.TreeCollapse*
+- uid: Gridulator.Row.TreeToggle
+  commentId: M:Gridulator.Row.TreeToggle
+  id: TreeToggle
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: TreeToggle()
+  nameWithType: Row.TreeToggle()
+  fullName: Gridulator.Row.TreeToggle()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Toggles the row's children (Tabulator <code>treeToggle</code>).
+  example: []
+  syntax:
+    content: public void TreeToggle()
+    content.vb: Public Sub TreeToggle()
+  overload: Gridulator.Row.TreeToggle*
+- uid: Gridulator.Row.GetCell(Gridulator.Column)
+  commentId: M:Gridulator.Row.GetCell(Gridulator.Column)
+  id: GetCell(Gridulator.Column)
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: GetCell(Column)
+  nameWithType: Row.GetCell(Column)
+  fullName: Gridulator.Row.GetCell(Gridulator.Column)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Gets (creating if needed) the cell for a column.
+  example: []
+  syntax:
+    content: public Cell GetCell(Column column)
+    parameters:
+    - id: column
+      type: Gridulator.Column
+    return:
+      type: Gridulator.Cell
+    content.vb: Public Function GetCell(column As Column) As Cell
+  overload: Gridulator.Row.GetCell*
+- uid: Gridulator.Row.GetCell(System.String)
+  commentId: M:Gridulator.Row.GetCell(System.String)
+  id: GetCell(System.String)
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: GetCell(string)
+  nameWithType: Row.GetCell(string)
+  fullName: Gridulator.Row.GetCell(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Gets the cell for a field, or null if there is no such column.
+  example: []
+  syntax:
+    content: public Cell? GetCell(string field)
+    parameters:
+    - id: field
+      type: System.String
+    return:
+      type: Gridulator.Cell
+    content.vb: Public Function GetCell(field As String) As Cell
+  overload: Gridulator.Row.GetCell*
+  nameWithType.vb: Row.GetCell(String)
+  fullName.vb: Gridulator.Row.GetCell(String)
+  name.vb: GetCell(String)
+- uid: Gridulator.Row.GetValue(System.String)
+  commentId: M:Gridulator.Row.GetValue(System.String)
+  id: GetValue(System.String)
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: GetValue(string)
+  nameWithType: Row.GetValue(string)
+  fullName: Gridulator.Row.GetValue(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Reads a field value from the row data.
+  example: []
+  syntax:
+    content: public object? GetValue(string field)
+    parameters:
+    - id: field
+      type: System.String
+    return:
+      type: System.Object
+    content.vb: Public Function GetValue(field As String) As Object
+  overload: Gridulator.Row.GetValue*
+  nameWithType.vb: Row.GetValue(String)
+  fullName.vb: Gridulator.Row.GetValue(String)
+  name.vb: GetValue(String)
+- uid: Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+  commentId: M:Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+  id: Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Update(IDictionary<string, object?>)
+  nameWithType: Row.Update(IDictionary<string, object?>)
+  fullName: Gridulator.Row.Update(System.Collections.Generic.IDictionary<string, object?>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Updates fields of the row (Tabulator <code>row.update</code>).
+  example: []
+  syntax:
+    content: public void Update(IDictionary<string, object?> changes)
+    parameters:
+    - id: changes
+      type: System.Collections.Generic.IDictionary{System.String,System.Object}
+    content.vb: Public Sub Update(changes As IDictionary(Of String, Object))
+  overload: Gridulator.Row.Update*
+  nameWithType.vb: Row.Update(IDictionary(Of String, Object))
+  fullName.vb: Gridulator.Row.Update(System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: Update(IDictionary(Of String, Object))
+- uid: Gridulator.Row.Delete
+  commentId: M:Gridulator.Row.Delete
+  id: Delete
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Delete()
+  nameWithType: Row.Delete()
+  fullName: Gridulator.Row.Delete()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Deletes the row.
+  example: []
+  syntax:
+    content: public void Delete()
+    content.vb: Public Sub Delete()
+  overload: Gridulator.Row.Delete*
+- uid: Gridulator.Row.Move(Gridulator.Row,System.Boolean)
+  commentId: M:Gridulator.Row.Move(Gridulator.Row,System.Boolean)
+  id: Move(Gridulator.Row,System.Boolean)
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Move(Row, bool)
+  nameWithType: Row.Move(Row, bool)
+  fullName: Gridulator.Row.Move(Gridulator.Row, bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Moves the row above or below another row (Tabulator <code>row.move</code>). See <xref href="Gridulator.GridTable.MoveRow(Gridulator.Row%2cGridulator.Row%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public void Move(Row to, bool before = false)
+    parameters:
+    - id: to
+      type: Gridulator.Row
+      description: The row to move it next to.
+    - id: before
+      type: System.Boolean
+      description: True to put it above <code class="paramref">to</code>, false (the default) below.
+    content.vb: Public Sub Move([to] As Row, before As Boolean = False)
+  overload: Gridulator.Row.Move*
+  nameWithType.vb: Row.Move(Row, Boolean)
+  fullName.vb: Gridulator.Row.Move(Gridulator.Row, Boolean)
+  name.vb: Move(Row, Boolean)
+- uid: Gridulator.Row.Select
+  commentId: M:Gridulator.Row.Select
+  id: Select
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Select()
+  nameWithType: Row.Select()
+  fullName: Gridulator.Row.Select()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Selects the row.
+  example: []
+  syntax:
+    content: public void Select()
+    content.vb: Public Sub [Select]()
+  overload: Gridulator.Row.Select*
+- uid: Gridulator.Row.Deselect
+  commentId: M:Gridulator.Row.Deselect
+  id: Deselect
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Deselect()
+  nameWithType: Row.Deselect()
+  fullName: Gridulator.Row.Deselect()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Deselects the row.
+  example: []
+  syntax:
+    content: public void Deselect()
+    content.vb: Public Sub Deselect()
+  overload: Gridulator.Row.Deselect*
+- uid: Gridulator.Row.ToggleSelect
+  commentId: M:Gridulator.Row.ToggleSelect
+  id: ToggleSelect
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: ToggleSelect()
+  nameWithType: Row.ToggleSelect()
+  fullName: Gridulator.Row.ToggleSelect()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Toggles selection.
+  example: []
+  syntax:
+    content: public void ToggleSelect()
+    content.vb: Public Sub ToggleSelect()
+  overload: Gridulator.Row.ToggleSelect*
+- uid: Gridulator.Row.IsFrozen
+  commentId: P:Gridulator.Row.IsFrozen
+  id: IsFrozen
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: IsFrozen
+  nameWithType: Row.IsFrozen
+  fullName: Gridulator.Row.IsFrozen
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if the row is frozen at the top of the table (Tabulator <code>row.isFrozen()</code>). See <xref href="Gridulator.Row.Freeze" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public bool IsFrozen { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsFrozen As Boolean
+  overload: Gridulator.Row.IsFrozen*
+- uid: Gridulator.Row.Freeze
+  commentId: M:Gridulator.Row.Freeze
+  id: Freeze
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Freeze()
+  nameWithType: Row.Freeze()
+  fullName: Gridulator.Row.Freeze()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Freezes the row at the top of the table, below the column headers (Tabulator <code>row.freeze()</code>). Frozen rows do
+
+    not scroll vertically and are drawn in the order they were frozen. Does nothing if the row is already frozen.
+  example: []
+  syntax:
+    content: public void Freeze()
+    content.vb: Public Sub Freeze()
+  overload: Gridulator.Row.Freeze*
+- uid: Gridulator.Row.Unfreeze
+  commentId: M:Gridulator.Row.Unfreeze
+  id: Unfreeze
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: Unfreeze()
+  nameWithType: Row.Unfreeze()
+  fullName: Gridulator.Row.Unfreeze()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Returns a frozen row to the scrolling rows (Tabulator <code>row.unfreeze()</code>). Does nothing if it is not frozen.
+  example: []
+  syntax:
+    content: public void Unfreeze()
+    content.vb: Public Sub Unfreeze()
+  overload: Gridulator.Row.Unfreeze*
+- uid: Gridulator.Row.GetData
+  commentId: M:Gridulator.Row.GetData
+  id: GetData
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: GetData()
+  nameWithType: Row.GetData()
+  fullName: Gridulator.Row.GetData()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Data as seen from outside, with accessors applied (Tabulator <code>row.getData()</code>).
+  example: []
+  syntax:
+    content: public object GetData()
+    return:
+      type: System.Object
+    content.vb: Public Function GetData() As Object
+  overload: Gridulator.Row.GetData*
+- uid: Gridulator.Row.ToString
+  commentId: M:Gridulator.Row.ToString
+  id: ToString
+  parent: Gridulator.Row
+  langs:
+  - csharp
+  - vb
+  name: ToString()
+  nameWithType: Row.ToString()
+  fullName: Gridulator.Row.ToString()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  example: []
+  syntax:
+    content: public override string ToString()
+    return:
+      type: System.String
+    content.vb: Public Overrides Function ToString() As String
+  overridden: System.Object.ToString
+  overload: Gridulator.Row.ToString*
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.DisplayRow
+  commentId: T:Gridulator.DisplayRow
+  parent: Gridulator
+  href: Gridulator.DisplayRow.html
+  name: DisplayRow
+  nameWithType: DisplayRow
+  fullName: Gridulator.DisplayRow
+- uid: Gridulator.DisplayRow.Height
+  commentId: P:Gridulator.DisplayRow.Height
+  parent: Gridulator.DisplayRow
+  href: Gridulator.DisplayRow.html#Gridulator_DisplayRow_Height
+  name: Height
+  nameWithType: DisplayRow.Height
+  fullName: Gridulator.DisplayRow.Height
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.DisplayRow.Kind
+  commentId: P:Gridulator.DisplayRow.Kind
+  parent: Gridulator.DisplayRow
+  href: Gridulator.DisplayRow.html#Gridulator_DisplayRow_Kind
+  name: Kind
+  nameWithType: DisplayRow.Kind
+  fullName: Gridulator.DisplayRow.Kind
+- uid: Gridulator.Row.Kind*
+  commentId: Overload:Gridulator.Row.Kind
+  href: Gridulator.Row.html#Gridulator_Row_Kind
+  name: Kind
+  nameWithType: Row.Kind
+  fullName: Gridulator.Row.Kind
+- uid: Gridulator.DisplayRowKind
+  commentId: T:Gridulator.DisplayRowKind
+  parent: Gridulator
+  href: Gridulator.DisplayRowKind.html
+  name: DisplayRowKind
+  nameWithType: DisplayRowKind
+  fullName: Gridulator.DisplayRowKind
+- uid: Gridulator.Row.Table*
+  commentId: Overload:Gridulator.Row.Table
+  href: Gridulator.Row.html#Gridulator_Row_Table
+  name: Table
+  nameWithType: Row.Table
+  fullName: Gridulator.Row.Table
+- uid: Gridulator.GridTable
+  commentId: T:Gridulator.GridTable
+  parent: Gridulator
+  href: Gridulator.GridTable.html
+  name: GridTable
+  nameWithType: GridTable
+  fullName: Gridulator.GridTable
+- uid: Gridulator.Row.Data*
+  commentId: Overload:Gridulator.Row.Data
+  href: Gridulator.Row.html#Gridulator_Row_Data
+  name: Data
+  nameWithType: Row.Data
+  fullName: Gridulator.Row.Data
+- uid: Gridulator.Row.Position*
+  commentId: Overload:Gridulator.Row.Position
+  href: Gridulator.Row.html#Gridulator_Row_Position
+  name: Position
+  nameWithType: Row.Position
+  fullName: Gridulator.Row.Position
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.Row.IsSelected*
+  commentId: Overload:Gridulator.Row.IsSelected
+  href: Gridulator.Row.html#Gridulator_Row_IsSelected
+  name: IsSelected
+  nameWithType: Row.IsSelected
+  fullName: Gridulator.Row.IsSelected
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Row.Group*
+  commentId: Overload:Gridulator.Row.Group
+  href: Gridulator.Row.html#Gridulator_Row_Group
+  name: Group
+  nameWithType: Row.Group
+  fullName: Gridulator.Row.Group
+- uid: Gridulator.GroupRow
+  commentId: T:Gridulator.GroupRow
+  parent: Gridulator
+  href: Gridulator.GroupRow.html
+  name: GroupRow
+  nameWithType: GroupRow
+  fullName: Gridulator.GroupRow
+- uid: Gridulator.Row.IsDeleted*
+  commentId: Overload:Gridulator.Row.IsDeleted
+  href: Gridulator.Row.html#Gridulator_Row_IsDeleted
+  name: IsDeleted
+  nameWithType: Row.IsDeleted
+  fullName: Gridulator.Row.IsDeleted
+- uid: Gridulator.Row.Index*
+  commentId: Overload:Gridulator.Row.Index
+  href: Gridulator.Row.html#Gridulator_Row_Index
+  name: Index
+  nameWithType: Row.Index
+  fullName: Gridulator.Row.Index
+- uid: Gridulator.Row.TreeLevel*
+  commentId: Overload:Gridulator.Row.TreeLevel
+  href: Gridulator.Row.html#Gridulator_Row_TreeLevel
+  name: TreeLevel
+  nameWithType: Row.TreeLevel
+  fullName: Gridulator.Row.TreeLevel
+- uid: Gridulator.Row.TreeParent*
+  commentId: Overload:Gridulator.Row.TreeParent
+  href: Gridulator.Row.html#Gridulator_Row_TreeParent
+  name: TreeParent
+  nameWithType: Row.TreeParent
+  fullName: Gridulator.Row.TreeParent
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: Gridulator.Row.IsTreeExpanded*
+  commentId: Overload:Gridulator.Row.IsTreeExpanded
+  href: Gridulator.Row.html#Gridulator_Row_IsTreeExpanded
+  name: IsTreeExpanded
+  nameWithType: Row.IsTreeExpanded
+  fullName: Gridulator.Row.IsTreeExpanded
+- uid: Gridulator.Row.HasTreeChildren*
+  commentId: Overload:Gridulator.Row.HasTreeChildren
+  href: Gridulator.Row.html#Gridulator_Row_HasTreeChildren
+  name: HasTreeChildren
+  nameWithType: Row.HasTreeChildren
+  fullName: Gridulator.Row.HasTreeChildren
+- uid: Gridulator.Row.TreeChildren*
+  commentId: Overload:Gridulator.Row.TreeChildren
+  href: Gridulator.Row.html#Gridulator_Row_TreeChildren
+  name: TreeChildren
+  nameWithType: Row.TreeChildren
+  fullName: Gridulator.Row.TreeChildren
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Row>
+  nameWithType: IReadOnlyList<Row>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Row>
+  nameWithType.vb: IReadOnlyList(Of Row)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Row)
+  name.vb: IReadOnlyList(Of Row)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.Row.TreeExpand*
+  commentId: Overload:Gridulator.Row.TreeExpand
+  href: Gridulator.Row.html#Gridulator_Row_TreeExpand
+  name: TreeExpand
+  nameWithType: Row.TreeExpand
+  fullName: Gridulator.Row.TreeExpand
+- uid: Gridulator.Row.TreeCollapse*
+  commentId: Overload:Gridulator.Row.TreeCollapse
+  href: Gridulator.Row.html#Gridulator_Row_TreeCollapse
+  name: TreeCollapse
+  nameWithType: Row.TreeCollapse
+  fullName: Gridulator.Row.TreeCollapse
+- uid: Gridulator.Row.TreeToggle*
+  commentId: Overload:Gridulator.Row.TreeToggle
+  href: Gridulator.Row.html#Gridulator_Row_TreeToggle
+  name: TreeToggle
+  nameWithType: Row.TreeToggle
+  fullName: Gridulator.Row.TreeToggle
+- uid: Gridulator.Row.GetCell*
+  commentId: Overload:Gridulator.Row.GetCell
+  href: Gridulator.Row.html#Gridulator_Row_GetCell_Gridulator_Column_
+  name: GetCell
+  nameWithType: Row.GetCell
+  fullName: Gridulator.Row.GetCell
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Row.GetValue*
+  commentId: Overload:Gridulator.Row.GetValue
+  href: Gridulator.Row.html#Gridulator_Row_GetValue_System_String_
+  name: GetValue
+  nameWithType: Row.GetValue
+  fullName: Gridulator.Row.GetValue
+- uid: Gridulator.Row.Update*
+  commentId: Overload:Gridulator.Row.Update
+  href: Gridulator.Row.html#Gridulator_Row_Update_System_Collections_Generic_IDictionary_System_String_System_Object__
+  name: Update
+  nameWithType: Row.Update
+  fullName: Gridulator.Row.Update
+- uid: System.Collections.Generic.IDictionary{System.String,System.Object}
+  commentId: T:System.Collections.Generic.IDictionary{System.String,System.Object}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<string, object>
+  nameWithType: IDictionary<string, object>
+  fullName: System.Collections.Generic.IDictionary<string, object>
+  nameWithType.vb: IDictionary(Of String, Object)
+  fullName.vb: System.Collections.Generic.IDictionary(Of String, Object)
+  name.vb: IDictionary(Of String, Object)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Collections.Generic.IDictionary`2
+  commentId: T:System.Collections.Generic.IDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<TKey, TValue>
+  nameWithType: IDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IDictionary<TKey, TValue>
+  nameWithType.vb: IDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IDictionary(Of TKey, TValue)
+  name.vb: IDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: Gridulator.Row.Delete*
+  commentId: Overload:Gridulator.Row.Delete
+  href: Gridulator.Row.html#Gridulator_Row_Delete
+  name: Delete
+  nameWithType: Row.Delete
+  fullName: Gridulator.Row.Delete
+- uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  commentId: M:Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  name: MoveRow(Row, Row, bool)
+  nameWithType: GridTable.MoveRow(Row, Row, bool)
+  fullName: Gridulator.GridTable.MoveRow(Gridulator.Row, Gridulator.Row, bool)
+  nameWithType.vb: GridTable.MoveRow(Row, Row, Boolean)
+  fullName.vb: Gridulator.GridTable.MoveRow(Gridulator.Row, Gridulator.Row, Boolean)
+  name.vb: MoveRow(Row, Row, Boolean)
+  spec.csharp:
+  - uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+    name: MoveRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  - name: (
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+    name: MoveRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  - name: (
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Gridulator.Row.Move*
+  commentId: Overload:Gridulator.Row.Move
+  href: Gridulator.Row.html#Gridulator_Row_Move_Gridulator_Row_System_Boolean_
+  name: Move
+  nameWithType: Row.Move
+  fullName: Gridulator.Row.Move
+- uid: Gridulator.Row.Select*
+  commentId: Overload:Gridulator.Row.Select
+  href: Gridulator.Row.html#Gridulator_Row_Select
+  name: Select
+  nameWithType: Row.Select
+  fullName: Gridulator.Row.Select
+- uid: Gridulator.Row.Deselect*
+  commentId: Overload:Gridulator.Row.Deselect
+  href: Gridulator.Row.html#Gridulator_Row_Deselect
+  name: Deselect
+  nameWithType: Row.Deselect
+  fullName: Gridulator.Row.Deselect
+- uid: Gridulator.Row.ToggleSelect*
+  commentId: Overload:Gridulator.Row.ToggleSelect
+  href: Gridulator.Row.html#Gridulator_Row_ToggleSelect
+  name: ToggleSelect
+  nameWithType: Row.ToggleSelect
+  fullName: Gridulator.Row.ToggleSelect
+- uid: Gridulator.Row.Freeze
+  commentId: M:Gridulator.Row.Freeze
+  href: Gridulator.Row.html#Gridulator_Row_Freeze
+  name: Freeze()
+  nameWithType: Row.Freeze()
+  fullName: Gridulator.Row.Freeze()
+  spec.csharp:
+  - uid: Gridulator.Row.Freeze
+    name: Freeze
+    href: Gridulator.Row.html#Gridulator_Row_Freeze
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Row.Freeze
+    name: Freeze
+    href: Gridulator.Row.html#Gridulator_Row_Freeze
+  - name: (
+  - name: )
+- uid: Gridulator.Row.IsFrozen*
+  commentId: Overload:Gridulator.Row.IsFrozen
+  href: Gridulator.Row.html#Gridulator_Row_IsFrozen
+  name: IsFrozen
+  nameWithType: Row.IsFrozen
+  fullName: Gridulator.Row.IsFrozen
+- uid: Gridulator.Row.Freeze*
+  commentId: Overload:Gridulator.Row.Freeze
+  href: Gridulator.Row.html#Gridulator_Row_Freeze
+  name: Freeze
+  nameWithType: Row.Freeze
+  fullName: Gridulator.Row.Freeze
+- uid: Gridulator.Row.Unfreeze*
+  commentId: Overload:Gridulator.Row.Unfreeze
+  href: Gridulator.Row.html#Gridulator_Row_Unfreeze
+  name: Unfreeze
+  nameWithType: Row.Unfreeze
+  fullName: Gridulator.Row.Unfreeze
+- uid: Gridulator.Row.GetData*
+  commentId: Overload:Gridulator.Row.GetData
+  href: Gridulator.Row.html#Gridulator_Row_GetData
+  name: GetData
+  nameWithType: Row.GetData
+  fullName: Gridulator.Row.GetData
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: Gridulator.Row.ToString*
+  commentId: Overload:Gridulator.Row.ToString
+  href: Gridulator.Row.html#Gridulator_Row_ToString
+  name: ToString
+  nameWithType: Row.ToString
+  fullName: Gridulator.Row.ToString

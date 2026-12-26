@@ -1,0 +1,98 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.HorizontalAlign
+  commentId: T:Gridulator.HorizontalAlign
+  id: HorizontalAlign
+  parent: Gridulator
+  children:
+  - Gridulator.HorizontalAlign.Center
+  - Gridulator.HorizontalAlign.Left
+  - Gridulator.HorizontalAlign.Right
+  langs:
+  - csharp
+  - vb
+  name: HorizontalAlign
+  nameWithType: HorizontalAlign
+  fullName: Gridulator.HorizontalAlign
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Horizontal alignment of cell content (Tabulator <code>hozAlign</code>).
+  example: []
+  syntax:
+    content: public enum HorizontalAlign
+    content.vb: Public Enum HorizontalAlign
+- uid: Gridulator.HorizontalAlign.Left
+  commentId: F:Gridulator.HorizontalAlign.Left
+  id: Left
+  parent: Gridulator.HorizontalAlign
+  langs:
+  - csharp
+  - vb
+  name: Left
+  nameWithType: HorizontalAlign.Left
+  fullName: Gridulator.HorizontalAlign.Left
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Left.
+  example: []
+  syntax:
+    content: Left = 0
+    return:
+      type: Gridulator.HorizontalAlign
+- uid: Gridulator.HorizontalAlign.Center
+  commentId: F:Gridulator.HorizontalAlign.Center
+  id: Center
+  parent: Gridulator.HorizontalAlign
+  langs:
+  - csharp
+  - vb
+  name: Center
+  nameWithType: HorizontalAlign.Center
+  fullName: Gridulator.HorizontalAlign.Center
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Center.
+  example: []
+  syntax:
+    content: Center = 1
+    return:
+      type: Gridulator.HorizontalAlign
+- uid: Gridulator.HorizontalAlign.Right
+  commentId: F:Gridulator.HorizontalAlign.Right
+  id: Right
+  parent: Gridulator.HorizontalAlign
+  langs:
+  - csharp
+  - vb
+  name: Right
+  nameWithType: HorizontalAlign.Right
+  fullName: Gridulator.HorizontalAlign.Right
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Right.
+  example: []
+  syntax:
+    content: Right = 2
+    return:
+      type: Gridulator.HorizontalAlign
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.HorizontalAlign
+  commentId: T:Gridulator.HorizontalAlign
+  parent: Gridulator
+  href: Gridulator.HorizontalAlign.html
+  name: HorizontalAlign
+  nameWithType: HorizontalAlign
+  fullName: Gridulator.HorizontalAlign

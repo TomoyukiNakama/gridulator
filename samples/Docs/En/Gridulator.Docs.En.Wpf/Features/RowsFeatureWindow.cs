@@ -15,6 +15,15 @@ public class RowsFeatureWindow : Window
         _grid.Load(new TableOptions { Data = ProductCatalog.Create(), AutoColumns = true });
     }
 
+    public GridTable LoadOptions(TableOptions options)
+    {
+        // <load>
+        // The same in WinForms, WPF and Avalonia
+        GridTable table = _grid.Load(options);
+        // </load>
+        return table;
+    }
+
     public void AddAndShow(Product product)
     {
         // <scroll>

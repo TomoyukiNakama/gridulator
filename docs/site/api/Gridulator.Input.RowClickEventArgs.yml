@@ -1,0 +1,457 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Input.RowClickEventArgs
+  commentId: T:Gridulator.Input.RowClickEventArgs
+  id: RowClickEventArgs
+  parent: Gridulator.Input
+  children:
+  - Gridulator.Input.RowClickEventArgs.#ctor(Gridulator.Row,Gridulator.Cell,Gridulator.Input.KeyModifiers)
+  - Gridulator.Input.RowClickEventArgs.Cell
+  - Gridulator.Input.RowClickEventArgs.Modifiers
+  - Gridulator.Input.RowClickEventArgs.Row
+  langs:
+  - csharp
+  - vb
+  name: RowClickEventArgs
+  nameWithType: RowClickEventArgs
+  fullName: Gridulator.Input.RowClickEventArgs
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: >-
+    Arguments for row mouse events (<xref href="Gridulator.GridTable.RowClick" data-throw-if-not-resolved="false"></xref>, <xref href="Gridulator.GridTable.RowDoubleClick" data-throw-if-not-resolved="false"></xref>,
+
+    <xref href="Gridulator.GridTable.RowContextMenu" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: 'public sealed class RowClickEventArgs : EventArgs'
+    content.vb: Public NotInheritable Class RowClickEventArgs Inherits EventArgs
+  inheritance:
+  - System.Object
+  - System.EventArgs
+  inheritedMembers:
+  - System.EventArgs.Empty
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Input.RowClickEventArgs.#ctor(Gridulator.Row,Gridulator.Cell,Gridulator.Input.KeyModifiers)
+  commentId: M:Gridulator.Input.RowClickEventArgs.#ctor(Gridulator.Row,Gridulator.Cell,Gridulator.Input.KeyModifiers)
+  id: '#ctor(Gridulator.Row,Gridulator.Cell,Gridulator.Input.KeyModifiers)'
+  parent: Gridulator.Input.RowClickEventArgs
+  langs:
+  - csharp
+  - vb
+  name: RowClickEventArgs(Row, Cell, KeyModifiers)
+  nameWithType: RowClickEventArgs.RowClickEventArgs(Row, Cell, KeyModifiers)
+  fullName: Gridulator.Input.RowClickEventArgs.RowClickEventArgs(Gridulator.Row, Gridulator.Cell, Gridulator.Input.KeyModifiers)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: Creates the arguments.
+  example: []
+  syntax:
+    content: public RowClickEventArgs(Row row, Cell cell, KeyModifiers modifiers)
+    parameters:
+    - id: row
+      type: Gridulator.Row
+    - id: cell
+      type: Gridulator.Cell
+    - id: modifiers
+      type: Gridulator.Input.KeyModifiers
+    content.vb: Public Sub New(row As Row, cell As Cell, modifiers As KeyModifiers)
+  overload: Gridulator.Input.RowClickEventArgs.#ctor*
+  nameWithType.vb: RowClickEventArgs.New(Row, Cell, KeyModifiers)
+  fullName.vb: Gridulator.Input.RowClickEventArgs.New(Gridulator.Row, Gridulator.Cell, Gridulator.Input.KeyModifiers)
+  name.vb: New(Row, Cell, KeyModifiers)
+- uid: Gridulator.Input.RowClickEventArgs.Row
+  commentId: P:Gridulator.Input.RowClickEventArgs.Row
+  id: Row
+  parent: Gridulator.Input.RowClickEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Row
+  nameWithType: RowClickEventArgs.Row
+  fullName: Gridulator.Input.RowClickEventArgs.Row
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: The row.
+  example: []
+  syntax:
+    content: public Row Row { get; }
+    parameters: []
+    return:
+      type: Gridulator.Row
+    content.vb: Public ReadOnly Property Row As Row
+  overload: Gridulator.Input.RowClickEventArgs.Row*
+- uid: Gridulator.Input.RowClickEventArgs.Cell
+  commentId: P:Gridulator.Input.RowClickEventArgs.Cell
+  id: Cell
+  parent: Gridulator.Input.RowClickEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Cell
+  nameWithType: RowClickEventArgs.Cell
+  fullName: Gridulator.Input.RowClickEventArgs.Cell
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: The cell of the row under the pointer.
+  example: []
+  syntax:
+    content: public Cell Cell { get; }
+    parameters: []
+    return:
+      type: Gridulator.Cell
+    content.vb: Public ReadOnly Property Cell As Cell
+  overload: Gridulator.Input.RowClickEventArgs.Cell*
+- uid: Gridulator.Input.RowClickEventArgs.Modifiers
+  commentId: P:Gridulator.Input.RowClickEventArgs.Modifiers
+  id: Modifiers
+  parent: Gridulator.Input.RowClickEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Modifiers
+  nameWithType: RowClickEventArgs.Modifiers
+  fullName: Gridulator.Input.RowClickEventArgs.Modifiers
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: Modifier keys held.
+  example: []
+  syntax:
+    content: public KeyModifiers Modifiers { get; }
+    parameters: []
+    return:
+      type: Gridulator.Input.KeyModifiers
+    content.vb: Public ReadOnly Property Modifiers As KeyModifiers
+  overload: Gridulator.Input.RowClickEventArgs.Modifiers*
+references:
+- uid: Gridulator.GridTable.RowClick
+  commentId: E:Gridulator.GridTable.RowClick
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RowClick
+  name: RowClick
+  nameWithType: GridTable.RowClick
+  fullName: Gridulator.GridTable.RowClick
+- uid: Gridulator.GridTable.RowDoubleClick
+  commentId: E:Gridulator.GridTable.RowDoubleClick
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RowDoubleClick
+  name: RowDoubleClick
+  nameWithType: GridTable.RowDoubleClick
+  fullName: Gridulator.GridTable.RowDoubleClick
+- uid: Gridulator.GridTable.RowContextMenu
+  commentId: E:Gridulator.GridTable.RowContextMenu
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RowContextMenu
+  name: RowContextMenu
+  nameWithType: GridTable.RowContextMenu
+  fullName: Gridulator.GridTable.RowContextMenu
+- uid: Gridulator.Input
+  commentId: N:Gridulator.Input
+  name: Gridulator.Input
+  nameWithType: Gridulator.Input
+  fullName: Gridulator.Input
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Input
+    name: Input
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Input
+    name: Input
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.EventArgs
+  commentId: T:System.EventArgs
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventargs
+  name: EventArgs
+  nameWithType: EventArgs
+  fullName: System.EventArgs
+- uid: System.EventArgs.Empty
+  commentId: F:System.EventArgs.Empty
+  parent: System.EventArgs
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventargs.empty
+  name: Empty
+  nameWithType: EventArgs.Empty
+  fullName: System.EventArgs.Empty
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Input.RowClickEventArgs.#ctor*
+  commentId: Overload:Gridulator.Input.RowClickEventArgs.#ctor
+  href: Gridulator.Input.RowClickEventArgs.html#Gridulator_Input_RowClickEventArgs__ctor_Gridulator_Row_Gridulator_Cell_Gridulator_Input_KeyModifiers_
+  name: RowClickEventArgs
+  nameWithType: RowClickEventArgs.RowClickEventArgs
+  fullName: Gridulator.Input.RowClickEventArgs.RowClickEventArgs
+  nameWithType.vb: RowClickEventArgs.New
+  fullName.vb: Gridulator.Input.RowClickEventArgs.New
+  name.vb: New
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: Gridulator.Input.KeyModifiers
+  commentId: T:Gridulator.Input.KeyModifiers
+  parent: Gridulator.Input
+  href: Gridulator.Input.KeyModifiers.html
+  name: KeyModifiers
+  nameWithType: KeyModifiers
+  fullName: Gridulator.Input.KeyModifiers
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Input.RowClickEventArgs.Row*
+  commentId: Overload:Gridulator.Input.RowClickEventArgs.Row
+  href: Gridulator.Input.RowClickEventArgs.html#Gridulator_Input_RowClickEventArgs_Row
+  name: Row
+  nameWithType: RowClickEventArgs.Row
+  fullName: Gridulator.Input.RowClickEventArgs.Row
+- uid: Gridulator.Input.RowClickEventArgs.Cell*
+  commentId: Overload:Gridulator.Input.RowClickEventArgs.Cell
+  href: Gridulator.Input.RowClickEventArgs.html#Gridulator_Input_RowClickEventArgs_Cell
+  name: Cell
+  nameWithType: RowClickEventArgs.Cell
+  fullName: Gridulator.Input.RowClickEventArgs.Cell
+- uid: Gridulator.Input.RowClickEventArgs.Modifiers*
+  commentId: Overload:Gridulator.Input.RowClickEventArgs.Modifiers
+  href: Gridulator.Input.RowClickEventArgs.html#Gridulator_Input_RowClickEventArgs_Modifiers
+  name: Modifiers
+  nameWithType: RowClickEventArgs.Modifiers
+  fullName: Gridulator.Input.RowClickEventArgs.Modifiers

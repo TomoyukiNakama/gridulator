@@ -1,0 +1,909 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.ColumnWidth
+  commentId: T:Gridulator.ColumnWidth
+  id: ColumnWidth
+  parent: Gridulator
+  children:
+  - Gridulator.ColumnWidth.Equals(Gridulator.ColumnWidth)
+  - Gridulator.ColumnWidth.Equals(System.Object)
+  - Gridulator.ColumnWidth.GetHashCode
+  - Gridulator.ColumnWidth.IsPercent
+  - Gridulator.ColumnWidth.op_Equality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  - Gridulator.ColumnWidth.op_Implicit(System.Double)~Gridulator.ColumnWidth
+  - Gridulator.ColumnWidth.op_Implicit(System.String)~Gridulator.ColumnWidth
+  - Gridulator.ColumnWidth.op_Inequality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  - Gridulator.ColumnWidth.Parse(System.String)
+  - Gridulator.ColumnWidth.Percent(System.Double)
+  - Gridulator.ColumnWidth.Pixels(System.Double)
+  - Gridulator.ColumnWidth.Resolve(System.Double)
+  - Gridulator.ColumnWidth.ToString
+  - Gridulator.ColumnWidth.Value
+  langs:
+  - csharp
+  - vb
+  name: ColumnWidth
+  nameWithType: ColumnWidth
+  fullName: Gridulator.ColumnWidth
+  type: Struct
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    A column width: pixels (<code>150</code>) or a percentage of the table width (<code>"20%"</code>),
+
+    mirroring Tabulator's <code>width</code> column option.
+  example: []
+  syntax:
+    content: 'public readonly struct ColumnWidth : IEquatable<ColumnWidth>'
+    content.vb: Public Structure ColumnWidth Implements IEquatable(Of ColumnWidth)
+  implements:
+  - System.IEquatable{Gridulator.ColumnWidth}
+  inheritedMembers:
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: Gridulator.ColumnWidth.Value
+  commentId: P:Gridulator.ColumnWidth.Value
+  id: Value
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Value
+  nameWithType: ColumnWidth.Value
+  fullName: Gridulator.ColumnWidth.Value
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The number of pixels, or the percentage.
+  example: []
+  syntax:
+    content: public double Value { get; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public ReadOnly Property Value As Double
+  overload: Gridulator.ColumnWidth.Value*
+- uid: Gridulator.ColumnWidth.IsPercent
+  commentId: P:Gridulator.ColumnWidth.IsPercent
+  id: IsPercent
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: IsPercent
+  nameWithType: ColumnWidth.IsPercent
+  fullName: Gridulator.ColumnWidth.IsPercent
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if <xref href="Gridulator.ColumnWidth.Value" data-throw-if-not-resolved="false"></xref> is a percentage.
+  example: []
+  syntax:
+    content: public bool IsPercent { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsPercent As Boolean
+  overload: Gridulator.ColumnWidth.IsPercent*
+- uid: Gridulator.ColumnWidth.Pixels(System.Double)
+  commentId: M:Gridulator.ColumnWidth.Pixels(System.Double)
+  id: Pixels(System.Double)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Pixels(double)
+  nameWithType: ColumnWidth.Pixels(double)
+  fullName: Gridulator.ColumnWidth.Pixels(double)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A pixel width.
+  example: []
+  syntax:
+    content: public static ColumnWidth Pixels(double value)
+    parameters:
+    - id: value
+      type: System.Double
+    return:
+      type: Gridulator.ColumnWidth
+    content.vb: Public Shared Function Pixels(value As Double) As ColumnWidth
+  overload: Gridulator.ColumnWidth.Pixels*
+  nameWithType.vb: ColumnWidth.Pixels(Double)
+  fullName.vb: Gridulator.ColumnWidth.Pixels(Double)
+  name.vb: Pixels(Double)
+- uid: Gridulator.ColumnWidth.Percent(System.Double)
+  commentId: M:Gridulator.ColumnWidth.Percent(System.Double)
+  id: Percent(System.Double)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Percent(double)
+  nameWithType: ColumnWidth.Percent(double)
+  fullName: Gridulator.ColumnWidth.Percent(double)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A percentage of the table width.
+  example: []
+  syntax:
+    content: public static ColumnWidth Percent(double value)
+    parameters:
+    - id: value
+      type: System.Double
+    return:
+      type: Gridulator.ColumnWidth
+    content.vb: Public Shared Function Percent(value As Double) As ColumnWidth
+  overload: Gridulator.ColumnWidth.Percent*
+  nameWithType.vb: ColumnWidth.Percent(Double)
+  fullName.vb: Gridulator.ColumnWidth.Percent(Double)
+  name.vb: Percent(Double)
+- uid: Gridulator.ColumnWidth.Parse(System.String)
+  commentId: M:Gridulator.ColumnWidth.Parse(System.String)
+  id: Parse(System.String)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Parse(string)
+  nameWithType: ColumnWidth.Parse(string)
+  fullName: Gridulator.ColumnWidth.Parse(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Parses "150", "150px" or "20%".
+  example: []
+  syntax:
+    content: public static ColumnWidth Parse(string text)
+    parameters:
+    - id: text
+      type: System.String
+    return:
+      type: Gridulator.ColumnWidth
+    content.vb: Public Shared Function Parse(text As String) As ColumnWidth
+  overload: Gridulator.ColumnWidth.Parse*
+  nameWithType.vb: ColumnWidth.Parse(String)
+  fullName.vb: Gridulator.ColumnWidth.Parse(String)
+  name.vb: Parse(String)
+- uid: Gridulator.ColumnWidth.Resolve(System.Double)
+  commentId: M:Gridulator.ColumnWidth.Resolve(System.Double)
+  id: Resolve(System.Double)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Resolve(double)
+  nameWithType: ColumnWidth.Resolve(double)
+  fullName: Gridulator.ColumnWidth.Resolve(double)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Resolves to pixels for a given table width.
+  example: []
+  syntax:
+    content: public double Resolve(double tableWidth)
+    parameters:
+    - id: tableWidth
+      type: System.Double
+    return:
+      type: System.Double
+    content.vb: Public Function Resolve(tableWidth As Double) As Double
+  overload: Gridulator.ColumnWidth.Resolve*
+  nameWithType.vb: ColumnWidth.Resolve(Double)
+  fullName.vb: Gridulator.ColumnWidth.Resolve(Double)
+  name.vb: Resolve(Double)
+- uid: Gridulator.ColumnWidth.op_Implicit(System.Double)~Gridulator.ColumnWidth
+  commentId: M:Gridulator.ColumnWidth.op_Implicit(System.Double)~Gridulator.ColumnWidth
+  id: op_Implicit(System.Double)~Gridulator.ColumnWidth
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: implicit operator ColumnWidth(double)
+  nameWithType: ColumnWidth.implicit operator ColumnWidth(double)
+  fullName: Gridulator.ColumnWidth.implicit operator Gridulator.ColumnWidth(double)
+  type: Operator
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Implicit pixel width.
+  example: []
+  syntax:
+    content: public static implicit operator ColumnWidth(double pixels)
+    parameters:
+    - id: pixels
+      type: System.Double
+    return:
+      type: Gridulator.ColumnWidth
+    content.vb: Public Shared Widening Operator CType(pixels As Double) As ColumnWidth
+  overload: Gridulator.ColumnWidth.op_Implicit*
+  nameWithType.vb: ColumnWidth.CType(Double)
+  fullName.vb: Gridulator.ColumnWidth.CType(Double)
+  name.vb: CType(Double)
+- uid: Gridulator.ColumnWidth.op_Implicit(System.String)~Gridulator.ColumnWidth
+  commentId: M:Gridulator.ColumnWidth.op_Implicit(System.String)~Gridulator.ColumnWidth
+  id: op_Implicit(System.String)~Gridulator.ColumnWidth
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: implicit operator ColumnWidth(string)
+  nameWithType: ColumnWidth.implicit operator ColumnWidth(string)
+  fullName: Gridulator.ColumnWidth.implicit operator Gridulator.ColumnWidth(string)
+  type: Operator
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Implicit parse of "150" / "20%".
+  example: []
+  syntax:
+    content: public static implicit operator ColumnWidth(string text)
+    parameters:
+    - id: text
+      type: System.String
+    return:
+      type: Gridulator.ColumnWidth
+    content.vb: Public Shared Widening Operator CType(text As String) As ColumnWidth
+  overload: Gridulator.ColumnWidth.op_Implicit*
+  nameWithType.vb: ColumnWidth.CType(String)
+  fullName.vb: Gridulator.ColumnWidth.CType(String)
+  name.vb: CType(String)
+- uid: Gridulator.ColumnWidth.Equals(Gridulator.ColumnWidth)
+  commentId: M:Gridulator.ColumnWidth.Equals(Gridulator.ColumnWidth)
+  id: Equals(Gridulator.ColumnWidth)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Equals(ColumnWidth)
+  nameWithType: ColumnWidth.Equals(ColumnWidth)
+  fullName: Gridulator.ColumnWidth.Equals(Gridulator.ColumnWidth)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  example: []
+  syntax:
+    content: public bool Equals(ColumnWidth other)
+    parameters:
+    - id: other
+      type: Gridulator.ColumnWidth
+    return:
+      type: System.Boolean
+    content.vb: Public Function Equals(other As ColumnWidth) As Boolean
+  overload: Gridulator.ColumnWidth.Equals*
+  implements:
+  - System.IEquatable{Gridulator.ColumnWidth}.Equals(Gridulator.ColumnWidth)
+- uid: Gridulator.ColumnWidth.Equals(System.Object)
+  commentId: M:Gridulator.ColumnWidth.Equals(System.Object)
+  id: Equals(System.Object)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: Equals(object?)
+  nameWithType: ColumnWidth.Equals(object?)
+  fullName: Gridulator.ColumnWidth.Equals(object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  example: []
+  syntax:
+    content: public override bool Equals(object? obj)
+    parameters:
+    - id: obj
+      type: System.Object
+    return:
+      type: System.Boolean
+    content.vb: Public Overrides Function Equals(obj As Object) As Boolean
+  overridden: System.ValueType.Equals(System.Object)
+  overload: Gridulator.ColumnWidth.Equals*
+  nameWithType.vb: ColumnWidth.Equals(Object)
+  fullName.vb: Gridulator.ColumnWidth.Equals(Object)
+  name.vb: Equals(Object)
+- uid: Gridulator.ColumnWidth.GetHashCode
+  commentId: M:Gridulator.ColumnWidth.GetHashCode
+  id: GetHashCode
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: GetHashCode()
+  nameWithType: ColumnWidth.GetHashCode()
+  fullName: Gridulator.ColumnWidth.GetHashCode()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  example: []
+  syntax:
+    content: public override int GetHashCode()
+    return:
+      type: System.Int32
+    content.vb: Public Overrides Function GetHashCode() As Integer
+  overridden: System.ValueType.GetHashCode
+  overload: Gridulator.ColumnWidth.GetHashCode*
+- uid: Gridulator.ColumnWidth.ToString
+  commentId: M:Gridulator.ColumnWidth.ToString
+  id: ToString
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: ToString()
+  nameWithType: ColumnWidth.ToString()
+  fullName: Gridulator.ColumnWidth.ToString()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  example: []
+  syntax:
+    content: public override string ToString()
+    return:
+      type: System.String
+    content.vb: Public Overrides Function ToString() As String
+  overridden: System.ValueType.ToString
+  overload: Gridulator.ColumnWidth.ToString*
+- uid: Gridulator.ColumnWidth.op_Equality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  commentId: M:Gridulator.ColumnWidth.op_Equality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  id: op_Equality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: operator ==(ColumnWidth, ColumnWidth)
+  nameWithType: ColumnWidth.operator ==(ColumnWidth, ColumnWidth)
+  fullName: Gridulator.ColumnWidth.operator ==(Gridulator.ColumnWidth, Gridulator.ColumnWidth)
+  type: Operator
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Equality.
+  example: []
+  syntax:
+    content: public static bool operator ==(ColumnWidth left, ColumnWidth right)
+    parameters:
+    - id: left
+      type: Gridulator.ColumnWidth
+    - id: right
+      type: Gridulator.ColumnWidth
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Operator =(left As ColumnWidth, right As ColumnWidth) As Boolean
+  overload: Gridulator.ColumnWidth.op_Equality*
+  nameWithType.vb: ColumnWidth.=(ColumnWidth, ColumnWidth)
+  fullName.vb: Gridulator.ColumnWidth.=(Gridulator.ColumnWidth, Gridulator.ColumnWidth)
+  name.vb: =(ColumnWidth, ColumnWidth)
+- uid: Gridulator.ColumnWidth.op_Inequality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  commentId: M:Gridulator.ColumnWidth.op_Inequality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  id: op_Inequality(Gridulator.ColumnWidth,Gridulator.ColumnWidth)
+  parent: Gridulator.ColumnWidth
+  langs:
+  - csharp
+  - vb
+  name: operator !=(ColumnWidth, ColumnWidth)
+  nameWithType: ColumnWidth.operator !=(ColumnWidth, ColumnWidth)
+  fullName: Gridulator.ColumnWidth.operator !=(Gridulator.ColumnWidth, Gridulator.ColumnWidth)
+  type: Operator
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Inequality.
+  example: []
+  syntax:
+    content: public static bool operator !=(ColumnWidth left, ColumnWidth right)
+    parameters:
+    - id: left
+      type: Gridulator.ColumnWidth
+    - id: right
+      type: Gridulator.ColumnWidth
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Operator <>(left As ColumnWidth, right As ColumnWidth) As Boolean
+  overload: Gridulator.ColumnWidth.op_Inequality*
+  nameWithType.vb: ColumnWidth.<>(ColumnWidth, ColumnWidth)
+  fullName.vb: Gridulator.ColumnWidth.<>(Gridulator.ColumnWidth, Gridulator.ColumnWidth)
+  name.vb: <>(ColumnWidth, ColumnWidth)
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.IEquatable{Gridulator.ColumnWidth}
+  commentId: T:System.IEquatable{Gridulator.ColumnWidth}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<ColumnWidth>
+  nameWithType: IEquatable<ColumnWidth>
+  fullName: System.IEquatable<Gridulator.ColumnWidth>
+  nameWithType.vb: IEquatable(Of ColumnWidth)
+  fullName.vb: System.IEquatable(Of Gridulator.ColumnWidth)
+  name.vb: IEquatable(Of ColumnWidth)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    href: Gridulator.ColumnWidth.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    href: Gridulator.ColumnWidth.html
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.ColumnWidth.Value*
+  commentId: Overload:Gridulator.ColumnWidth.Value
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Value
+  name: Value
+  nameWithType: ColumnWidth.Value
+  fullName: Gridulator.ColumnWidth.Value
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: Gridulator.ColumnWidth.Value
+  commentId: P:Gridulator.ColumnWidth.Value
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Value
+  name: Value
+  nameWithType: ColumnWidth.Value
+  fullName: Gridulator.ColumnWidth.Value
+- uid: Gridulator.ColumnWidth.IsPercent*
+  commentId: Overload:Gridulator.ColumnWidth.IsPercent
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_IsPercent
+  name: IsPercent
+  nameWithType: ColumnWidth.IsPercent
+  fullName: Gridulator.ColumnWidth.IsPercent
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.ColumnWidth.Pixels*
+  commentId: Overload:Gridulator.ColumnWidth.Pixels
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Pixels_System_Double_
+  name: Pixels
+  nameWithType: ColumnWidth.Pixels
+  fullName: Gridulator.ColumnWidth.Pixels
+- uid: Gridulator.ColumnWidth
+  commentId: T:Gridulator.ColumnWidth
+  parent: Gridulator
+  href: Gridulator.ColumnWidth.html
+  name: ColumnWidth
+  nameWithType: ColumnWidth
+  fullName: Gridulator.ColumnWidth
+- uid: Gridulator.ColumnWidth.Percent*
+  commentId: Overload:Gridulator.ColumnWidth.Percent
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Percent_System_Double_
+  name: Percent
+  nameWithType: ColumnWidth.Percent
+  fullName: Gridulator.ColumnWidth.Percent
+- uid: Gridulator.ColumnWidth.Parse*
+  commentId: Overload:Gridulator.ColumnWidth.Parse
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Parse_System_String_
+  name: Parse
+  nameWithType: ColumnWidth.Parse
+  fullName: Gridulator.ColumnWidth.Parse
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.ColumnWidth.Resolve*
+  commentId: Overload:Gridulator.ColumnWidth.Resolve
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Resolve_System_Double_
+  name: Resolve
+  nameWithType: ColumnWidth.Resolve
+  fullName: Gridulator.ColumnWidth.Resolve
+- uid: Gridulator.ColumnWidth.op_Implicit*
+  commentId: Overload:Gridulator.ColumnWidth.op_Implicit
+  name: implicit operator
+  nameWithType: ColumnWidth.implicit operator
+  fullName: Gridulator.ColumnWidth.implicit operator
+  nameWithType.vb: ColumnWidth.CType
+  fullName.vb: Gridulator.ColumnWidth.CType
+  name.vb: CType
+  spec.csharp:
+  - name: implicit
+  - name: " "
+  - name: operator
+- uid: Gridulator.ColumnWidth.Equals*
+  commentId: Overload:Gridulator.ColumnWidth.Equals
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_Equals_Gridulator_ColumnWidth_
+  name: Equals
+  nameWithType: ColumnWidth.Equals
+  fullName: Gridulator.ColumnWidth.Equals
+- uid: System.IEquatable{Gridulator.ColumnWidth}.Equals(Gridulator.ColumnWidth)
+  commentId: M:System.IEquatable{Gridulator.ColumnWidth}.Equals(Gridulator.ColumnWidth)
+  parent: System.IEquatable{Gridulator.ColumnWidth}
+  definition: System.IEquatable`1.Equals(`0)
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(ColumnWidth)
+  nameWithType: IEquatable<ColumnWidth>.Equals(ColumnWidth)
+  fullName: System.IEquatable<Gridulator.ColumnWidth>.Equals(Gridulator.ColumnWidth)
+  nameWithType.vb: IEquatable(Of ColumnWidth).Equals(ColumnWidth)
+  fullName.vb: System.IEquatable(Of Gridulator.ColumnWidth).Equals(Gridulator.ColumnWidth)
+  spec.csharp:
+  - uid: System.IEquatable{Gridulator.ColumnWidth}.Equals(Gridulator.ColumnWidth)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    href: Gridulator.ColumnWidth.html
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable{Gridulator.ColumnWidth}.Equals(Gridulator.ColumnWidth)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    href: Gridulator.ColumnWidth.html
+  - name: )
+- uid: System.IEquatable`1.Equals(`0)
+  commentId: M:System.IEquatable`1.Equals(`0)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(T)
+  nameWithType: IEquatable<T>.Equals(T)
+  fullName: System.IEquatable<T>.Equals(T)
+  nameWithType.vb: IEquatable(Of T).Equals(T)
+  fullName.vb: System.IEquatable(Of T).Equals(T)
+  spec.csharp:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: Gridulator.ColumnWidth.GetHashCode*
+  commentId: Overload:Gridulator.ColumnWidth.GetHashCode
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_GetHashCode
+  name: GetHashCode
+  nameWithType: ColumnWidth.GetHashCode
+  fullName: Gridulator.ColumnWidth.GetHashCode
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: Gridulator.ColumnWidth.ToString*
+  commentId: Overload:Gridulator.ColumnWidth.ToString
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_ToString
+  name: ToString
+  nameWithType: ColumnWidth.ToString
+  fullName: Gridulator.ColumnWidth.ToString
+- uid: Gridulator.ColumnWidth.op_Equality*
+  commentId: Overload:Gridulator.ColumnWidth.op_Equality
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_op_Equality_Gridulator_ColumnWidth_Gridulator_ColumnWidth_
+  name: operator ==
+  nameWithType: ColumnWidth.operator ==
+  fullName: Gridulator.ColumnWidth.operator ==
+  nameWithType.vb: ColumnWidth.=
+  fullName.vb: Gridulator.ColumnWidth.=
+  name.vb: =
+  spec.csharp:
+  - name: operator
+  - name: " "
+  - uid: Gridulator.ColumnWidth.op_Equality*
+    name: ==
+    href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_op_Equality_Gridulator_ColumnWidth_Gridulator_ColumnWidth_
+- uid: Gridulator.ColumnWidth.op_Inequality*
+  commentId: Overload:Gridulator.ColumnWidth.op_Inequality
+  href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_op_Inequality_Gridulator_ColumnWidth_Gridulator_ColumnWidth_
+  name: operator !=
+  nameWithType: ColumnWidth.operator !=
+  fullName: Gridulator.ColumnWidth.operator !=
+  nameWithType.vb: ColumnWidth.<>
+  fullName.vb: Gridulator.ColumnWidth.<>
+  name.vb: <>
+  spec.csharp:
+  - name: operator
+  - name: " "
+  - uid: Gridulator.ColumnWidth.op_Inequality*
+    name: '!='
+    href: Gridulator.ColumnWidth.html#Gridulator_ColumnWidth_op_Inequality_Gridulator_ColumnWidth_Gridulator_ColumnWidth_

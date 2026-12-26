@@ -1,0 +1,77 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.AddRowPosition
+  commentId: T:Gridulator.AddRowPosition
+  id: AddRowPosition
+  parent: Gridulator
+  children:
+  - Gridulator.AddRowPosition.Bottom
+  - Gridulator.AddRowPosition.Top
+  langs:
+  - csharp
+  - vb
+  name: AddRowPosition
+  nameWithType: AddRowPosition
+  fullName: Gridulator.AddRowPosition
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Where new rows are inserted (Tabulator <code>addRowPos</code>).
+  example: []
+  syntax:
+    content: public enum AddRowPosition
+    content.vb: Public Enum AddRowPosition
+- uid: Gridulator.AddRowPosition.Bottom
+  commentId: F:Gridulator.AddRowPosition.Bottom
+  id: Bottom
+  parent: Gridulator.AddRowPosition
+  langs:
+  - csharp
+  - vb
+  name: Bottom
+  nameWithType: AddRowPosition.Bottom
+  fullName: Gridulator.AddRowPosition.Bottom
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Append at the end.
+  example: []
+  syntax:
+    content: Bottom = 0
+    return:
+      type: Gridulator.AddRowPosition
+- uid: Gridulator.AddRowPosition.Top
+  commentId: F:Gridulator.AddRowPosition.Top
+  id: Top
+  parent: Gridulator.AddRowPosition
+  langs:
+  - csharp
+  - vb
+  name: Top
+  nameWithType: AddRowPosition.Top
+  fullName: Gridulator.AddRowPosition.Top
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Insert at the start.
+  example: []
+  syntax:
+    content: Top = 1
+    return:
+      type: Gridulator.AddRowPosition
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.AddRowPosition
+  commentId: T:Gridulator.AddRowPosition
+  parent: Gridulator
+  href: Gridulator.AddRowPosition.html
+  name: AddRowPosition
+  nameWithType: AddRowPosition
+  fullName: Gridulator.AddRowPosition

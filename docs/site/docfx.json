@@ -1,13 +1,32 @@
 {
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../../src",
+          "files": [
+            "Gridulator.Core/Gridulator.Core.csproj",
+            "Gridulator.WinForms/Gridulator.WinForms.csproj",
+            "Gridulator.Wpf/Gridulator.Wpf.csproj",
+            "Gridulator.Avalonia/Gridulator.Avalonia.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "disableGitFeatures": true
+    }
+  ],
   "build": {
     "content": [
       {
         "files": [
           "**/*.md",
-          "**/toc.yml"
+          "**/toc.yml",
+          "api/**.yml"
         ],
         "exclude": [
-          "_site/**"
+          "_site/**",
+          "api/.manifest"
         ]
       }
     ],

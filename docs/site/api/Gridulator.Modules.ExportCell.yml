@@ -1,0 +1,496 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.ExportCell
+  commentId: T:Gridulator.Modules.ExportCell
+  id: ExportCell
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.ExportCell.Column
+  - Gridulator.Modules.ExportCell.ColumnSpan
+  - Gridulator.Modules.ExportCell.Depth
+  - Gridulator.Modules.ExportCell.RowSpan
+  - Gridulator.Modules.ExportCell.Text
+  - Gridulator.Modules.ExportCell.Value
+  langs:
+  - csharp
+  - vb
+  name: ExportCell
+  nameWithType: ExportCell
+  fullName: Gridulator.Modules.ExportCell
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: One cell of an <xref href="Gridulator.Modules.ExportRow" data-throw-if-not-resolved="false"></xref> (Tabulator <code>ExportColumn</code>).
+  example: []
+  syntax:
+    content: public sealed class ExportCell
+    content.vb: Public NotInheritable Class ExportCell
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.ExportCell.Value
+  commentId: P:Gridulator.Modules.ExportCell.Value
+  id: Value
+  parent: Gridulator.Modules.ExportCell
+  langs:
+  - csharp
+  - vb
+  name: Value
+  nameWithType: ExportCell.Value
+  fullName: Gridulator.Modules.ExportCell.Value
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    The value: the title for header cells, the group key for group cells, the calculation result for calculation
+
+    cells, and for data cells the field value after the column's <xref href="Gridulator.ColumnDefinition.Accessor" data-throw-if-not-resolved="false"></xref> (called
+
+    with type "download").
+  example: []
+  syntax:
+    content: public object? Value { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public ReadOnly Property Value As Object
+  overload: Gridulator.Modules.ExportCell.Value*
+- uid: Gridulator.Modules.ExportCell.Text
+  commentId: P:Gridulator.Modules.ExportCell.Text
+  id: Text
+  parent: Gridulator.Modules.ExportCell
+  langs:
+  - csharp
+  - vb
+  name: Text
+  nameWithType: ExportCell.Text
+  fullName: Gridulator.Modules.ExportCell.Text
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    The value as text, as the table shows it: the title, the group header text, or the output of the column's
+
+    formatter (calculation cells use the calculation formatter).
+  example: []
+  syntax:
+    content: public string Text { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Text As String
+  overload: Gridulator.Modules.ExportCell.Text*
+- uid: Gridulator.Modules.ExportCell.Column
+  commentId: P:Gridulator.Modules.ExportCell.Column
+  id: Column
+  parent: Gridulator.Modules.ExportCell
+  langs:
+  - csharp
+  - vb
+  name: Column
+  nameWithType: ExportCell.Column
+  fullName: Gridulator.Modules.ExportCell.Column
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The column. Null for the cell of a group row.
+  example: []
+  syntax:
+    content: public Column? Column { get; }
+    parameters: []
+    return:
+      type: Gridulator.Column
+    content.vb: Public ReadOnly Property Column As Column
+  overload: Gridulator.Modules.ExportCell.Column*
+- uid: Gridulator.Modules.ExportCell.ColumnSpan
+  commentId: P:Gridulator.Modules.ExportCell.ColumnSpan
+  id: ColumnSpan
+  parent: Gridulator.Modules.ExportCell
+  langs:
+  - csharp
+  - vb
+  name: ColumnSpan
+  nameWithType: ExportCell.ColumnSpan
+  fullName: Gridulator.Modules.ExportCell.ColumnSpan
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: How many columns the cell covers (column group titles and group rows cover more than one).
+  example: []
+  syntax:
+    content: public int ColumnSpan { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property ColumnSpan As Integer
+  overload: Gridulator.Modules.ExportCell.ColumnSpan*
+- uid: Gridulator.Modules.ExportCell.RowSpan
+  commentId: P:Gridulator.Modules.ExportCell.RowSpan
+  id: RowSpan
+  parent: Gridulator.Modules.ExportCell
+  langs:
+  - csharp
+  - vb
+  name: RowSpan
+  nameWithType: ExportCell.RowSpan
+  fullName: Gridulator.Modules.ExportCell.RowSpan
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: How many header rows the cell covers (a column title next to a column group covers more than one).
+  example: []
+  syntax:
+    content: public int RowSpan { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RowSpan As Integer
+  overload: Gridulator.Modules.ExportCell.RowSpan*
+- uid: Gridulator.Modules.ExportCell.Depth
+  commentId: P:Gridulator.Modules.ExportCell.Depth
+  id: Depth
+  parent: Gridulator.Modules.ExportCell
+  langs:
+  - csharp
+  - vb
+  name: Depth
+  nameWithType: ExportCell.Depth
+  fullName: Gridulator.Modules.ExportCell.Depth
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: 'For header cells, the depth of the column: 1 for a column, more for a column group. Otherwise 1.'
+  example: []
+  syntax:
+    content: public int Depth { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Depth As Integer
+  overload: Gridulator.Modules.ExportCell.Depth*
+references:
+- uid: Gridulator.Modules.ExportRow
+  commentId: T:Gridulator.Modules.ExportRow
+  href: Gridulator.Modules.ExportRow.html
+  name: ExportRow
+  nameWithType: ExportRow
+  fullName: Gridulator.Modules.ExportRow
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.ColumnDefinition.Accessor
+  commentId: P:Gridulator.ColumnDefinition.Accessor
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Accessor
+  name: Accessor
+  nameWithType: ColumnDefinition.Accessor
+  fullName: Gridulator.ColumnDefinition.Accessor
+- uid: Gridulator.Modules.ExportCell.Value*
+  commentId: Overload:Gridulator.Modules.ExportCell.Value
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_Value
+  name: Value
+  nameWithType: ExportCell.Value
+  fullName: Gridulator.Modules.ExportCell.Value
+- uid: Gridulator.Modules.ExportCell.Text*
+  commentId: Overload:Gridulator.Modules.ExportCell.Text
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_Text
+  name: Text
+  nameWithType: ExportCell.Text
+  fullName: Gridulator.Modules.ExportCell.Text
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Modules.ExportCell.Column*
+  commentId: Overload:Gridulator.Modules.ExportCell.Column
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_Column
+  name: Column
+  nameWithType: ExportCell.Column
+  fullName: Gridulator.Modules.ExportCell.Column
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Modules.ExportCell.ColumnSpan*
+  commentId: Overload:Gridulator.Modules.ExportCell.ColumnSpan
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_ColumnSpan
+  name: ColumnSpan
+  nameWithType: ExportCell.ColumnSpan
+  fullName: Gridulator.Modules.ExportCell.ColumnSpan
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.Modules.ExportCell.RowSpan*
+  commentId: Overload:Gridulator.Modules.ExportCell.RowSpan
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_RowSpan
+  name: RowSpan
+  nameWithType: ExportCell.RowSpan
+  fullName: Gridulator.Modules.ExportCell.RowSpan
+- uid: Gridulator.Modules.ExportCell.Depth*
+  commentId: Overload:Gridulator.Modules.ExportCell.Depth
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_Depth
+  name: Depth
+  nameWithType: ExportCell.Depth
+  fullName: Gridulator.Modules.ExportCell.Depth

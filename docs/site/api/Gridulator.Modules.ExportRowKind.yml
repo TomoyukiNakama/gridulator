@@ -1,0 +1,137 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.ExportRowKind
+  commentId: T:Gridulator.Modules.ExportRowKind
+  id: ExportRowKind
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.ExportRowKind.Calc
+  - Gridulator.Modules.ExportRowKind.Group
+  - Gridulator.Modules.ExportRowKind.Header
+  - Gridulator.Modules.ExportRowKind.Row
+  langs:
+  - csharp
+  - vb
+  name: ExportRowKind
+  nameWithType: ExportRowKind
+  fullName: Gridulator.Modules.ExportRowKind
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The kind of an <xref href="Gridulator.Modules.ExportRow" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public enum ExportRowKind
+    content.vb: Public Enum ExportRowKind
+- uid: Gridulator.Modules.ExportRowKind.Header
+  commentId: F:Gridulator.Modules.ExportRowKind.Header
+  id: Header
+  parent: Gridulator.Modules.ExportRowKind
+  langs:
+  - csharp
+  - vb
+  name: Header
+  nameWithType: ExportRowKind.Header
+  fullName: Gridulator.Modules.ExportRowKind.Header
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: A row of column titles. Column groups make more than one header row.
+  example: []
+  syntax:
+    content: Header = 0
+    return:
+      type: Gridulator.Modules.ExportRowKind
+- uid: Gridulator.Modules.ExportRowKind.Group
+  commentId: F:Gridulator.Modules.ExportRowKind.Group
+  id: Group
+  parent: Gridulator.Modules.ExportRowKind
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: ExportRowKind.Group
+  fullName: Gridulator.Modules.ExportRowKind.Group
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: 'A group header row: one cell that spans every column.'
+  example: []
+  syntax:
+    content: Group = 1
+    return:
+      type: Gridulator.Modules.ExportRowKind
+- uid: Gridulator.Modules.ExportRowKind.Calc
+  commentId: F:Gridulator.Modules.ExportRowKind.Calc
+  id: Calc
+  parent: Gridulator.Modules.ExportRowKind
+  langs:
+  - csharp
+  - vb
+  name: Calc
+  nameWithType: ExportRowKind.Calc
+  fullName: Gridulator.Modules.ExportRowKind.Calc
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: A row of column calculation results.
+  example: []
+  syntax:
+    content: Calc = 2
+    return:
+      type: Gridulator.Modules.ExportRowKind
+- uid: Gridulator.Modules.ExportRowKind.Row
+  commentId: F:Gridulator.Modules.ExportRowKind.Row
+  id: Row
+  parent: Gridulator.Modules.ExportRowKind
+  langs:
+  - csharp
+  - vb
+  name: Row
+  nameWithType: ExportRowKind.Row
+  fullName: Gridulator.Modules.ExportRowKind.Row
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: A data row.
+  example: []
+  syntax:
+    content: Row = 3
+    return:
+      type: Gridulator.Modules.ExportRowKind
+references:
+- uid: Gridulator.Modules.ExportRow
+  commentId: T:Gridulator.Modules.ExportRow
+  href: Gridulator.Modules.ExportRow.html
+  name: ExportRow
+  nameWithType: ExportRow
+  fullName: Gridulator.Modules.ExportRow
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: Gridulator.Modules.ExportRowKind
+  commentId: T:Gridulator.Modules.ExportRowKind
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ExportRowKind.html
+  name: ExportRowKind
+  nameWithType: ExportRowKind
+  fullName: Gridulator.Modules.ExportRowKind

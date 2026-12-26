@@ -1,0 +1,798 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering.GridFont
+  commentId: T:Gridulator.Rendering.GridFont
+  id: GridFont
+  parent: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.GridFont.#ctor(System.String,System.Double,System.Boolean,System.Boolean)
+  - Gridulator.Rendering.GridFont.Bold
+  - Gridulator.Rendering.GridFont.Equals(Gridulator.Rendering.GridFont)
+  - Gridulator.Rendering.GridFont.Equals(System.Object)
+  - Gridulator.Rendering.GridFont.Family
+  - Gridulator.Rendering.GridFont.GetHashCode
+  - Gridulator.Rendering.GridFont.Italic
+  - Gridulator.Rendering.GridFont.Size
+  - Gridulator.Rendering.GridFont.With(System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Double})
+  langs:
+  - csharp
+  - vb
+  name: GridFont
+  nameWithType: GridFont
+  fullName: Gridulator.Rendering.GridFont
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: A platform-neutral font description.
+  example: []
+  syntax:
+    content: 'public sealed class GridFont : IEquatable<GridFont>'
+    content.vb: Public NotInheritable Class GridFont Implements IEquatable(Of GridFont)
+  inheritance:
+  - System.Object
+  implements:
+  - System.IEquatable{Gridulator.Rendering.GridFont}
+  inheritedMembers:
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Rendering.GridFont.#ctor(System.String,System.Double,System.Boolean,System.Boolean)
+  commentId: M:Gridulator.Rendering.GridFont.#ctor(System.String,System.Double,System.Boolean,System.Boolean)
+  id: '#ctor(System.String,System.Double,System.Boolean,System.Boolean)'
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: GridFont(string, double, bool, bool)
+  nameWithType: GridFont.GridFont(string, double, bool, bool)
+  fullName: Gridulator.Rendering.GridFont.GridFont(string, double, bool, bool)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Creates a font.
+  example: []
+  syntax:
+    content: public GridFont(string family, double size, bool bold = false, bool italic = false)
+    parameters:
+    - id: family
+      type: System.String
+    - id: size
+      type: System.Double
+    - id: bold
+      type: System.Boolean
+    - id: italic
+      type: System.Boolean
+    content.vb: Public Sub New(family As String, size As Double, bold As Boolean = False, italic As Boolean = False)
+  overload: Gridulator.Rendering.GridFont.#ctor*
+  nameWithType.vb: GridFont.New(String, Double, Boolean, Boolean)
+  fullName.vb: Gridulator.Rendering.GridFont.New(String, Double, Boolean, Boolean)
+  name.vb: New(String, Double, Boolean, Boolean)
+- uid: Gridulator.Rendering.GridFont.Family
+  commentId: P:Gridulator.Rendering.GridFont.Family
+  id: Family
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: Family
+  nameWithType: GridFont.Family
+  fullName: Gridulator.Rendering.GridFont.Family
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Font family name.
+  example: []
+  syntax:
+    content: public string Family { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Family As String
+  overload: Gridulator.Rendering.GridFont.Family*
+- uid: Gridulator.Rendering.GridFont.Size
+  commentId: P:Gridulator.Rendering.GridFont.Size
+  id: Size
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: Size
+  nameWithType: GridFont.Size
+  fullName: Gridulator.Rendering.GridFont.Size
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Size in DIPs (CSS px).
+  example: []
+  syntax:
+    content: public double Size { get; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public ReadOnly Property Size As Double
+  overload: Gridulator.Rendering.GridFont.Size*
+- uid: Gridulator.Rendering.GridFont.Bold
+  commentId: P:Gridulator.Rendering.GridFont.Bold
+  id: Bold
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: Bold
+  nameWithType: GridFont.Bold
+  fullName: Gridulator.Rendering.GridFont.Bold
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Bold.
+  example: []
+  syntax:
+    content: public bool Bold { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property Bold As Boolean
+  overload: Gridulator.Rendering.GridFont.Bold*
+- uid: Gridulator.Rendering.GridFont.Italic
+  commentId: P:Gridulator.Rendering.GridFont.Italic
+  id: Italic
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: Italic
+  nameWithType: GridFont.Italic
+  fullName: Gridulator.Rendering.GridFont.Italic
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Italic.
+  example: []
+  syntax:
+    content: public bool Italic { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property Italic As Boolean
+  overload: Gridulator.Rendering.GridFont.Italic*
+- uid: Gridulator.Rendering.GridFont.With(System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Double})
+  commentId: M:Gridulator.Rendering.GridFont.With(System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Double})
+  id: With(System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Nullable{System.Double})
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: With(bool?, bool?, double?)
+  nameWithType: GridFont.With(bool?, bool?, double?)
+  fullName: Gridulator.Rendering.GridFont.With(bool?, bool?, double?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Same font with other style flags.
+  example: []
+  syntax:
+    content: public GridFont With(bool? bold = null, bool? italic = null, double? size = null)
+    parameters:
+    - id: bold
+      type: System.Nullable{System.Boolean}
+    - id: italic
+      type: System.Nullable{System.Boolean}
+    - id: size
+      type: System.Nullable{System.Double}
+    return:
+      type: Gridulator.Rendering.GridFont
+    content.vb: Public Function [With](bold As Boolean? = Nothing, italic As Boolean? = Nothing, size As Double? = Nothing) As GridFont
+  overload: Gridulator.Rendering.GridFont.With*
+  nameWithType.vb: GridFont.With(Boolean?, Boolean?, Double?)
+  fullName.vb: Gridulator.Rendering.GridFont.With(Boolean?, Boolean?, Double?)
+  name.vb: With(Boolean?, Boolean?, Double?)
+- uid: Gridulator.Rendering.GridFont.Equals(Gridulator.Rendering.GridFont)
+  commentId: M:Gridulator.Rendering.GridFont.Equals(Gridulator.Rendering.GridFont)
+  id: Equals(Gridulator.Rendering.GridFont)
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: Equals(GridFont?)
+  nameWithType: GridFont.Equals(GridFont?)
+  fullName: Gridulator.Rendering.GridFont.Equals(Gridulator.Rendering.GridFont?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public bool Equals(GridFont? other)
+    parameters:
+    - id: other
+      type: Gridulator.Rendering.GridFont
+    return:
+      type: System.Boolean
+    content.vb: Public Function Equals(other As GridFont) As Boolean
+  overload: Gridulator.Rendering.GridFont.Equals*
+  implements:
+  - System.IEquatable{Gridulator.Rendering.GridFont}.Equals(Gridulator.Rendering.GridFont)
+  nameWithType.vb: GridFont.Equals(GridFont)
+  fullName.vb: Gridulator.Rendering.GridFont.Equals(Gridulator.Rendering.GridFont)
+  name.vb: Equals(GridFont)
+- uid: Gridulator.Rendering.GridFont.Equals(System.Object)
+  commentId: M:Gridulator.Rendering.GridFont.Equals(System.Object)
+  id: Equals(System.Object)
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: Equals(object?)
+  nameWithType: GridFont.Equals(object?)
+  fullName: Gridulator.Rendering.GridFont.Equals(object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public override bool Equals(object? obj)
+    parameters:
+    - id: obj
+      type: System.Object
+    return:
+      type: System.Boolean
+    content.vb: Public Overrides Function Equals(obj As Object) As Boolean
+  overridden: System.Object.Equals(System.Object)
+  overload: Gridulator.Rendering.GridFont.Equals*
+  nameWithType.vb: GridFont.Equals(Object)
+  fullName.vb: Gridulator.Rendering.GridFont.Equals(Object)
+  name.vb: Equals(Object)
+- uid: Gridulator.Rendering.GridFont.GetHashCode
+  commentId: M:Gridulator.Rendering.GridFont.GetHashCode
+  id: GetHashCode
+  parent: Gridulator.Rendering.GridFont
+  langs:
+  - csharp
+  - vb
+  name: GetHashCode()
+  nameWithType: GridFont.GetHashCode()
+  fullName: Gridulator.Rendering.GridFont.GetHashCode()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public override int GetHashCode()
+    return:
+      type: System.Int32
+    content.vb: Public Overrides Function GetHashCode() As Integer
+  overridden: System.Object.GetHashCode
+  overload: Gridulator.Rendering.GridFont.GetHashCode*
+references:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.IEquatable{Gridulator.Rendering.GridFont}
+  commentId: T:System.IEquatable{Gridulator.Rendering.GridFont}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<GridFont>
+  nameWithType: IEquatable<GridFont>
+  fullName: System.IEquatable<Gridulator.Rendering.GridFont>
+  nameWithType.vb: IEquatable(Of GridFont)
+  fullName.vb: System.IEquatable(Of Gridulator.Rendering.GridFont)
+  name.vb: IEquatable(Of GridFont)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: Gridulator.Rendering.GridFont
+    name: GridFont
+    href: Gridulator.Rendering.GridFont.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Rendering.GridFont
+    name: GridFont
+    href: Gridulator.Rendering.GridFont.html
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.Rendering.GridFont.#ctor*
+  commentId: Overload:Gridulator.Rendering.GridFont.#ctor
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont__ctor_System_String_System_Double_System_Boolean_System_Boolean_
+  name: GridFont
+  nameWithType: GridFont.GridFont
+  fullName: Gridulator.Rendering.GridFont.GridFont
+  nameWithType.vb: GridFont.New
+  fullName.vb: Gridulator.Rendering.GridFont.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Rendering.GridFont.Family*
+  commentId: Overload:Gridulator.Rendering.GridFont.Family
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_Family
+  name: Family
+  nameWithType: GridFont.Family
+  fullName: Gridulator.Rendering.GridFont.Family
+- uid: Gridulator.Rendering.GridFont.Size*
+  commentId: Overload:Gridulator.Rendering.GridFont.Size
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_Size
+  name: Size
+  nameWithType: GridFont.Size
+  fullName: Gridulator.Rendering.GridFont.Size
+- uid: Gridulator.Rendering.GridFont.Bold*
+  commentId: Overload:Gridulator.Rendering.GridFont.Bold
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_Bold
+  name: Bold
+  nameWithType: GridFont.Bold
+  fullName: Gridulator.Rendering.GridFont.Bold
+- uid: Gridulator.Rendering.GridFont.Italic*
+  commentId: Overload:Gridulator.Rendering.GridFont.Italic
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_Italic
+  name: Italic
+  nameWithType: GridFont.Italic
+  fullName: Gridulator.Rendering.GridFont.Italic
+- uid: Gridulator.Rendering.GridFont.With*
+  commentId: Overload:Gridulator.Rendering.GridFont.With
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_With_System_Nullable_System_Boolean__System_Nullable_System_Boolean__System_Nullable_System_Double__
+  name: With
+  nameWithType: GridFont.With
+  fullName: Gridulator.Rendering.GridFont.With
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool?
+  nameWithType: bool?
+  fullName: bool?
+  nameWithType.vb: Boolean?
+  fullName.vb: Boolean?
+  name.vb: Boolean?
+  spec.csharp:
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  spec.vb:
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+- uid: System.Nullable{System.Double}
+  commentId: T:System.Nullable{System.Double}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double?
+  nameWithType: double?
+  fullName: double?
+  nameWithType.vb: Double?
+  fullName.vb: Double?
+  name.vb: Double?
+  spec.csharp:
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+  spec.vb:
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+- uid: Gridulator.Rendering.GridFont
+  commentId: T:Gridulator.Rendering.GridFont
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridFont.html
+  name: GridFont
+  nameWithType: GridFont
+  fullName: Gridulator.Rendering.GridFont
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.Rendering.GridFont.Equals*
+  commentId: Overload:Gridulator.Rendering.GridFont.Equals
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_Equals_Gridulator_Rendering_GridFont_
+  name: Equals
+  nameWithType: GridFont.Equals
+  fullName: Gridulator.Rendering.GridFont.Equals
+- uid: System.IEquatable{Gridulator.Rendering.GridFont}.Equals(Gridulator.Rendering.GridFont)
+  commentId: M:System.IEquatable{Gridulator.Rendering.GridFont}.Equals(Gridulator.Rendering.GridFont)
+  parent: System.IEquatable{Gridulator.Rendering.GridFont}
+  definition: System.IEquatable`1.Equals(`0)
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(GridFont)
+  nameWithType: IEquatable<GridFont>.Equals(GridFont)
+  fullName: System.IEquatable<Gridulator.Rendering.GridFont>.Equals(Gridulator.Rendering.GridFont)
+  nameWithType.vb: IEquatable(Of GridFont).Equals(GridFont)
+  fullName.vb: System.IEquatable(Of Gridulator.Rendering.GridFont).Equals(Gridulator.Rendering.GridFont)
+  spec.csharp:
+  - uid: System.IEquatable{Gridulator.Rendering.GridFont}.Equals(Gridulator.Rendering.GridFont)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Gridulator.Rendering.GridFont
+    name: GridFont
+    href: Gridulator.Rendering.GridFont.html
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable{Gridulator.Rendering.GridFont}.Equals(Gridulator.Rendering.GridFont)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Gridulator.Rendering.GridFont
+    name: GridFont
+    href: Gridulator.Rendering.GridFont.html
+  - name: )
+- uid: System.IEquatable`1.Equals(`0)
+  commentId: M:System.IEquatable`1.Equals(`0)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(T)
+  nameWithType: IEquatable<T>.Equals(T)
+  fullName: System.IEquatable<T>.Equals(T)
+  nameWithType.vb: IEquatable(Of T).Equals(T)
+  fullName.vb: System.IEquatable(Of T).Equals(T)
+  spec.csharp:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: Gridulator.Rendering.GridFont.GetHashCode*
+  commentId: Overload:Gridulator.Rendering.GridFont.GetHashCode
+  href: Gridulator.Rendering.GridFont.html#Gridulator_Rendering_GridFont_GetHashCode
+  name: GetHashCode
+  nameWithType: GridFont.GetHashCode
+  fullName: Gridulator.Rendering.GridFont.GetHashCode
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer

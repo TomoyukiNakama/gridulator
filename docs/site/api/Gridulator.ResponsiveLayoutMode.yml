@@ -1,0 +1,101 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.ResponsiveLayoutMode
+  commentId: T:Gridulator.ResponsiveLayoutMode
+  id: ResponsiveLayoutMode
+  parent: Gridulator
+  children:
+  - Gridulator.ResponsiveLayoutMode.Collapse
+  - Gridulator.ResponsiveLayoutMode.Hide
+  - Gridulator.ResponsiveLayoutMode.None
+  langs:
+  - csharp
+  - vb
+  name: ResponsiveLayoutMode
+  nameWithType: ResponsiveLayoutMode
+  fullName: Gridulator.ResponsiveLayoutMode
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: How columns that do not fit the table width are handled (Tabulator <code>responsiveLayout</code> option).
+  example: []
+  syntax:
+    content: public enum ResponsiveLayoutMode
+    content.vb: Public Enum ResponsiveLayoutMode
+- uid: Gridulator.ResponsiveLayoutMode.None
+  commentId: F:Gridulator.ResponsiveLayoutMode.None
+  id: None
+  parent: Gridulator.ResponsiveLayoutMode
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: ResponsiveLayoutMode.None
+  fullName: Gridulator.ResponsiveLayoutMode.None
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Columns are not hidden (upstream <code>false</code>).
+  example: []
+  syntax:
+    content: None = 0
+    return:
+      type: Gridulator.ResponsiveLayoutMode
+- uid: Gridulator.ResponsiveLayoutMode.Hide
+  commentId: F:Gridulator.ResponsiveLayoutMode.Hide
+  id: Hide
+  parent: Gridulator.ResponsiveLayoutMode
+  langs:
+  - csharp
+  - vb
+  name: Hide
+  nameWithType: ResponsiveLayoutMode.Hide
+  fullName: Gridulator.ResponsiveLayoutMode.Hide
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Columns that do not fit are hidden (upstream <code>"hide"</code>).
+  example: []
+  syntax:
+    content: Hide = 1
+    return:
+      type: Gridulator.ResponsiveLayoutMode
+- uid: Gridulator.ResponsiveLayoutMode.Collapse
+  commentId: F:Gridulator.ResponsiveLayoutMode.Collapse
+  id: Collapse
+  parent: Gridulator.ResponsiveLayoutMode
+  langs:
+  - csharp
+  - vb
+  name: Collapse
+  nameWithType: ResponsiveLayoutMode.Collapse
+  fullName: Gridulator.ResponsiveLayoutMode.Collapse
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Columns that do not fit are hidden and their values are listed under each row (upstream <code>"collapse"</code>). A
+
+    column with the <code>"responsiveCollapse"</code> formatter shows a button that opens and closes the list of a row.
+  example: []
+  syntax:
+    content: Collapse = 2
+    return:
+      type: Gridulator.ResponsiveLayoutMode
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.ResponsiveLayoutMode
+  commentId: T:Gridulator.ResponsiveLayoutMode
+  parent: Gridulator
+  href: Gridulator.ResponsiveLayoutMode.html
+  name: ResponsiveLayoutMode
+  nameWithType: ResponsiveLayoutMode
+  fullName: Gridulator.ResponsiveLayoutMode

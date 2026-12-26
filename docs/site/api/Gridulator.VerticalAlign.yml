@@ -1,0 +1,98 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.VerticalAlign
+  commentId: T:Gridulator.VerticalAlign
+  id: VerticalAlign
+  parent: Gridulator
+  children:
+  - Gridulator.VerticalAlign.Bottom
+  - Gridulator.VerticalAlign.Middle
+  - Gridulator.VerticalAlign.Top
+  langs:
+  - csharp
+  - vb
+  name: VerticalAlign
+  nameWithType: VerticalAlign
+  fullName: Gridulator.VerticalAlign
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Vertical alignment of cell content (Tabulator <code>vertAlign</code>).
+  example: []
+  syntax:
+    content: public enum VerticalAlign
+    content.vb: Public Enum VerticalAlign
+- uid: Gridulator.VerticalAlign.Top
+  commentId: F:Gridulator.VerticalAlign.Top
+  id: Top
+  parent: Gridulator.VerticalAlign
+  langs:
+  - csharp
+  - vb
+  name: Top
+  nameWithType: VerticalAlign.Top
+  fullName: Gridulator.VerticalAlign.Top
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Top.
+  example: []
+  syntax:
+    content: Top = 0
+    return:
+      type: Gridulator.VerticalAlign
+- uid: Gridulator.VerticalAlign.Middle
+  commentId: F:Gridulator.VerticalAlign.Middle
+  id: Middle
+  parent: Gridulator.VerticalAlign
+  langs:
+  - csharp
+  - vb
+  name: Middle
+  nameWithType: VerticalAlign.Middle
+  fullName: Gridulator.VerticalAlign.Middle
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Middle.
+  example: []
+  syntax:
+    content: Middle = 1
+    return:
+      type: Gridulator.VerticalAlign
+- uid: Gridulator.VerticalAlign.Bottom
+  commentId: F:Gridulator.VerticalAlign.Bottom
+  id: Bottom
+  parent: Gridulator.VerticalAlign
+  langs:
+  - csharp
+  - vb
+  name: Bottom
+  nameWithType: VerticalAlign.Bottom
+  fullName: Gridulator.VerticalAlign.Bottom
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Bottom.
+  example: []
+  syntax:
+    content: Bottom = 2
+    return:
+      type: Gridulator.VerticalAlign
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.VerticalAlign
+  commentId: T:Gridulator.VerticalAlign
+  parent: Gridulator
+  href: Gridulator.VerticalAlign.html
+  name: VerticalAlign
+  nameWithType: VerticalAlign
+  fullName: Gridulator.VerticalAlign

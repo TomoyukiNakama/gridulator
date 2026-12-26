@@ -1,0 +1,69 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Input
+  commentId: N:Gridulator.Input
+  id: Gridulator.Input
+  children:
+  - Gridulator.Input.CellClickEventArgs
+  - Gridulator.Input.FocusedCellChangedEventArgs
+  - Gridulator.Input.HeaderClickEventArgs
+  - Gridulator.Input.KeyModifiers
+  - Gridulator.Input.RowClickEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Input
+  nameWithType: Gridulator.Input
+  fullName: Gridulator.Input
+  type: Namespace
+  assemblies:
+  - Gridulator.Core
+references:
+- uid: Gridulator.Input.KeyModifiers
+  commentId: T:Gridulator.Input.KeyModifiers
+  parent: Gridulator.Input
+  href: Gridulator.Input.KeyModifiers.html
+  name: KeyModifiers
+  nameWithType: KeyModifiers
+  fullName: Gridulator.Input.KeyModifiers
+- uid: Gridulator.Input.CellClickEventArgs
+  commentId: T:Gridulator.Input.CellClickEventArgs
+  href: Gridulator.Input.CellClickEventArgs.html
+  name: CellClickEventArgs
+  nameWithType: CellClickEventArgs
+  fullName: Gridulator.Input.CellClickEventArgs
+- uid: Gridulator.Input.RowClickEventArgs
+  commentId: T:Gridulator.Input.RowClickEventArgs
+  href: Gridulator.Input.RowClickEventArgs.html
+  name: RowClickEventArgs
+  nameWithType: RowClickEventArgs
+  fullName: Gridulator.Input.RowClickEventArgs
+- uid: Gridulator.Input.FocusedCellChangedEventArgs
+  commentId: T:Gridulator.Input.FocusedCellChangedEventArgs
+  href: Gridulator.Input.FocusedCellChangedEventArgs.html
+  name: FocusedCellChangedEventArgs
+  nameWithType: FocusedCellChangedEventArgs
+  fullName: Gridulator.Input.FocusedCellChangedEventArgs
+- uid: Gridulator.Input.HeaderClickEventArgs
+  commentId: T:Gridulator.Input.HeaderClickEventArgs
+  href: Gridulator.Input.HeaderClickEventArgs.html
+  name: HeaderClickEventArgs
+  nameWithType: HeaderClickEventArgs
+  fullName: Gridulator.Input.HeaderClickEventArgs
+- uid: Gridulator.Input
+  commentId: N:Gridulator.Input
+  name: Gridulator.Input
+  nameWithType: Gridulator.Input
+  fullName: Gridulator.Input
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Input
+    name: Input
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Input
+    name: Input

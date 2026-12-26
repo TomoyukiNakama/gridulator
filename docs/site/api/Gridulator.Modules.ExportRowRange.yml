@@ -1,0 +1,196 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.ExportRowRange
+  commentId: T:Gridulator.Modules.ExportRowRange
+  id: ExportRowRange
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.ExportRowRange.Active
+  - Gridulator.Modules.ExportRowRange.All
+  - Gridulator.Modules.ExportRowRange.Display
+  - Gridulator.Modules.ExportRowRange.Range
+  - Gridulator.Modules.ExportRowRange.Selected
+  langs:
+  - csharp
+  - vb
+  name: ExportRowRange
+  nameWithType: ExportRowRange
+  fullName: Gridulator.Modules.ExportRowRange
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Which rows <xref href="Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions)" data-throw-if-not-resolved="false"></xref> and the HTML and xlsx exports use.
+  example: []
+  syntax:
+    content: public enum ExportRowRange
+    content.vb: Public Enum ExportRowRange
+- uid: Gridulator.Modules.ExportRowRange.Active
+  commentId: F:Gridulator.Modules.ExportRowRange.Active
+  id: Active
+  parent: Gridulator.Modules.ExportRowRange
+  langs:
+  - csharp
+  - vb
+  name: Active
+  nameWithType: ExportRowRange.Active
+  fullName: Gridulator.Modules.ExportRowRange.Active
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Rows that pass the filters, in sorted order, on every page, with group header rows, group calculation rows and
+
+    expanded tree children as they are shown. Rows in collapsed groups are left out.
+  example: []
+  syntax:
+    content: Active = 0
+    return:
+      type: Gridulator.Modules.ExportRowRange
+- uid: Gridulator.Modules.ExportRowRange.Display
+  commentId: F:Gridulator.Modules.ExportRowRange.Display
+  id: Display
+  parent: Gridulator.Modules.ExportRowRange
+  langs:
+  - csharp
+  - vb
+  name: Display
+  nameWithType: ExportRowRange.Display
+  fullName: Gridulator.Modules.ExportRowRange.Display
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The rows of the current page, as they are shown (with group header rows and calculation rows).
+  example: []
+  syntax:
+    content: Display = 1
+    return:
+      type: Gridulator.Modules.ExportRowRange
+- uid: Gridulator.Modules.ExportRowRange.Selected
+  commentId: F:Gridulator.Modules.ExportRowRange.Selected
+  id: Selected
+  parent: Gridulator.Modules.ExportRowRange
+  langs:
+  - csharp
+  - vb
+  name: Selected
+  nameWithType: ExportRowRange.Selected
+  fullName: Gridulator.Modules.ExportRowRange.Selected
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The selected rows, in the order they were selected. No group rows.
+  example: []
+  syntax:
+    content: Selected = 2
+    return:
+      type: Gridulator.Modules.ExportRowRange
+- uid: Gridulator.Modules.ExportRowRange.All
+  commentId: F:Gridulator.Modules.ExportRowRange.All
+  id: All
+  parent: Gridulator.Modules.ExportRowRange
+  langs:
+  - csharp
+  - vb
+  name: All
+  nameWithType: ExportRowRange.All
+  fullName: Gridulator.Modules.ExportRowRange.All
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: All data rows in load order, also filtered out ones. No group rows.
+  example: []
+  syntax:
+    content: All = 3
+    return:
+      type: Gridulator.Modules.ExportRowRange
+- uid: Gridulator.Modules.ExportRowRange.Range
+  commentId: F:Gridulator.Modules.ExportRowRange.Range
+  id: Range
+  parent: Gridulator.Modules.ExportRowRange
+  langs:
+  - csharp
+  - vb
+  name: Range
+  nameWithType: ExportRowRange.Range
+  fullName: Gridulator.Modules.ExportRowRange.Range
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    The active cell range (<xref href="Gridulator.Modules.SelectRangeModule.ActiveRange" data-throw-if-not-resolved="false"></xref>): its rows, and only its columns (plus the row
+
+    header column, see <xref href="Gridulator.Modules.ExportOptions.RowHeaders" data-throw-if-not-resolved="false"></xref>). Column group titles are not written. Nothing is
+
+    exported when range selection is off or there is no range.
+  example: []
+  syntax:
+    content: Range = 4
+    return:
+      type: Gridulator.Modules.ExportRowRange
+references:
+- uid: Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions)
+  commentId: M:Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions)
+  href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_GetExportList_Gridulator_Modules_ExportOptions_
+  name: GetExportList(ExportOptions)
+  nameWithType: ExportModule.GetExportList(ExportOptions)
+  fullName: Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions)
+  spec.csharp:
+  - uid: Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions)
+    name: GetExportList
+    href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_GetExportList_Gridulator_Modules_ExportOptions_
+  - name: (
+  - uid: Gridulator.Modules.ExportOptions
+    name: ExportOptions
+    href: Gridulator.Modules.ExportOptions.html
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.ExportModule.GetExportList(Gridulator.Modules.ExportOptions)
+    name: GetExportList
+    href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_GetExportList_Gridulator_Modules_ExportOptions_
+  - name: (
+  - uid: Gridulator.Modules.ExportOptions
+    name: ExportOptions
+    href: Gridulator.Modules.ExportOptions.html
+  - name: )
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: Gridulator.Modules.ExportRowRange
+  commentId: T:Gridulator.Modules.ExportRowRange
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ExportRowRange.html
+  name: ExportRowRange
+  nameWithType: ExportRowRange
+  fullName: Gridulator.Modules.ExportRowRange
+- uid: Gridulator.Modules.SelectRangeModule.ActiveRange
+  commentId: P:Gridulator.Modules.SelectRangeModule.ActiveRange
+  href: Gridulator.Modules.SelectRangeModule.html#Gridulator_Modules_SelectRangeModule_ActiveRange
+  name: ActiveRange
+  nameWithType: SelectRangeModule.ActiveRange
+  fullName: Gridulator.Modules.SelectRangeModule.ActiveRange
+- uid: Gridulator.Modules.ExportOptions.RowHeaders
+  commentId: P:Gridulator.Modules.ExportOptions.RowHeaders
+  href: Gridulator.Modules.ExportOptions.html#Gridulator_Modules_ExportOptions_RowHeaders
+  name: RowHeaders
+  nameWithType: ExportOptions.RowHeaders
+  fullName: Gridulator.Modules.ExportOptions.RowHeaders

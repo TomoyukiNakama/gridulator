@@ -1,0 +1,637 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.FormatModule
+  commentId: T:Gridulator.Modules.FormatModule
+  id: FormatModule
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.FormatModule.Format(Gridulator.Cell)
+  - Gridulator.Modules.FormatModule.FormatCalc(Gridulator.CalcRow,Gridulator.Column)
+  - Gridulator.Modules.FormatModule.Formatters
+  - Gridulator.Modules.FormatModule.FormatText(Gridulator.Cell)
+  - Gridulator.Modules.FormatModule.Name
+  langs:
+  - csharp
+  - vb
+  name: FormatModule
+  nameWithType: FormatModule
+  fullName: Gridulator.Modules.FormatModule
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Cell formatting (Tabulator "format" module). Formatters return <xref href="Gridulator.Rendering.CellContent" data-throw-if-not-resolved="false"></xref>
+
+    instead of HTML; every platform draws each content type.
+  example: []
+  syntax:
+    content: 'public sealed class FormatModule : GridModule'
+    content.vb: Public NotInheritable Class FormatModule Inherits GridModule
+  inheritance:
+  - System.Object
+  - Gridulator.GridModule
+  inheritedMembers:
+  - Gridulator.GridModule.InitOrder
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.FormatModule.Name
+  commentId: P:Gridulator.Modules.FormatModule.Name
+  id: Name
+  parent: Gridulator.Modules.FormatModule
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: FormatModule.Name
+  fullName: Gridulator.Modules.FormatModule.Name
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Upstream module name, e.g. "sort".
+  example: []
+  syntax:
+    content: public override string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overrides ReadOnly Property Name As String
+  overridden: Gridulator.GridModule.Name
+  overload: Gridulator.Modules.FormatModule.Name*
+- uid: Gridulator.Modules.FormatModule.Formatters
+  commentId: P:Gridulator.Modules.FormatModule.Formatters
+  id: Formatters
+  parent: Gridulator.Modules.FormatModule
+  langs:
+  - csharp
+  - vb
+  name: Formatters
+  nameWithType: FormatModule.Formatters
+  fullName: Gridulator.Modules.FormatModule.Formatters
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Registry of named formatters.
+  example: []
+  syntax:
+    content: public static Dictionary<string, FormatterFunc> Formatters { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,Gridulator.FormatterFunc}
+    content.vb: Public Shared ReadOnly Property Formatters As Dictionary(Of String, FormatterFunc)
+  overload: Gridulator.Modules.FormatModule.Formatters*
+- uid: Gridulator.Modules.FormatModule.Format(Gridulator.Cell)
+  commentId: M:Gridulator.Modules.FormatModule.Format(Gridulator.Cell)
+  id: Format(Gridulator.Cell)
+  parent: Gridulator.Modules.FormatModule
+  langs:
+  - csharp
+  - vb
+  name: Format(Cell)
+  nameWithType: FormatModule.Format(Cell)
+  fullName: Gridulator.Modules.FormatModule.Format(Gridulator.Cell)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Formats a cell for display.
+  example: []
+  syntax:
+    content: public CellContent Format(Cell cell)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    return:
+      type: Gridulator.Rendering.CellContent
+    content.vb: Public Function Format(cell As Cell) As CellContent
+  overload: Gridulator.Modules.FormatModule.Format*
+- uid: Gridulator.Modules.FormatModule.FormatCalc(Gridulator.CalcRow,Gridulator.Column)
+  commentId: M:Gridulator.Modules.FormatModule.FormatCalc(Gridulator.CalcRow,Gridulator.Column)
+  id: FormatCalc(Gridulator.CalcRow,Gridulator.Column)
+  parent: Gridulator.Modules.FormatModule
+  langs:
+  - csharp
+  - vb
+  name: FormatCalc(CalcRow, Column)
+  nameWithType: FormatModule.FormatCalc(CalcRow, Column)
+  fullName: Gridulator.Modules.FormatModule.FormatCalc(Gridulator.CalcRow, Gridulator.Column)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Formats a column's cell in a calc row. Upstream ColumnCalcs.generateRow gives each calc cell the column's
+
+    <code>topCalcFormatter</code>/<code>bottomCalcFormatter</code> (with <code>*CalcFormatterParams</code>) and otherwise the
+
+    "plaintext" formatter: the column's own <xref href="Gridulator.ColumnDefinition.Formatter" data-throw-if-not-resolved="false"></xref> is never used for calc rows.
+
+    Every column's cell is formatted, also columns without a calculation (their value is null).
+  example: []
+  syntax:
+    content: public CellContent FormatCalc(CalcRow calc, Column column)
+    parameters:
+    - id: calc
+      type: Gridulator.CalcRow
+    - id: column
+      type: Gridulator.Column
+    return:
+      type: Gridulator.Rendering.CellContent
+    content.vb: Public Function FormatCalc(calc As CalcRow, column As Column) As CellContent
+  overload: Gridulator.Modules.FormatModule.FormatCalc*
+- uid: Gridulator.Modules.FormatModule.FormatText(Gridulator.Cell)
+  commentId: M:Gridulator.Modules.FormatModule.FormatText(Gridulator.Cell)
+  id: FormatText(Gridulator.Cell)
+  parent: Gridulator.Modules.FormatModule
+  langs:
+  - csharp
+  - vb
+  name: FormatText(Cell)
+  nameWithType: FormatModule.FormatText(Cell)
+  fullName: Gridulator.Modules.FormatModule.FormatText(Gridulator.Cell)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Formatted text of a cell (used for fitData measuring, clipboard "formatted" mode, tooltips).
+  example: []
+  syntax:
+    content: public string FormatText(Cell cell)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    return:
+      type: System.String
+    content.vb: Public Function FormatText(cell As Cell) As String
+  overload: Gridulator.Modules.FormatModule.FormatText*
+references:
+- uid: Gridulator.Rendering.CellContent
+  commentId: T:Gridulator.Rendering.CellContent
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.CellContent.html
+  name: CellContent
+  nameWithType: CellContent
+  fullName: Gridulator.Rendering.CellContent
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.GridModule
+  commentId: T:Gridulator.GridModule
+  parent: Gridulator
+  href: Gridulator.GridModule.html
+  name: GridModule
+  nameWithType: GridModule
+  fullName: Gridulator.GridModule
+- uid: Gridulator.GridModule.InitOrder
+  commentId: P:Gridulator.GridModule.InitOrder
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_InitOrder
+  name: InitOrder
+  nameWithType: GridModule.InitOrder
+  fullName: Gridulator.GridModule.InitOrder
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.GridModule.Name
+  commentId: P:Gridulator.GridModule.Name
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_Name
+  name: Name
+  nameWithType: GridModule.Name
+  fullName: Gridulator.GridModule.Name
+- uid: Gridulator.Modules.FormatModule.Name*
+  commentId: Overload:Gridulator.Modules.FormatModule.Name
+  href: Gridulator.Modules.FormatModule.html#Gridulator_Modules_FormatModule_Name
+  name: Name
+  nameWithType: FormatModule.Name
+  fullName: Gridulator.Modules.FormatModule.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Modules.FormatModule.Formatters*
+  commentId: Overload:Gridulator.Modules.FormatModule.Formatters
+  href: Gridulator.Modules.FormatModule.html#Gridulator_Modules_FormatModule_Formatters
+  name: Formatters
+  nameWithType: FormatModule.Formatters
+  fullName: Gridulator.Modules.FormatModule.Formatters
+- uid: System.Collections.Generic.Dictionary{System.String,Gridulator.FormatterFunc}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,Gridulator.FormatterFunc}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, FormatterFunc>
+  nameWithType: Dictionary<string, FormatterFunc>
+  fullName: System.Collections.Generic.Dictionary<string, Gridulator.FormatterFunc>
+  nameWithType.vb: Dictionary(Of String, FormatterFunc)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, Gridulator.FormatterFunc)
+  name.vb: Dictionary(Of String, FormatterFunc)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: Gridulator.FormatterFunc
+    name: FormatterFunc
+    href: Gridulator.FormatterFunc.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: Gridulator.FormatterFunc
+    name: FormatterFunc
+    href: Gridulator.FormatterFunc.html
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.Modules.FormatModule.Format*
+  commentId: Overload:Gridulator.Modules.FormatModule.Format
+  href: Gridulator.Modules.FormatModule.html#Gridulator_Modules_FormatModule_Format_Gridulator_Cell_
+  name: Format
+  nameWithType: FormatModule.Format
+  fullName: Gridulator.Modules.FormatModule.Format
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: Gridulator.ColumnDefinition.Formatter
+  commentId: P:Gridulator.ColumnDefinition.Formatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Formatter
+  name: Formatter
+  nameWithType: ColumnDefinition.Formatter
+  fullName: Gridulator.ColumnDefinition.Formatter
+- uid: Gridulator.Modules.FormatModule.FormatCalc*
+  commentId: Overload:Gridulator.Modules.FormatModule.FormatCalc
+  href: Gridulator.Modules.FormatModule.html#Gridulator_Modules_FormatModule_FormatCalc_Gridulator_CalcRow_Gridulator_Column_
+  name: FormatCalc
+  nameWithType: FormatModule.FormatCalc
+  fullName: Gridulator.Modules.FormatModule.FormatCalc
+- uid: Gridulator.CalcRow
+  commentId: T:Gridulator.CalcRow
+  parent: Gridulator
+  href: Gridulator.CalcRow.html
+  name: CalcRow
+  nameWithType: CalcRow
+  fullName: Gridulator.CalcRow
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator.Modules.FormatModule.FormatText*
+  commentId: Overload:Gridulator.Modules.FormatModule.FormatText
+  href: Gridulator.Modules.FormatModule.html#Gridulator_Modules_FormatModule_FormatText_Gridulator_Cell_
+  name: FormatText
+  nameWithType: FormatModule.FormatText
+  fullName: Gridulator.Modules.FormatModule.FormatText

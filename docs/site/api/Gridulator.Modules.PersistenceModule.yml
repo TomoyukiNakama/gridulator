@@ -1,0 +1,539 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.PersistenceModule
+  commentId: T:Gridulator.Modules.PersistenceModule
+  id: PersistenceModule
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.PersistenceModule.InitOrder
+  - Gridulator.Modules.PersistenceModule.Name
+  - Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+  - Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  langs:
+  - csharp
+  - vb
+  name: PersistenceModule
+  nameWithType: PersistenceModule
+  fullName: Gridulator.Modules.PersistenceModule
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Saves and restores sort, filters, grouping, paging and column layout (Tabulator <code>persistence</code>) as a string.
+
+    Upstream writes to localStorage/cookies; here <xref href="Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)" data-throw-if-not-resolved="false"></xref> returns a string and <xref href="Gridulator.Modules.PersistenceModule.Restore(System.String%2cGridulator.PersistenceParts)" data-throw-if-not-resolved="false"></xref> applies one.
+
+    Where the string is kept (settings file, registry, database) is up to the application.
+  example: []
+  syntax:
+    content: 'public sealed class PersistenceModule : GridModule'
+    content.vb: Public NotInheritable Class PersistenceModule Inherits GridModule
+  inheritance:
+  - System.Object
+  - Gridulator.GridModule
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.PersistenceModule.Name
+  commentId: P:Gridulator.Modules.PersistenceModule.Name
+  id: Name
+  parent: Gridulator.Modules.PersistenceModule
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: PersistenceModule.Name
+  fullName: Gridulator.Modules.PersistenceModule.Name
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Upstream module name, e.g. "sort".
+  example: []
+  syntax:
+    content: public override string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overrides ReadOnly Property Name As String
+  overridden: Gridulator.GridModule.Name
+  overload: Gridulator.Modules.PersistenceModule.Name*
+- uid: Gridulator.Modules.PersistenceModule.InitOrder
+  commentId: P:Gridulator.Modules.PersistenceModule.InitOrder
+  id: InitOrder
+  parent: Gridulator.Modules.PersistenceModule
+  langs:
+  - csharp
+  - vb
+  name: InitOrder
+  nameWithType: PersistenceModule.InitOrder
+  fullName: Gridulator.Modules.PersistenceModule.InitOrder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Initialization order; lower runs first (Tabulator <code>moduleInitOrder</code>).
+  example: []
+  syntax:
+    content: public override int InitOrder { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Overrides ReadOnly Property InitOrder As Integer
+  overridden: Gridulator.GridModule.InitOrder
+  overload: Gridulator.Modules.PersistenceModule.InitOrder*
+- uid: Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  commentId: M:Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  id: Save(Gridulator.PersistenceParts)
+  parent: Gridulator.Modules.PersistenceModule
+  langs:
+  - csharp
+  - vb
+  name: Save(PersistenceParts)
+  nameWithType: PersistenceModule.Save(PersistenceParts)
+  fullName: Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Returns the current layout as a string (JSON) containing the requested <code class="paramref">parts</code>.
+
+    Keep it wherever suits the application and pass it to <xref href="Gridulator.Modules.PersistenceModule.Restore(System.String%2cGridulator.PersistenceParts)" data-throw-if-not-resolved="false"></xref> or <xref href="Gridulator.TableOptions.InitialState" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public string Save(PersistenceParts parts = PersistenceParts.All)
+    parameters:
+    - id: parts
+      type: Gridulator.PersistenceParts
+    return:
+      type: System.String
+    content.vb: Public Function Save(parts As PersistenceParts = PersistenceParts.All) As String
+  overload: Gridulator.Modules.PersistenceModule.Save*
+- uid: Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+  commentId: M:Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+  id: Restore(System.String,Gridulator.PersistenceParts)
+  parent: Gridulator.Modules.PersistenceModule
+  langs:
+  - csharp
+  - vb
+  name: Restore(string, PersistenceParts)
+  nameWithType: PersistenceModule.Restore(string, PersistenceParts)
+  fullName: Gridulator.Modules.PersistenceModule.Restore(string, Gridulator.PersistenceParts)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Applies a string from <xref href="Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)" data-throw-if-not-resolved="false"></xref> to the live table. Only <code class="paramref">parts</code> that the string contains are
+
+    changed. Columns that no longer exist are ignored; new columns keep their place after the saved ones.
+  example: []
+  syntax:
+    content: public void Restore(string state, PersistenceParts parts = PersistenceParts.All)
+    parameters:
+    - id: state
+      type: System.String
+    - id: parts
+      type: Gridulator.PersistenceParts
+    content.vb: Public Sub Restore(state As String, parts As PersistenceParts = PersistenceParts.All)
+  overload: Gridulator.Modules.PersistenceModule.Restore*
+  exceptions:
+  - type: System.FormatException
+    commentId: T:System.FormatException
+    description: The string is not a saved table state.
+  nameWithType.vb: PersistenceModule.Restore(String, PersistenceParts)
+  fullName.vb: Gridulator.Modules.PersistenceModule.Restore(String, Gridulator.PersistenceParts)
+  name.vb: Restore(String, PersistenceParts)
+references:
+- uid: Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  commentId: M:Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Save_Gridulator_PersistenceParts_
+  name: Save(PersistenceParts)
+  nameWithType: PersistenceModule.Save(PersistenceParts)
+  fullName: Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+  spec.csharp:
+  - uid: Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+    name: Save
+    href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Save_Gridulator_PersistenceParts_
+  - name: (
+  - uid: Gridulator.PersistenceParts
+    name: PersistenceParts
+    href: Gridulator.PersistenceParts.html
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.PersistenceModule.Save(Gridulator.PersistenceParts)
+    name: Save
+    href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Save_Gridulator_PersistenceParts_
+  - name: (
+  - uid: Gridulator.PersistenceParts
+    name: PersistenceParts
+    href: Gridulator.PersistenceParts.html
+  - name: )
+- uid: Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+  commentId: M:Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+  isExternal: true
+  href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Restore_System_String_Gridulator_PersistenceParts_
+  name: Restore(string, PersistenceParts)
+  nameWithType: PersistenceModule.Restore(string, PersistenceParts)
+  fullName: Gridulator.Modules.PersistenceModule.Restore(string, Gridulator.PersistenceParts)
+  nameWithType.vb: PersistenceModule.Restore(String, PersistenceParts)
+  fullName.vb: Gridulator.Modules.PersistenceModule.Restore(String, Gridulator.PersistenceParts)
+  name.vb: Restore(String, PersistenceParts)
+  spec.csharp:
+  - uid: Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+    name: Restore
+    href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Restore_System_String_Gridulator_PersistenceParts_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: Gridulator.PersistenceParts
+    name: PersistenceParts
+    href: Gridulator.PersistenceParts.html
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.PersistenceModule.Restore(System.String,Gridulator.PersistenceParts)
+    name: Restore
+    href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Restore_System_String_Gridulator_PersistenceParts_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: Gridulator.PersistenceParts
+    name: PersistenceParts
+    href: Gridulator.PersistenceParts.html
+  - name: )
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.GridModule
+  commentId: T:Gridulator.GridModule
+  parent: Gridulator
+  href: Gridulator.GridModule.html
+  name: GridModule
+  nameWithType: GridModule
+  fullName: Gridulator.GridModule
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.GridModule.Name
+  commentId: P:Gridulator.GridModule.Name
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_Name
+  name: Name
+  nameWithType: GridModule.Name
+  fullName: Gridulator.GridModule.Name
+- uid: Gridulator.Modules.PersistenceModule.Name*
+  commentId: Overload:Gridulator.Modules.PersistenceModule.Name
+  href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Name
+  name: Name
+  nameWithType: PersistenceModule.Name
+  fullName: Gridulator.Modules.PersistenceModule.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.GridModule.InitOrder
+  commentId: P:Gridulator.GridModule.InitOrder
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_InitOrder
+  name: InitOrder
+  nameWithType: GridModule.InitOrder
+  fullName: Gridulator.GridModule.InitOrder
+- uid: Gridulator.Modules.PersistenceModule.InitOrder*
+  commentId: Overload:Gridulator.Modules.PersistenceModule.InitOrder
+  href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_InitOrder
+  name: InitOrder
+  nameWithType: PersistenceModule.InitOrder
+  fullName: Gridulator.Modules.PersistenceModule.InitOrder
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.TableOptions.InitialState
+  commentId: P:Gridulator.TableOptions.InitialState
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_InitialState
+  name: InitialState
+  nameWithType: TableOptions.InitialState
+  fullName: Gridulator.TableOptions.InitialState
+- uid: Gridulator.Modules.PersistenceModule.Save*
+  commentId: Overload:Gridulator.Modules.PersistenceModule.Save
+  href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Save_Gridulator_PersistenceParts_
+  name: Save
+  nameWithType: PersistenceModule.Save
+  fullName: Gridulator.Modules.PersistenceModule.Save
+- uid: Gridulator.PersistenceParts
+  commentId: T:Gridulator.PersistenceParts
+  parent: Gridulator
+  href: Gridulator.PersistenceParts.html
+  name: PersistenceParts
+  nameWithType: PersistenceParts
+  fullName: Gridulator.PersistenceParts
+- uid: System.FormatException
+  commentId: T:System.FormatException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.formatexception
+  name: FormatException
+  nameWithType: FormatException
+  fullName: System.FormatException
+- uid: Gridulator.Modules.PersistenceModule.Restore*
+  commentId: Overload:Gridulator.Modules.PersistenceModule.Restore
+  href: Gridulator.Modules.PersistenceModule.html#Gridulator_Modules_PersistenceModule_Restore_System_String_Gridulator_PersistenceParts_
+  name: Restore
+  nameWithType: PersistenceModule.Restore
+  fullName: Gridulator.Modules.PersistenceModule.Restore

@@ -1,0 +1,631 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering.ProgressContent
+  commentId: T:Gridulator.Rendering.ProgressContent
+  id: ProgressContent
+  parent: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.ProgressContent.#ctor(System.Double,Gridulator.Rendering.GridColor)
+  - Gridulator.Rendering.ProgressContent.Color
+  - Gridulator.Rendering.ProgressContent.Fraction
+  - Gridulator.Rendering.ProgressContent.Legend
+  - Gridulator.Rendering.ProgressContent.LegendAlign
+  - Gridulator.Rendering.ProgressContent.LegendColor
+  - Gridulator.Rendering.ProgressContent.PlainText
+  langs:
+  - csharp
+  - vb
+  name: ProgressContent
+  nameWithType: ProgressContent
+  fullName: Gridulator.Rendering.ProgressContent
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: A horizontal progress bar (progress formatter).
+  example: []
+  syntax:
+    content: 'public sealed class ProgressContent : CellContent'
+    content.vb: Public NotInheritable Class ProgressContent Inherits CellContent
+  inheritance:
+  - System.Object
+  - Gridulator.Rendering.CellContent
+  inheritedMembers:
+  - Gridulator.Rendering.CellContent.Background
+  - Gridulator.Rendering.CellContent.Empty
+  - Gridulator.Rendering.CellContent.FromText(System.String)
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Rendering.ProgressContent.#ctor(System.Double,Gridulator.Rendering.GridColor)
+  commentId: M:Gridulator.Rendering.ProgressContent.#ctor(System.Double,Gridulator.Rendering.GridColor)
+  id: '#ctor(System.Double,Gridulator.Rendering.GridColor)'
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: ProgressContent(double, GridColor)
+  nameWithType: ProgressContent.ProgressContent(double, GridColor)
+  fullName: Gridulator.Rendering.ProgressContent.ProgressContent(double, Gridulator.Rendering.GridColor)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Creates progress content.
+  example: []
+  syntax:
+    content: public ProgressContent(double fraction, GridColor color)
+    parameters:
+    - id: fraction
+      type: System.Double
+    - id: color
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Sub New(fraction As Double, color As GridColor)
+  overload: Gridulator.Rendering.ProgressContent.#ctor*
+  nameWithType.vb: ProgressContent.New(Double, GridColor)
+  fullName.vb: Gridulator.Rendering.ProgressContent.New(Double, Gridulator.Rendering.GridColor)
+  name.vb: New(Double, GridColor)
+- uid: Gridulator.Rendering.ProgressContent.Fraction
+  commentId: P:Gridulator.Rendering.ProgressContent.Fraction
+  id: Fraction
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: Fraction
+  nameWithType: ProgressContent.Fraction
+  fullName: Gridulator.Rendering.ProgressContent.Fraction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Filled fraction, 0..1.
+  example: []
+  syntax:
+    content: public double Fraction { get; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public ReadOnly Property Fraction As Double
+  overload: Gridulator.Rendering.ProgressContent.Fraction*
+- uid: Gridulator.Rendering.ProgressContent.Color
+  commentId: P:Gridulator.Rendering.ProgressContent.Color
+  id: Color
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: Color
+  nameWithType: ProgressContent.Color
+  fullName: Gridulator.Rendering.ProgressContent.Color
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Bar color.
+  example: []
+  syntax:
+    content: public GridColor Color { get; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public ReadOnly Property Color As GridColor
+  overload: Gridulator.Rendering.ProgressContent.Color*
+- uid: Gridulator.Rendering.ProgressContent.Legend
+  commentId: P:Gridulator.Rendering.ProgressContent.Legend
+  id: Legend
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: Legend
+  nameWithType: ProgressContent.Legend
+  fullName: Gridulator.Rendering.ProgressContent.Legend
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Optional legend text.
+  example: []
+  syntax:
+    content: public string? Legend { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Legend As String
+  overload: Gridulator.Rendering.ProgressContent.Legend*
+- uid: Gridulator.Rendering.ProgressContent.LegendColor
+  commentId: P:Gridulator.Rendering.ProgressContent.LegendColor
+  id: LegendColor
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: LegendColor
+  nameWithType: ProgressContent.LegendColor
+  fullName: Gridulator.Rendering.ProgressContent.LegendColor
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Legend color.
+  example: []
+  syntax:
+    content: public GridColor? LegendColor { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{Gridulator.Rendering.GridColor}
+    content.vb: Public Property LegendColor As GridColor?
+  overload: Gridulator.Rendering.ProgressContent.LegendColor*
+- uid: Gridulator.Rendering.ProgressContent.LegendAlign
+  commentId: P:Gridulator.Rendering.ProgressContent.LegendAlign
+  id: LegendAlign
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: LegendAlign
+  nameWithType: ProgressContent.LegendAlign
+  fullName: Gridulator.Rendering.ProgressContent.LegendAlign
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Legend alignment.
+  example: []
+  syntax:
+    content: public HorizontalAlign LegendAlign { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.HorizontalAlign
+    content.vb: Public Property LegendAlign As HorizontalAlign
+  overload: Gridulator.Rendering.ProgressContent.LegendAlign*
+- uid: Gridulator.Rendering.ProgressContent.PlainText
+  commentId: P:Gridulator.Rendering.ProgressContent.PlainText
+  id: PlainText
+  parent: Gridulator.Rendering.ProgressContent
+  langs:
+  - csharp
+  - vb
+  name: PlainText
+  nameWithType: ProgressContent.PlainText
+  fullName: Gridulator.Rendering.ProgressContent.PlainText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Plain text used for clipboard/export/tooltips and accessibility.
+  example: []
+  syntax:
+    content: public override string PlainText { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overrides ReadOnly Property PlainText As String
+  overridden: Gridulator.Rendering.CellContent.PlainText
+  overload: Gridulator.Rendering.ProgressContent.PlainText*
+references:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.Rendering.CellContent
+  commentId: T:Gridulator.Rendering.CellContent
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.CellContent.html
+  name: CellContent
+  nameWithType: CellContent
+  fullName: Gridulator.Rendering.CellContent
+- uid: Gridulator.Rendering.CellContent.Background
+  commentId: P:Gridulator.Rendering.CellContent.Background
+  parent: Gridulator.Rendering.CellContent
+  href: Gridulator.Rendering.CellContent.html#Gridulator_Rendering_CellContent_Background
+  name: Background
+  nameWithType: CellContent.Background
+  fullName: Gridulator.Rendering.CellContent.Background
+- uid: Gridulator.Rendering.CellContent.Empty
+  commentId: P:Gridulator.Rendering.CellContent.Empty
+  parent: Gridulator.Rendering.CellContent
+  href: Gridulator.Rendering.CellContent.html#Gridulator_Rendering_CellContent_Empty
+  name: Empty
+  nameWithType: CellContent.Empty
+  fullName: Gridulator.Rendering.CellContent.Empty
+- uid: Gridulator.Rendering.CellContent.FromText(System.String)
+  commentId: M:Gridulator.Rendering.CellContent.FromText(System.String)
+  parent: Gridulator.Rendering.CellContent
+  isExternal: true
+  href: Gridulator.Rendering.CellContent.html#Gridulator_Rendering_CellContent_FromText_System_String_
+  name: FromText(string)
+  nameWithType: CellContent.FromText(string)
+  fullName: Gridulator.Rendering.CellContent.FromText(string)
+  nameWithType.vb: CellContent.FromText(String)
+  fullName.vb: Gridulator.Rendering.CellContent.FromText(String)
+  name.vb: FromText(String)
+  spec.csharp:
+  - uid: Gridulator.Rendering.CellContent.FromText(System.String)
+    name: FromText
+    href: Gridulator.Rendering.CellContent.html#Gridulator_Rendering_CellContent_FromText_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Rendering.CellContent.FromText(System.String)
+    name: FromText
+    href: Gridulator.Rendering.CellContent.html#Gridulator_Rendering_CellContent_FromText_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Rendering.ProgressContent.#ctor*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.#ctor
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent__ctor_System_Double_Gridulator_Rendering_GridColor_
+  name: ProgressContent
+  nameWithType: ProgressContent.ProgressContent
+  fullName: Gridulator.Rendering.ProgressContent.ProgressContent
+  nameWithType.vb: ProgressContent.New
+  fullName.vb: Gridulator.Rendering.ProgressContent.New
+  name.vb: New
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: Gridulator.Rendering.GridColor
+  commentId: T:Gridulator.Rendering.GridColor
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridColor.html
+  name: GridColor
+  nameWithType: GridColor
+  fullName: Gridulator.Rendering.GridColor
+- uid: Gridulator.Rendering.ProgressContent.Fraction*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.Fraction
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent_Fraction
+  name: Fraction
+  nameWithType: ProgressContent.Fraction
+  fullName: Gridulator.Rendering.ProgressContent.Fraction
+- uid: Gridulator.Rendering.ProgressContent.Color*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.Color
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent_Color
+  name: Color
+  nameWithType: ProgressContent.Color
+  fullName: Gridulator.Rendering.ProgressContent.Color
+- uid: Gridulator.Rendering.ProgressContent.Legend*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.Legend
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent_Legend
+  name: Legend
+  nameWithType: ProgressContent.Legend
+  fullName: Gridulator.Rendering.ProgressContent.Legend
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Rendering.ProgressContent.LegendColor*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.LegendColor
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent_LegendColor
+  name: LegendColor
+  nameWithType: ProgressContent.LegendColor
+  fullName: Gridulator.Rendering.ProgressContent.LegendColor
+- uid: System.Nullable{Gridulator.Rendering.GridColor}
+  commentId: T:System.Nullable{Gridulator.Rendering.GridColor}
+  parent: System
+  definition: System.Nullable`1
+  href: Gridulator.Rendering.GridColor.html
+  name: GridColor?
+  nameWithType: GridColor?
+  fullName: Gridulator.Rendering.GridColor?
+  spec.csharp:
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    href: Gridulator.Rendering.GridColor.html
+  - name: '?'
+  spec.vb:
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    href: Gridulator.Rendering.GridColor.html
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.Rendering.ProgressContent.LegendAlign*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.LegendAlign
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent_LegendAlign
+  name: LegendAlign
+  nameWithType: ProgressContent.LegendAlign
+  fullName: Gridulator.Rendering.ProgressContent.LegendAlign
+- uid: Gridulator.HorizontalAlign
+  commentId: T:Gridulator.HorizontalAlign
+  parent: Gridulator
+  href: Gridulator.HorizontalAlign.html
+  name: HorizontalAlign
+  nameWithType: HorizontalAlign
+  fullName: Gridulator.HorizontalAlign
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Rendering.CellContent.PlainText
+  commentId: P:Gridulator.Rendering.CellContent.PlainText
+  parent: Gridulator.Rendering.CellContent
+  href: Gridulator.Rendering.CellContent.html#Gridulator_Rendering_CellContent_PlainText
+  name: PlainText
+  nameWithType: CellContent.PlainText
+  fullName: Gridulator.Rendering.CellContent.PlainText
+- uid: Gridulator.Rendering.ProgressContent.PlainText*
+  commentId: Overload:Gridulator.Rendering.ProgressContent.PlainText
+  href: Gridulator.Rendering.ProgressContent.html#Gridulator_Rendering_ProgressContent_PlainText
+  name: PlainText
+  nameWithType: ProgressContent.PlainText
+  fullName: Gridulator.Rendering.ProgressContent.PlainText

@@ -1,0 +1,58 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.EditableFunc
+  commentId: T:Gridulator.EditableFunc
+  id: EditableFunc
+  parent: Gridulator
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: EditableFunc
+  nameWithType: EditableFunc
+  fullName: Gridulator.EditableFunc
+  type: Delegate
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Decides whether a cell is editable (Tabulator <code>editable: function(cell)</code>).'
+  example: []
+  syntax:
+    content: public delegate bool EditableFunc(Cell cell)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    return:
+      type: System.Boolean
+    content.vb: Public Delegate Function EditableFunc(cell As Cell) As Boolean
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

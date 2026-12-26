@@ -1,0 +1,343 @@
+### YamlMime:TableOfContent
+items:
+- uid: Gridulator
+  name: Gridulator
+  type: Namespace
+  items:
+  - uid: Gridulator.AddRowPosition
+    name: AddRowPosition
+    type: Enum
+  - uid: Gridulator.CalcFunc
+    name: CalcFunc
+    type: Delegate
+  - uid: Gridulator.CalcRow
+    name: CalcRow
+    type: Class
+  - uid: Gridulator.Cell
+    name: Cell
+    type: Class
+  - uid: Gridulator.CellChangeSource
+    name: CellChangeSource
+    type: Enum
+  - uid: Gridulator.CellEventArgs
+    name: CellEventArgs
+    type: Class
+  - uid: Gridulator.CellValueChangedEventArgs
+    name: CellValueChangedEventArgs
+    type: Class
+  - uid: Gridulator.Column
+    name: Column
+    type: Class
+  - uid: Gridulator.ColumnCalcsMode
+    name: ColumnCalcsMode
+    type: Enum
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    type: Class
+  - uid: Gridulator.ColumnEventArgs
+    name: ColumnEventArgs
+    type: Class
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    type: Struct
+  - uid: Gridulator.DataFilteredEventArgs
+    name: DataFilteredEventArgs
+    type: Class
+  - uid: Gridulator.DataSortedEventArgs
+    name: DataSortedEventArgs
+    type: Class
+  - uid: Gridulator.DisplayRow
+    name: DisplayRow
+    type: Class
+  - uid: Gridulator.DisplayRowKind
+    name: DisplayRowKind
+    type: Enum
+  - uid: Gridulator.EditableFunc
+    name: EditableFunc
+    type: Delegate
+  - uid: Gridulator.EditTrigger
+    name: EditTrigger
+    type: Enum
+  - uid: Gridulator.FilterFunc
+    name: FilterFunc
+    type: Delegate
+  - uid: Gridulator.FilterSpec
+    name: FilterSpec
+    type: Class
+  - uid: Gridulator.FormatterFunc
+    name: FormatterFunc
+    type: Delegate
+  - uid: Gridulator.FrozenSide
+    name: FrozenSide
+    type: Enum
+  - uid: Gridulator.GridComponent
+    name: GridComponent
+    type: Class
+  - uid: Gridulator.GridComponentEventArgs
+    name: GridComponentEventArgs
+    type: Class
+  - uid: Gridulator.GridComponentKind
+    name: GridComponentKind
+    type: Enum
+  - uid: Gridulator.GridMenuItem
+    name: GridMenuItem
+    type: Class
+  - uid: Gridulator.GridModule
+    name: GridModule
+    type: Class
+  - uid: Gridulator.GridTable
+    name: GridTable
+    type: Class
+  - uid: Gridulator.GroupEventArgs
+    name: GroupEventArgs
+    type: Class
+  - uid: Gridulator.GroupHeaderFunc
+    name: GroupHeaderFunc
+    type: Delegate
+  - uid: Gridulator.GroupRow
+    name: GroupRow
+    type: Class
+  - uid: Gridulator.HorizontalAlign
+    name: HorizontalAlign
+    type: Enum
+  - uid: Gridulator.LayoutMode
+    name: LayoutMode
+    type: Enum
+  - uid: Gridulator.MutatorFunc
+    name: MutatorFunc
+    type: Delegate
+  - uid: Gridulator.PersistenceParts
+    name: PersistenceParts
+    type: Enum
+  - uid: Gridulator.ResponsiveLayoutMode
+    name: ResponsiveLayoutMode
+    type: Enum
+  - uid: Gridulator.Row
+    name: Row
+    type: Class
+  - uid: Gridulator.RowEventArgs
+    name: RowEventArgs
+    type: Class
+  - uid: Gridulator.RowFilterFunc
+    name: RowFilterFunc
+    type: Delegate
+  - uid: Gridulator.RowRange
+    name: RowRange
+    type: Enum
+  - uid: Gridulator.RowSelectionChangedEventArgs
+    name: RowSelectionChangedEventArgs
+    type: Class
+  - uid: Gridulator.SortDirection
+    name: SortDirection
+    type: Enum
+  - uid: Gridulator.SorterFunc
+    name: SorterFunc
+    type: Delegate
+  - uid: Gridulator.SortSpec
+    name: SortSpec
+    type: Class
+  - uid: Gridulator.TableOptions
+    name: TableOptions
+    type: Class
+  - uid: Gridulator.ValidationFailedEventArgs
+    name: ValidationFailedEventArgs
+    type: Class
+  - uid: Gridulator.ValidatorFunc
+    name: ValidatorFunc
+    type: Delegate
+  - uid: Gridulator.VerticalAlign
+    name: VerticalAlign
+    type: Enum
+- uid: Gridulator.Avalonia
+  name: Gridulator.Avalonia
+  type: Namespace
+  items:
+  - uid: Gridulator.Avalonia.GridControl
+    name: GridControl
+    type: Class
+- uid: Gridulator.Avalonia.Primitives
+  name: Gridulator.Avalonia.Primitives
+  type: Namespace
+  items:
+  - uid: Gridulator.Avalonia.Primitives.GridSurface
+    name: GridSurface
+    type: Class
+- uid: Gridulator.Data
+  name: Gridulator.Data
+  type: Namespace
+  items:
+  - uid: Gridulator.Data.ParamBag
+    name: ParamBag
+    type: Class
+- uid: Gridulator.Input
+  name: Gridulator.Input
+  type: Namespace
+  items:
+  - uid: Gridulator.Input.CellClickEventArgs
+    name: CellClickEventArgs
+    type: Class
+  - uid: Gridulator.Input.FocusedCellChangedEventArgs
+    name: FocusedCellChangedEventArgs
+    type: Class
+  - uid: Gridulator.Input.HeaderClickEventArgs
+    name: HeaderClickEventArgs
+    type: Class
+  - uid: Gridulator.Input.KeyModifiers
+    name: KeyModifiers
+    type: Enum
+  - uid: Gridulator.Input.RowClickEventArgs
+    name: RowClickEventArgs
+    type: Class
+- uid: Gridulator.Modules
+  name: Gridulator.Modules
+  type: Namespace
+  items:
+  - uid: Gridulator.Modules.CellRange
+    name: CellRange
+    type: Class
+  - uid: Gridulator.Modules.CellRangeEventArgs
+    name: CellRangeEventArgs
+    type: Class
+  - uid: Gridulator.Modules.ClipboardModule
+    name: ClipboardModule
+    type: Class
+  - uid: Gridulator.Modules.ColumnCalcsModule
+    name: ColumnCalcsModule
+    type: Class
+  - uid: Gridulator.Modules.DataTreeModule
+    name: DataTreeModule
+    type: Class
+  - uid: Gridulator.Modules.EditModule
+    name: EditModule
+    type: Class
+  - uid: Gridulator.Modules.ExportCell
+    name: ExportCell
+    type: Class
+  - uid: Gridulator.Modules.ExportModule
+    name: ExportModule
+    type: Class
+  - uid: Gridulator.Modules.ExportOptions
+    name: ExportOptions
+    type: Class
+  - uid: Gridulator.Modules.ExportRow
+    name: ExportRow
+    type: Class
+  - uid: Gridulator.Modules.ExportRowKind
+    name: ExportRowKind
+    type: Enum
+  - uid: Gridulator.Modules.ExportRowRange
+    name: ExportRowRange
+    type: Enum
+  - uid: Gridulator.Modules.FilterModule
+    name: FilterModule
+    type: Class
+  - uid: Gridulator.Modules.FormatModule
+    name: FormatModule
+    type: Class
+  - uid: Gridulator.Modules.FrozenRowsModule
+    name: FrozenRowsModule
+    type: Class
+  - uid: Gridulator.Modules.GroupRowsModule
+    name: GroupRowsModule
+    type: Class
+  - uid: Gridulator.Modules.HistoryModule
+    name: HistoryModule
+    type: Class
+  - uid: Gridulator.Modules.ImportModule
+    name: ImportModule
+    type: Class
+  - uid: Gridulator.Modules.LocalizeModule
+    name: LocalizeModule
+    type: Class
+  - uid: Gridulator.Modules.MutatorModule
+    name: MutatorModule
+    type: Class
+  - uid: Gridulator.Modules.PageModule
+    name: PageModule
+    type: Class
+  - uid: Gridulator.Modules.PersistenceModule
+    name: PersistenceModule
+    type: Class
+  - uid: Gridulator.Modules.SelectRangeModule
+    name: SelectRangeModule
+    type: Class
+  - uid: Gridulator.Modules.SelectRowModule
+    name: SelectRowModule
+    type: Class
+  - uid: Gridulator.Modules.SortModule
+    name: SortModule
+    type: Class
+  - uid: Gridulator.Modules.ValidateModule
+    name: ValidateModule
+    type: Class
+- uid: Gridulator.Rendering
+  name: Gridulator.Rendering
+  type: Namespace
+  items:
+  - uid: Gridulator.Rendering.CellContent
+    name: CellContent
+    type: Class
+  - uid: Gridulator.Rendering.CheckboxContent
+    name: CheckboxContent
+    type: Class
+  - uid: Gridulator.Rendering.GlyphContent
+    name: GlyphContent
+    type: Class
+  - uid: Gridulator.Rendering.GlyphKind
+    name: GlyphKind
+    type: Enum
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    type: Struct
+  - uid: Gridulator.Rendering.GridFont
+    name: GridFont
+    type: Class
+  - uid: Gridulator.Rendering.GridTheme
+    name: GridTheme
+    type: Class
+  - uid: Gridulator.Rendering.ImageContent
+    name: ImageContent
+    type: Class
+  - uid: Gridulator.Rendering.ProgressContent
+    name: ProgressContent
+    type: Class
+  - uid: Gridulator.Rendering.ScrollPosition
+    name: ScrollPosition
+    type: Enum
+  - uid: Gridulator.Rendering.StarContent
+    name: StarContent
+    type: Class
+  - uid: Gridulator.Rendering.TextContent
+    name: TextContent
+    type: Class
+  - uid: Gridulator.Rendering.TickCrossContent
+    name: TickCrossContent
+    type: Class
+  - uid: Gridulator.Rendering.ToggleContent
+    name: ToggleContent
+    type: Class
+  - uid: Gridulator.Rendering.TrafficLightContent
+    name: TrafficLightContent
+    type: Class
+- uid: Gridulator.WinForms
+  name: Gridulator.WinForms
+  type: Namespace
+  items:
+  - uid: Gridulator.WinForms.GridControl
+    name: GridControl
+    type: Class
+- uid: Gridulator.Wpf
+  name: Gridulator.Wpf
+  type: Namespace
+  items:
+  - uid: Gridulator.Wpf.GridControl
+    name: GridControl
+    type: Class
+- uid: Gridulator.Wpf.Primitives
+  name: Gridulator.Wpf.Primitives
+  type: Namespace
+  items:
+  - uid: Gridulator.Wpf.Primitives.GridSurface
+    name: GridSurface
+    type: Class
+memberLayout: SamePage

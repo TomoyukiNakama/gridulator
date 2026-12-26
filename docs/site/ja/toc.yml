@@ -68,5 +68,13 @@
       href: features/events.md
     - name: メニューとポップアップ
       href: features/menus.md
+- name: 逆引き
+  href: howto.md
+- name: トラブルシューティング
+  href: troubleshooting.md
+- name: Tabulator との違い
+  href: tabulator.md
+- name: API リファレンス（英語）
+  href: ../api/
 - name: English
   href: ../index.md

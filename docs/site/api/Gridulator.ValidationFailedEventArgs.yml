@@ -1,0 +1,511 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.ValidationFailedEventArgs
+  commentId: T:Gridulator.ValidationFailedEventArgs
+  id: ValidationFailedEventArgs
+  parent: Gridulator
+  children:
+  - Gridulator.ValidationFailedEventArgs.#ctor(Gridulator.Cell,System.Object,System.Collections.Generic.IReadOnlyList{System.String})
+  - Gridulator.ValidationFailedEventArgs.Cell
+  - Gridulator.ValidationFailedEventArgs.Errors
+  - Gridulator.ValidationFailedEventArgs.Value
+  langs:
+  - csharp
+  - vb
+  name: ValidationFailedEventArgs
+  nameWithType: ValidationFailedEventArgs
+  fullName: Gridulator.ValidationFailedEventArgs
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Arguments for <xref href="Gridulator.GridTable.ValidationFailed" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: 'public sealed class ValidationFailedEventArgs : EventArgs'
+    content.vb: Public NotInheritable Class ValidationFailedEventArgs Inherits EventArgs
+  inheritance:
+  - System.Object
+  - System.EventArgs
+  inheritedMembers:
+  - System.EventArgs.Empty
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.ValidationFailedEventArgs.#ctor(Gridulator.Cell,System.Object,System.Collections.Generic.IReadOnlyList{System.String})
+  commentId: M:Gridulator.ValidationFailedEventArgs.#ctor(Gridulator.Cell,System.Object,System.Collections.Generic.IReadOnlyList{System.String})
+  id: '#ctor(Gridulator.Cell,System.Object,System.Collections.Generic.IReadOnlyList{System.String})'
+  parent: Gridulator.ValidationFailedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: ValidationFailedEventArgs(Cell, object?, IReadOnlyList<string>)
+  nameWithType: ValidationFailedEventArgs.ValidationFailedEventArgs(Cell, object?, IReadOnlyList<string>)
+  fullName: Gridulator.ValidationFailedEventArgs.ValidationFailedEventArgs(Gridulator.Cell, object?, System.Collections.Generic.IReadOnlyList<string>)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates the arguments.
+  example: []
+  syntax:
+    content: public ValidationFailedEventArgs(Cell cell, object? value, IReadOnlyList<string> errors)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    - id: value
+      type: System.Object
+    - id: errors
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Sub New(cell As Cell, value As Object, errors As IReadOnlyList(Of String))
+  overload: Gridulator.ValidationFailedEventArgs.#ctor*
+  nameWithType.vb: ValidationFailedEventArgs.New(Cell, Object, IReadOnlyList(Of String))
+  fullName.vb: Gridulator.ValidationFailedEventArgs.New(Gridulator.Cell, Object, System.Collections.Generic.IReadOnlyList(Of String))
+  name.vb: New(Cell, Object, IReadOnlyList(Of String))
+- uid: Gridulator.ValidationFailedEventArgs.Cell
+  commentId: P:Gridulator.ValidationFailedEventArgs.Cell
+  id: Cell
+  parent: Gridulator.ValidationFailedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Cell
+  nameWithType: ValidationFailedEventArgs.Cell
+  fullName: Gridulator.ValidationFailedEventArgs.Cell
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The cell.
+  example: []
+  syntax:
+    content: public Cell Cell { get; }
+    parameters: []
+    return:
+      type: Gridulator.Cell
+    content.vb: Public ReadOnly Property Cell As Cell
+  overload: Gridulator.ValidationFailedEventArgs.Cell*
+- uid: Gridulator.ValidationFailedEventArgs.Value
+  commentId: P:Gridulator.ValidationFailedEventArgs.Value
+  id: Value
+  parent: Gridulator.ValidationFailedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Value
+  nameWithType: ValidationFailedEventArgs.Value
+  fullName: Gridulator.ValidationFailedEventArgs.Value
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The rejected value.
+  example: []
+  syntax:
+    content: public object? Value { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public ReadOnly Property Value As Object
+  overload: Gridulator.ValidationFailedEventArgs.Value*
+- uid: Gridulator.ValidationFailedEventArgs.Errors
+  commentId: P:Gridulator.ValidationFailedEventArgs.Errors
+  id: Errors
+  parent: Gridulator.ValidationFailedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Errors
+  nameWithType: ValidationFailedEventArgs.Errors
+  fullName: Gridulator.ValidationFailedEventArgs.Errors
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Names of failed validators.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> Errors { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public ReadOnly Property Errors As IReadOnlyList(Of String)
+  overload: Gridulator.ValidationFailedEventArgs.Errors*
+references:
+- uid: Gridulator.GridTable.ValidationFailed
+  commentId: E:Gridulator.GridTable.ValidationFailed
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ValidationFailed
+  name: ValidationFailed
+  nameWithType: GridTable.ValidationFailed
+  fullName: Gridulator.GridTable.ValidationFailed
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.EventArgs
+  commentId: T:System.EventArgs
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventargs
+  name: EventArgs
+  nameWithType: EventArgs
+  fullName: System.EventArgs
+- uid: System.EventArgs.Empty
+  commentId: F:System.EventArgs.Empty
+  parent: System.EventArgs
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventargs.empty
+  name: Empty
+  nameWithType: EventArgs.Empty
+  fullName: System.EventArgs.Empty
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.ValidationFailedEventArgs.#ctor*
+  commentId: Overload:Gridulator.ValidationFailedEventArgs.#ctor
+  href: Gridulator.ValidationFailedEventArgs.html#Gridulator_ValidationFailedEventArgs__ctor_Gridulator_Cell_System_Object_System_Collections_Generic_IReadOnlyList_System_String__
+  name: ValidationFailedEventArgs
+  nameWithType: ValidationFailedEventArgs.ValidationFailedEventArgs
+  fullName: Gridulator.ValidationFailedEventArgs.ValidationFailedEventArgs
+  nameWithType.vb: ValidationFailedEventArgs.New
+  fullName.vb: Gridulator.ValidationFailedEventArgs.New
+  name.vb: New
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.ValidationFailedEventArgs.Cell*
+  commentId: Overload:Gridulator.ValidationFailedEventArgs.Cell
+  href: Gridulator.ValidationFailedEventArgs.html#Gridulator_ValidationFailedEventArgs_Cell
+  name: Cell
+  nameWithType: ValidationFailedEventArgs.Cell
+  fullName: Gridulator.ValidationFailedEventArgs.Cell
+- uid: Gridulator.ValidationFailedEventArgs.Value*
+  commentId: Overload:Gridulator.ValidationFailedEventArgs.Value
+  href: Gridulator.ValidationFailedEventArgs.html#Gridulator_ValidationFailedEventArgs_Value
+  name: Value
+  nameWithType: ValidationFailedEventArgs.Value
+  fullName: Gridulator.ValidationFailedEventArgs.Value
+- uid: Gridulator.ValidationFailedEventArgs.Errors*
+  commentId: Overload:Gridulator.ValidationFailedEventArgs.Errors
+  href: Gridulator.ValidationFailedEventArgs.html#Gridulator_ValidationFailedEventArgs_Errors
+  name: Errors
+  nameWithType: ValidationFailedEventArgs.Errors
+  fullName: Gridulator.ValidationFailedEventArgs.Errors

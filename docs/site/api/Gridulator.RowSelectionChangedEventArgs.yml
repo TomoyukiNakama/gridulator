@@ -1,0 +1,502 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.RowSelectionChangedEventArgs
+  commentId: T:Gridulator.RowSelectionChangedEventArgs
+  id: RowSelectionChangedEventArgs
+  parent: Gridulator
+  children:
+  - Gridulator.RowSelectionChangedEventArgs.#ctor(System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row})
+  - Gridulator.RowSelectionChangedEventArgs.Added
+  - Gridulator.RowSelectionChangedEventArgs.Removed
+  - Gridulator.RowSelectionChangedEventArgs.Selected
+  langs:
+  - csharp
+  - vb
+  name: RowSelectionChangedEventArgs
+  nameWithType: RowSelectionChangedEventArgs
+  fullName: Gridulator.RowSelectionChangedEventArgs
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Arguments for <xref href="Gridulator.GridTable.RowSelectionChanged" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: 'public sealed class RowSelectionChangedEventArgs : EventArgs'
+    content.vb: Public NotInheritable Class RowSelectionChangedEventArgs Inherits EventArgs
+  inheritance:
+  - System.Object
+  - System.EventArgs
+  inheritedMembers:
+  - System.EventArgs.Empty
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.RowSelectionChangedEventArgs.#ctor(System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row})
+  commentId: M:Gridulator.RowSelectionChangedEventArgs.#ctor(System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row})
+  id: '#ctor(System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row},System.Collections.Generic.IReadOnlyList{Gridulator.Row})'
+  parent: Gridulator.RowSelectionChangedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: RowSelectionChangedEventArgs(IReadOnlyList<Row>, IReadOnlyList<Row>, IReadOnlyList<Row>)
+  nameWithType: RowSelectionChangedEventArgs.RowSelectionChangedEventArgs(IReadOnlyList<Row>, IReadOnlyList<Row>, IReadOnlyList<Row>)
+  fullName: Gridulator.RowSelectionChangedEventArgs.RowSelectionChangedEventArgs(System.Collections.Generic.IReadOnlyList<Gridulator.Row>, System.Collections.Generic.IReadOnlyList<Gridulator.Row>, System.Collections.Generic.IReadOnlyList<Gridulator.Row>)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates the arguments.
+  example: []
+  syntax:
+    content: public RowSelectionChangedEventArgs(IReadOnlyList<Row> selected, IReadOnlyList<Row> added, IReadOnlyList<Row> removed)
+    parameters:
+    - id: selected
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    - id: added
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    - id: removed
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Sub New(selected As IReadOnlyList(Of Row), added As IReadOnlyList(Of Row), removed As IReadOnlyList(Of Row))
+  overload: Gridulator.RowSelectionChangedEventArgs.#ctor*
+  nameWithType.vb: RowSelectionChangedEventArgs.New(IReadOnlyList(Of Row), IReadOnlyList(Of Row), IReadOnlyList(Of Row))
+  fullName.vb: Gridulator.RowSelectionChangedEventArgs.New(System.Collections.Generic.IReadOnlyList(Of Gridulator.Row), System.Collections.Generic.IReadOnlyList(Of Gridulator.Row), System.Collections.Generic.IReadOnlyList(Of Gridulator.Row))
+  name.vb: New(IReadOnlyList(Of Row), IReadOnlyList(Of Row), IReadOnlyList(Of Row))
+- uid: Gridulator.RowSelectionChangedEventArgs.Selected
+  commentId: P:Gridulator.RowSelectionChangedEventArgs.Selected
+  id: Selected
+  parent: Gridulator.RowSelectionChangedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Selected
+  nameWithType: RowSelectionChangedEventArgs.Selected
+  fullName: Gridulator.RowSelectionChangedEventArgs.Selected
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: All selected rows.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> Selected { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public ReadOnly Property Selected As IReadOnlyList(Of Row)
+  overload: Gridulator.RowSelectionChangedEventArgs.Selected*
+- uid: Gridulator.RowSelectionChangedEventArgs.Added
+  commentId: P:Gridulator.RowSelectionChangedEventArgs.Added
+  id: Added
+  parent: Gridulator.RowSelectionChangedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Added
+  nameWithType: RowSelectionChangedEventArgs.Added
+  fullName: Gridulator.RowSelectionChangedEventArgs.Added
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Rows newly selected.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> Added { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public ReadOnly Property Added As IReadOnlyList(Of Row)
+  overload: Gridulator.RowSelectionChangedEventArgs.Added*
+- uid: Gridulator.RowSelectionChangedEventArgs.Removed
+  commentId: P:Gridulator.RowSelectionChangedEventArgs.Removed
+  id: Removed
+  parent: Gridulator.RowSelectionChangedEventArgs
+  langs:
+  - csharp
+  - vb
+  name: Removed
+  nameWithType: RowSelectionChangedEventArgs.Removed
+  fullName: Gridulator.RowSelectionChangedEventArgs.Removed
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Rows newly deselected.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> Removed { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public ReadOnly Property Removed As IReadOnlyList(Of Row)
+  overload: Gridulator.RowSelectionChangedEventArgs.Removed*
+references:
+- uid: Gridulator.GridTable.RowSelectionChanged
+  commentId: E:Gridulator.GridTable.RowSelectionChanged
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RowSelectionChanged
+  name: RowSelectionChanged
+  nameWithType: GridTable.RowSelectionChanged
+  fullName: Gridulator.GridTable.RowSelectionChanged
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.EventArgs
+  commentId: T:System.EventArgs
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventargs
+  name: EventArgs
+  nameWithType: EventArgs
+  fullName: System.EventArgs
+- uid: System.EventArgs.Empty
+  commentId: F:System.EventArgs.Empty
+  parent: System.EventArgs
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventargs.empty
+  name: Empty
+  nameWithType: EventArgs.Empty
+  fullName: System.EventArgs.Empty
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.RowSelectionChangedEventArgs.#ctor*
+  commentId: Overload:Gridulator.RowSelectionChangedEventArgs.#ctor
+  href: Gridulator.RowSelectionChangedEventArgs.html#Gridulator_RowSelectionChangedEventArgs__ctor_System_Collections_Generic_IReadOnlyList_Gridulator_Row__System_Collections_Generic_IReadOnlyList_Gridulator_Row__System_Collections_Generic_IReadOnlyList_Gridulator_Row__
+  name: RowSelectionChangedEventArgs
+  nameWithType: RowSelectionChangedEventArgs.RowSelectionChangedEventArgs
+  fullName: Gridulator.RowSelectionChangedEventArgs.RowSelectionChangedEventArgs
+  nameWithType.vb: RowSelectionChangedEventArgs.New
+  fullName.vb: Gridulator.RowSelectionChangedEventArgs.New
+  name.vb: New
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Row>
+  nameWithType: IReadOnlyList<Row>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Row>
+  nameWithType.vb: IReadOnlyList(Of Row)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Row)
+  name.vb: IReadOnlyList(Of Row)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.RowSelectionChangedEventArgs.Selected*
+  commentId: Overload:Gridulator.RowSelectionChangedEventArgs.Selected
+  href: Gridulator.RowSelectionChangedEventArgs.html#Gridulator_RowSelectionChangedEventArgs_Selected
+  name: Selected
+  nameWithType: RowSelectionChangedEventArgs.Selected
+  fullName: Gridulator.RowSelectionChangedEventArgs.Selected
+- uid: Gridulator.RowSelectionChangedEventArgs.Added*
+  commentId: Overload:Gridulator.RowSelectionChangedEventArgs.Added
+  href: Gridulator.RowSelectionChangedEventArgs.html#Gridulator_RowSelectionChangedEventArgs_Added
+  name: Added
+  nameWithType: RowSelectionChangedEventArgs.Added
+  fullName: Gridulator.RowSelectionChangedEventArgs.Added
+- uid: Gridulator.RowSelectionChangedEventArgs.Removed*
+  commentId: Overload:Gridulator.RowSelectionChangedEventArgs.Removed
+  href: Gridulator.RowSelectionChangedEventArgs.html#Gridulator_RowSelectionChangedEventArgs_Removed
+  name: Removed
+  nameWithType: RowSelectionChangedEventArgs.Removed
+  fullName: Gridulator.RowSelectionChangedEventArgs.Removed

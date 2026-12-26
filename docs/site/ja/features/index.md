@@ -54,10 +54,7 @@
 作った設定は、コントロールの `Load` に渡して表を作ります。
 `Load` は、表の本体（`GridTable`）を返します。並べ替えや絞り込みなどの操作は、この `GridTable` に対して行います。
 
-```csharp
-// WinForms / WPF / Avalonia で共通
-GridTable table = grid.Load(options);
-```
+[!code-csharp[](../../../../samples/Docs/Gridulator.Docs.Wpf/Features/RowsFeatureWindow.cs#load)]
 
 `TableOptions.Data` には、表示するデータを入れます。
 WPF と Avalonia の `ItemsSource`、WinForms の `DataSource` を使う場合は、`Data` は空のままでかまいません。

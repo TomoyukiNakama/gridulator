@@ -1,0 +1,73 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.ValidatorFunc
+  commentId: T:Gridulator.ValidatorFunc
+  id: ValidatorFunc
+  parent: Gridulator
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: ValidatorFunc
+  nameWithType: ValidatorFunc
+  fullName: Gridulator.ValidatorFunc
+  type: Delegate
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Custom validator (Tabulator <code>validator: {type: function(cell, value, parameters)}</code>).'
+  example: []
+  syntax:
+    content: public delegate bool ValidatorFunc(Cell cell, object? value, object? parameter)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    - id: value
+      type: System.Object
+    - id: parameter
+      type: System.Object
+    return:
+      type: System.Boolean
+    content.vb: Public Delegate Function ValidatorFunc(cell As Cell, value As Object, parameter As Object) As Boolean
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System

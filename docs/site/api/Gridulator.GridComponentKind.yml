@@ -1,0 +1,126 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.GridComponentKind
+  commentId: T:Gridulator.GridComponentKind
+  id: GridComponentKind
+  parent: Gridulator
+  children:
+  - Gridulator.GridComponentKind.Cell
+  - Gridulator.GridComponentKind.Column
+  - Gridulator.GridComponentKind.Group
+  - Gridulator.GridComponentKind.Row
+  langs:
+  - csharp
+  - vb
+  name: GridComponentKind
+  nameWithType: GridComponentKind
+  fullName: Gridulator.GridComponentKind
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: What a <xref href="Gridulator.GridComponent" data-throw-if-not-resolved="false"></xref> refers to.
+  example: []
+  syntax:
+    content: public enum GridComponentKind
+    content.vb: Public Enum GridComponentKind
+- uid: Gridulator.GridComponentKind.Cell
+  commentId: F:Gridulator.GridComponentKind.Cell
+  id: Cell
+  parent: Gridulator.GridComponentKind
+  langs:
+  - csharp
+  - vb
+  name: Cell
+  nameWithType: GridComponentKind.Cell
+  fullName: Gridulator.GridComponentKind.Cell
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A cell (column menus <code>contextMenu</code>, <code>clickMenu</code>, <code>dblClickMenu</code>).
+  example: []
+  syntax:
+    content: Cell = 0
+    return:
+      type: Gridulator.GridComponentKind
+- uid: Gridulator.GridComponentKind.Row
+  commentId: F:Gridulator.GridComponentKind.Row
+  id: Row
+  parent: Gridulator.GridComponentKind
+  langs:
+  - csharp
+  - vb
+  name: Row
+  nameWithType: GridComponentKind.Row
+  fullName: Gridulator.GridComponentKind.Row
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A data row (<code>rowContextMenu</code>, <code>rowClickMenu</code>, <code>rowDblClickMenu</code>).
+  example: []
+  syntax:
+    content: Row = 1
+    return:
+      type: Gridulator.GridComponentKind
+- uid: Gridulator.GridComponentKind.Column
+  commentId: F:Gridulator.GridComponentKind.Column
+  id: Column
+  parent: Gridulator.GridComponentKind
+  langs:
+  - csharp
+  - vb
+  name: Column
+  nameWithType: GridComponentKind.Column
+  fullName: Gridulator.GridComponentKind.Column
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column header (<code>headerMenu</code>, <code>headerContextMenu</code>, <code>headerClickMenu</code>, <code>headerDblClickMenu</code>).
+  example: []
+  syntax:
+    content: Column = 2
+    return:
+      type: Gridulator.GridComponentKind
+- uid: Gridulator.GridComponentKind.Group
+  commentId: F:Gridulator.GridComponentKind.Group
+  id: Group
+  parent: Gridulator.GridComponentKind
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: GridComponentKind.Group
+  fullName: Gridulator.GridComponentKind.Group
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A group header row (<code>groupContextMenu</code>, <code>groupClickMenu</code>, <code>groupDblClickMenu</code>).
+  example: []
+  syntax:
+    content: Group = 3
+    return:
+      type: Gridulator.GridComponentKind
+references:
+- uid: Gridulator.GridComponent
+  commentId: T:Gridulator.GridComponent
+  parent: Gridulator
+  href: Gridulator.GridComponent.html
+  name: GridComponent
+  nameWithType: GridComponent
+  fullName: Gridulator.GridComponent
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.GridComponentKind
+  commentId: T:Gridulator.GridComponentKind
+  parent: Gridulator
+  href: Gridulator.GridComponentKind.html
+  name: GridComponentKind
+  nameWithType: GridComponentKind
+  fullName: Gridulator.GridComponentKind

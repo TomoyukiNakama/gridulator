@@ -1,0 +1,122 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.RowRange
+  commentId: T:Gridulator.RowRange
+  id: RowRange
+  parent: Gridulator
+  children:
+  - Gridulator.RowRange.Active
+  - Gridulator.RowRange.All
+  - Gridulator.RowRange.Display
+  langs:
+  - csharp
+  - vb
+  name: RowRange
+  nameWithType: RowRange
+  fullName: Gridulator.RowRange
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Which rows <xref href="Gridulator.GridTable.GetRows(Gridulator.RowRange)" data-throw-if-not-resolved="false"></xref> returns (Tabulator <code>getRows</code> range).
+  example: []
+  syntax:
+    content: public enum RowRange
+    content.vb: Public Enum RowRange
+- uid: Gridulator.RowRange.All
+  commentId: F:Gridulator.RowRange.All
+  id: All
+  parent: Gridulator.RowRange
+  langs:
+  - csharp
+  - vb
+  name: All
+  nameWithType: RowRange.All
+  fullName: Gridulator.RowRange.All
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: All data rows in load order.
+  example: []
+  syntax:
+    content: All = 0
+    return:
+      type: Gridulator.RowRange
+- uid: Gridulator.RowRange.Active
+  commentId: F:Gridulator.RowRange.Active
+  id: Active
+  parent: Gridulator.RowRange
+  langs:
+  - csharp
+  - vb
+  name: Active
+  nameWithType: RowRange.Active
+  fullName: Gridulator.RowRange.Active
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Rows that pass the filters, in sorted order.
+  example: []
+  syntax:
+    content: Active = 1
+    return:
+      type: Gridulator.RowRange
+- uid: Gridulator.RowRange.Display
+  commentId: F:Gridulator.RowRange.Display
+  id: Display
+  parent: Gridulator.RowRange
+  langs:
+  - csharp
+  - vb
+  name: Display
+  nameWithType: RowRange.Display
+  fullName: Gridulator.RowRange.Display
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Rows in display order: current page, expanded groups and tree children.'
+  example: []
+  syntax:
+    content: Display = 2
+    return:
+      type: Gridulator.RowRange
+references:
+- uid: Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  commentId: M:Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetRows_Gridulator_RowRange_
+  name: GetRows(RowRange)
+  nameWithType: GridTable.GetRows(RowRange)
+  fullName: Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  spec.csharp:
+  - uid: Gridulator.GridTable.GetRows(Gridulator.RowRange)
+    name: GetRows
+    href: Gridulator.GridTable.html#Gridulator_GridTable_GetRows_Gridulator_RowRange_
+  - name: (
+  - uid: Gridulator.RowRange
+    name: RowRange
+    href: Gridulator.RowRange.html
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.GetRows(Gridulator.RowRange)
+    name: GetRows
+    href: Gridulator.GridTable.html#Gridulator_GridTable_GetRows_Gridulator_RowRange_
+  - name: (
+  - uid: Gridulator.RowRange
+    name: RowRange
+    href: Gridulator.RowRange.html
+  - name: )
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.RowRange
+  commentId: T:Gridulator.RowRange
+  parent: Gridulator
+  href: Gridulator.RowRange.html
+  name: RowRange
+  nameWithType: RowRange
+  fullName: Gridulator.RowRange

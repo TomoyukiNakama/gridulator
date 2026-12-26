@@ -1,0 +1,140 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.LayoutMode
+  commentId: T:Gridulator.LayoutMode
+  id: LayoutMode
+  parent: Gridulator
+  children:
+  - Gridulator.LayoutMode.FitColumns
+  - Gridulator.LayoutMode.FitData
+  - Gridulator.LayoutMode.FitDataFill
+  - Gridulator.LayoutMode.FitDataStretch
+  - Gridulator.LayoutMode.FitDataTable
+  langs:
+  - csharp
+  - vb
+  name: LayoutMode
+  nameWithType: LayoutMode
+  fullName: Gridulator.LayoutMode
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Column layout mode (Tabulator <code>layout</code> option).
+  example: []
+  syntax:
+    content: public enum LayoutMode
+    content.vb: Public Enum LayoutMode
+- uid: Gridulator.LayoutMode.FitData
+  commentId: F:Gridulator.LayoutMode.FitData
+  id: FitData
+  parent: Gridulator.LayoutMode
+  langs:
+  - csharp
+  - vb
+  name: FitData
+  nameWithType: LayoutMode.FitData
+  fullName: Gridulator.LayoutMode.FitData
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Columns sized to their data ("fitData").
+  example: []
+  syntax:
+    content: FitData = 0
+    return:
+      type: Gridulator.LayoutMode
+- uid: Gridulator.LayoutMode.FitDataFill
+  commentId: F:Gridulator.LayoutMode.FitDataFill
+  id: FitDataFill
+  parent: Gridulator.LayoutMode
+  langs:
+  - csharp
+  - vb
+  name: FitDataFill
+  nameWithType: LayoutMode.FitDataFill
+  fullName: Gridulator.LayoutMode.FitDataFill
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sized to data; the last column fills remaining space ("fitDataFill").
+  example: []
+  syntax:
+    content: FitDataFill = 1
+    return:
+      type: Gridulator.LayoutMode
+- uid: Gridulator.LayoutMode.FitDataStretch
+  commentId: F:Gridulator.LayoutMode.FitDataStretch
+  id: FitDataStretch
+  parent: Gridulator.LayoutMode
+  langs:
+  - csharp
+  - vb
+  name: FitDataStretch
+  nameWithType: LayoutMode.FitDataStretch
+  fullName: Gridulator.LayoutMode.FitDataStretch
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sized to data; the last column stretches to fill the table ("fitDataStretch").
+  example: []
+  syntax:
+    content: FitDataStretch = 2
+    return:
+      type: Gridulator.LayoutMode
+- uid: Gridulator.LayoutMode.FitDataTable
+  commentId: F:Gridulator.LayoutMode.FitDataTable
+  id: FitDataTable
+  parent: Gridulator.LayoutMode
+  langs:
+  - csharp
+  - vb
+  name: FitDataTable
+  nameWithType: LayoutMode.FitDataTable
+  fullName: Gridulator.LayoutMode.FitDataTable
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sized to data; the table shrinks to fit its columns ("fitDataTable").
+  example: []
+  syntax:
+    content: FitDataTable = 3
+    return:
+      type: Gridulator.LayoutMode
+- uid: Gridulator.LayoutMode.FitColumns
+  commentId: F:Gridulator.LayoutMode.FitColumns
+  id: FitColumns
+  parent: Gridulator.LayoutMode
+  langs:
+  - csharp
+  - vb
+  name: FitColumns
+  nameWithType: LayoutMode.FitColumns
+  fullName: Gridulator.LayoutMode.FitColumns
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Columns share the table width ("fitColumns").
+  example: []
+  syntax:
+    content: FitColumns = 4
+    return:
+      type: Gridulator.LayoutMode
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.LayoutMode
+  commentId: T:Gridulator.LayoutMode
+  parent: Gridulator
+  href: Gridulator.LayoutMode.html
+  name: LayoutMode
+  nameWithType: LayoutMode
+  fullName: Gridulator.LayoutMode

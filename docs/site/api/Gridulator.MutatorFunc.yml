@@ -1,0 +1,101 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.MutatorFunc
+  commentId: T:Gridulator.MutatorFunc
+  id: MutatorFunc
+  parent: Gridulator
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: MutatorFunc
+  nameWithType: MutatorFunc
+  fullName: Gridulator.MutatorFunc
+  type: Delegate
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Mutator/accessor (Tabulator <code>mutator: function(value, data, type, params, component)</code>).'
+  example: []
+  syntax:
+    content: public delegate object? MutatorFunc(object? value, object data, string type, ParamBag parameters, Cell? cell)
+    parameters:
+    - id: value
+      type: System.Object
+    - id: data
+      type: System.Object
+    - id: type
+      type: System.String
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    - id: cell
+      type: Gridulator.Cell
+    return:
+      type: System.Object
+    content.vb: Public Delegate Function MutatorFunc(value As Object, data As Object, type As String, parameters As ParamBag, cell As Cell) As Object
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data

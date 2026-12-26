@@ -1,0 +1,47 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Wpf.Primitives
+  commentId: N:Gridulator.Wpf.Primitives
+  id: Gridulator.Wpf.Primitives
+  children:
+  - Gridulator.Wpf.Primitives.GridSurface
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Wpf.Primitives
+  nameWithType: Gridulator.Wpf.Primitives
+  fullName: Gridulator.Wpf.Primitives
+  type: Namespace
+  assemblies:
+  - Gridulator.Wpf
+references:
+- uid: Gridulator.Wpf.Primitives.GridSurface
+  commentId: T:Gridulator.Wpf.Primitives.GridSurface
+  parent: Gridulator.Wpf.Primitives
+  href: Gridulator.Wpf.Primitives.GridSurface.html
+  name: GridSurface
+  nameWithType: GridSurface
+  fullName: Gridulator.Wpf.Primitives.GridSurface
+- uid: Gridulator.Wpf.Primitives
+  commentId: N:Gridulator.Wpf.Primitives
+  name: Gridulator.Wpf.Primitives
+  nameWithType: Gridulator.Wpf.Primitives
+  fullName: Gridulator.Wpf.Primitives
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Wpf
+    name: Wpf
+  - name: .
+  - uid: Gridulator.Wpf.Primitives
+    name: Primitives
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Wpf
+    name: Wpf
+  - name: .
+  - uid: Gridulator.Wpf.Primitives
+    name: Primitives

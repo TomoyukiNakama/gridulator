@@ -1,0 +1,98 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.DisplayRowKind
+  commentId: T:Gridulator.DisplayRowKind
+  id: DisplayRowKind
+  parent: Gridulator
+  children:
+  - Gridulator.DisplayRowKind.Calc
+  - Gridulator.DisplayRowKind.Data
+  - Gridulator.DisplayRowKind.Group
+  langs:
+  - csharp
+  - vb
+  name: DisplayRowKind
+  nameWithType: DisplayRowKind
+  fullName: Gridulator.DisplayRowKind
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Kind of item in the display row list.
+  example: []
+  syntax:
+    content: public enum DisplayRowKind
+    content.vb: Public Enum DisplayRowKind
+- uid: Gridulator.DisplayRowKind.Data
+  commentId: F:Gridulator.DisplayRowKind.Data
+  id: Data
+  parent: Gridulator.DisplayRowKind
+  langs:
+  - csharp
+  - vb
+  name: Data
+  nameWithType: DisplayRowKind.Data
+  fullName: Gridulator.DisplayRowKind.Data
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A data row.
+  example: []
+  syntax:
+    content: Data = 0
+    return:
+      type: Gridulator.DisplayRowKind
+- uid: Gridulator.DisplayRowKind.Group
+  commentId: F:Gridulator.DisplayRowKind.Group
+  id: Group
+  parent: Gridulator.DisplayRowKind
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: DisplayRowKind.Group
+  fullName: Gridulator.DisplayRowKind.Group
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A group header.
+  example: []
+  syntax:
+    content: Group = 1
+    return:
+      type: Gridulator.DisplayRowKind
+- uid: Gridulator.DisplayRowKind.Calc
+  commentId: F:Gridulator.DisplayRowKind.Calc
+  id: Calc
+  parent: Gridulator.DisplayRowKind
+  langs:
+  - csharp
+  - vb
+  name: Calc
+  nameWithType: DisplayRowKind.Calc
+  fullName: Gridulator.DisplayRowKind.Calc
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A calculation row (group or table level).
+  example: []
+  syntax:
+    content: Calc = 2
+    return:
+      type: Gridulator.DisplayRowKind
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.DisplayRowKind
+  commentId: T:Gridulator.DisplayRowKind
+  parent: Gridulator
+  href: Gridulator.DisplayRowKind.html
+  name: DisplayRowKind
+  nameWithType: DisplayRowKind
+  fullName: Gridulator.DisplayRowKind

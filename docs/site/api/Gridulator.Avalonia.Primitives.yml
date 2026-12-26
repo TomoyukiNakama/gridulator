@@ -1,0 +1,47 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Avalonia.Primitives
+  commentId: N:Gridulator.Avalonia.Primitives
+  id: Gridulator.Avalonia.Primitives
+  children:
+  - Gridulator.Avalonia.Primitives.GridSurface
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Avalonia.Primitives
+  nameWithType: Gridulator.Avalonia.Primitives
+  fullName: Gridulator.Avalonia.Primitives
+  type: Namespace
+  assemblies:
+  - Gridulator.Avalonia
+references:
+- uid: Gridulator.Avalonia.Primitives.GridSurface
+  commentId: T:Gridulator.Avalonia.Primitives.GridSurface
+  parent: Gridulator.Avalonia.Primitives
+  href: Gridulator.Avalonia.Primitives.GridSurface.html
+  name: GridSurface
+  nameWithType: GridSurface
+  fullName: Gridulator.Avalonia.Primitives.GridSurface
+- uid: Gridulator.Avalonia.Primitives
+  commentId: N:Gridulator.Avalonia.Primitives
+  name: Gridulator.Avalonia.Primitives
+  nameWithType: Gridulator.Avalonia.Primitives
+  fullName: Gridulator.Avalonia.Primitives
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Avalonia
+    name: Avalonia
+  - name: .
+  - uid: Gridulator.Avalonia.Primitives
+    name: Primitives
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Avalonia
+    name: Avalonia
+  - name: .
+  - uid: Gridulator.Avalonia.Primitives
+    name: Primitives

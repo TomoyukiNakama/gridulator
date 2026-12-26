@@ -8,4 +8,34 @@ Start with the tutorial for the UI you use. The [feature guide](features/index.m
 - [WPF tutorial](tutorials/wpf.md)
 - [Avalonia tutorial](tutorials/avalonia.md)
 
+## What it can do
+
+- One core (`Gridulator.Core`) shows the same table in WinForms, WPF and Avalonia.
+- Sorting, filtering, editing, validation, grouping, calculations, pagination, tree data, range selection with the clipboard, export and import, and more.
+- Only the visible rows are drawn, so it stays fast with many rows.
+
+## Supported platforms
+
+| UI | Supported .NET |
+|---|---|
+| WinForms, WPF | .NET Framework 4.7.2 and later, .NET 8 and later |
+| Avalonia | .NET 8 and later |
+
+The NuGet packages are not published yet. Use project references (see the [tutorials](tutorials/wpf.md)).
+
+## Three terms
+
+| Term | Meaning |
+|---|---|
+| Control (`GridControl`) | The component you place on the screen. There is one for each UI |
+| Table (`GridTable`) | Holds the data and the state, such as sorting and selection. Get it from the control's `Table` |
+| Column definition (`ColumnDefinition`) | Settings of a column: header, field to show, width, format and so on |
+
+## Other pages
+
+- [How-to](howto.md): short answers to "I want to..." questions
+- [Troubleshooting](troubleshooting.md): common problems
+- [Differences from Tabulator](tabulator.md): for people who have used Tabulator
+- [API reference](api/Gridulator.yml): all types and members
+
 [日本語のドキュメント](ja/index.md)

@@ -1,0 +1,98 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.SortDirection
+  commentId: T:Gridulator.SortDirection
+  id: SortDirection
+  parent: Gridulator
+  children:
+  - Gridulator.SortDirection.Asc
+  - Gridulator.SortDirection.Desc
+  - Gridulator.SortDirection.None
+  langs:
+  - csharp
+  - vb
+  name: SortDirection
+  nameWithType: SortDirection
+  fullName: Gridulator.SortDirection
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sort direction (Tabulator "asc" / "desc" / "none").
+  example: []
+  syntax:
+    content: public enum SortDirection
+    content.vb: Public Enum SortDirection
+- uid: Gridulator.SortDirection.None
+  commentId: F:Gridulator.SortDirection.None
+  id: None
+  parent: Gridulator.SortDirection
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: SortDirection.None
+  fullName: Gridulator.SortDirection.None
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Not sorted.
+  example: []
+  syntax:
+    content: None = 0
+    return:
+      type: Gridulator.SortDirection
+- uid: Gridulator.SortDirection.Asc
+  commentId: F:Gridulator.SortDirection.Asc
+  id: Asc
+  parent: Gridulator.SortDirection
+  langs:
+  - csharp
+  - vb
+  name: Asc
+  nameWithType: SortDirection.Asc
+  fullName: Gridulator.SortDirection.Asc
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Ascending.
+  example: []
+  syntax:
+    content: Asc = 1
+    return:
+      type: Gridulator.SortDirection
+- uid: Gridulator.SortDirection.Desc
+  commentId: F:Gridulator.SortDirection.Desc
+  id: Desc
+  parent: Gridulator.SortDirection
+  langs:
+  - csharp
+  - vb
+  name: Desc
+  nameWithType: SortDirection.Desc
+  fullName: Gridulator.SortDirection.Desc
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Descending.
+  example: []
+  syntax:
+    content: Desc = 2
+    return:
+      type: Gridulator.SortDirection
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.SortDirection
+  commentId: T:Gridulator.SortDirection
+  parent: Gridulator
+  href: Gridulator.SortDirection.html
+  name: SortDirection
+  nameWithType: SortDirection
+  fullName: Gridulator.SortDirection

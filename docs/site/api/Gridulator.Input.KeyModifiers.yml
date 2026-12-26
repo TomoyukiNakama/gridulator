@@ -1,0 +1,141 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Input.KeyModifiers
+  commentId: T:Gridulator.Input.KeyModifiers
+  id: KeyModifiers
+  parent: Gridulator.Input
+  children:
+  - Gridulator.Input.KeyModifiers.Alt
+  - Gridulator.Input.KeyModifiers.Control
+  - Gridulator.Input.KeyModifiers.None
+  - Gridulator.Input.KeyModifiers.Shift
+  langs:
+  - csharp
+  - vb
+  name: KeyModifiers
+  nameWithType: KeyModifiers
+  fullName: Gridulator.Input.KeyModifiers
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: Keyboard modifiers.
+  example: []
+  syntax:
+    content: >-
+      [Flags]
+
+      public enum KeyModifiers
+    content.vb: >-
+      <Flags>
+
+      Public Enum KeyModifiers
+  attributes:
+  - type: System.FlagsAttribute
+    ctor: System.FlagsAttribute.#ctor
+    arguments: []
+- uid: Gridulator.Input.KeyModifiers.None
+  commentId: F:Gridulator.Input.KeyModifiers.None
+  id: None
+  parent: Gridulator.Input.KeyModifiers
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: KeyModifiers.None
+  fullName: Gridulator.Input.KeyModifiers.None
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: None.
+  example: []
+  syntax:
+    content: None = 0
+    return:
+      type: Gridulator.Input.KeyModifiers
+- uid: Gridulator.Input.KeyModifiers.Shift
+  commentId: F:Gridulator.Input.KeyModifiers.Shift
+  id: Shift
+  parent: Gridulator.Input.KeyModifiers
+  langs:
+  - csharp
+  - vb
+  name: Shift
+  nameWithType: KeyModifiers.Shift
+  fullName: Gridulator.Input.KeyModifiers.Shift
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: Shift.
+  example: []
+  syntax:
+    content: Shift = 1
+    return:
+      type: Gridulator.Input.KeyModifiers
+- uid: Gridulator.Input.KeyModifiers.Control
+  commentId: F:Gridulator.Input.KeyModifiers.Control
+  id: Control
+  parent: Gridulator.Input.KeyModifiers
+  langs:
+  - csharp
+  - vb
+  name: Control
+  nameWithType: KeyModifiers.Control
+  fullName: Gridulator.Input.KeyModifiers.Control
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: Control (or Command on macOS).
+  example: []
+  syntax:
+    content: Control = 2
+    return:
+      type: Gridulator.Input.KeyModifiers
+- uid: Gridulator.Input.KeyModifiers.Alt
+  commentId: F:Gridulator.Input.KeyModifiers.Alt
+  id: Alt
+  parent: Gridulator.Input.KeyModifiers
+  langs:
+  - csharp
+  - vb
+  name: Alt
+  nameWithType: KeyModifiers.Alt
+  fullName: Gridulator.Input.KeyModifiers.Alt
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Input
+  summary: Alt.
+  example: []
+  syntax:
+    content: Alt = 4
+    return:
+      type: Gridulator.Input.KeyModifiers
+references:
+- uid: Gridulator.Input
+  commentId: N:Gridulator.Input
+  name: Gridulator.Input
+  nameWithType: Gridulator.Input
+  fullName: Gridulator.Input
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Input
+    name: Input
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Input
+    name: Input
+- uid: Gridulator.Input.KeyModifiers
+  commentId: T:Gridulator.Input.KeyModifiers
+  parent: Gridulator.Input
+  href: Gridulator.Input.KeyModifiers.html
+  name: KeyModifiers
+  nameWithType: KeyModifiers
+  fullName: Gridulator.Input.KeyModifiers

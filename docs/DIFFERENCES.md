@@ -121,6 +121,7 @@ Gridulator は Tabulator（基準: `6a77caf`, v6.7.1）を C# に移したもの
   - コレクションの構造は UI スレッドからしか変えられない（ほかのスレッドからだと例外）。
   - `ClearData` と `"replace"` の貼り付けは、表が変えられるコレクション（読み取り専用でない `ObservableCollection`、`BindingList`、`BindingSource`、`DataView`）なら、その中身を空にする・入れ替える。追いかけるのは同じコレクションのまま（上流は新しい配列に切り替える）。それ以外のデータでは上流と同じく切り替える。
   - `SetData`・`ReplaceData` などで表が別のデータに切り替わると、コントロールの `ItemsSource`（WPF/Avalonia は `SetCurrentValue` なのでバインディングは残る）と `DataSource` もそのデータに変わる。`ItemsSource`/`DataSource` を使っていないときは変えない。
+- **クリップボードの既定:** `TableOptions.Clipboard` は既定でオン（上流の `clipboard` は既定でオフ）。デスクトップの表では Ctrl+C / Ctrl+V が効くのが普通なので。
 - **クリップボードに入れる列:** 上流の `clipboard` 列オプションの代わりに、`Download != false` で表示中の列を使う。`Download = true` でも、隠した列は入れない。
 - **書き出しの見出し:** `TitleDownload` は CSV の見出しにだけ効く。上流の JSON も実際には常に field 名を使う。
 - **書き出しと固定した行:** `GetExportList`、`ToHtml`、`ToXlsx` は、固定した行を先頭に入れる。上流は FrozenRows が固定した行を表示の行から外すので、書き出しに入らない。

@@ -1,0 +1,749 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.LocalizeModule
+  commentId: T:Gridulator.Modules.LocalizeModule
+  id: LocalizeModule
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.LocalizeModule.Culture
+  - Gridulator.Modules.LocalizeModule.InitOrder
+  - Gridulator.Modules.LocalizeModule.Languages
+  - Gridulator.Modules.LocalizeModule.Locale
+  - Gridulator.Modules.LocalizeModule.LocaleChanged
+  - Gridulator.Modules.LocalizeModule.Name
+  - Gridulator.Modules.LocalizeModule.SetLocale(System.String)
+  - Gridulator.Modules.LocalizeModule.Text(System.String)
+  langs:
+  - csharp
+  - vb
+  name: LocalizeModule
+  nameWithType: LocalizeModule
+  fullName: Gridulator.Modules.LocalizeModule
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Localized UI strings (Tabulator "localize" module). Keys use upstream paths such as "pagination|next".
+  example: []
+  syntax:
+    content: 'public sealed class LocalizeModule : GridModule'
+    content.vb: Public NotInheritable Class LocalizeModule Inherits GridModule
+  inheritance:
+  - System.Object
+  - Gridulator.GridModule
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.LocalizeModule.Name
+  commentId: P:Gridulator.Modules.LocalizeModule.Name
+  id: Name
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: LocalizeModule.Name
+  fullName: Gridulator.Modules.LocalizeModule.Name
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Upstream module name, e.g. "sort".
+  example: []
+  syntax:
+    content: public override string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overrides ReadOnly Property Name As String
+  overridden: Gridulator.GridModule.Name
+  overload: Gridulator.Modules.LocalizeModule.Name*
+- uid: Gridulator.Modules.LocalizeModule.InitOrder
+  commentId: P:Gridulator.Modules.LocalizeModule.InitOrder
+  id: InitOrder
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: InitOrder
+  nameWithType: LocalizeModule.InitOrder
+  fullName: Gridulator.Modules.LocalizeModule.InitOrder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Initialization order; lower runs first (Tabulator <code>moduleInitOrder</code>).
+  example: []
+  syntax:
+    content: public override int InitOrder { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Overrides ReadOnly Property InitOrder As Integer
+  overridden: Gridulator.GridModule.InitOrder
+  overload: Gridulator.Modules.LocalizeModule.InitOrder*
+- uid: Gridulator.Modules.LocalizeModule.Languages
+  commentId: P:Gridulator.Modules.LocalizeModule.Languages
+  id: Languages
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: Languages
+  nameWithType: LocalizeModule.Languages
+  fullName: Gridulator.Modules.LocalizeModule.Languages
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Language packs by locale code; "default" holds the fallback (English) strings.
+  example: []
+  syntax:
+    content: public static Dictionary<string, Dictionary<string, string>> Languages { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.Dictionary{System.String,System.String}}
+    content.vb: Public Shared ReadOnly Property Languages As Dictionary(Of String, Dictionary(Of String, String))
+  overload: Gridulator.Modules.LocalizeModule.Languages*
+- uid: Gridulator.Modules.LocalizeModule.LocaleChanged
+  commentId: E:Gridulator.Modules.LocalizeModule.LocaleChanged
+  id: LocaleChanged
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: LocaleChanged
+  nameWithType: LocalizeModule.LocaleChanged
+  fullName: Gridulator.Modules.LocalizeModule.LocaleChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Raised when the locale changes.
+  example: []
+  syntax:
+    content: public event EventHandler? LocaleChanged
+    return:
+      type: System.EventHandler
+    content.vb: Public Event LocaleChanged As EventHandler
+- uid: Gridulator.Modules.LocalizeModule.Locale
+  commentId: P:Gridulator.Modules.LocalizeModule.Locale
+  id: Locale
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: Locale
+  nameWithType: LocalizeModule.Locale
+  fullName: Gridulator.Modules.LocalizeModule.Locale
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The active locale code.
+  example: []
+  syntax:
+    content: public string Locale { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Locale As String
+  overload: Gridulator.Modules.LocalizeModule.Locale*
+- uid: Gridulator.Modules.LocalizeModule.Culture
+  commentId: P:Gridulator.Modules.LocalizeModule.Culture
+  id: Culture
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: Culture
+  nameWithType: LocalizeModule.Culture
+  fullName: Gridulator.Modules.LocalizeModule.Culture
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The culture matching the active locale, if it is a valid culture name.
+  example: []
+  syntax:
+    content: public CultureInfo? Culture { get; }
+    parameters: []
+    return:
+      type: System.Globalization.CultureInfo
+    content.vb: Public Property Culture As CultureInfo
+  overload: Gridulator.Modules.LocalizeModule.Culture*
+- uid: Gridulator.Modules.LocalizeModule.SetLocale(System.String)
+  commentId: M:Gridulator.Modules.LocalizeModule.SetLocale(System.String)
+  id: SetLocale(System.String)
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: SetLocale(string)
+  nameWithType: LocalizeModule.SetLocale(string)
+  fullName: Gridulator.Modules.LocalizeModule.SetLocale(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Sets the locale (Tabulator <code>setLocale</code>); "default" for English, <xref href="Gridulator.TableOptions.SystemLocale" data-throw-if-not-resolved="false"></xref> for
+
+    the operating system's display language. Falls back from "ja-JP" to "ja".
+  example: []
+  syntax:
+    content: public void SetLocale(string locale)
+    parameters:
+    - id: locale
+      type: System.String
+    content.vb: Public Sub SetLocale(locale As String)
+  overload: Gridulator.Modules.LocalizeModule.SetLocale*
+  nameWithType.vb: LocalizeModule.SetLocale(String)
+  fullName.vb: Gridulator.Modules.LocalizeModule.SetLocale(String)
+  name.vb: SetLocale(String)
+- uid: Gridulator.Modules.LocalizeModule.Text(System.String)
+  commentId: M:Gridulator.Modules.LocalizeModule.Text(System.String)
+  id: Text(System.String)
+  parent: Gridulator.Modules.LocalizeModule
+  langs:
+  - csharp
+  - vb
+  name: Text(string)
+  nameWithType: LocalizeModule.Text(string)
+  fullName: Gridulator.Modules.LocalizeModule.Text(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Gets a localized string (Tabulator <code>langText</code>), falling back to "default".
+  example: []
+  syntax:
+    content: public string Text(string path)
+    parameters:
+    - id: path
+      type: System.String
+    return:
+      type: System.String
+    content.vb: Public Function Text(path As String) As String
+  overload: Gridulator.Modules.LocalizeModule.Text*
+  nameWithType.vb: LocalizeModule.Text(String)
+  fullName.vb: Gridulator.Modules.LocalizeModule.Text(String)
+  name.vb: Text(String)
+references:
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.GridModule
+  commentId: T:Gridulator.GridModule
+  parent: Gridulator
+  href: Gridulator.GridModule.html
+  name: GridModule
+  nameWithType: GridModule
+  fullName: Gridulator.GridModule
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.GridModule.Name
+  commentId: P:Gridulator.GridModule.Name
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_Name
+  name: Name
+  nameWithType: GridModule.Name
+  fullName: Gridulator.GridModule.Name
+- uid: Gridulator.Modules.LocalizeModule.Name*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.Name
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_Name
+  name: Name
+  nameWithType: LocalizeModule.Name
+  fullName: Gridulator.Modules.LocalizeModule.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.GridModule.InitOrder
+  commentId: P:Gridulator.GridModule.InitOrder
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_InitOrder
+  name: InitOrder
+  nameWithType: GridModule.InitOrder
+  fullName: Gridulator.GridModule.InitOrder
+- uid: Gridulator.Modules.LocalizeModule.InitOrder*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.InitOrder
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_InitOrder
+  name: InitOrder
+  nameWithType: LocalizeModule.InitOrder
+  fullName: Gridulator.Modules.LocalizeModule.InitOrder
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.Modules.LocalizeModule.Languages*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.Languages
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_Languages
+  name: Languages
+  nameWithType: LocalizeModule.Languages
+  fullName: Gridulator.Modules.LocalizeModule.Languages
+- uid: System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.Dictionary{System.String,System.String}}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,System.Collections.Generic.Dictionary{System.String,System.String}}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, Dictionary<string, string>>
+  nameWithType: Dictionary<string, Dictionary<string, string>>
+  fullName: System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>>
+  nameWithType.vb: Dictionary(Of String, Dictionary(Of String, String))
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, System.Collections.Generic.Dictionary(Of String, String))
+  name.vb: Dictionary(Of String, Dictionary(Of String, String))
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: System.EventHandler
+  commentId: T:System.EventHandler
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler
+  name: EventHandler
+  nameWithType: EventHandler
+  fullName: System.EventHandler
+- uid: Gridulator.Modules.LocalizeModule.Locale*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.Locale
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_Locale
+  name: Locale
+  nameWithType: LocalizeModule.Locale
+  fullName: Gridulator.Modules.LocalizeModule.Locale
+- uid: Gridulator.Modules.LocalizeModule.Culture*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.Culture
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_Culture
+  name: Culture
+  nameWithType: LocalizeModule.Culture
+  fullName: Gridulator.Modules.LocalizeModule.Culture
+- uid: System.Globalization.CultureInfo
+  commentId: T:System.Globalization.CultureInfo
+  parent: System.Globalization
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.globalization.cultureinfo
+  name: CultureInfo
+  nameWithType: CultureInfo
+  fullName: System.Globalization.CultureInfo
+- uid: System.Globalization
+  commentId: N:System.Globalization
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Globalization
+  nameWithType: System.Globalization
+  fullName: System.Globalization
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Globalization
+    name: Globalization
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.globalization
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Globalization
+    name: Globalization
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.globalization
+- uid: Gridulator.TableOptions.SystemLocale
+  commentId: F:Gridulator.TableOptions.SystemLocale
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_SystemLocale
+  name: SystemLocale
+  nameWithType: TableOptions.SystemLocale
+  fullName: Gridulator.TableOptions.SystemLocale
+- uid: Gridulator.Modules.LocalizeModule.SetLocale*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.SetLocale
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_SetLocale_System_String_
+  name: SetLocale
+  nameWithType: LocalizeModule.SetLocale
+  fullName: Gridulator.Modules.LocalizeModule.SetLocale
+- uid: Gridulator.Modules.LocalizeModule.Text*
+  commentId: Overload:Gridulator.Modules.LocalizeModule.Text
+  href: Gridulator.Modules.LocalizeModule.html#Gridulator_Modules_LocalizeModule_Text_System_String_
+  name: Text
+  nameWithType: LocalizeModule.Text
+  fullName: Gridulator.Modules.LocalizeModule.Text

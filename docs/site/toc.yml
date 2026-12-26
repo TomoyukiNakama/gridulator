@@ -68,5 +68,13 @@
       href: features/events.md
     - name: Menus and popups
       href: features/menus.md
+- name: How-to
+  href: howto.md
+- name: Troubleshooting
+  href: troubleshooting.md
+- name: Differences from Tabulator
+  href: tabulator.md
+- name: API reference
+  href: api/
 - name: 日本語
   href: ja/index.md

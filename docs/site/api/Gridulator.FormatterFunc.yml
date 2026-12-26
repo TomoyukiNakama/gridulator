@@ -1,0 +1,90 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.FormatterFunc
+  commentId: T:Gridulator.FormatterFunc
+  id: FormatterFunc
+  parent: Gridulator
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: FormatterFunc
+  nameWithType: FormatterFunc
+  fullName: Gridulator.FormatterFunc
+  type: Delegate
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Custom cell formatter: returns what to draw in the cell.'
+  example: []
+  syntax:
+    content: public delegate CellContent FormatterFunc(Cell cell, ParamBag parameters)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    return:
+      type: Gridulator.Rendering.CellContent
+    content.vb: Public Delegate Function FormatterFunc(cell As Cell, parameters As ParamBag) As CellContent
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: Gridulator.Rendering.CellContent
+  commentId: T:Gridulator.Rendering.CellContent
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.CellContent.html
+  name: CellContent
+  nameWithType: CellContent
+  fullName: Gridulator.Rendering.CellContent
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering

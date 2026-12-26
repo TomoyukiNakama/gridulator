@@ -1,0 +1,1332 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.FilterModule
+  commentId: T:Gridulator.Modules.FilterModule
+  id: FilterModule
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.FilterModule.AddFilter(Gridulator.FilterSpec)
+  - Gridulator.Modules.FilterModule.AddFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  - Gridulator.Modules.FilterModule.ClearFilter(System.Boolean)
+  - Gridulator.Modules.FilterModule.ClearHeaderFilter
+  - Gridulator.Modules.FilterModule.Filters
+  - Gridulator.Modules.FilterModule.GetFilters(System.Boolean)
+  - Gridulator.Modules.FilterModule.GetHeaderFilters
+  - Gridulator.Modules.FilterModule.GetHeaderFilterValue(Gridulator.Column)
+  - Gridulator.Modules.FilterModule.HasHeaderFilter(Gridulator.Column)
+  - Gridulator.Modules.FilterModule.Name
+  - Gridulator.Modules.FilterModule.Refresh
+  - Gridulator.Modules.FilterModule.RemoveFilter(System.String,System.String,System.Object)
+  - Gridulator.Modules.FilterModule.SearchData(System.String,System.String,System.Object)
+  - Gridulator.Modules.FilterModule.SearchRows(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  - Gridulator.Modules.FilterModule.SearchRows(System.String,System.String,System.Object)
+  - Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc)
+  - Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc,Gridulator.Data.ParamBag)
+  - Gridulator.Modules.FilterModule.SetFilter(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  - Gridulator.Modules.FilterModule.SetFilter(System.String,System.String,System.Object)
+  - Gridulator.Modules.FilterModule.SetFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  - Gridulator.Modules.FilterModule.SetHeaderFilterValue(Gridulator.Column,System.Object)
+  langs:
+  - csharp
+  - vb
+  name: FilterModule
+  nameWithType: FilterModule
+  fullName: Gridulator.Modules.FilterModule
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Filtering (Tabulator "filter" module). Data pipeline priority 10.
+  example: []
+  syntax:
+    content: 'public sealed class FilterModule : GridModule'
+    content.vb: Public NotInheritable Class FilterModule Inherits GridModule
+  inheritance:
+  - System.Object
+  - Gridulator.GridModule
+  inheritedMembers:
+  - Gridulator.GridModule.InitOrder
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.FilterModule.Name
+  commentId: P:Gridulator.Modules.FilterModule.Name
+  id: Name
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: FilterModule.Name
+  fullName: Gridulator.Modules.FilterModule.Name
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Upstream module name, e.g. "sort".
+  example: []
+  syntax:
+    content: public override string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overrides ReadOnly Property Name As String
+  overridden: Gridulator.GridModule.Name
+  overload: Gridulator.Modules.FilterModule.Name*
+- uid: Gridulator.Modules.FilterModule.Filters
+  commentId: P:Gridulator.Modules.FilterModule.Filters
+  id: Filters
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: Filters
+  nameWithType: FilterModule.Filters
+  fullName: Gridulator.Modules.FilterModule.Filters
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Registry of named filters; add entries to make them available to all tables.
+  example: []
+  syntax:
+    content: public static Dictionary<string, FilterFunc> Filters { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.Dictionary{System.String,Gridulator.FilterFunc}
+    content.vb: Public Shared ReadOnly Property Filters As Dictionary(Of String, FilterFunc)
+  overload: Gridulator.Modules.FilterModule.Filters*
+- uid: Gridulator.Modules.FilterModule.SetFilter(System.String,System.String,System.Object)
+  commentId: M:Gridulator.Modules.FilterModule.SetFilter(System.String,System.String,System.Object)
+  id: SetFilter(System.String,System.String,System.Object)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SetFilter(string, string, object?)
+  nameWithType: FilterModule.SetFilter(string, string, object?)
+  fullName: Gridulator.Modules.FilterModule.SetFilter(string, string, object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Replaces all filters with one (Tabulator <code>setFilter(field, type, value)</code>).
+  example: []
+  syntax:
+    content: public void SetFilter(string field, string type, object? value)
+    parameters:
+    - id: field
+      type: System.String
+    - id: type
+      type: System.String
+    - id: value
+      type: System.Object
+    content.vb: Public Sub SetFilter(field As String, type As String, value As Object)
+  overload: Gridulator.Modules.FilterModule.SetFilter*
+  nameWithType.vb: FilterModule.SetFilter(String, String, Object)
+  fullName.vb: Gridulator.Modules.FilterModule.SetFilter(String, String, Object)
+  name.vb: SetFilter(String, String, Object)
+- uid: Gridulator.Modules.FilterModule.SetFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  commentId: M:Gridulator.Modules.FilterModule.SetFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  id: SetFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SetFilter(string, string, object?, ParamBag?)
+  nameWithType: FilterModule.SetFilter(string, string, object?, ParamBag?)
+  fullName: Gridulator.Modules.FilterModule.SetFilter(string, string, object?, Gridulator.Data.ParamBag?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Replaces all filters with one (Tabulator <code>setFilter(field, type, value, params)</code>).
+  example: []
+  syntax:
+    content: public void SetFilter(string field, string type, object? value, ParamBag? parameters)
+    parameters:
+    - id: field
+      type: System.String
+    - id: type
+      type: System.String
+    - id: value
+      type: System.Object
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Sub SetFilter(field As String, type As String, value As Object, parameters As ParamBag)
+  overload: Gridulator.Modules.FilterModule.SetFilter*
+  nameWithType.vb: FilterModule.SetFilter(String, String, Object, ParamBag)
+  fullName.vb: Gridulator.Modules.FilterModule.SetFilter(String, String, Object, Gridulator.Data.ParamBag)
+  name.vb: SetFilter(String, String, Object, ParamBag)
+- uid: Gridulator.Modules.FilterModule.SetFilter(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  commentId: M:Gridulator.Modules.FilterModule.SetFilter(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  id: SetFilter(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SetFilter(IEnumerable<FilterSpec>)
+  nameWithType: FilterModule.SetFilter(IEnumerable<FilterSpec>)
+  fullName: Gridulator.Modules.FilterModule.SetFilter(System.Collections.Generic.IEnumerable<Gridulator.FilterSpec>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Replaces all filters (Tabulator <code>setFilter(array)</code>). Entries are ANDed.
+  example: []
+  syntax:
+    content: public void SetFilter(IEnumerable<FilterSpec> filters)
+    parameters:
+    - id: filters
+      type: System.Collections.Generic.IEnumerable{Gridulator.FilterSpec}
+    content.vb: Public Sub SetFilter(filters As IEnumerable(Of FilterSpec))
+  overload: Gridulator.Modules.FilterModule.SetFilter*
+  nameWithType.vb: FilterModule.SetFilter(IEnumerable(Of FilterSpec))
+  fullName.vb: Gridulator.Modules.FilterModule.SetFilter(System.Collections.Generic.IEnumerable(Of Gridulator.FilterSpec))
+  name.vb: SetFilter(IEnumerable(Of FilterSpec))
+- uid: Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc)
+  commentId: M:Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc)
+  id: SetFilter(Gridulator.RowFilterFunc)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SetFilter(RowFilterFunc)
+  nameWithType: FilterModule.SetFilter(RowFilterFunc)
+  fullName: Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Replaces all filters with a custom function.
+  example: []
+  syntax:
+    content: public void SetFilter(RowFilterFunc function)
+    parameters:
+    - id: function
+      type: Gridulator.RowFilterFunc
+    content.vb: Public Sub SetFilter([function] As RowFilterFunc)
+  overload: Gridulator.Modules.FilterModule.SetFilter*
+- uid: Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc,Gridulator.Data.ParamBag)
+  commentId: M:Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc,Gridulator.Data.ParamBag)
+  id: SetFilter(Gridulator.RowFilterFunc,Gridulator.Data.ParamBag)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SetFilter(RowFilterFunc, ParamBag?)
+  nameWithType: FilterModule.SetFilter(RowFilterFunc, ParamBag?)
+  fullName: Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc, Gridulator.Data.ParamBag?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Replaces all filters with a custom function that receives <code class="paramref">parameters</code>.
+  example: []
+  syntax:
+    content: public void SetFilter(RowFilterFunc function, ParamBag? parameters)
+    parameters:
+    - id: function
+      type: Gridulator.RowFilterFunc
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Sub SetFilter([function] As RowFilterFunc, parameters As ParamBag)
+  overload: Gridulator.Modules.FilterModule.SetFilter*
+  nameWithType.vb: FilterModule.SetFilter(RowFilterFunc, ParamBag)
+  fullName.vb: Gridulator.Modules.FilterModule.SetFilter(Gridulator.RowFilterFunc, Gridulator.Data.ParamBag)
+  name.vb: SetFilter(RowFilterFunc, ParamBag)
+- uid: Gridulator.Modules.FilterModule.AddFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  commentId: M:Gridulator.Modules.FilterModule.AddFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  id: AddFilter(System.String,System.String,System.Object,Gridulator.Data.ParamBag)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: AddFilter(string, string, object?, ParamBag?)
+  nameWithType: FilterModule.AddFilter(string, string, object?, ParamBag?)
+  fullName: Gridulator.Modules.FilterModule.AddFilter(string, string, object?, Gridulator.Data.ParamBag?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Adds a filter (Tabulator <code>addFilter</code>).
+  example: []
+  syntax:
+    content: public void AddFilter(string field, string type, object? value, ParamBag? parameters = null)
+    parameters:
+    - id: field
+      type: System.String
+    - id: type
+      type: System.String
+    - id: value
+      type: System.Object
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Sub AddFilter(field As String, type As String, value As Object, parameters As ParamBag = Nothing)
+  overload: Gridulator.Modules.FilterModule.AddFilter*
+  nameWithType.vb: FilterModule.AddFilter(String, String, Object, ParamBag)
+  fullName.vb: Gridulator.Modules.FilterModule.AddFilter(String, String, Object, Gridulator.Data.ParamBag)
+  name.vb: AddFilter(String, String, Object, ParamBag)
+- uid: Gridulator.Modules.FilterModule.AddFilter(Gridulator.FilterSpec)
+  commentId: M:Gridulator.Modules.FilterModule.AddFilter(Gridulator.FilterSpec)
+  id: AddFilter(Gridulator.FilterSpec)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: AddFilter(FilterSpec)
+  nameWithType: FilterModule.AddFilter(FilterSpec)
+  fullName: Gridulator.Modules.FilterModule.AddFilter(Gridulator.FilterSpec)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Adds a filter.
+  example: []
+  syntax:
+    content: public void AddFilter(FilterSpec filter)
+    parameters:
+    - id: filter
+      type: Gridulator.FilterSpec
+    content.vb: Public Sub AddFilter(filter As FilterSpec)
+  overload: Gridulator.Modules.FilterModule.AddFilter*
+- uid: Gridulator.Modules.FilterModule.RemoveFilter(System.String,System.String,System.Object)
+  commentId: M:Gridulator.Modules.FilterModule.RemoveFilter(System.String,System.String,System.Object)
+  id: RemoveFilter(System.String,System.String,System.Object)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: RemoveFilter(string, string, object?)
+  nameWithType: FilterModule.RemoveFilter(string, string, object?)
+  fullName: Gridulator.Modules.FilterModule.RemoveFilter(string, string, object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Removes matching field filters (Tabulator <code>removeFilter</code>).
+  example: []
+  syntax:
+    content: public void RemoveFilter(string field, string type, object? value)
+    parameters:
+    - id: field
+      type: System.String
+    - id: type
+      type: System.String
+    - id: value
+      type: System.Object
+    content.vb: Public Sub RemoveFilter(field As String, type As String, value As Object)
+  overload: Gridulator.Modules.FilterModule.RemoveFilter*
+  nameWithType.vb: FilterModule.RemoveFilter(String, String, Object)
+  fullName.vb: Gridulator.Modules.FilterModule.RemoveFilter(String, String, Object)
+  name.vb: RemoveFilter(String, String, Object)
+- uid: Gridulator.Modules.FilterModule.ClearFilter(System.Boolean)
+  commentId: M:Gridulator.Modules.FilterModule.ClearFilter(System.Boolean)
+  id: ClearFilter(System.Boolean)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: ClearFilter(bool)
+  nameWithType: FilterModule.ClearFilter(bool)
+  fullName: Gridulator.Modules.FilterModule.ClearFilter(bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Removes all filters (Tabulator <code>clearFilter</code>), optionally including header filters.
+  example: []
+  syntax:
+    content: public void ClearFilter(bool includeHeaderFilters = false)
+    parameters:
+    - id: includeHeaderFilters
+      type: System.Boolean
+    content.vb: Public Sub ClearFilter(includeHeaderFilters As Boolean = False)
+  overload: Gridulator.Modules.FilterModule.ClearFilter*
+  nameWithType.vb: FilterModule.ClearFilter(Boolean)
+  fullName.vb: Gridulator.Modules.FilterModule.ClearFilter(Boolean)
+  name.vb: ClearFilter(Boolean)
+- uid: Gridulator.Modules.FilterModule.ClearHeaderFilter
+  commentId: M:Gridulator.Modules.FilterModule.ClearHeaderFilter
+  id: ClearHeaderFilter
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: ClearHeaderFilter()
+  nameWithType: FilterModule.ClearHeaderFilter()
+  fullName: Gridulator.Modules.FilterModule.ClearHeaderFilter()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Clears all header filters (Tabulator <code>clearHeaderFilter</code>).
+  example: []
+  syntax:
+    content: public void ClearHeaderFilter()
+    content.vb: Public Sub ClearHeaderFilter()
+  overload: Gridulator.Modules.FilterModule.ClearHeaderFilter*
+- uid: Gridulator.Modules.FilterModule.GetFilters(System.Boolean)
+  commentId: M:Gridulator.Modules.FilterModule.GetFilters(System.Boolean)
+  id: GetFilters(System.Boolean)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: GetFilters(bool)
+  nameWithType: FilterModule.GetFilters(bool)
+  fullName: Gridulator.Modules.FilterModule.GetFilters(bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Current filters (Tabulator <code>getFilters</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<FilterSpec> GetFilters(bool includeHeaderFilters = false)
+    parameters:
+    - id: includeHeaderFilters
+      type: System.Boolean
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.FilterSpec}
+    content.vb: Public Function GetFilters(includeHeaderFilters As Boolean = False) As IReadOnlyList(Of FilterSpec)
+  overload: Gridulator.Modules.FilterModule.GetFilters*
+  nameWithType.vb: FilterModule.GetFilters(Boolean)
+  fullName.vb: Gridulator.Modules.FilterModule.GetFilters(Boolean)
+  name.vb: GetFilters(Boolean)
+- uid: Gridulator.Modules.FilterModule.GetHeaderFilters
+  commentId: M:Gridulator.Modules.FilterModule.GetHeaderFilters
+  id: GetHeaderFilters
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: GetHeaderFilters()
+  nameWithType: FilterModule.GetHeaderFilters()
+  fullName: Gridulator.Modules.FilterModule.GetHeaderFilters()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Active header filters as field filters (Tabulator <code>getHeaderFilters</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<FilterSpec> GetHeaderFilters()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.FilterSpec}
+    content.vb: Public Function GetHeaderFilters() As IReadOnlyList(Of FilterSpec)
+  overload: Gridulator.Modules.FilterModule.GetHeaderFilters*
+- uid: Gridulator.Modules.FilterModule.Refresh
+  commentId: M:Gridulator.Modules.FilterModule.Refresh
+  id: Refresh
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: Refresh()
+  nameWithType: FilterModule.Refresh()
+  fullName: Gridulator.Modules.FilterModule.Refresh()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Reapplies filters (Tabulator <code>refreshFilter</code>).
+  example: []
+  syntax:
+    content: public void Refresh()
+    content.vb: Public Sub Refresh()
+  overload: Gridulator.Modules.FilterModule.Refresh*
+- uid: Gridulator.Modules.FilterModule.SetHeaderFilterValue(Gridulator.Column,System.Object)
+  commentId: M:Gridulator.Modules.FilterModule.SetHeaderFilterValue(Gridulator.Column,System.Object)
+  id: SetHeaderFilterValue(Gridulator.Column,System.Object)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SetHeaderFilterValue(Column, object?)
+  nameWithType: FilterModule.SetHeaderFilterValue(Column, object?)
+  fullName: Gridulator.Modules.FilterModule.SetHeaderFilterValue(Gridulator.Column, object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Sets a header filter value (Tabulator <code>setHeaderFilterValue</code>).
+  example: []
+  syntax:
+    content: public void SetHeaderFilterValue(Column column, object? value)
+    parameters:
+    - id: column
+      type: Gridulator.Column
+    - id: value
+      type: System.Object
+    content.vb: Public Sub SetHeaderFilterValue(column As Column, value As Object)
+  overload: Gridulator.Modules.FilterModule.SetHeaderFilterValue*
+  nameWithType.vb: FilterModule.SetHeaderFilterValue(Column, Object)
+  fullName.vb: Gridulator.Modules.FilterModule.SetHeaderFilterValue(Gridulator.Column, Object)
+  name.vb: SetHeaderFilterValue(Column, Object)
+- uid: Gridulator.Modules.FilterModule.GetHeaderFilterValue(Gridulator.Column)
+  commentId: M:Gridulator.Modules.FilterModule.GetHeaderFilterValue(Gridulator.Column)
+  id: GetHeaderFilterValue(Gridulator.Column)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: GetHeaderFilterValue(Column)
+  nameWithType: FilterModule.GetHeaderFilterValue(Column)
+  fullName: Gridulator.Modules.FilterModule.GetHeaderFilterValue(Gridulator.Column)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Gets a header filter value (Tabulator <code>getHeaderFilterValue</code>).
+  example: []
+  syntax:
+    content: public object? GetHeaderFilterValue(Column column)
+    parameters:
+    - id: column
+      type: Gridulator.Column
+    return:
+      type: System.Object
+    content.vb: Public Function GetHeaderFilterValue(column As Column) As Object
+  overload: Gridulator.Modules.FilterModule.GetHeaderFilterValue*
+- uid: Gridulator.Modules.FilterModule.HasHeaderFilter(Gridulator.Column)
+  commentId: M:Gridulator.Modules.FilterModule.HasHeaderFilter(Gridulator.Column)
+  id: HasHeaderFilter(Gridulator.Column)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: HasHeaderFilter(Column)
+  nameWithType: FilterModule.HasHeaderFilter(Column)
+  fullName: Gridulator.Modules.FilterModule.HasHeaderFilter(Gridulator.Column)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: True if the column has a header filter editor.
+  remarks: An unknown editor name gives no header filter (upstream warns and builds none).
+  example: []
+  syntax:
+    content: public static bool HasHeaderFilter(Column column)
+    parameters:
+    - id: column
+      type: Gridulator.Column
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function HasHeaderFilter(column As Column) As Boolean
+  overload: Gridulator.Modules.FilterModule.HasHeaderFilter*
+- uid: Gridulator.Modules.FilterModule.SearchRows(System.String,System.String,System.Object)
+  commentId: M:Gridulator.Modules.FilterModule.SearchRows(System.String,System.String,System.Object)
+  id: SearchRows(System.String,System.String,System.Object)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SearchRows(string, string, object?)
+  nameWithType: FilterModule.SearchRows(string, string, object?)
+  fullName: Gridulator.Modules.FilterModule.SearchRows(string, string, object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Rows matching a filter without applying it (Tabulator <code>searchRows</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> SearchRows(string field, string type, object? value)
+    parameters:
+    - id: field
+      type: System.String
+    - id: type
+      type: System.String
+    - id: value
+      type: System.Object
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function SearchRows(field As String, type As String, value As Object) As IReadOnlyList(Of Row)
+  overload: Gridulator.Modules.FilterModule.SearchRows*
+  nameWithType.vb: FilterModule.SearchRows(String, String, Object)
+  fullName.vb: Gridulator.Modules.FilterModule.SearchRows(String, String, Object)
+  name.vb: SearchRows(String, String, Object)
+- uid: Gridulator.Modules.FilterModule.SearchRows(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  commentId: M:Gridulator.Modules.FilterModule.SearchRows(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  id: SearchRows(System.Collections.Generic.IEnumerable{Gridulator.FilterSpec})
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SearchRows(IEnumerable<FilterSpec>)
+  nameWithType: FilterModule.SearchRows(IEnumerable<FilterSpec>)
+  fullName: Gridulator.Modules.FilterModule.SearchRows(System.Collections.Generic.IEnumerable<Gridulator.FilterSpec>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Rows matching all given filters without applying them.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> SearchRows(IEnumerable<FilterSpec> filters)
+    parameters:
+    - id: filters
+      type: System.Collections.Generic.IEnumerable{Gridulator.FilterSpec}
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function SearchRows(filters As IEnumerable(Of FilterSpec)) As IReadOnlyList(Of Row)
+  overload: Gridulator.Modules.FilterModule.SearchRows*
+  nameWithType.vb: FilterModule.SearchRows(IEnumerable(Of FilterSpec))
+  fullName.vb: Gridulator.Modules.FilterModule.SearchRows(System.Collections.Generic.IEnumerable(Of Gridulator.FilterSpec))
+  name.vb: SearchRows(IEnumerable(Of FilterSpec))
+- uid: Gridulator.Modules.FilterModule.SearchData(System.String,System.String,System.Object)
+  commentId: M:Gridulator.Modules.FilterModule.SearchData(System.String,System.String,System.Object)
+  id: SearchData(System.String,System.String,System.Object)
+  parent: Gridulator.Modules.FilterModule
+  langs:
+  - csharp
+  - vb
+  name: SearchData(string, string, object?)
+  nameWithType: FilterModule.SearchData(string, string, object?)
+  fullName: Gridulator.Modules.FilterModule.SearchData(string, string, object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Data of rows matching a filter (Tabulator <code>searchData</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<object> SearchData(string field, string type, object? value)
+    parameters:
+    - id: field
+      type: System.String
+    - id: type
+      type: System.String
+    - id: value
+      type: System.Object
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.Object}
+    content.vb: Public Function SearchData(field As String, type As String, value As Object) As IReadOnlyList(Of Object)
+  overload: Gridulator.Modules.FilterModule.SearchData*
+  nameWithType.vb: FilterModule.SearchData(String, String, Object)
+  fullName.vb: Gridulator.Modules.FilterModule.SearchData(String, String, Object)
+  name.vb: SearchData(String, String, Object)
+references:
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.GridModule
+  commentId: T:Gridulator.GridModule
+  parent: Gridulator
+  href: Gridulator.GridModule.html
+  name: GridModule
+  nameWithType: GridModule
+  fullName: Gridulator.GridModule
+- uid: Gridulator.GridModule.InitOrder
+  commentId: P:Gridulator.GridModule.InitOrder
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_InitOrder
+  name: InitOrder
+  nameWithType: GridModule.InitOrder
+  fullName: Gridulator.GridModule.InitOrder
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.GridModule.Name
+  commentId: P:Gridulator.GridModule.Name
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_Name
+  name: Name
+  nameWithType: GridModule.Name
+  fullName: Gridulator.GridModule.Name
+- uid: Gridulator.Modules.FilterModule.Name*
+  commentId: Overload:Gridulator.Modules.FilterModule.Name
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_Name
+  name: Name
+  nameWithType: FilterModule.Name
+  fullName: Gridulator.Modules.FilterModule.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Modules.FilterModule.Filters*
+  commentId: Overload:Gridulator.Modules.FilterModule.Filters
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_Filters
+  name: Filters
+  nameWithType: FilterModule.Filters
+  fullName: Gridulator.Modules.FilterModule.Filters
+- uid: System.Collections.Generic.Dictionary{System.String,Gridulator.FilterFunc}
+  commentId: T:System.Collections.Generic.Dictionary{System.String,Gridulator.FilterFunc}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.Dictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<string, FilterFunc>
+  nameWithType: Dictionary<string, FilterFunc>
+  fullName: System.Collections.Generic.Dictionary<string, Gridulator.FilterFunc>
+  nameWithType.vb: Dictionary(Of String, FilterFunc)
+  fullName.vb: System.Collections.Generic.Dictionary(Of String, Gridulator.FilterFunc)
+  name.vb: Dictionary(Of String, FilterFunc)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: Gridulator.FilterFunc
+    name: FilterFunc
+    href: Gridulator.FilterFunc.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: Gridulator.FilterFunc
+    name: FilterFunc
+    href: Gridulator.FilterFunc.html
+  - name: )
+- uid: System.Collections.Generic.Dictionary`2
+  commentId: T:System.Collections.Generic.Dictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  name: Dictionary<TKey, TValue>
+  nameWithType: Dictionary<TKey, TValue>
+  fullName: System.Collections.Generic.Dictionary<TKey, TValue>
+  nameWithType.vb: Dictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.Dictionary(Of TKey, TValue)
+  name.vb: Dictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.Dictionary`2
+    name: Dictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.Modules.FilterModule.SetFilter*
+  commentId: Overload:Gridulator.Modules.FilterModule.SetFilter
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_SetFilter_System_String_System_String_System_Object_
+  name: SetFilter
+  nameWithType: FilterModule.SetFilter
+  fullName: Gridulator.Modules.FilterModule.SetFilter
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+- uid: System.Collections.Generic.IEnumerable{Gridulator.FilterSpec}
+  commentId: T:System.Collections.Generic.IEnumerable{Gridulator.FilterSpec}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<FilterSpec>
+  nameWithType: IEnumerable<FilterSpec>
+  fullName: System.Collections.Generic.IEnumerable<Gridulator.FilterSpec>
+  nameWithType.vb: IEnumerable(Of FilterSpec)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Gridulator.FilterSpec)
+  name.vb: IEnumerable(Of FilterSpec)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Gridulator.FilterSpec
+    name: FilterSpec
+    href: Gridulator.FilterSpec.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.FilterSpec
+    name: FilterSpec
+    href: Gridulator.FilterSpec.html
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.RowFilterFunc
+  commentId: T:Gridulator.RowFilterFunc
+  parent: Gridulator
+  href: Gridulator.RowFilterFunc.html
+  name: RowFilterFunc
+  nameWithType: RowFilterFunc
+  fullName: Gridulator.RowFilterFunc
+- uid: Gridulator.Modules.FilterModule.AddFilter*
+  commentId: Overload:Gridulator.Modules.FilterModule.AddFilter
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_AddFilter_System_String_System_String_System_Object_Gridulator_Data_ParamBag_
+  name: AddFilter
+  nameWithType: FilterModule.AddFilter
+  fullName: Gridulator.Modules.FilterModule.AddFilter
+- uid: Gridulator.FilterSpec
+  commentId: T:Gridulator.FilterSpec
+  parent: Gridulator
+  href: Gridulator.FilterSpec.html
+  name: FilterSpec
+  nameWithType: FilterSpec
+  fullName: Gridulator.FilterSpec
+- uid: Gridulator.Modules.FilterModule.RemoveFilter*
+  commentId: Overload:Gridulator.Modules.FilterModule.RemoveFilter
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_RemoveFilter_System_String_System_String_System_Object_
+  name: RemoveFilter
+  nameWithType: FilterModule.RemoveFilter
+  fullName: Gridulator.Modules.FilterModule.RemoveFilter
+- uid: Gridulator.Modules.FilterModule.ClearFilter*
+  commentId: Overload:Gridulator.Modules.FilterModule.ClearFilter
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_ClearFilter_System_Boolean_
+  name: ClearFilter
+  nameWithType: FilterModule.ClearFilter
+  fullName: Gridulator.Modules.FilterModule.ClearFilter
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Modules.FilterModule.ClearHeaderFilter*
+  commentId: Overload:Gridulator.Modules.FilterModule.ClearHeaderFilter
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_ClearHeaderFilter
+  name: ClearHeaderFilter
+  nameWithType: FilterModule.ClearHeaderFilter
+  fullName: Gridulator.Modules.FilterModule.ClearHeaderFilter
+- uid: Gridulator.Modules.FilterModule.GetFilters*
+  commentId: Overload:Gridulator.Modules.FilterModule.GetFilters
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_GetFilters_System_Boolean_
+  name: GetFilters
+  nameWithType: FilterModule.GetFilters
+  fullName: Gridulator.Modules.FilterModule.GetFilters
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.FilterSpec}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.FilterSpec}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<FilterSpec>
+  nameWithType: IReadOnlyList<FilterSpec>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.FilterSpec>
+  nameWithType.vb: IReadOnlyList(Of FilterSpec)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.FilterSpec)
+  name.vb: IReadOnlyList(Of FilterSpec)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.FilterSpec
+    name: FilterSpec
+    href: Gridulator.FilterSpec.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.FilterSpec
+    name: FilterSpec
+    href: Gridulator.FilterSpec.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.Modules.FilterModule.GetHeaderFilters*
+  commentId: Overload:Gridulator.Modules.FilterModule.GetHeaderFilters
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_GetHeaderFilters
+  name: GetHeaderFilters
+  nameWithType: FilterModule.GetHeaderFilters
+  fullName: Gridulator.Modules.FilterModule.GetHeaderFilters
+- uid: Gridulator.Modules.FilterModule.Refresh*
+  commentId: Overload:Gridulator.Modules.FilterModule.Refresh
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_Refresh
+  name: Refresh
+  nameWithType: FilterModule.Refresh
+  fullName: Gridulator.Modules.FilterModule.Refresh
+- uid: Gridulator.Modules.FilterModule.SetHeaderFilterValue*
+  commentId: Overload:Gridulator.Modules.FilterModule.SetHeaderFilterValue
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_SetHeaderFilterValue_Gridulator_Column_System_Object_
+  name: SetHeaderFilterValue
+  nameWithType: FilterModule.SetHeaderFilterValue
+  fullName: Gridulator.Modules.FilterModule.SetHeaderFilterValue
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator.Modules.FilterModule.GetHeaderFilterValue*
+  commentId: Overload:Gridulator.Modules.FilterModule.GetHeaderFilterValue
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_GetHeaderFilterValue_Gridulator_Column_
+  name: GetHeaderFilterValue
+  nameWithType: FilterModule.GetHeaderFilterValue
+  fullName: Gridulator.Modules.FilterModule.GetHeaderFilterValue
+- uid: Gridulator.Modules.FilterModule.HasHeaderFilter*
+  commentId: Overload:Gridulator.Modules.FilterModule.HasHeaderFilter
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_HasHeaderFilter_Gridulator_Column_
+  name: HasHeaderFilter
+  nameWithType: FilterModule.HasHeaderFilter
+  fullName: Gridulator.Modules.FilterModule.HasHeaderFilter
+- uid: Gridulator.Modules.FilterModule.SearchRows*
+  commentId: Overload:Gridulator.Modules.FilterModule.SearchRows
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_SearchRows_System_String_System_String_System_Object_
+  name: SearchRows
+  nameWithType: FilterModule.SearchRows
+  fullName: Gridulator.Modules.FilterModule.SearchRows
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Row>
+  nameWithType: IReadOnlyList<Row>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Row>
+  nameWithType.vb: IReadOnlyList(Of Row)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Row)
+  name.vb: IReadOnlyList(Of Row)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+- uid: Gridulator.Modules.FilterModule.SearchData*
+  commentId: Overload:Gridulator.Modules.FilterModule.SearchData
+  href: Gridulator.Modules.FilterModule.html#Gridulator_Modules_FilterModule_SearchData_System_String_System_String_System_Object_
+  name: SearchData
+  nameWithType: FilterModule.SearchData
+  fullName: Gridulator.Modules.FilterModule.SearchData
+- uid: System.Collections.Generic.IReadOnlyList{System.Object}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Object}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<object>
+  nameWithType: IReadOnlyList<object>
+  fullName: System.Collections.Generic.IReadOnlyList<object>
+  nameWithType.vb: IReadOnlyList(Of Object)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Object)
+  name.vb: IReadOnlyList(Of Object)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )

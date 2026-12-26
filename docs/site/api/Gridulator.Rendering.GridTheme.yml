@@ -1,0 +1,1814 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering.GridTheme
+  commentId: T:Gridulator.Rendering.GridTheme
+  id: GridTheme
+  parent: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.GridTheme.Background
+  - Gridulator.Rendering.GridTheme.Border
+  - Gridulator.Rendering.GridTheme.CalcBackground
+  - Gridulator.Rendering.GridTheme.CellFont
+  - Gridulator.Rendering.GridTheme.CellPaddingX
+  - Gridulator.Rendering.GridTheme.CellPaddingY
+  - Gridulator.Rendering.GridTheme.Cross
+  - Gridulator.Rendering.GridTheme.Default
+  - Gridulator.Rendering.GridTheme.EditBox
+  - Gridulator.Rendering.GridTheme.Error
+  - Gridulator.Rendering.GridTheme.FocusBorder
+  - Gridulator.Rendering.GridTheme.FooterActive
+  - Gridulator.Rendering.GridTheme.FooterBackground
+  - Gridulator.Rendering.GridTheme.FooterBorder
+  - Gridulator.Rendering.GridTheme.FooterHeight
+  - Gridulator.Rendering.GridTheme.FooterText
+  - Gridulator.Rendering.GridTheme.GroupBackground
+  - Gridulator.Rendering.GridTheme.GroupIndent
+  - Gridulator.Rendering.GridTheme.GroupText
+  - Gridulator.Rendering.GridTheme.HeaderBackground
+  - Gridulator.Rendering.GridTheme.HeaderBorder
+  - Gridulator.Rendering.GridTheme.HeaderFilterHeight
+  - Gridulator.Rendering.GridTheme.HeaderFont
+  - Gridulator.Rendering.GridTheme.HeaderPadding
+  - Gridulator.Rendering.GridTheme.HeaderSeparator
+  - Gridulator.Rendering.GridTheme.HeaderText
+  - Gridulator.Rendering.GridTheme.HoverHighlight
+  - Gridulator.Rendering.GridTheme.Link
+  - Gridulator.Rendering.GridTheme.Midnight
+  - Gridulator.Rendering.GridTheme.PlaceholderText
+  - Gridulator.Rendering.GridTheme.RangeBorder
+  - Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground
+  - Gridulator.Rendering.GridTheme.RangeHeaderHighlightText
+  - Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground
+  - Gridulator.Rendering.GridTheme.RangeHeaderSelectedText
+  - Gridulator.Rendering.GridTheme.ResizeHandleWidth
+  - Gridulator.Rendering.GridTheme.RowAltBackground
+  - Gridulator.Rendering.GridTheme.RowBackground
+  - Gridulator.Rendering.GridTheme.RowBorder
+  - Gridulator.Rendering.GridTheme.RowHoverBackground
+  - Gridulator.Rendering.GridTheme.RowSelectedBackground
+  - Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover
+  - Gridulator.Rendering.GridTheme.RowText
+  - Gridulator.Rendering.GridTheme.SortArrowActive
+  - Gridulator.Rendering.GridTheme.SortArrowInactive
+  - Gridulator.Rendering.GridTheme.SortArrowWidth
+  - Gridulator.Rendering.GridTheme.Star
+  - Gridulator.Rendering.GridTheme.StarEmpty
+  - Gridulator.Rendering.GridTheme.StripedRows
+  - Gridulator.Rendering.GridTheme.Tick
+  langs:
+  - csharp
+  - vb
+  name: GridTheme
+  nameWithType: GridTheme
+  fullName: Gridulator.Rendering.GridTheme
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Colors, fonts and metrics shared by all platforms. Defaults follow Tabulator's base theme.
+  example: []
+  syntax:
+    content: public sealed class GridTheme
+    content.vb: Public NotInheritable Class GridTheme
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Rendering.GridTheme.Background
+  commentId: P:Gridulator.Rendering.GridTheme.Background
+  id: Background
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Background
+  nameWithType: GridTheme.Background
+  fullName: Gridulator.Rendering.GridTheme.Background
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Table background ($backgroundColor).
+  example: []
+  syntax:
+    content: public GridColor Background { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property Background As GridColor
+  overload: Gridulator.Rendering.GridTheme.Background*
+- uid: Gridulator.Rendering.GridTheme.Border
+  commentId: P:Gridulator.Rendering.GridTheme.Border
+  id: Border
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Border
+  nameWithType: GridTheme.Border
+  fullName: Gridulator.Rendering.GridTheme.Border
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Outer border ($borderColor).
+  example: []
+  syntax:
+    content: public GridColor Border { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property Border As GridColor
+  overload: Gridulator.Rendering.GridTheme.Border*
+- uid: Gridulator.Rendering.GridTheme.HeaderBackground
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderBackground
+  id: HeaderBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderBackground
+  nameWithType: GridTheme.HeaderBackground
+  fullName: Gridulator.Rendering.GridTheme.HeaderBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header background ($headerBackgroundColor).
+  example: []
+  syntax:
+    content: public GridColor HeaderBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property HeaderBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.HeaderBackground*
+- uid: Gridulator.Rendering.GridTheme.HeaderText
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderText
+  id: HeaderText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderText
+  nameWithType: GridTheme.HeaderText
+  fullName: Gridulator.Rendering.GridTheme.HeaderText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header text ($headerTextColor).
+  example: []
+  syntax:
+    content: public GridColor HeaderText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property HeaderText As GridColor
+  overload: Gridulator.Rendering.GridTheme.HeaderText*
+- uid: Gridulator.Rendering.GridTheme.HeaderBorder
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderBorder
+  id: HeaderBorder
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderBorder
+  nameWithType: GridTheme.HeaderBorder
+  fullName: Gridulator.Rendering.GridTheme.HeaderBorder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header cell borders ($headerBorderColor).
+  example: []
+  syntax:
+    content: public GridColor HeaderBorder { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property HeaderBorder As GridColor
+  overload: Gridulator.Rendering.GridTheme.HeaderBorder*
+- uid: Gridulator.Rendering.GridTheme.HeaderSeparator
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderSeparator
+  id: HeaderSeparator
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderSeparator
+  nameWithType: GridTheme.HeaderSeparator
+  fullName: Gridulator.Rendering.GridTheme.HeaderSeparator
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Line under the header ($headerSeparatorColor).
+  example: []
+  syntax:
+    content: public GridColor HeaderSeparator { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property HeaderSeparator As GridColor
+  overload: Gridulator.Rendering.GridTheme.HeaderSeparator*
+- uid: Gridulator.Rendering.GridTheme.SortArrowActive
+  commentId: P:Gridulator.Rendering.GridTheme.SortArrowActive
+  id: SortArrowActive
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: SortArrowActive
+  nameWithType: GridTheme.SortArrowActive
+  fullName: Gridulator.Rendering.GridTheme.SortArrowActive
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Active sort arrow ($sortArrowActive).
+  example: []
+  syntax:
+    content: public GridColor SortArrowActive { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property SortArrowActive As GridColor
+  overload: Gridulator.Rendering.GridTheme.SortArrowActive*
+- uid: Gridulator.Rendering.GridTheme.SortArrowInactive
+  commentId: P:Gridulator.Rendering.GridTheme.SortArrowInactive
+  id: SortArrowInactive
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: SortArrowInactive
+  nameWithType: GridTheme.SortArrowInactive
+  fullName: Gridulator.Rendering.GridTheme.SortArrowInactive
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Inactive sort arrow ($sortArrowInactive).
+  example: []
+  syntax:
+    content: public GridColor SortArrowInactive { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property SortArrowInactive As GridColor
+  overload: Gridulator.Rendering.GridTheme.SortArrowInactive*
+- uid: Gridulator.Rendering.GridTheme.Tick
+  commentId: P:Gridulator.Rendering.GridTheme.Tick
+  id: Tick
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Tick
+  nameWithType: GridTheme.Tick
+  fullName: Gridulator.Rendering.GridTheme.Tick
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Tick color ($tickColor).
+  example: []
+  syntax:
+    content: public GridColor Tick { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property Tick As GridColor
+  overload: Gridulator.Rendering.GridTheme.Tick*
+- uid: Gridulator.Rendering.GridTheme.Cross
+  commentId: P:Gridulator.Rendering.GridTheme.Cross
+  id: Cross
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Cross
+  nameWithType: GridTheme.Cross
+  fullName: Gridulator.Rendering.GridTheme.Cross
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Cross color ($crossColor).
+  example: []
+  syntax:
+    content: public GridColor Cross { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property Cross As GridColor
+  overload: Gridulator.Rendering.GridTheme.Cross*
+- uid: Gridulator.Rendering.GridTheme.RowBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RowBackground
+  id: RowBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowBackground
+  nameWithType: GridTheme.RowBackground
+  fullName: Gridulator.Rendering.GridTheme.RowBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Row background ($rowBackgroundColor).
+  example: []
+  syntax:
+    content: public GridColor RowBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowBackground*
+- uid: Gridulator.Rendering.GridTheme.RowAltBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RowAltBackground
+  id: RowAltBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowAltBackground
+  nameWithType: GridTheme.RowAltBackground
+  fullName: Gridulator.Rendering.GridTheme.RowAltBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Alternate (even) row background ($rowAltBackgroundColor).
+  example: []
+  syntax:
+    content: public GridColor RowAltBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowAltBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowAltBackground*
+- uid: Gridulator.Rendering.GridTheme.RowBorder
+  commentId: P:Gridulator.Rendering.GridTheme.RowBorder
+  id: RowBorder
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowBorder
+  nameWithType: GridTheme.RowBorder
+  fullName: Gridulator.Rendering.GridTheme.RowBorder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Row/cell borders ($rowBorderColor).
+  example: []
+  syntax:
+    content: public GridColor RowBorder { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowBorder As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowBorder*
+- uid: Gridulator.Rendering.GridTheme.RowText
+  commentId: P:Gridulator.Rendering.GridTheme.RowText
+  id: RowText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowText
+  nameWithType: GridTheme.RowText
+  fullName: Gridulator.Rendering.GridTheme.RowText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Row text ($rowTextColor).
+  example: []
+  syntax:
+    content: public GridColor RowText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowText As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowText*
+- uid: Gridulator.Rendering.GridTheme.RowHoverBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RowHoverBackground
+  id: RowHoverBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowHoverBackground
+  nameWithType: GridTheme.RowHoverBackground
+  fullName: Gridulator.Rendering.GridTheme.RowHoverBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Hovered row background ($rowHoverBackground).
+  example: []
+  syntax:
+    content: public GridColor RowHoverBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowHoverBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowHoverBackground*
+- uid: Gridulator.Rendering.GridTheme.RowSelectedBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RowSelectedBackground
+  id: RowSelectedBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowSelectedBackground
+  nameWithType: GridTheme.RowSelectedBackground
+  fullName: Gridulator.Rendering.GridTheme.RowSelectedBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Selected row background ($rowSelectedBackground).
+  example: []
+  syntax:
+    content: public GridColor RowSelectedBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowSelectedBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowSelectedBackground*
+- uid: Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover
+  commentId: P:Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover
+  id: RowSelectedBackgroundHover
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RowSelectedBackgroundHover
+  nameWithType: GridTheme.RowSelectedBackgroundHover
+  fullName: Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Selected and hovered row ($rowSelectedBackgroundHover).
+  example: []
+  syntax:
+    content: public GridColor RowSelectedBackgroundHover { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RowSelectedBackgroundHover As GridColor
+  overload: Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover*
+- uid: Gridulator.Rendering.GridTheme.EditBox
+  commentId: P:Gridulator.Rendering.GridTheme.EditBox
+  id: EditBox
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: EditBox
+  nameWithType: GridTheme.EditBox
+  fullName: Gridulator.Rendering.GridTheme.EditBox
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Editing cell border ($editBoxColor).
+  example: []
+  syntax:
+    content: public GridColor EditBox { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property EditBox As GridColor
+  overload: Gridulator.Rendering.GridTheme.EditBox*
+- uid: Gridulator.Rendering.GridTheme.Error
+  commentId: P:Gridulator.Rendering.GridTheme.Error
+  id: Error
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Error
+  nameWithType: GridTheme.Error
+  fullName: Gridulator.Rendering.GridTheme.Error
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Validation error ($errorColor).
+  example: []
+  syntax:
+    content: public GridColor Error { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property [Error] As GridColor
+  overload: Gridulator.Rendering.GridTheme.Error*
+- uid: Gridulator.Rendering.GridTheme.FooterBackground
+  commentId: P:Gridulator.Rendering.GridTheme.FooterBackground
+  id: FooterBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: FooterBackground
+  nameWithType: GridTheme.FooterBackground
+  fullName: Gridulator.Rendering.GridTheme.FooterBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Footer background ($footerBackgroundColor).
+  example: []
+  syntax:
+    content: public GridColor FooterBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property FooterBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.FooterBackground*
+- uid: Gridulator.Rendering.GridTheme.FooterText
+  commentId: P:Gridulator.Rendering.GridTheme.FooterText
+  id: FooterText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: FooterText
+  nameWithType: GridTheme.FooterText
+  fullName: Gridulator.Rendering.GridTheme.FooterText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Footer text ($footerTextColor).
+  example: []
+  syntax:
+    content: public GridColor FooterText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property FooterText As GridColor
+  overload: Gridulator.Rendering.GridTheme.FooterText*
+- uid: Gridulator.Rendering.GridTheme.FooterBorder
+  commentId: P:Gridulator.Rendering.GridTheme.FooterBorder
+  id: FooterBorder
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: FooterBorder
+  nameWithType: GridTheme.FooterBorder
+  fullName: Gridulator.Rendering.GridTheme.FooterBorder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Footer border ($footerBorderColor).
+  example: []
+  syntax:
+    content: public GridColor FooterBorder { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property FooterBorder As GridColor
+  overload: Gridulator.Rendering.GridTheme.FooterBorder*
+- uid: Gridulator.Rendering.GridTheme.FooterActive
+  commentId: P:Gridulator.Rendering.GridTheme.FooterActive
+  id: FooterActive
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: FooterActive
+  nameWithType: GridTheme.FooterActive
+  fullName: Gridulator.Rendering.GridTheme.FooterActive
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Active page button text ($footerActiveColor).
+  example: []
+  syntax:
+    content: public GridColor FooterActive { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property FooterActive As GridColor
+  overload: Gridulator.Rendering.GridTheme.FooterActive*
+- uid: Gridulator.Rendering.GridTheme.FocusBorder
+  commentId: P:Gridulator.Rendering.GridTheme.FocusBorder
+  id: FocusBorder
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: FocusBorder
+  nameWithType: GridTheme.FocusBorder
+  fullName: Gridulator.Rendering.GridTheme.FocusBorder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Focused cell outline ($rangeBorderColor).
+  example: []
+  syntax:
+    content: public GridColor FocusBorder { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property FocusBorder As GridColor
+  overload: Gridulator.Rendering.GridTheme.FocusBorder*
+- uid: Gridulator.Rendering.GridTheme.RangeBorder
+  commentId: P:Gridulator.Rendering.GridTheme.RangeBorder
+  id: RangeBorder
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RangeBorder
+  nameWithType: GridTheme.RangeBorder
+  fullName: Gridulator.Rendering.GridTheme.RangeBorder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Border of a selected cell range and of its active cell ($rangeBorderColor).
+  example: []
+  syntax:
+    content: public GridColor RangeBorder { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RangeBorder As GridColor
+  overload: Gridulator.Rendering.GridTheme.RangeBorder*
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground
+  id: RangeHeaderHighlightBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RangeHeaderHighlightBackground
+  nameWithType: GridTheme.RangeHeaderHighlightBackground
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header background of the columns a cell range covers ($rangeHeaderHighlightBackground).
+  example: []
+  syntax:
+    content: public GridColor RangeHeaderHighlightBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RangeHeaderHighlightBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground*
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderHighlightText
+  commentId: P:Gridulator.Rendering.GridTheme.RangeHeaderHighlightText
+  id: RangeHeaderHighlightText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RangeHeaderHighlightText
+  nameWithType: GridTheme.RangeHeaderHighlightText
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderHighlightText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header text of the columns a cell range covers ($rangeHeaderTextHighlightBackground).
+  example: []
+  syntax:
+    content: public GridColor RangeHeaderHighlightText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RangeHeaderHighlightText As GridColor
+  overload: Gridulator.Rendering.GridTheme.RangeHeaderHighlightText*
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground
+  id: RangeHeaderSelectedBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RangeHeaderSelectedBackground
+  nameWithType: GridTheme.RangeHeaderSelectedBackground
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: >-
+    Header background of the columns selected whole, and range row header cells of rows selected whole
+
+    ($rangeHeaderSelectedBackground).
+  example: []
+  syntax:
+    content: public GridColor RangeHeaderSelectedBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RangeHeaderSelectedBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground*
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderSelectedText
+  commentId: P:Gridulator.Rendering.GridTheme.RangeHeaderSelectedText
+  id: RangeHeaderSelectedText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: RangeHeaderSelectedText
+  nameWithType: GridTheme.RangeHeaderSelectedText
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderSelectedText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header text of the columns and rows selected whole ($rangeHeaderSelectedTextColor).
+  example: []
+  syntax:
+    content: public GridColor RangeHeaderSelectedText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property RangeHeaderSelectedText As GridColor
+  overload: Gridulator.Rendering.GridTheme.RangeHeaderSelectedText*
+- uid: Gridulator.Rendering.GridTheme.GroupBackground
+  commentId: P:Gridulator.Rendering.GridTheme.GroupBackground
+  id: GroupBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: GroupBackground
+  nameWithType: GridTheme.GroupBackground
+  fullName: Gridulator.Rendering.GridTheme.GroupBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Group header background.
+  example: []
+  syntax:
+    content: public GridColor GroupBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property GroupBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.GroupBackground*
+- uid: Gridulator.Rendering.GridTheme.GroupText
+  commentId: P:Gridulator.Rendering.GridTheme.GroupText
+  id: GroupText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: GroupText
+  nameWithType: GridTheme.GroupText
+  fullName: Gridulator.Rendering.GridTheme.GroupText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Group header text.
+  example: []
+  syntax:
+    content: public GridColor GroupText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property GroupText As GridColor
+  overload: Gridulator.Rendering.GridTheme.GroupText*
+- uid: Gridulator.Rendering.GridTheme.CalcBackground
+  commentId: P:Gridulator.Rendering.GridTheme.CalcBackground
+  id: CalcBackground
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: CalcBackground
+  nameWithType: GridTheme.CalcBackground
+  fullName: Gridulator.Rendering.GridTheme.CalcBackground
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Calc row background.
+  example: []
+  syntax:
+    content: public GridColor CalcBackground { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property CalcBackground As GridColor
+  overload: Gridulator.Rendering.GridTheme.CalcBackground*
+- uid: Gridulator.Rendering.GridTheme.PlaceholderText
+  commentId: P:Gridulator.Rendering.GridTheme.PlaceholderText
+  id: PlaceholderText
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: PlaceholderText
+  nameWithType: GridTheme.PlaceholderText
+  fullName: Gridulator.Rendering.GridTheme.PlaceholderText
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Placeholder text.
+  example: []
+  syntax:
+    content: public GridColor PlaceholderText { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property PlaceholderText As GridColor
+  overload: Gridulator.Rendering.GridTheme.PlaceholderText*
+- uid: Gridulator.Rendering.GridTheme.Link
+  commentId: P:Gridulator.Rendering.GridTheme.Link
+  id: Link
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Link
+  nameWithType: GridTheme.Link
+  fullName: Gridulator.Rendering.GridTheme.Link
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Link text.
+  example: []
+  syntax:
+    content: public GridColor Link { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property Link As GridColor
+  overload: Gridulator.Rendering.GridTheme.Link*
+- uid: Gridulator.Rendering.GridTheme.Star
+  commentId: P:Gridulator.Rendering.GridTheme.Star
+  id: Star
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Star
+  nameWithType: GridTheme.Star
+  fullName: Gridulator.Rendering.GridTheme.Star
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Star color.
+  example: []
+  syntax:
+    content: public GridColor Star { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property Star As GridColor
+  overload: Gridulator.Rendering.GridTheme.Star*
+- uid: Gridulator.Rendering.GridTheme.StarEmpty
+  commentId: P:Gridulator.Rendering.GridTheme.StarEmpty
+  id: StarEmpty
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: StarEmpty
+  nameWithType: GridTheme.StarEmpty
+  fullName: Gridulator.Rendering.GridTheme.StarEmpty
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Empty star outline.
+  example: []
+  syntax:
+    content: public GridColor StarEmpty { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Property StarEmpty As GridColor
+  overload: Gridulator.Rendering.GridTheme.StarEmpty*
+- uid: Gridulator.Rendering.GridTheme.CellFont
+  commentId: P:Gridulator.Rendering.GridTheme.CellFont
+  id: CellFont
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: CellFont
+  nameWithType: GridTheme.CellFont
+  fullName: Gridulator.Rendering.GridTheme.CellFont
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Cell font ($textSize 14px).
+  example: []
+  syntax:
+    content: public GridFont CellFont { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridFont
+    content.vb: Public Property CellFont As GridFont
+  overload: Gridulator.Rendering.GridTheme.CellFont*
+- uid: Gridulator.Rendering.GridTheme.HeaderFont
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderFont
+  id: HeaderFont
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderFont
+  nameWithType: GridTheme.HeaderFont
+  fullName: Gridulator.Rendering.GridTheme.HeaderFont
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header font (bold, as upstream).
+  example: []
+  syntax:
+    content: public GridFont HeaderFont { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridFont
+    content.vb: Public Property HeaderFont As GridFont
+  overload: Gridulator.Rendering.GridTheme.HeaderFont*
+- uid: Gridulator.Rendering.GridTheme.CellPaddingX
+  commentId: P:Gridulator.Rendering.GridTheme.CellPaddingX
+  id: CellPaddingX
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: CellPaddingX
+  nameWithType: GridTheme.CellPaddingX
+  fullName: Gridulator.Rendering.GridTheme.CellPaddingX
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Horizontal cell padding (upstream 4px).
+  example: []
+  syntax:
+    content: public double CellPaddingX { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CellPaddingX As Double
+  overload: Gridulator.Rendering.GridTheme.CellPaddingX*
+- uid: Gridulator.Rendering.GridTheme.CellPaddingY
+  commentId: P:Gridulator.Rendering.GridTheme.CellPaddingY
+  id: CellPaddingY
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: CellPaddingY
+  nameWithType: GridTheme.CellPaddingY
+  fullName: Gridulator.Rendering.GridTheme.CellPaddingY
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Vertical cell padding (upstream 4px).
+  example: []
+  syntax:
+    content: public double CellPaddingY { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property CellPaddingY As Double
+  overload: Gridulator.Rendering.GridTheme.CellPaddingY*
+- uid: Gridulator.Rendering.GridTheme.HeaderPadding
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderPadding
+  id: HeaderPadding
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderPadding
+  nameWithType: GridTheme.HeaderPadding
+  fullName: Gridulator.Rendering.GridTheme.HeaderPadding
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Header padding ($headerMargin 4px).
+  example: []
+  syntax:
+    content: public double HeaderPadding { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property HeaderPadding As Double
+  overload: Gridulator.Rendering.GridTheme.HeaderPadding*
+- uid: Gridulator.Rendering.GridTheme.SortArrowWidth
+  commentId: P:Gridulator.Rendering.GridTheme.SortArrowWidth
+  id: SortArrowWidth
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: SortArrowWidth
+  nameWithType: GridTheme.SortArrowWidth
+  fullName: Gridulator.Rendering.GridTheme.SortArrowWidth
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Space reserved for the sort arrow in sortable headers.
+  example: []
+  syntax:
+    content: public double SortArrowWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property SortArrowWidth As Double
+  overload: Gridulator.Rendering.GridTheme.SortArrowWidth*
+- uid: Gridulator.Rendering.GridTheme.HeaderFilterHeight
+  commentId: P:Gridulator.Rendering.GridTheme.HeaderFilterHeight
+  id: HeaderFilterHeight
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterHeight
+  nameWithType: GridTheme.HeaderFilterHeight
+  fullName: Gridulator.Rendering.GridTheme.HeaderFilterHeight
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Height of a header filter input row.
+  example: []
+  syntax:
+    content: public double HeaderFilterHeight { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property HeaderFilterHeight As Double
+  overload: Gridulator.Rendering.GridTheme.HeaderFilterHeight*
+- uid: Gridulator.Rendering.GridTheme.FooterHeight
+  commentId: P:Gridulator.Rendering.GridTheme.FooterHeight
+  id: FooterHeight
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: FooterHeight
+  nameWithType: GridTheme.FooterHeight
+  fullName: Gridulator.Rendering.GridTheme.FooterHeight
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Footer (pagination bar) height.
+  example: []
+  syntax:
+    content: public double FooterHeight { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property FooterHeight As Double
+  overload: Gridulator.Rendering.GridTheme.FooterHeight*
+- uid: Gridulator.Rendering.GridTheme.ResizeHandleWidth
+  commentId: P:Gridulator.Rendering.GridTheme.ResizeHandleWidth
+  id: ResizeHandleWidth
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: ResizeHandleWidth
+  nameWithType: GridTheme.ResizeHandleWidth
+  fullName: Gridulator.Rendering.GridTheme.ResizeHandleWidth
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Width of the column resize hit zone at header edges.
+  example: []
+  syntax:
+    content: public double ResizeHandleWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property ResizeHandleWidth As Double
+  overload: Gridulator.Rendering.GridTheme.ResizeHandleWidth*
+- uid: Gridulator.Rendering.GridTheme.GroupIndent
+  commentId: P:Gridulator.Rendering.GridTheme.GroupIndent
+  id: GroupIndent
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: GroupIndent
+  nameWithType: GridTheme.GroupIndent
+  fullName: Gridulator.Rendering.GridTheme.GroupIndent
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Indentation per group level.
+  example: []
+  syntax:
+    content: public double GroupIndent { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property GroupIndent As Double
+  overload: Gridulator.Rendering.GridTheme.GroupIndent*
+- uid: Gridulator.Rendering.GridTheme.StripedRows
+  commentId: P:Gridulator.Rendering.GridTheme.StripedRows
+  id: StripedRows
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: StripedRows
+  nameWithType: GridTheme.StripedRows
+  fullName: Gridulator.Rendering.GridTheme.StripedRows
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Stripe even rows with <xref href="Gridulator.Rendering.GridTheme.RowAltBackground" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public bool StripedRows { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property StripedRows As Boolean
+  overload: Gridulator.Rendering.GridTheme.StripedRows*
+- uid: Gridulator.Rendering.GridTheme.HoverHighlight
+  commentId: P:Gridulator.Rendering.GridTheme.HoverHighlight
+  id: HoverHighlight
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: HoverHighlight
+  nameWithType: GridTheme.HoverHighlight
+  fullName: Gridulator.Rendering.GridTheme.HoverHighlight
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Highlight the row under the mouse.
+  example: []
+  syntax:
+    content: public bool HoverHighlight { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property HoverHighlight As Boolean
+  overload: Gridulator.Rendering.GridTheme.HoverHighlight*
+- uid: Gridulator.Rendering.GridTheme.Default
+  commentId: P:Gridulator.Rendering.GridTheme.Default
+  id: Default
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Default
+  nameWithType: GridTheme.Default
+  fullName: Gridulator.Rendering.GridTheme.Default
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: A copy of the default theme.
+  example: []
+  syntax:
+    content: public static GridTheme Default { get; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridTheme
+    content.vb: Public Shared ReadOnly Property [Default] As GridTheme
+  overload: Gridulator.Rendering.GridTheme.Default*
+- uid: Gridulator.Rendering.GridTheme.Midnight
+  commentId: P:Gridulator.Rendering.GridTheme.Midnight
+  id: Midnight
+  parent: Gridulator.Rendering.GridTheme
+  langs:
+  - csharp
+  - vb
+  name: Midnight
+  nameWithType: GridTheme.Midnight
+  fullName: Gridulator.Rendering.GridTheme.Midnight
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: A dark theme (based on Tabulator "midnight").
+  example: []
+  syntax:
+    content: public static GridTheme Midnight { get; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridTheme
+    content.vb: Public Shared ReadOnly Property Midnight As GridTheme
+  overload: Gridulator.Rendering.GridTheme.Midnight*
+references:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Rendering.GridTheme.Background*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Background
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Background
+  name: Background
+  nameWithType: GridTheme.Background
+  fullName: Gridulator.Rendering.GridTheme.Background
+- uid: Gridulator.Rendering.GridColor
+  commentId: T:Gridulator.Rendering.GridColor
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridColor.html
+  name: GridColor
+  nameWithType: GridColor
+  fullName: Gridulator.Rendering.GridColor
+- uid: Gridulator.Rendering.GridTheme.Border*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Border
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Border
+  name: Border
+  nameWithType: GridTheme.Border
+  fullName: Gridulator.Rendering.GridTheme.Border
+- uid: Gridulator.Rendering.GridTheme.HeaderBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderBackground
+  name: HeaderBackground
+  nameWithType: GridTheme.HeaderBackground
+  fullName: Gridulator.Rendering.GridTheme.HeaderBackground
+- uid: Gridulator.Rendering.GridTheme.HeaderText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderText
+  name: HeaderText
+  nameWithType: GridTheme.HeaderText
+  fullName: Gridulator.Rendering.GridTheme.HeaderText
+- uid: Gridulator.Rendering.GridTheme.HeaderBorder*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderBorder
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderBorder
+  name: HeaderBorder
+  nameWithType: GridTheme.HeaderBorder
+  fullName: Gridulator.Rendering.GridTheme.HeaderBorder
+- uid: Gridulator.Rendering.GridTheme.HeaderSeparator*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderSeparator
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderSeparator
+  name: HeaderSeparator
+  nameWithType: GridTheme.HeaderSeparator
+  fullName: Gridulator.Rendering.GridTheme.HeaderSeparator
+- uid: Gridulator.Rendering.GridTheme.SortArrowActive*
+  commentId: Overload:Gridulator.Rendering.GridTheme.SortArrowActive
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_SortArrowActive
+  name: SortArrowActive
+  nameWithType: GridTheme.SortArrowActive
+  fullName: Gridulator.Rendering.GridTheme.SortArrowActive
+- uid: Gridulator.Rendering.GridTheme.SortArrowInactive*
+  commentId: Overload:Gridulator.Rendering.GridTheme.SortArrowInactive
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_SortArrowInactive
+  name: SortArrowInactive
+  nameWithType: GridTheme.SortArrowInactive
+  fullName: Gridulator.Rendering.GridTheme.SortArrowInactive
+- uid: Gridulator.Rendering.GridTheme.Tick*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Tick
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Tick
+  name: Tick
+  nameWithType: GridTheme.Tick
+  fullName: Gridulator.Rendering.GridTheme.Tick
+- uid: Gridulator.Rendering.GridTheme.Cross*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Cross
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Cross
+  name: Cross
+  nameWithType: GridTheme.Cross
+  fullName: Gridulator.Rendering.GridTheme.Cross
+- uid: Gridulator.Rendering.GridTheme.RowBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowBackground
+  name: RowBackground
+  nameWithType: GridTheme.RowBackground
+  fullName: Gridulator.Rendering.GridTheme.RowBackground
+- uid: Gridulator.Rendering.GridTheme.RowAltBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowAltBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowAltBackground
+  name: RowAltBackground
+  nameWithType: GridTheme.RowAltBackground
+  fullName: Gridulator.Rendering.GridTheme.RowAltBackground
+- uid: Gridulator.Rendering.GridTheme.RowBorder*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowBorder
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowBorder
+  name: RowBorder
+  nameWithType: GridTheme.RowBorder
+  fullName: Gridulator.Rendering.GridTheme.RowBorder
+- uid: Gridulator.Rendering.GridTheme.RowText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowText
+  name: RowText
+  nameWithType: GridTheme.RowText
+  fullName: Gridulator.Rendering.GridTheme.RowText
+- uid: Gridulator.Rendering.GridTheme.RowHoverBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowHoverBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowHoverBackground
+  name: RowHoverBackground
+  nameWithType: GridTheme.RowHoverBackground
+  fullName: Gridulator.Rendering.GridTheme.RowHoverBackground
+- uid: Gridulator.Rendering.GridTheme.RowSelectedBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowSelectedBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowSelectedBackground
+  name: RowSelectedBackground
+  nameWithType: GridTheme.RowSelectedBackground
+  fullName: Gridulator.Rendering.GridTheme.RowSelectedBackground
+- uid: Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowSelectedBackgroundHover
+  name: RowSelectedBackgroundHover
+  nameWithType: GridTheme.RowSelectedBackgroundHover
+  fullName: Gridulator.Rendering.GridTheme.RowSelectedBackgroundHover
+- uid: Gridulator.Rendering.GridTheme.EditBox*
+  commentId: Overload:Gridulator.Rendering.GridTheme.EditBox
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_EditBox
+  name: EditBox
+  nameWithType: GridTheme.EditBox
+  fullName: Gridulator.Rendering.GridTheme.EditBox
+- uid: Gridulator.Rendering.GridTheme.Error*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Error
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Error
+  name: Error
+  nameWithType: GridTheme.Error
+  fullName: Gridulator.Rendering.GridTheme.Error
+- uid: Gridulator.Rendering.GridTheme.FooterBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.FooterBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_FooterBackground
+  name: FooterBackground
+  nameWithType: GridTheme.FooterBackground
+  fullName: Gridulator.Rendering.GridTheme.FooterBackground
+- uid: Gridulator.Rendering.GridTheme.FooterText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.FooterText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_FooterText
+  name: FooterText
+  nameWithType: GridTheme.FooterText
+  fullName: Gridulator.Rendering.GridTheme.FooterText
+- uid: Gridulator.Rendering.GridTheme.FooterBorder*
+  commentId: Overload:Gridulator.Rendering.GridTheme.FooterBorder
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_FooterBorder
+  name: FooterBorder
+  nameWithType: GridTheme.FooterBorder
+  fullName: Gridulator.Rendering.GridTheme.FooterBorder
+- uid: Gridulator.Rendering.GridTheme.FooterActive*
+  commentId: Overload:Gridulator.Rendering.GridTheme.FooterActive
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_FooterActive
+  name: FooterActive
+  nameWithType: GridTheme.FooterActive
+  fullName: Gridulator.Rendering.GridTheme.FooterActive
+- uid: Gridulator.Rendering.GridTheme.FocusBorder*
+  commentId: Overload:Gridulator.Rendering.GridTheme.FocusBorder
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_FocusBorder
+  name: FocusBorder
+  nameWithType: GridTheme.FocusBorder
+  fullName: Gridulator.Rendering.GridTheme.FocusBorder
+- uid: Gridulator.Rendering.GridTheme.RangeBorder*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RangeBorder
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RangeBorder
+  name: RangeBorder
+  nameWithType: GridTheme.RangeBorder
+  fullName: Gridulator.Rendering.GridTheme.RangeBorder
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RangeHeaderHighlightBackground
+  name: RangeHeaderHighlightBackground
+  nameWithType: GridTheme.RangeHeaderHighlightBackground
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderHighlightBackground
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderHighlightText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RangeHeaderHighlightText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RangeHeaderHighlightText
+  name: RangeHeaderHighlightText
+  nameWithType: GridTheme.RangeHeaderHighlightText
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderHighlightText
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RangeHeaderSelectedBackground
+  name: RangeHeaderSelectedBackground
+  nameWithType: GridTheme.RangeHeaderSelectedBackground
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderSelectedBackground
+- uid: Gridulator.Rendering.GridTheme.RangeHeaderSelectedText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.RangeHeaderSelectedText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RangeHeaderSelectedText
+  name: RangeHeaderSelectedText
+  nameWithType: GridTheme.RangeHeaderSelectedText
+  fullName: Gridulator.Rendering.GridTheme.RangeHeaderSelectedText
+- uid: Gridulator.Rendering.GridTheme.GroupBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.GroupBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_GroupBackground
+  name: GroupBackground
+  nameWithType: GridTheme.GroupBackground
+  fullName: Gridulator.Rendering.GridTheme.GroupBackground
+- uid: Gridulator.Rendering.GridTheme.GroupText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.GroupText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_GroupText
+  name: GroupText
+  nameWithType: GridTheme.GroupText
+  fullName: Gridulator.Rendering.GridTheme.GroupText
+- uid: Gridulator.Rendering.GridTheme.CalcBackground*
+  commentId: Overload:Gridulator.Rendering.GridTheme.CalcBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_CalcBackground
+  name: CalcBackground
+  nameWithType: GridTheme.CalcBackground
+  fullName: Gridulator.Rendering.GridTheme.CalcBackground
+- uid: Gridulator.Rendering.GridTheme.PlaceholderText*
+  commentId: Overload:Gridulator.Rendering.GridTheme.PlaceholderText
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_PlaceholderText
+  name: PlaceholderText
+  nameWithType: GridTheme.PlaceholderText
+  fullName: Gridulator.Rendering.GridTheme.PlaceholderText
+- uid: Gridulator.Rendering.GridTheme.Link*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Link
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Link
+  name: Link
+  nameWithType: GridTheme.Link
+  fullName: Gridulator.Rendering.GridTheme.Link
+- uid: Gridulator.Rendering.GridTheme.Star*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Star
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Star
+  name: Star
+  nameWithType: GridTheme.Star
+  fullName: Gridulator.Rendering.GridTheme.Star
+- uid: Gridulator.Rendering.GridTheme.StarEmpty*
+  commentId: Overload:Gridulator.Rendering.GridTheme.StarEmpty
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_StarEmpty
+  name: StarEmpty
+  nameWithType: GridTheme.StarEmpty
+  fullName: Gridulator.Rendering.GridTheme.StarEmpty
+- uid: Gridulator.Rendering.GridTheme.CellFont*
+  commentId: Overload:Gridulator.Rendering.GridTheme.CellFont
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_CellFont
+  name: CellFont
+  nameWithType: GridTheme.CellFont
+  fullName: Gridulator.Rendering.GridTheme.CellFont
+- uid: Gridulator.Rendering.GridFont
+  commentId: T:Gridulator.Rendering.GridFont
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridFont.html
+  name: GridFont
+  nameWithType: GridFont
+  fullName: Gridulator.Rendering.GridFont
+- uid: Gridulator.Rendering.GridTheme.HeaderFont*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderFont
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderFont
+  name: HeaderFont
+  nameWithType: GridTheme.HeaderFont
+  fullName: Gridulator.Rendering.GridTheme.HeaderFont
+- uid: Gridulator.Rendering.GridTheme.CellPaddingX*
+  commentId: Overload:Gridulator.Rendering.GridTheme.CellPaddingX
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_CellPaddingX
+  name: CellPaddingX
+  nameWithType: GridTheme.CellPaddingX
+  fullName: Gridulator.Rendering.GridTheme.CellPaddingX
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: Gridulator.Rendering.GridTheme.CellPaddingY*
+  commentId: Overload:Gridulator.Rendering.GridTheme.CellPaddingY
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_CellPaddingY
+  name: CellPaddingY
+  nameWithType: GridTheme.CellPaddingY
+  fullName: Gridulator.Rendering.GridTheme.CellPaddingY
+- uid: Gridulator.Rendering.GridTheme.HeaderPadding*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderPadding
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderPadding
+  name: HeaderPadding
+  nameWithType: GridTheme.HeaderPadding
+  fullName: Gridulator.Rendering.GridTheme.HeaderPadding
+- uid: Gridulator.Rendering.GridTheme.SortArrowWidth*
+  commentId: Overload:Gridulator.Rendering.GridTheme.SortArrowWidth
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_SortArrowWidth
+  name: SortArrowWidth
+  nameWithType: GridTheme.SortArrowWidth
+  fullName: Gridulator.Rendering.GridTheme.SortArrowWidth
+- uid: Gridulator.Rendering.GridTheme.HeaderFilterHeight*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HeaderFilterHeight
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HeaderFilterHeight
+  name: HeaderFilterHeight
+  nameWithType: GridTheme.HeaderFilterHeight
+  fullName: Gridulator.Rendering.GridTheme.HeaderFilterHeight
+- uid: Gridulator.Rendering.GridTheme.FooterHeight*
+  commentId: Overload:Gridulator.Rendering.GridTheme.FooterHeight
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_FooterHeight
+  name: FooterHeight
+  nameWithType: GridTheme.FooterHeight
+  fullName: Gridulator.Rendering.GridTheme.FooterHeight
+- uid: Gridulator.Rendering.GridTheme.ResizeHandleWidth*
+  commentId: Overload:Gridulator.Rendering.GridTheme.ResizeHandleWidth
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_ResizeHandleWidth
+  name: ResizeHandleWidth
+  nameWithType: GridTheme.ResizeHandleWidth
+  fullName: Gridulator.Rendering.GridTheme.ResizeHandleWidth
+- uid: Gridulator.Rendering.GridTheme.GroupIndent*
+  commentId: Overload:Gridulator.Rendering.GridTheme.GroupIndent
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_GroupIndent
+  name: GroupIndent
+  nameWithType: GridTheme.GroupIndent
+  fullName: Gridulator.Rendering.GridTheme.GroupIndent
+- uid: Gridulator.Rendering.GridTheme.RowAltBackground
+  commentId: P:Gridulator.Rendering.GridTheme.RowAltBackground
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_RowAltBackground
+  name: RowAltBackground
+  nameWithType: GridTheme.RowAltBackground
+  fullName: Gridulator.Rendering.GridTheme.RowAltBackground
+- uid: Gridulator.Rendering.GridTheme.StripedRows*
+  commentId: Overload:Gridulator.Rendering.GridTheme.StripedRows
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_StripedRows
+  name: StripedRows
+  nameWithType: GridTheme.StripedRows
+  fullName: Gridulator.Rendering.GridTheme.StripedRows
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Rendering.GridTheme.HoverHighlight*
+  commentId: Overload:Gridulator.Rendering.GridTheme.HoverHighlight
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_HoverHighlight
+  name: HoverHighlight
+  nameWithType: GridTheme.HoverHighlight
+  fullName: Gridulator.Rendering.GridTheme.HoverHighlight
+- uid: Gridulator.Rendering.GridTheme.Default*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Default
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Default
+  name: Default
+  nameWithType: GridTheme.Default
+  fullName: Gridulator.Rendering.GridTheme.Default
+- uid: Gridulator.Rendering.GridTheme
+  commentId: T:Gridulator.Rendering.GridTheme
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridTheme.html
+  name: GridTheme
+  nameWithType: GridTheme
+  fullName: Gridulator.Rendering.GridTheme
+- uid: Gridulator.Rendering.GridTheme.Midnight*
+  commentId: Overload:Gridulator.Rendering.GridTheme.Midnight
+  href: Gridulator.Rendering.GridTheme.html#Gridulator_Rendering_GridTheme_Midnight
+  name: Midnight
+  nameWithType: GridTheme.Midnight
+  fullName: Gridulator.Rendering.GridTheme.Midnight

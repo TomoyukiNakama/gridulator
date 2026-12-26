@@ -1,0 +1,4151 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.ColumnDefinition
+  commentId: T:Gridulator.ColumnDefinition
+  id: ColumnDefinition
+  parent: Gridulator
+  children:
+  - Gridulator.ColumnDefinition.#ctor
+  - Gridulator.ColumnDefinition.#ctor(System.String,System.String)
+  - Gridulator.ColumnDefinition.Accessor
+  - Gridulator.ColumnDefinition.AccessorParams
+  - Gridulator.ColumnDefinition.BottomCalc
+  - Gridulator.ColumnDefinition.BottomCalcFormatter
+  - Gridulator.ColumnDefinition.BottomCalcFormatterFunction
+  - Gridulator.ColumnDefinition.BottomCalcFormatterParams
+  - Gridulator.ColumnDefinition.BottomCalcFunction
+  - Gridulator.ColumnDefinition.BottomCalcParams
+  - Gridulator.ColumnDefinition.ClickMenu
+  - Gridulator.ColumnDefinition.ClickMenuFunction
+  - Gridulator.ColumnDefinition.ClickPopup
+  - Gridulator.ColumnDefinition.ClickPopupFunction
+  - Gridulator.ColumnDefinition.Clone
+  - Gridulator.ColumnDefinition.Columns
+  - Gridulator.ColumnDefinition.ContextMenu
+  - Gridulator.ColumnDefinition.ContextMenuFunction
+  - Gridulator.ColumnDefinition.ContextPopup
+  - Gridulator.ColumnDefinition.ContextPopupFunction
+  - Gridulator.ColumnDefinition.DblClickMenu
+  - Gridulator.ColumnDefinition.DblClickMenuFunction
+  - Gridulator.ColumnDefinition.DblClickPopup
+  - Gridulator.ColumnDefinition.DblClickPopupFunction
+  - Gridulator.ColumnDefinition.Download
+  - Gridulator.ColumnDefinition.Editable
+  - Gridulator.ColumnDefinition.EditableFunction
+  - Gridulator.ColumnDefinition.Editor
+  - Gridulator.ColumnDefinition.EditorParams
+  - Gridulator.ColumnDefinition.Field
+  - Gridulator.ColumnDefinition.Formatter
+  - Gridulator.ColumnDefinition.FormatterFunction
+  - Gridulator.ColumnDefinition.FormatterParams
+  - Gridulator.ColumnDefinition.Frozen
+  - Gridulator.ColumnDefinition.HeaderClickMenu
+  - Gridulator.ColumnDefinition.HeaderClickMenuFunction
+  - Gridulator.ColumnDefinition.HeaderClickPopup
+  - Gridulator.ColumnDefinition.HeaderClickPopupFunction
+  - Gridulator.ColumnDefinition.HeaderContextMenu
+  - Gridulator.ColumnDefinition.HeaderContextMenuFunction
+  - Gridulator.ColumnDefinition.HeaderContextPopup
+  - Gridulator.ColumnDefinition.HeaderContextPopupFunction
+  - Gridulator.ColumnDefinition.HeaderDblClickMenu
+  - Gridulator.ColumnDefinition.HeaderDblClickMenuFunction
+  - Gridulator.ColumnDefinition.HeaderDblClickPopup
+  - Gridulator.ColumnDefinition.HeaderDblClickPopupFunction
+  - Gridulator.ColumnDefinition.HeaderFilter
+  - Gridulator.ColumnDefinition.HeaderFilterEmptyCheck
+  - Gridulator.ColumnDefinition.HeaderFilterFunc
+  - Gridulator.ColumnDefinition.HeaderFilterFuncParams
+  - Gridulator.ColumnDefinition.HeaderFilterFunction
+  - Gridulator.ColumnDefinition.HeaderFilterParams
+  - Gridulator.ColumnDefinition.HeaderFilterPlaceholder
+  - Gridulator.ColumnDefinition.HeaderHozAlign
+  - Gridulator.ColumnDefinition.HeaderMenu
+  - Gridulator.ColumnDefinition.HeaderMenuFunction
+  - Gridulator.ColumnDefinition.HeaderMenuIcon
+  - Gridulator.ColumnDefinition.HeaderPopup
+  - Gridulator.ColumnDefinition.HeaderPopupFunction
+  - Gridulator.ColumnDefinition.HeaderPopupIcon
+  - Gridulator.ColumnDefinition.HeaderSort
+  - Gridulator.ColumnDefinition.HeaderSortStartingDir
+  - Gridulator.ColumnDefinition.HeaderSortTristate
+  - Gridulator.ColumnDefinition.HeaderTooltip
+  - Gridulator.ColumnDefinition.HozAlign
+  - Gridulator.ColumnDefinition.MaxInitialWidth
+  - Gridulator.ColumnDefinition.MaxWidth
+  - Gridulator.ColumnDefinition.MinWidth
+  - Gridulator.ColumnDefinition.Movable
+  - Gridulator.ColumnDefinition.Mutator
+  - Gridulator.ColumnDefinition.MutatorParams
+  - Gridulator.ColumnDefinition.Resizable
+  - Gridulator.ColumnDefinition.Responsive
+  - Gridulator.ColumnDefinition.RowHandle
+  - Gridulator.ColumnDefinition.Sorter
+  - Gridulator.ColumnDefinition.SorterFunction
+  - Gridulator.ColumnDefinition.SorterParams
+  - Gridulator.ColumnDefinition.Tag
+  - Gridulator.ColumnDefinition.Title
+  - Gridulator.ColumnDefinition.TitleDownload
+  - Gridulator.ColumnDefinition.Tooltip
+  - Gridulator.ColumnDefinition.TopCalc
+  - Gridulator.ColumnDefinition.TopCalcFormatter
+  - Gridulator.ColumnDefinition.TopCalcFormatterFunction
+  - Gridulator.ColumnDefinition.TopCalcFormatterParams
+  - Gridulator.ColumnDefinition.TopCalcFunction
+  - Gridulator.ColumnDefinition.TopCalcParams
+  - Gridulator.ColumnDefinition.ValidatorFunctions
+  - Gridulator.ColumnDefinition.Validators
+  - Gridulator.ColumnDefinition.ValueTooltip
+  - Gridulator.ColumnDefinition.VertAlign
+  - Gridulator.ColumnDefinition.Visible
+  - Gridulator.ColumnDefinition.Width
+  - Gridulator.ColumnDefinition.WidthGrow
+  - Gridulator.ColumnDefinition.WidthShrink
+  langs:
+  - csharp
+  - vb
+  name: ColumnDefinition
+  nameWithType: ColumnDefinition
+  fullName: Gridulator.ColumnDefinition
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Definition of a column, mirroring Tabulator's column definition object.
+
+    Property names follow the upstream option names (in PascalCase).
+  example: []
+  syntax:
+    content: public class ColumnDefinition
+    content.vb: Public Class ColumnDefinition
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.MemberwiseClone
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.ColumnDefinition.#ctor
+  commentId: M:Gridulator.ColumnDefinition.#ctor
+  id: '#ctor'
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ColumnDefinition()
+  nameWithType: ColumnDefinition.ColumnDefinition()
+  fullName: Gridulator.ColumnDefinition.ColumnDefinition()
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates an empty definition.
+  example: []
+  syntax:
+    content: public ColumnDefinition()
+    content.vb: Public Sub New()
+  overload: Gridulator.ColumnDefinition.#ctor*
+  nameWithType.vb: ColumnDefinition.New()
+  fullName.vb: Gridulator.ColumnDefinition.New()
+  name.vb: New()
+- uid: Gridulator.ColumnDefinition.#ctor(System.String,System.String)
+  commentId: M:Gridulator.ColumnDefinition.#ctor(System.String,System.String)
+  id: '#ctor(System.String,System.String)'
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ColumnDefinition(string, string?)
+  nameWithType: ColumnDefinition.ColumnDefinition(string, string?)
+  fullName: Gridulator.ColumnDefinition.ColumnDefinition(string, string?)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates a definition with a title and field.
+  example: []
+  syntax:
+    content: public ColumnDefinition(string title, string? field = null)
+    parameters:
+    - id: title
+      type: System.String
+    - id: field
+      type: System.String
+    content.vb: Public Sub New(title As String, field As String = Nothing)
+  overload: Gridulator.ColumnDefinition.#ctor*
+  nameWithType.vb: ColumnDefinition.New(String, String)
+  fullName.vb: Gridulator.ColumnDefinition.New(String, String)
+  name.vb: New(String, String)
+- uid: Gridulator.ColumnDefinition.Title
+  commentId: P:Gridulator.ColumnDefinition.Title
+  id: Title
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Title
+  nameWithType: ColumnDefinition.Title
+  fullName: Gridulator.ColumnDefinition.Title
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Header text (<code>title</code>).
+  example: []
+  syntax:
+    content: public string? Title { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Title As String
+  overload: Gridulator.ColumnDefinition.Title*
+- uid: Gridulator.ColumnDefinition.Field
+  commentId: P:Gridulator.ColumnDefinition.Field
+  id: Field
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Field
+  nameWithType: ColumnDefinition.Field
+  fullName: Gridulator.ColumnDefinition.Field
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Data field, nested fields use the table's separator (<code>field</code>).
+  example: []
+  syntax:
+    content: public string? Field { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Field As String
+  overload: Gridulator.ColumnDefinition.Field*
+- uid: Gridulator.ColumnDefinition.Columns
+  commentId: P:Gridulator.ColumnDefinition.Columns
+  id: Columns
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Columns
+  nameWithType: ColumnDefinition.Columns
+  fullName: Gridulator.ColumnDefinition.Columns
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Child columns; makes this a column group (<code>columns</code>).
+  example: []
+  syntax:
+    content: public IList<ColumnDefinition>? Columns { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.ColumnDefinition}
+    content.vb: Public Property Columns As IList(Of ColumnDefinition)
+  overload: Gridulator.ColumnDefinition.Columns*
+- uid: Gridulator.ColumnDefinition.Visible
+  commentId: P:Gridulator.ColumnDefinition.Visible
+  id: Visible
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Visible
+  nameWithType: ColumnDefinition.Visible
+  fullName: Gridulator.ColumnDefinition.Visible
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Whether the column is visible (<code>visible</code>).
+  example: []
+  syntax:
+    content: public bool Visible { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Visible As Boolean
+  overload: Gridulator.ColumnDefinition.Visible*
+- uid: Gridulator.ColumnDefinition.HozAlign
+  commentId: P:Gridulator.ColumnDefinition.HozAlign
+  id: HozAlign
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HozAlign
+  nameWithType: ColumnDefinition.HozAlign
+  fullName: Gridulator.ColumnDefinition.HozAlign
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Horizontal alignment of cells (<code>hozAlign</code>).
+  example: []
+  syntax:
+    content: public HorizontalAlign HozAlign { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.HorizontalAlign
+    content.vb: Public Property HozAlign As HorizontalAlign
+  overload: Gridulator.ColumnDefinition.HozAlign*
+- uid: Gridulator.ColumnDefinition.VertAlign
+  commentId: P:Gridulator.ColumnDefinition.VertAlign
+  id: VertAlign
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: VertAlign
+  nameWithType: ColumnDefinition.VertAlign
+  fullName: Gridulator.ColumnDefinition.VertAlign
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Vertical alignment of cells (<code>vertAlign</code>).
+  example: []
+  syntax:
+    content: public VerticalAlign VertAlign { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.VerticalAlign
+    content.vb: Public Property VertAlign As VerticalAlign
+  overload: Gridulator.ColumnDefinition.VertAlign*
+- uid: Gridulator.ColumnDefinition.HeaderHozAlign
+  commentId: P:Gridulator.ColumnDefinition.HeaderHozAlign
+  id: HeaderHozAlign
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderHozAlign
+  nameWithType: ColumnDefinition.HeaderHozAlign
+  fullName: Gridulator.ColumnDefinition.HeaderHozAlign
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Horizontal alignment of the header title (<code>headerHozAlign</code>). Also applies to the title of a column group.
+  example: []
+  syntax:
+    content: public HorizontalAlign HeaderHozAlign { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.HorizontalAlign
+    content.vb: Public Property HeaderHozAlign As HorizontalAlign
+  overload: Gridulator.ColumnDefinition.HeaderHozAlign*
+- uid: Gridulator.ColumnDefinition.Width
+  commentId: P:Gridulator.ColumnDefinition.Width
+  id: Width
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Width
+  nameWithType: ColumnDefinition.Width
+  fullName: Gridulator.ColumnDefinition.Width
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Fixed width in pixels or percent (<code>width</code>).
+  example: []
+  syntax:
+    content: public ColumnWidth? Width { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{Gridulator.ColumnWidth}
+    content.vb: Public Property Width As ColumnWidth?
+  overload: Gridulator.ColumnDefinition.Width*
+- uid: Gridulator.ColumnDefinition.MinWidth
+  commentId: P:Gridulator.ColumnDefinition.MinWidth
+  id: MinWidth
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: MinWidth
+  nameWithType: ColumnDefinition.MinWidth
+  fullName: Gridulator.ColumnDefinition.MinWidth
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Minimum width (<code>minWidth</code>, default 40).
+  example: []
+  syntax:
+    content: public double MinWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property MinWidth As Double
+  overload: Gridulator.ColumnDefinition.MinWidth*
+- uid: Gridulator.ColumnDefinition.MaxWidth
+  commentId: P:Gridulator.ColumnDefinition.MaxWidth
+  id: MaxWidth
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: MaxWidth
+  nameWithType: ColumnDefinition.MaxWidth
+  fullName: Gridulator.ColumnDefinition.MaxWidth
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Maximum width (<code>maxWidth</code>).
+  example: []
+  syntax:
+    content: public double? MaxWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Double}
+    content.vb: Public Property MaxWidth As Double?
+  overload: Gridulator.ColumnDefinition.MaxWidth*
+- uid: Gridulator.ColumnDefinition.MaxInitialWidth
+  commentId: P:Gridulator.ColumnDefinition.MaxInitialWidth
+  id: MaxInitialWidth
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: MaxInitialWidth
+  nameWithType: ColumnDefinition.MaxInitialWidth
+  fullName: Gridulator.ColumnDefinition.MaxInitialWidth
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Maximum width when first laid out (<code>maxInitialWidth</code>).
+  example: []
+  syntax:
+    content: public double? MaxInitialWidth { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Double}
+    content.vb: Public Property MaxInitialWidth As Double?
+  overload: Gridulator.ColumnDefinition.MaxInitialWidth*
+- uid: Gridulator.ColumnDefinition.WidthGrow
+  commentId: P:Gridulator.ColumnDefinition.WidthGrow
+  id: WidthGrow
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: WidthGrow
+  nameWithType: ColumnDefinition.WidthGrow
+  fullName: Gridulator.ColumnDefinition.WidthGrow
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Relative grow factor for fitColumns (<code>widthGrow</code>, default 1).
+  example: []
+  syntax:
+    content: public double WidthGrow { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WidthGrow As Double
+  overload: Gridulator.ColumnDefinition.WidthGrow*
+- uid: Gridulator.ColumnDefinition.WidthShrink
+  commentId: P:Gridulator.ColumnDefinition.WidthShrink
+  id: WidthShrink
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: WidthShrink
+  nameWithType: ColumnDefinition.WidthShrink
+  fullName: Gridulator.ColumnDefinition.WidthShrink
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Relative shrink factor for fitColumns (<code>widthShrink</code>, default 0).
+  example: []
+  syntax:
+    content: public double WidthShrink { get; set; }
+    parameters: []
+    return:
+      type: System.Double
+    content.vb: Public Property WidthShrink As Double
+  overload: Gridulator.ColumnDefinition.WidthShrink*
+- uid: Gridulator.ColumnDefinition.RowHandle
+  commentId: P:Gridulator.ColumnDefinition.RowHandle
+  id: RowHandle
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: RowHandle
+  nameWithType: ColumnDefinition.RowHandle
+  fullName: Gridulator.ColumnDefinition.RowHandle
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    With <xref href="Gridulator.TableOptions.MovableRows" data-throw-if-not-resolved="false"></xref>, the cells of this column are the handles that rows are dragged by
+
+    (<code>rowHandle</code>). Usually combined with the <code>"handle"</code> formatter. Default false.
+  example: []
+  syntax:
+    content: public bool RowHandle { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property RowHandle As Boolean
+  overload: Gridulator.ColumnDefinition.RowHandle*
+- uid: Gridulator.ColumnDefinition.Responsive
+  commentId: P:Gridulator.ColumnDefinition.Responsive
+  id: Responsive
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Responsive
+  nameWithType: ColumnDefinition.Responsive
+  fullName: Gridulator.ColumnDefinition.Responsive
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    With <xref href="Gridulator.TableOptions.ResponsiveLayout" data-throw-if-not-resolved="false"></xref>, the order in which columns are hidden when they do not fit
+
+    (<code>responsive</code>): higher numbers are hidden first, 0 is never hidden. Default 1.
+  example: []
+  syntax:
+    content: public int Responsive { get; set; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property Responsive As Integer
+  overload: Gridulator.ColumnDefinition.Responsive*
+- uid: Gridulator.ColumnDefinition.Resizable
+  commentId: P:Gridulator.ColumnDefinition.Resizable
+  id: Resizable
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Resizable
+  nameWithType: ColumnDefinition.Resizable
+  fullName: Gridulator.ColumnDefinition.Resizable
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Whether the user can resize the column (<code>resizable</code>).
+  example: []
+  syntax:
+    content: public bool Resizable { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Resizable As Boolean
+  overload: Gridulator.ColumnDefinition.Resizable*
+- uid: Gridulator.ColumnDefinition.Frozen
+  commentId: P:Gridulator.ColumnDefinition.Frozen
+  id: Frozen
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Frozen
+  nameWithType: ColumnDefinition.Frozen
+  fullName: Gridulator.ColumnDefinition.Frozen
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Freeze the column (<code>frozen</code>). Columns before the first non-frozen column freeze left, after it right.
+  example: []
+  syntax:
+    content: public bool Frozen { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Frozen As Boolean
+  overload: Gridulator.ColumnDefinition.Frozen*
+- uid: Gridulator.ColumnDefinition.Download
+  commentId: P:Gridulator.ColumnDefinition.Download
+  id: Download
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Download
+  nameWithType: ColumnDefinition.Download
+  fullName: Gridulator.ColumnDefinition.Download
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Whether the column is written to downloads (<xref href="Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable%7bGridulator.Row%7d%2cSystem.String%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref> / <xref href="Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable%7bGridulator.Row%7d%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref>)
+
+    (<code>download</code>). Null (default): only when the column is visible and has a field. True: always, even when
+
+    hidden (upstream <code>Export.columnVisCheck</code>). False: never. Clipboard copies use it too, but only for visible
+
+    columns with a field: false leaves the column out, true does not add a hidden column.
+  example: []
+  syntax:
+    content: public bool? Download { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+    content.vb: Public Property Download As Boolean?
+  overload: Gridulator.ColumnDefinition.Download*
+- uid: Gridulator.ColumnDefinition.TitleDownload
+  commentId: P:Gridulator.ColumnDefinition.TitleDownload
+  id: TitleDownload
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TitleDownload
+  nameWithType: ColumnDefinition.TitleDownload
+  fullName: Gridulator.ColumnDefinition.TitleDownload
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Header text used for the column in CSV downloads instead of <xref href="Gridulator.ColumnDefinition.Title" data-throw-if-not-resolved="false"></xref> (<code>titleDownload</code>).
+
+    Null = use the title. JSON keys stay the field name, as upstream.
+  example: []
+  syntax:
+    content: public string? TitleDownload { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property TitleDownload As String
+  overload: Gridulator.ColumnDefinition.TitleDownload*
+- uid: Gridulator.ColumnDefinition.Tooltip
+  commentId: P:Gridulator.ColumnDefinition.Tooltip
+  id: Tooltip
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Tooltip
+  nameWithType: ColumnDefinition.Tooltip
+  fullName: Gridulator.ColumnDefinition.Tooltip
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Cell tooltip (<code>tooltip</code> function form). Use <xref href="Gridulator.ColumnDefinition.ValueTooltip" data-throw-if-not-resolved="false"></xref> for upstream's <code>tooltip: true</code>
+
+    (show the formatted value). Null = no tooltip.
+  example: []
+  syntax:
+    content: public Func<Cell, string?>? Tooltip { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.Cell,System.String}
+    content.vb: Public Property Tooltip As Func(Of Cell, String)
+  overload: Gridulator.ColumnDefinition.Tooltip*
+- uid: Gridulator.ColumnDefinition.ValueTooltip
+  commentId: P:Gridulator.ColumnDefinition.ValueTooltip
+  id: ValueTooltip
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ValueTooltip
+  nameWithType: ColumnDefinition.ValueTooltip
+  fullName: Gridulator.ColumnDefinition.ValueTooltip
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: "Tooltip that shows the cell's formatted text, like upstream <code>tooltip: true</code>."
+  example: []
+  syntax:
+    content: public static Func<Cell, string?> ValueTooltip { get; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.Cell,System.String}
+    content.vb: Public Shared ReadOnly Property ValueTooltip As Func(Of Cell, String)
+  overload: Gridulator.ColumnDefinition.ValueTooltip*
+- uid: Gridulator.ColumnDefinition.HeaderTooltip
+  commentId: P:Gridulator.ColumnDefinition.HeaderTooltip
+  id: HeaderTooltip
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderTooltip
+  nameWithType: ColumnDefinition.HeaderTooltip
+  fullName: Gridulator.ColumnDefinition.HeaderTooltip
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Header tooltip (<code>headerTooltip</code>).
+  example: []
+  syntax:
+    content: public string? HeaderTooltip { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderTooltip As String
+  overload: Gridulator.ColumnDefinition.HeaderTooltip*
+- uid: Gridulator.ColumnDefinition.Tag
+  commentId: P:Gridulator.ColumnDefinition.Tag
+  id: Tag
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Tag
+  nameWithType: ColumnDefinition.Tag
+  fullName: Gridulator.ColumnDefinition.Tag
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Arbitrary user data attached to the column.
+  example: []
+  syntax:
+    content: public object? Tag { get; set; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public Property Tag As Object
+  overload: Gridulator.ColumnDefinition.Tag*
+- uid: Gridulator.ColumnDefinition.HeaderSort
+  commentId: P:Gridulator.ColumnDefinition.HeaderSort
+  id: HeaderSort
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderSort
+  nameWithType: ColumnDefinition.HeaderSort
+  fullName: Gridulator.ColumnDefinition.HeaderSort
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Allow sorting by clicking the header (<code>headerSort</code>).
+  example: []
+  syntax:
+    content: public bool HeaderSort { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property HeaderSort As Boolean
+  overload: Gridulator.ColumnDefinition.HeaderSort*
+- uid: Gridulator.ColumnDefinition.Sorter
+  commentId: P:Gridulator.ColumnDefinition.Sorter
+  id: Sorter
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Sorter
+  nameWithType: ColumnDefinition.Sorter
+  fullName: Gridulator.ColumnDefinition.Sorter
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Built-in sorter name: string, number, alphanum, boolean, exists, date, time, datetime, array (<code>sorter</code>).'
+  example: []
+  syntax:
+    content: public string? Sorter { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Sorter As String
+  overload: Gridulator.ColumnDefinition.Sorter*
+- uid: Gridulator.ColumnDefinition.SorterFunction
+  commentId: P:Gridulator.ColumnDefinition.SorterFunction
+  id: SorterFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: SorterFunction
+  nameWithType: ColumnDefinition.SorterFunction
+  fullName: Gridulator.ColumnDefinition.SorterFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom sorter; takes precedence over <xref href="Gridulator.ColumnDefinition.Sorter" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public SorterFunc? SorterFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.SorterFunc
+    content.vb: Public Property SorterFunction As SorterFunc
+  overload: Gridulator.ColumnDefinition.SorterFunction*
+- uid: Gridulator.ColumnDefinition.SorterParams
+  commentId: P:Gridulator.ColumnDefinition.SorterParams
+  id: SorterParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: SorterParams
+  nameWithType: ColumnDefinition.SorterParams
+  fullName: Gridulator.ColumnDefinition.SorterParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sorter parameters (<code>sorterParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? SorterParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property SorterParams As ParamBag
+  overload: Gridulator.ColumnDefinition.SorterParams*
+- uid: Gridulator.ColumnDefinition.HeaderSortStartingDir
+  commentId: P:Gridulator.ColumnDefinition.HeaderSortStartingDir
+  id: HeaderSortStartingDir
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderSortStartingDir
+  nameWithType: ColumnDefinition.HeaderSortStartingDir
+  fullName: Gridulator.ColumnDefinition.HeaderSortStartingDir
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: First direction when the header is clicked (<code>headerSortStartingDir</code>).
+  example: []
+  syntax:
+    content: public SortDirection HeaderSortStartingDir { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.SortDirection
+    content.vb: Public Property HeaderSortStartingDir As SortDirection
+  overload: Gridulator.ColumnDefinition.HeaderSortStartingDir*
+- uid: Gridulator.ColumnDefinition.HeaderSortTristate
+  commentId: P:Gridulator.ColumnDefinition.HeaderSortTristate
+  id: HeaderSortTristate
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderSortTristate
+  nameWithType: ColumnDefinition.HeaderSortTristate
+  fullName: Gridulator.ColumnDefinition.HeaderSortTristate
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Third click clears the sort (<code>headerSortTristate</code>).
+  example: []
+  syntax:
+    content: public bool HeaderSortTristate { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property HeaderSortTristate As Boolean
+  overload: Gridulator.ColumnDefinition.HeaderSortTristate*
+- uid: Gridulator.ColumnDefinition.HeaderFilter
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilter
+  id: HeaderFilter
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilter
+  nameWithType: ColumnDefinition.HeaderFilter
+  fullName: Gridulator.ColumnDefinition.HeaderFilter
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Header filter editor: "input", "number", "list", "tickCross" or null for none
+
+    (<code>headerFilter</code>). <code>"input"</code> filters with "like", others with "=".
+  example: []
+  syntax:
+    content: public string? HeaderFilter { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderFilter As String
+  overload: Gridulator.ColumnDefinition.HeaderFilter*
+- uid: Gridulator.ColumnDefinition.HeaderFilterPlaceholder
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterPlaceholder
+  id: HeaderFilterPlaceholder
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterPlaceholder
+  nameWithType: ColumnDefinition.HeaderFilterPlaceholder
+  fullName: Gridulator.ColumnDefinition.HeaderFilterPlaceholder
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Placeholder text for the header filter (<code>headerFilterPlaceholder</code>).
+  example: []
+  syntax:
+    content: public string? HeaderFilterPlaceholder { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderFilterPlaceholder As String
+  overload: Gridulator.ColumnDefinition.HeaderFilterPlaceholder*
+- uid: Gridulator.ColumnDefinition.HeaderFilterParams
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterParams
+  id: HeaderFilterParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterParams
+  nameWithType: ColumnDefinition.HeaderFilterParams
+  fullName: Gridulator.ColumnDefinition.HeaderFilterParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Header filter editor parameters (<code>headerFilterParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? HeaderFilterParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property HeaderFilterParams As ParamBag
+  overload: Gridulator.ColumnDefinition.HeaderFilterParams*
+- uid: Gridulator.ColumnDefinition.HeaderFilterFunc
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterFunc
+  id: HeaderFilterFunc
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterFunc
+  nameWithType: ColumnDefinition.HeaderFilterFunc
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFunc
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Named filter for the header filter, e.g. "=", "like", "starts" (<code>headerFilterFunc</code>).
+  example: []
+  syntax:
+    content: public string? HeaderFilterFunc { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderFilterFunc As String
+  overload: Gridulator.ColumnDefinition.HeaderFilterFunc*
+- uid: Gridulator.ColumnDefinition.HeaderFilterFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterFunction
+  id: HeaderFilterFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterFunction
+  nameWithType: ColumnDefinition.HeaderFilterFunction
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom header filter function; takes precedence over <xref href="Gridulator.ColumnDefinition.HeaderFilterFunc" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public FilterFunc? HeaderFilterFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.FilterFunc
+    content.vb: Public Property HeaderFilterFunction As FilterFunc
+  overload: Gridulator.ColumnDefinition.HeaderFilterFunction*
+- uid: Gridulator.ColumnDefinition.HeaderFilterFuncParams
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterFuncParams
+  id: HeaderFilterFuncParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterFuncParams
+  nameWithType: ColumnDefinition.HeaderFilterFuncParams
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFuncParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Parameters for the header filter function (<code>headerFilterFuncParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? HeaderFilterFuncParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property HeaderFilterFuncParams As ParamBag
+  overload: Gridulator.ColumnDefinition.HeaderFilterFuncParams*
+- uid: Gridulator.ColumnDefinition.HeaderFilterEmptyCheck
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterEmptyCheck
+  id: HeaderFilterEmptyCheck
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilterEmptyCheck
+  nameWithType: ColumnDefinition.HeaderFilterEmptyCheck
+  fullName: Gridulator.ColumnDefinition.HeaderFilterEmptyCheck
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Decides if a header filter value counts as empty (<code>headerFilterEmptyCheck</code>).
+  example: []
+  syntax:
+    content: public Func<object?, bool>? HeaderFilterEmptyCheck { get; set; }
+    parameters: []
+    return:
+      type: System.Func{System.Object,System.Boolean}
+    content.vb: Public Property HeaderFilterEmptyCheck As Func(Of Object, Boolean)
+  overload: Gridulator.ColumnDefinition.HeaderFilterEmptyCheck*
+- uid: Gridulator.ColumnDefinition.Formatter
+  commentId: P:Gridulator.ColumnDefinition.Formatter
+  id: Formatter
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Formatter
+  nameWithType: ColumnDefinition.Formatter
+  fullName: Gridulator.ColumnDefinition.Formatter
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Built-in formatter name, e.g. "plaintext", "money", "tickCross", "progress" (<code>formatter</code>).
+  example: []
+  syntax:
+    content: public string? Formatter { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Formatter As String
+  overload: Gridulator.ColumnDefinition.Formatter*
+- uid: Gridulator.ColumnDefinition.FormatterFunction
+  commentId: P:Gridulator.ColumnDefinition.FormatterFunction
+  id: FormatterFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: FormatterFunction
+  nameWithType: ColumnDefinition.FormatterFunction
+  fullName: Gridulator.ColumnDefinition.FormatterFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom formatter; takes precedence over <xref href="Gridulator.ColumnDefinition.Formatter" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public FormatterFunc? FormatterFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.FormatterFunc
+    content.vb: Public Property FormatterFunction As FormatterFunc
+  overload: Gridulator.ColumnDefinition.FormatterFunction*
+- uid: Gridulator.ColumnDefinition.FormatterParams
+  commentId: P:Gridulator.ColumnDefinition.FormatterParams
+  id: FormatterParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: FormatterParams
+  nameWithType: ColumnDefinition.FormatterParams
+  fullName: Gridulator.ColumnDefinition.FormatterParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Formatter parameters (<code>formatterParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? FormatterParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property FormatterParams As ParamBag
+  overload: Gridulator.ColumnDefinition.FormatterParams*
+- uid: Gridulator.ColumnDefinition.Editor
+  commentId: P:Gridulator.ColumnDefinition.Editor
+  id: Editor
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Editor
+  nameWithType: ColumnDefinition.Editor
+  fullName: Gridulator.ColumnDefinition.Editor
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Built-in editor: "input", "number", "textarea", "tickCross", "list", "date", "time", "datetime", "star", "progress", "range" (<code>editor</code>).'
+  example: []
+  syntax:
+    content: public string? Editor { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property Editor As String
+  overload: Gridulator.ColumnDefinition.Editor*
+- uid: Gridulator.ColumnDefinition.EditorParams
+  commentId: P:Gridulator.ColumnDefinition.EditorParams
+  id: EditorParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: EditorParams
+  nameWithType: ColumnDefinition.EditorParams
+  fullName: Gridulator.ColumnDefinition.EditorParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Editor parameters (<code>editorParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? EditorParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property EditorParams As ParamBag
+  overload: Gridulator.ColumnDefinition.EditorParams*
+- uid: Gridulator.ColumnDefinition.Editable
+  commentId: P:Gridulator.ColumnDefinition.Editable
+  id: Editable
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Editable
+  nameWithType: ColumnDefinition.Editable
+  fullName: Gridulator.ColumnDefinition.Editable
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Whether cells can be edited; null means "yes if an editor is set" (<code>editable</code>).
+  example: []
+  syntax:
+    content: public bool? Editable { get; set; }
+    parameters: []
+    return:
+      type: System.Nullable{System.Boolean}
+    content.vb: Public Property Editable As Boolean?
+  overload: Gridulator.ColumnDefinition.Editable*
+- uid: Gridulator.ColumnDefinition.EditableFunction
+  commentId: P:Gridulator.ColumnDefinition.EditableFunction
+  id: EditableFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: EditableFunction
+  nameWithType: ColumnDefinition.EditableFunction
+  fullName: Gridulator.ColumnDefinition.EditableFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Per-cell editable check; takes precedence over <xref href="Gridulator.ColumnDefinition.Editable" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public EditableFunc? EditableFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.EditableFunc
+    content.vb: Public Property EditableFunction As EditableFunc
+  overload: Gridulator.ColumnDefinition.EditableFunction*
+- uid: Gridulator.ColumnDefinition.Validators
+  commentId: P:Gridulator.ColumnDefinition.Validators
+  id: Validators
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Validators
+  nameWithType: ColumnDefinition.Validators
+  fullName: Gridulator.ColumnDefinition.Validators
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Validators as upstream strings, e.g. "required", "min:5", "maxLength:10", "regex:^[a-z]+$"
+
+    (<code>validator</code>).
+  example: []
+  syntax:
+    content: public IList<string>? Validators { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{System.String}
+    content.vb: Public Property Validators As IList(Of String)
+  overload: Gridulator.ColumnDefinition.Validators*
+- uid: Gridulator.ColumnDefinition.ValidatorFunctions
+  commentId: P:Gridulator.ColumnDefinition.ValidatorFunctions
+  id: ValidatorFunctions
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ValidatorFunctions
+  nameWithType: ColumnDefinition.ValidatorFunctions
+  fullName: Gridulator.ColumnDefinition.ValidatorFunctions
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom validators, run after <xref href="Gridulator.ColumnDefinition.Validators" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public IList<ValidatorFunc>? ValidatorFunctions { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.ValidatorFunc}
+    content.vb: Public Property ValidatorFunctions As IList(Of ValidatorFunc)
+  overload: Gridulator.ColumnDefinition.ValidatorFunctions*
+- uid: Gridulator.ColumnDefinition.TopCalc
+  commentId: P:Gridulator.ColumnDefinition.TopCalc
+  id: TopCalc
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TopCalc
+  nameWithType: ColumnDefinition.TopCalc
+  fullName: Gridulator.ColumnDefinition.TopCalc
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Top calculation: avg, max, min, sum, concat, count, unique (<code>topCalc</code>).'
+  example: []
+  syntax:
+    content: public string? TopCalc { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property TopCalc As String
+  overload: Gridulator.ColumnDefinition.TopCalc*
+- uid: Gridulator.ColumnDefinition.TopCalcFunction
+  commentId: P:Gridulator.ColumnDefinition.TopCalcFunction
+  id: TopCalcFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TopCalcFunction
+  nameWithType: ColumnDefinition.TopCalcFunction
+  fullName: Gridulator.ColumnDefinition.TopCalcFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom top calculation.
+  example: []
+  syntax:
+    content: public CalcFunc? TopCalcFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.CalcFunc
+    content.vb: Public Property TopCalcFunction As CalcFunc
+  overload: Gridulator.ColumnDefinition.TopCalcFunction*
+- uid: Gridulator.ColumnDefinition.TopCalcParams
+  commentId: P:Gridulator.ColumnDefinition.TopCalcParams
+  id: TopCalcParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TopCalcParams
+  nameWithType: ColumnDefinition.TopCalcParams
+  fullName: Gridulator.ColumnDefinition.TopCalcParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Top calculation parameters (<code>topCalcParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? TopCalcParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property TopCalcParams As ParamBag
+  overload: Gridulator.ColumnDefinition.TopCalcParams*
+- uid: Gridulator.ColumnDefinition.BottomCalc
+  commentId: P:Gridulator.ColumnDefinition.BottomCalc
+  id: BottomCalc
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: BottomCalc
+  nameWithType: ColumnDefinition.BottomCalc
+  fullName: Gridulator.ColumnDefinition.BottomCalc
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Bottom calculation: avg, max, min, sum, concat, count, unique (<code>bottomCalc</code>).'
+  example: []
+  syntax:
+    content: public string? BottomCalc { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property BottomCalc As String
+  overload: Gridulator.ColumnDefinition.BottomCalc*
+- uid: Gridulator.ColumnDefinition.BottomCalcFunction
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcFunction
+  id: BottomCalcFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: BottomCalcFunction
+  nameWithType: ColumnDefinition.BottomCalcFunction
+  fullName: Gridulator.ColumnDefinition.BottomCalcFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom bottom calculation.
+  example: []
+  syntax:
+    content: public CalcFunc? BottomCalcFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.CalcFunc
+    content.vb: Public Property BottomCalcFunction As CalcFunc
+  overload: Gridulator.ColumnDefinition.BottomCalcFunction*
+- uid: Gridulator.ColumnDefinition.BottomCalcParams
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcParams
+  id: BottomCalcParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: BottomCalcParams
+  nameWithType: ColumnDefinition.BottomCalcParams
+  fullName: Gridulator.ColumnDefinition.BottomCalcParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Bottom calculation parameters (<code>bottomCalcParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? BottomCalcParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property BottomCalcParams As ParamBag
+  overload: Gridulator.ColumnDefinition.BottomCalcParams*
+- uid: Gridulator.ColumnDefinition.TopCalcFormatter
+  commentId: P:Gridulator.ColumnDefinition.TopCalcFormatter
+  id: TopCalcFormatter
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TopCalcFormatter
+  nameWithType: ColumnDefinition.TopCalcFormatter
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatter
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Formatter name for this column's cell in top calc rows, e.g. "money" (<code>topCalcFormatter</code>). Like upstream,
+
+    calc rows do not use <xref href="Gridulator.ColumnDefinition.Formatter" data-throw-if-not-resolved="false"></xref>: without a calc formatter the value is shown as plain text.
+  example: []
+  syntax:
+    content: public string? TopCalcFormatter { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property TopCalcFormatter As String
+  overload: Gridulator.ColumnDefinition.TopCalcFormatter*
+- uid: Gridulator.ColumnDefinition.TopCalcFormatterFunction
+  commentId: P:Gridulator.ColumnDefinition.TopCalcFormatterFunction
+  id: TopCalcFormatterFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TopCalcFormatterFunction
+  nameWithType: ColumnDefinition.TopCalcFormatterFunction
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatterFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom formatter for top calc rows; takes precedence over <xref href="Gridulator.ColumnDefinition.TopCalcFormatter" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public FormatterFunc? TopCalcFormatterFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.FormatterFunc
+    content.vb: Public Property TopCalcFormatterFunction As FormatterFunc
+  overload: Gridulator.ColumnDefinition.TopCalcFormatterFunction*
+- uid: Gridulator.ColumnDefinition.TopCalcFormatterParams
+  commentId: P:Gridulator.ColumnDefinition.TopCalcFormatterParams
+  id: TopCalcFormatterParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: TopCalcFormatterParams
+  nameWithType: ColumnDefinition.TopCalcFormatterParams
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatterParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Parameters for the top calc formatter (<code>topCalcFormatterParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? TopCalcFormatterParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property TopCalcFormatterParams As ParamBag
+  overload: Gridulator.ColumnDefinition.TopCalcFormatterParams*
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatter
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcFormatter
+  id: BottomCalcFormatter
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: BottomCalcFormatter
+  nameWithType: ColumnDefinition.BottomCalcFormatter
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatter
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Formatter name for this column's cell in bottom calc rows, e.g. "money" (<code>bottomCalcFormatter</code>). Like
+
+    upstream, calc rows do not use <xref href="Gridulator.ColumnDefinition.Formatter" data-throw-if-not-resolved="false"></xref>: without a calc formatter the value is shown as plain text.
+  example: []
+  syntax:
+    content: public string? BottomCalcFormatter { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property BottomCalcFormatter As String
+  overload: Gridulator.ColumnDefinition.BottomCalcFormatter*
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatterFunction
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcFormatterFunction
+  id: BottomCalcFormatterFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: BottomCalcFormatterFunction
+  nameWithType: ColumnDefinition.BottomCalcFormatterFunction
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatterFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Custom formatter for bottom calc rows; takes precedence over <xref href="Gridulator.ColumnDefinition.BottomCalcFormatter" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public FormatterFunc? BottomCalcFormatterFunction { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.FormatterFunc
+    content.vb: Public Property BottomCalcFormatterFunction As FormatterFunc
+  overload: Gridulator.ColumnDefinition.BottomCalcFormatterFunction*
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatterParams
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcFormatterParams
+  id: BottomCalcFormatterParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: BottomCalcFormatterParams
+  nameWithType: ColumnDefinition.BottomCalcFormatterParams
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatterParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Parameters for the bottom calc formatter (<code>bottomCalcFormatterParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? BottomCalcFormatterParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property BottomCalcFormatterParams As ParamBag
+  overload: Gridulator.ColumnDefinition.BottomCalcFormatterParams*
+- uid: Gridulator.ColumnDefinition.Mutator
+  commentId: P:Gridulator.ColumnDefinition.Mutator
+  id: Mutator
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Mutator
+  nameWithType: ColumnDefinition.Mutator
+  fullName: Gridulator.ColumnDefinition.Mutator
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Transforms values as data enters the table (<code>mutator</code>).
+  example: []
+  syntax:
+    content: public MutatorFunc? Mutator { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.MutatorFunc
+    content.vb: Public Property Mutator As MutatorFunc
+  overload: Gridulator.ColumnDefinition.Mutator*
+- uid: Gridulator.ColumnDefinition.MutatorParams
+  commentId: P:Gridulator.ColumnDefinition.MutatorParams
+  id: MutatorParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: MutatorParams
+  nameWithType: ColumnDefinition.MutatorParams
+  fullName: Gridulator.ColumnDefinition.MutatorParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Mutator parameters (<code>mutatorParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? MutatorParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property MutatorParams As ParamBag
+  overload: Gridulator.ColumnDefinition.MutatorParams*
+- uid: Gridulator.ColumnDefinition.Accessor
+  commentId: P:Gridulator.ColumnDefinition.Accessor
+  id: Accessor
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Accessor
+  nameWithType: ColumnDefinition.Accessor
+  fullName: Gridulator.ColumnDefinition.Accessor
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Transforms values as data leaves the table (<code>accessor</code>).
+  example: []
+  syntax:
+    content: public MutatorFunc? Accessor { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.MutatorFunc
+    content.vb: Public Property Accessor As MutatorFunc
+  overload: Gridulator.ColumnDefinition.Accessor*
+- uid: Gridulator.ColumnDefinition.AccessorParams
+  commentId: P:Gridulator.ColumnDefinition.AccessorParams
+  id: AccessorParams
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: AccessorParams
+  nameWithType: ColumnDefinition.AccessorParams
+  fullName: Gridulator.ColumnDefinition.AccessorParams
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Accessor parameters (<code>accessorParams</code>).
+  example: []
+  syntax:
+    content: public ParamBag? AccessorParams { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Data.ParamBag
+    content.vb: Public Property AccessorParams As ParamBag
+  overload: Gridulator.ColumnDefinition.AccessorParams*
+- uid: Gridulator.ColumnDefinition.Movable
+  commentId: P:Gridulator.ColumnDefinition.Movable
+  id: Movable
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Movable
+  nameWithType: ColumnDefinition.Movable
+  fullName: Gridulator.ColumnDefinition.Movable
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Whether this column can be dragged to a new position when the table allows it.
+  example: []
+  syntax:
+    content: public bool Movable { get; set; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property Movable As Boolean
+  overload: Gridulator.ColumnDefinition.Movable*
+- uid: Gridulator.ColumnDefinition.HeaderMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderMenu
+  id: HeaderMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderMenu
+  nameWithType: ColumnDefinition.HeaderMenu
+  fullName: Gridulator.ColumnDefinition.HeaderMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when the menu button drawn in the column header is clicked (<code>headerMenu</code>). The items' actions receive the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? HeaderMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property HeaderMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.HeaderMenu*
+- uid: Gridulator.ColumnDefinition.HeaderMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderMenuFunction
+  id: HeaderMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderMenuFunction
+  nameWithType: ColumnDefinition.HeaderMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for the menu button drawn in the column header is clicked (<code>headerMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.HeaderMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? HeaderMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property HeaderMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.HeaderMenuFunction*
+- uid: Gridulator.ColumnDefinition.HeaderContextMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderContextMenu
+  id: HeaderContextMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderContextMenu
+  nameWithType: ColumnDefinition.HeaderContextMenu
+  fullName: Gridulator.ColumnDefinition.HeaderContextMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when the column header is right-clicked (<code>headerContextMenu</code>). The items' actions receive the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? HeaderContextMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property HeaderContextMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.HeaderContextMenu*
+- uid: Gridulator.ColumnDefinition.HeaderContextMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderContextMenuFunction
+  id: HeaderContextMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderContextMenuFunction
+  nameWithType: ColumnDefinition.HeaderContextMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderContextMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for the column header is right-clicked (<code>headerContextMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.HeaderContextMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? HeaderContextMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property HeaderContextMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.HeaderContextMenuFunction*
+- uid: Gridulator.ColumnDefinition.HeaderClickMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderClickMenu
+  id: HeaderClickMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderClickMenu
+  nameWithType: ColumnDefinition.HeaderClickMenu
+  fullName: Gridulator.ColumnDefinition.HeaderClickMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when the column header is clicked (<code>headerClickMenu</code>). The items' actions receive the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? HeaderClickMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property HeaderClickMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.HeaderClickMenu*
+- uid: Gridulator.ColumnDefinition.HeaderClickMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderClickMenuFunction
+  id: HeaderClickMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderClickMenuFunction
+  nameWithType: ColumnDefinition.HeaderClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderClickMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for the column header is clicked (<code>headerClickMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.HeaderClickMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? HeaderClickMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property HeaderClickMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.HeaderClickMenuFunction*
+- uid: Gridulator.ColumnDefinition.HeaderDblClickMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderDblClickMenu
+  id: HeaderDblClickMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderDblClickMenu
+  nameWithType: ColumnDefinition.HeaderDblClickMenu
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when the column header is double-clicked (<code>headerDblClickMenu</code>). The items' actions receive the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? HeaderDblClickMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property HeaderDblClickMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.HeaderDblClickMenu*
+- uid: Gridulator.ColumnDefinition.HeaderDblClickMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderDblClickMenuFunction
+  id: HeaderDblClickMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderDblClickMenuFunction
+  nameWithType: ColumnDefinition.HeaderDblClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for the column header is double-clicked (<code>headerDblClickMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.HeaderDblClickMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? HeaderDblClickMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property HeaderDblClickMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.HeaderDblClickMenuFunction*
+- uid: Gridulator.ColumnDefinition.ContextMenu
+  commentId: P:Gridulator.ColumnDefinition.ContextMenu
+  id: ContextMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ContextMenu
+  nameWithType: ColumnDefinition.ContextMenu
+  fullName: Gridulator.ColumnDefinition.ContextMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when a cell of the column is right-clicked (<code>contextMenu</code>). The items' actions receive the cell (<xref href="Gridulator.GridComponentKind.Cell" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? ContextMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property ContextMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.ContextMenu*
+- uid: Gridulator.ColumnDefinition.ContextMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.ContextMenuFunction
+  id: ContextMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ContextMenuFunction
+  nameWithType: ColumnDefinition.ContextMenuFunction
+  fullName: Gridulator.ColumnDefinition.ContextMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for a cell of the column is right-clicked (<code>contextMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.ContextMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? ContextMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property ContextMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.ContextMenuFunction*
+- uid: Gridulator.ColumnDefinition.ClickMenu
+  commentId: P:Gridulator.ColumnDefinition.ClickMenu
+  id: ClickMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ClickMenu
+  nameWithType: ColumnDefinition.ClickMenu
+  fullName: Gridulator.ColumnDefinition.ClickMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when a cell of the column is clicked (<code>clickMenu</code>). The items' actions receive the cell (<xref href="Gridulator.GridComponentKind.Cell" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? ClickMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property ClickMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.ClickMenu*
+- uid: Gridulator.ColumnDefinition.ClickMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.ClickMenuFunction
+  id: ClickMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ClickMenuFunction
+  nameWithType: ColumnDefinition.ClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.ClickMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for a cell of the column is clicked (<code>clickMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.ClickMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? ClickMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property ClickMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.ClickMenuFunction*
+- uid: Gridulator.ColumnDefinition.DblClickMenu
+  commentId: P:Gridulator.ColumnDefinition.DblClickMenu
+  id: DblClickMenu
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: DblClickMenu
+  nameWithType: ColumnDefinition.DblClickMenu
+  fullName: Gridulator.ColumnDefinition.DblClickMenu
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Menu shown when a cell of the column is double-clicked (<code>dblClickMenu</code>). The items' actions receive the cell (<xref href="Gridulator.GridComponentKind.Cell" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IList<GridMenuItem>? DblClickMenu { get; set; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+    content.vb: Public Property DblClickMenu As IList(Of GridMenuItem)
+  overload: Gridulator.ColumnDefinition.DblClickMenu*
+- uid: Gridulator.ColumnDefinition.DblClickMenuFunction
+  commentId: P:Gridulator.ColumnDefinition.DblClickMenuFunction
+  id: DblClickMenuFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: DblClickMenuFunction
+  nameWithType: ColumnDefinition.DblClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.DblClickMenuFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Builds the menu for a cell of the column is double-clicked (<code>dblClickMenu: function(e, component)</code>); takes precedence over <xref href="Gridulator.ColumnDefinition.DblClickMenu" data-throw-if-not-resolved="false"></xref>. Return null or an empty list to show no menu.'
+  example: []
+  syntax:
+    content: public Func<GridComponent, IList<GridMenuItem>?>? DblClickMenuFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+    content.vb: Public Property DblClickMenuFunction As Func(Of GridComponent, IList(Of GridMenuItem))
+  overload: Gridulator.ColumnDefinition.DblClickMenuFunction*
+- uid: Gridulator.ColumnDefinition.HeaderMenuIcon
+  commentId: P:Gridulator.ColumnDefinition.HeaderMenuIcon
+  id: HeaderMenuIcon
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderMenuIcon
+  nameWithType: ColumnDefinition.HeaderMenuIcon
+  fullName: Gridulator.ColumnDefinition.HeaderMenuIcon
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Text of the button drawn in the header when <xref href="Gridulator.ColumnDefinition.HeaderMenu" data-throw-if-not-resolved="false"></xref> or <xref href="Gridulator.ColumnDefinition.HeaderPopup" data-throw-if-not-resolved="false"></xref> is set
+
+    (<code>headerMenuIcon</code>). Null draws a vertical ellipsis (upstream <code>&amp;vellip;</code>).
+  example: []
+  syntax:
+    content: public string? HeaderMenuIcon { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderMenuIcon As String
+  overload: Gridulator.ColumnDefinition.HeaderMenuIcon*
+- uid: Gridulator.ColumnDefinition.HeaderPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderPopup
+  id: HeaderPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderPopup
+  nameWithType: ColumnDefinition.HeaderPopup
+  fullName: Gridulator.ColumnDefinition.HeaderPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when the menu button drawn in the column header is clicked (<code>headerPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? HeaderPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderPopup As String
+  overload: Gridulator.ColumnDefinition.HeaderPopup*
+- uid: Gridulator.ColumnDefinition.HeaderPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderPopupFunction
+  id: HeaderPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderPopupFunction
+  nameWithType: ColumnDefinition.HeaderPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for the menu button drawn in the column header is clicked (<code>headerPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.HeaderPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? HeaderPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property HeaderPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.HeaderPopupFunction*
+- uid: Gridulator.ColumnDefinition.HeaderContextPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderContextPopup
+  id: HeaderContextPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderContextPopup
+  nameWithType: ColumnDefinition.HeaderContextPopup
+  fullName: Gridulator.ColumnDefinition.HeaderContextPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when the column header is right-clicked (<code>headerContextPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? HeaderContextPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderContextPopup As String
+  overload: Gridulator.ColumnDefinition.HeaderContextPopup*
+- uid: Gridulator.ColumnDefinition.HeaderContextPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderContextPopupFunction
+  id: HeaderContextPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderContextPopupFunction
+  nameWithType: ColumnDefinition.HeaderContextPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderContextPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for the column header is right-clicked (<code>headerContextPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.HeaderContextPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? HeaderContextPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property HeaderContextPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.HeaderContextPopupFunction*
+- uid: Gridulator.ColumnDefinition.HeaderClickPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderClickPopup
+  id: HeaderClickPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderClickPopup
+  nameWithType: ColumnDefinition.HeaderClickPopup
+  fullName: Gridulator.ColumnDefinition.HeaderClickPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when the column header is clicked (<code>headerClickPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? HeaderClickPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderClickPopup As String
+  overload: Gridulator.ColumnDefinition.HeaderClickPopup*
+- uid: Gridulator.ColumnDefinition.HeaderClickPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderClickPopupFunction
+  id: HeaderClickPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderClickPopupFunction
+  nameWithType: ColumnDefinition.HeaderClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderClickPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for the column header is clicked (<code>headerClickPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.HeaderClickPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? HeaderClickPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property HeaderClickPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.HeaderClickPopupFunction*
+- uid: Gridulator.ColumnDefinition.HeaderDblClickPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderDblClickPopup
+  id: HeaderDblClickPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderDblClickPopup
+  nameWithType: ColumnDefinition.HeaderDblClickPopup
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when the column header is double-clicked (<code>headerDblClickPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? HeaderDblClickPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderDblClickPopup As String
+  overload: Gridulator.ColumnDefinition.HeaderDblClickPopup*
+- uid: Gridulator.ColumnDefinition.HeaderDblClickPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.HeaderDblClickPopupFunction
+  id: HeaderDblClickPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderDblClickPopupFunction
+  nameWithType: ColumnDefinition.HeaderDblClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for the column header is double-clicked (<code>headerDblClickPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.HeaderDblClickPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the column (<xref href="Gridulator.GridComponentKind.Column" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? HeaderDblClickPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property HeaderDblClickPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.HeaderDblClickPopupFunction*
+- uid: Gridulator.ColumnDefinition.ContextPopup
+  commentId: P:Gridulator.ColumnDefinition.ContextPopup
+  id: ContextPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ContextPopup
+  nameWithType: ColumnDefinition.ContextPopup
+  fullName: Gridulator.ColumnDefinition.ContextPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when a cell of the column is right-clicked (<code>contextPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? ContextPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ContextPopup As String
+  overload: Gridulator.ColumnDefinition.ContextPopup*
+- uid: Gridulator.ColumnDefinition.ContextPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.ContextPopupFunction
+  id: ContextPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ContextPopupFunction
+  nameWithType: ColumnDefinition.ContextPopupFunction
+  fullName: Gridulator.ColumnDefinition.ContextPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for a cell of the column is right-clicked (<code>contextPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.ContextPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the cell (<xref href="Gridulator.GridComponentKind.Cell" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? ContextPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property ContextPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.ContextPopupFunction*
+- uid: Gridulator.ColumnDefinition.ClickPopup
+  commentId: P:Gridulator.ColumnDefinition.ClickPopup
+  id: ClickPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ClickPopup
+  nameWithType: ColumnDefinition.ClickPopup
+  fullName: Gridulator.ColumnDefinition.ClickPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when a cell of the column is clicked (<code>clickPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? ClickPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property ClickPopup As String
+  overload: Gridulator.ColumnDefinition.ClickPopup*
+- uid: Gridulator.ColumnDefinition.ClickPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.ClickPopupFunction
+  id: ClickPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: ClickPopupFunction
+  nameWithType: ColumnDefinition.ClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.ClickPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for a cell of the column is clicked (<code>clickPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.ClickPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the cell (<xref href="Gridulator.GridComponentKind.Cell" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? ClickPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property ClickPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.ClickPopupFunction*
+- uid: Gridulator.ColumnDefinition.DblClickPopup
+  commentId: P:Gridulator.ColumnDefinition.DblClickPopup
+  id: DblClickPopup
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: DblClickPopup
+  nameWithType: ColumnDefinition.DblClickPopup
+  fullName: Gridulator.ColumnDefinition.DblClickPopup
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Text shown in a popup when a cell of the column is double-clicked (<code>dblClickPopup</code>). Plain text: upstream accepts HTML here.'
+  example: []
+  syntax:
+    content: public string? DblClickPopup { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property DblClickPopup As String
+  overload: Gridulator.ColumnDefinition.DblClickPopup*
+- uid: Gridulator.ColumnDefinition.DblClickPopupFunction
+  commentId: P:Gridulator.ColumnDefinition.DblClickPopupFunction
+  id: DblClickPopupFunction
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: DblClickPopupFunction
+  nameWithType: ColumnDefinition.DblClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.DblClickPopupFunction
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Builds the popup content for a cell of the column is double-clicked (<code>dblClickPopup: function(e, component, onRendered)</code>); takes precedence over
+
+    <xref href="Gridulator.ColumnDefinition.DblClickPopup" data-throw-if-not-resolved="false"></xref>. Return a string for a text popup, or a control of the platform (a WinForms <code>Control</code>,
+
+    a WPF <code>UIElement</code>, an Avalonia <code>Control</code>) to show it as the content; return null to show nothing.
+
+    The function receives the cell (<xref href="Gridulator.GridComponentKind.Cell" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public Func<GridComponent, object?>? DblClickPopupFunction { get; set; }
+    parameters: []
+    return:
+      type: System.Func{Gridulator.GridComponent,System.Object}
+    content.vb: Public Property DblClickPopupFunction As Func(Of GridComponent, Object)
+  overload: Gridulator.ColumnDefinition.DblClickPopupFunction*
+- uid: Gridulator.ColumnDefinition.HeaderPopupIcon
+  commentId: P:Gridulator.ColumnDefinition.HeaderPopupIcon
+  id: HeaderPopupIcon
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: HeaderPopupIcon
+  nameWithType: ColumnDefinition.HeaderPopupIcon
+  fullName: Gridulator.ColumnDefinition.HeaderPopupIcon
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Text of the header button when only <xref href="Gridulator.ColumnDefinition.HeaderPopup" data-throw-if-not-resolved="false"></xref> is set (<code>headerPopupIcon</code>). Null draws a vertical ellipsis.
+  example: []
+  syntax:
+    content: public string? HeaderPopupIcon { get; set; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Property HeaderPopupIcon As String
+  overload: Gridulator.ColumnDefinition.HeaderPopupIcon*
+- uid: Gridulator.ColumnDefinition.Clone
+  commentId: M:Gridulator.ColumnDefinition.Clone
+  id: Clone
+  parent: Gridulator.ColumnDefinition
+  langs:
+  - csharp
+  - vb
+  name: Clone()
+  nameWithType: ColumnDefinition.Clone()
+  fullName: Gridulator.ColumnDefinition.Clone()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates a shallow copy.
+  example: []
+  syntax:
+    content: public ColumnDefinition Clone()
+    return:
+      type: Gridulator.ColumnDefinition
+    content.vb: Public Function Clone() As ColumnDefinition
+  overload: Gridulator.ColumnDefinition.Clone*
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.MemberwiseClone
+  commentId: M:System.Object.MemberwiseClone
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  name: MemberwiseClone()
+  nameWithType: object.MemberwiseClone()
+  fullName: object.MemberwiseClone()
+  nameWithType.vb: Object.MemberwiseClone()
+  fullName.vb: Object.MemberwiseClone()
+  spec.csharp:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.MemberwiseClone
+    name: MemberwiseClone
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.ColumnDefinition.#ctor*
+  commentId: Overload:Gridulator.ColumnDefinition.#ctor
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition__ctor
+  name: ColumnDefinition
+  nameWithType: ColumnDefinition.ColumnDefinition
+  fullName: Gridulator.ColumnDefinition.ColumnDefinition
+  nameWithType.vb: ColumnDefinition.New
+  fullName.vb: Gridulator.ColumnDefinition.New
+  name.vb: New
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.ColumnDefinition.Title*
+  commentId: Overload:Gridulator.ColumnDefinition.Title
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Title
+  name: Title
+  nameWithType: ColumnDefinition.Title
+  fullName: Gridulator.ColumnDefinition.Title
+- uid: Gridulator.ColumnDefinition.Field*
+  commentId: Overload:Gridulator.ColumnDefinition.Field
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Field
+  name: Field
+  nameWithType: ColumnDefinition.Field
+  fullName: Gridulator.ColumnDefinition.Field
+- uid: Gridulator.ColumnDefinition.Columns*
+  commentId: Overload:Gridulator.ColumnDefinition.Columns
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Columns
+  name: Columns
+  nameWithType: ColumnDefinition.Columns
+  fullName: Gridulator.ColumnDefinition.Columns
+- uid: System.Collections.Generic.IList{Gridulator.ColumnDefinition}
+  commentId: T:System.Collections.Generic.IList{Gridulator.ColumnDefinition}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<ColumnDefinition>
+  nameWithType: IList<ColumnDefinition>
+  fullName: System.Collections.Generic.IList<Gridulator.ColumnDefinition>
+  nameWithType.vb: IList(Of ColumnDefinition)
+  fullName.vb: System.Collections.Generic.IList(Of Gridulator.ColumnDefinition)
+  name.vb: IList(Of ColumnDefinition)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    href: Gridulator.ColumnDefinition.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    href: Gridulator.ColumnDefinition.html
+  - name: )
+- uid: System.Collections.Generic.IList`1
+  commentId: T:System.Collections.Generic.IList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<T>
+  nameWithType: IList<T>
+  fullName: System.Collections.Generic.IList<T>
+  nameWithType.vb: IList(Of T)
+  fullName.vb: System.Collections.Generic.IList(Of T)
+  name.vb: IList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.ColumnDefinition.Visible*
+  commentId: Overload:Gridulator.ColumnDefinition.Visible
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Visible
+  name: Visible
+  nameWithType: ColumnDefinition.Visible
+  fullName: Gridulator.ColumnDefinition.Visible
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.ColumnDefinition.HozAlign*
+  commentId: Overload:Gridulator.ColumnDefinition.HozAlign
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HozAlign
+  name: HozAlign
+  nameWithType: ColumnDefinition.HozAlign
+  fullName: Gridulator.ColumnDefinition.HozAlign
+- uid: Gridulator.HorizontalAlign
+  commentId: T:Gridulator.HorizontalAlign
+  parent: Gridulator
+  href: Gridulator.HorizontalAlign.html
+  name: HorizontalAlign
+  nameWithType: HorizontalAlign
+  fullName: Gridulator.HorizontalAlign
+- uid: Gridulator.ColumnDefinition.VertAlign*
+  commentId: Overload:Gridulator.ColumnDefinition.VertAlign
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_VertAlign
+  name: VertAlign
+  nameWithType: ColumnDefinition.VertAlign
+  fullName: Gridulator.ColumnDefinition.VertAlign
+- uid: Gridulator.VerticalAlign
+  commentId: T:Gridulator.VerticalAlign
+  parent: Gridulator
+  href: Gridulator.VerticalAlign.html
+  name: VerticalAlign
+  nameWithType: VerticalAlign
+  fullName: Gridulator.VerticalAlign
+- uid: Gridulator.ColumnDefinition.HeaderHozAlign*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderHozAlign
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderHozAlign
+  name: HeaderHozAlign
+  nameWithType: ColumnDefinition.HeaderHozAlign
+  fullName: Gridulator.ColumnDefinition.HeaderHozAlign
+- uid: Gridulator.ColumnDefinition.Width*
+  commentId: Overload:Gridulator.ColumnDefinition.Width
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Width
+  name: Width
+  nameWithType: ColumnDefinition.Width
+  fullName: Gridulator.ColumnDefinition.Width
+- uid: System.Nullable{Gridulator.ColumnWidth}
+  commentId: T:System.Nullable{Gridulator.ColumnWidth}
+  parent: System
+  definition: System.Nullable`1
+  href: Gridulator.ColumnWidth.html
+  name: ColumnWidth?
+  nameWithType: ColumnWidth?
+  fullName: Gridulator.ColumnWidth?
+  spec.csharp:
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    href: Gridulator.ColumnWidth.html
+  - name: '?'
+  spec.vb:
+  - uid: Gridulator.ColumnWidth
+    name: ColumnWidth
+    href: Gridulator.ColumnWidth.html
+  - name: '?'
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.ColumnDefinition.MinWidth*
+  commentId: Overload:Gridulator.ColumnDefinition.MinWidth
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_MinWidth
+  name: MinWidth
+  nameWithType: ColumnDefinition.MinWidth
+  fullName: Gridulator.ColumnDefinition.MinWidth
+- uid: System.Double
+  commentId: T:System.Double
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double
+  nameWithType: double
+  fullName: double
+  nameWithType.vb: Double
+  fullName.vb: Double
+  name.vb: Double
+- uid: Gridulator.ColumnDefinition.MaxWidth*
+  commentId: Overload:Gridulator.ColumnDefinition.MaxWidth
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_MaxWidth
+  name: MaxWidth
+  nameWithType: ColumnDefinition.MaxWidth
+  fullName: Gridulator.ColumnDefinition.MaxWidth
+- uid: System.Nullable{System.Double}
+  commentId: T:System.Nullable{System.Double}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.double
+  name: double?
+  nameWithType: double?
+  fullName: double?
+  nameWithType.vb: Double?
+  fullName.vb: Double?
+  name.vb: Double?
+  spec.csharp:
+  - uid: System.Double
+    name: double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+  spec.vb:
+  - uid: System.Double
+    name: Double
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.double
+  - name: '?'
+- uid: Gridulator.ColumnDefinition.MaxInitialWidth*
+  commentId: Overload:Gridulator.ColumnDefinition.MaxInitialWidth
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_MaxInitialWidth
+  name: MaxInitialWidth
+  nameWithType: ColumnDefinition.MaxInitialWidth
+  fullName: Gridulator.ColumnDefinition.MaxInitialWidth
+- uid: Gridulator.ColumnDefinition.WidthGrow*
+  commentId: Overload:Gridulator.ColumnDefinition.WidthGrow
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_WidthGrow
+  name: WidthGrow
+  nameWithType: ColumnDefinition.WidthGrow
+  fullName: Gridulator.ColumnDefinition.WidthGrow
+- uid: Gridulator.ColumnDefinition.WidthShrink*
+  commentId: Overload:Gridulator.ColumnDefinition.WidthShrink
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_WidthShrink
+  name: WidthShrink
+  nameWithType: ColumnDefinition.WidthShrink
+  fullName: Gridulator.ColumnDefinition.WidthShrink
+- uid: Gridulator.TableOptions.MovableRows
+  commentId: P:Gridulator.TableOptions.MovableRows
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_MovableRows
+  name: MovableRows
+  nameWithType: TableOptions.MovableRows
+  fullName: Gridulator.TableOptions.MovableRows
+- uid: Gridulator.ColumnDefinition.RowHandle*
+  commentId: Overload:Gridulator.ColumnDefinition.RowHandle
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_RowHandle
+  name: RowHandle
+  nameWithType: ColumnDefinition.RowHandle
+  fullName: Gridulator.ColumnDefinition.RowHandle
+- uid: Gridulator.TableOptions.ResponsiveLayout
+  commentId: P:Gridulator.TableOptions.ResponsiveLayout
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_ResponsiveLayout
+  name: ResponsiveLayout
+  nameWithType: TableOptions.ResponsiveLayout
+  fullName: Gridulator.TableOptions.ResponsiveLayout
+- uid: Gridulator.ColumnDefinition.Responsive*
+  commentId: Overload:Gridulator.ColumnDefinition.Responsive
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Responsive
+  name: Responsive
+  nameWithType: ColumnDefinition.Responsive
+  fullName: Gridulator.ColumnDefinition.Responsive
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.ColumnDefinition.Resizable*
+  commentId: Overload:Gridulator.ColumnDefinition.Resizable
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Resizable
+  name: Resizable
+  nameWithType: ColumnDefinition.Resizable
+  fullName: Gridulator.ColumnDefinition.Resizable
+- uid: Gridulator.ColumnDefinition.Frozen*
+  commentId: Overload:Gridulator.ColumnDefinition.Frozen
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Frozen
+  name: Frozen
+  nameWithType: ColumnDefinition.Frozen
+  fullName: Gridulator.ColumnDefinition.Frozen
+- uid: Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable{Gridulator.Row},System.String,System.Boolean)
+  commentId: M:Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable{Gridulator.Row},System.String,System.Boolean)
+  isExternal: true
+  href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_ToCsv_System_Collections_Generic_IEnumerable_Gridulator_Row__System_String_System_Boolean_
+  name: ToCsv(IEnumerable<Row>, string, bool)
+  nameWithType: ExportModule.ToCsv(IEnumerable<Row>, string, bool)
+  fullName: Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable<Gridulator.Row>, string, bool)
+  nameWithType.vb: ExportModule.ToCsv(IEnumerable(Of Row), String, Boolean)
+  fullName.vb: Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable(Of Gridulator.Row), String, Boolean)
+  name.vb: ToCsv(IEnumerable(Of Row), String, Boolean)
+  spec.csharp:
+  - uid: Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable{Gridulator.Row},System.String,System.Boolean)
+    name: ToCsv
+    href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_ToCsv_System_Collections_Generic_IEnumerable_Gridulator_Row__System_String_System_Boolean_
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.ExportModule.ToCsv(System.Collections.Generic.IEnumerable{Gridulator.Row},System.String,System.Boolean)
+    name: ToCsv
+    href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_ToCsv_System_Collections_Generic_IEnumerable_Gridulator_Row__System_String_System_Boolean_
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable{Gridulator.Row},System.Boolean)
+  commentId: M:Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable{Gridulator.Row},System.Boolean)
+  isExternal: true
+  href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_ToJson_System_Collections_Generic_IEnumerable_Gridulator_Row__System_Boolean_
+  name: ToJson(IEnumerable<Row>, bool)
+  nameWithType: ExportModule.ToJson(IEnumerable<Row>, bool)
+  fullName: Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable<Gridulator.Row>, bool)
+  nameWithType.vb: ExportModule.ToJson(IEnumerable(Of Row), Boolean)
+  fullName.vb: Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable(Of Gridulator.Row), Boolean)
+  name.vb: ToJson(IEnumerable(Of Row), Boolean)
+  spec.csharp:
+  - uid: Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable{Gridulator.Row},System.Boolean)
+    name: ToJson
+    href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_ToJson_System_Collections_Generic_IEnumerable_Gridulator_Row__System_Boolean_
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.ExportModule.ToJson(System.Collections.Generic.IEnumerable{Gridulator.Row},System.Boolean)
+    name: ToJson
+    href: Gridulator.Modules.ExportModule.html#Gridulator_Modules_ExportModule_ToJson_System_Collections_Generic_IEnumerable_Gridulator_Row__System_Boolean_
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Gridulator.ColumnDefinition.Download*
+  commentId: Overload:Gridulator.ColumnDefinition.Download
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Download
+  name: Download
+  nameWithType: ColumnDefinition.Download
+  fullName: Gridulator.ColumnDefinition.Download
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool?
+  nameWithType: bool?
+  fullName: bool?
+  nameWithType.vb: Boolean?
+  fullName.vb: Boolean?
+  name.vb: Boolean?
+  spec.csharp:
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  spec.vb:
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+- uid: Gridulator.ColumnDefinition.Title
+  commentId: P:Gridulator.ColumnDefinition.Title
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Title
+  name: Title
+  nameWithType: ColumnDefinition.Title
+  fullName: Gridulator.ColumnDefinition.Title
+- uid: Gridulator.ColumnDefinition.TitleDownload*
+  commentId: Overload:Gridulator.ColumnDefinition.TitleDownload
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TitleDownload
+  name: TitleDownload
+  nameWithType: ColumnDefinition.TitleDownload
+  fullName: Gridulator.ColumnDefinition.TitleDownload
+- uid: Gridulator.ColumnDefinition.ValueTooltip
+  commentId: P:Gridulator.ColumnDefinition.ValueTooltip
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ValueTooltip
+  name: ValueTooltip
+  nameWithType: ColumnDefinition.ValueTooltip
+  fullName: Gridulator.ColumnDefinition.ValueTooltip
+- uid: Gridulator.ColumnDefinition.Tooltip*
+  commentId: Overload:Gridulator.ColumnDefinition.Tooltip
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Tooltip
+  name: Tooltip
+  nameWithType: ColumnDefinition.Tooltip
+  fullName: Gridulator.ColumnDefinition.Tooltip
+- uid: System.Func{Gridulator.Cell,System.String}
+  commentId: T:System.Func{Gridulator.Cell,System.String}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<Cell, string>
+  nameWithType: Func<Cell, string>
+  fullName: System.Func<Gridulator.Cell, string>
+  nameWithType.vb: Func(Of Cell, String)
+  fullName.vb: System.Func(Of Gridulator.Cell, String)
+  name.vb: Func(Of Cell, String)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: ','
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Func`2
+  commentId: T:System.Func`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<T, TResult>
+  nameWithType: Func<T, TResult>
+  fullName: System.Func<T, TResult>
+  nameWithType.vb: Func(Of T, TResult)
+  fullName.vb: System.Func(Of T, TResult)
+  name.vb: Func(Of T, TResult)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: ','
+  - name: " "
+  - name: TResult
+  - name: )
+- uid: Gridulator.ColumnDefinition.ValueTooltip*
+  commentId: Overload:Gridulator.ColumnDefinition.ValueTooltip
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ValueTooltip
+  name: ValueTooltip
+  nameWithType: ColumnDefinition.ValueTooltip
+  fullName: Gridulator.ColumnDefinition.ValueTooltip
+- uid: Gridulator.ColumnDefinition.HeaderTooltip*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderTooltip
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderTooltip
+  name: HeaderTooltip
+  nameWithType: ColumnDefinition.HeaderTooltip
+  fullName: Gridulator.ColumnDefinition.HeaderTooltip
+- uid: Gridulator.ColumnDefinition.Tag*
+  commentId: Overload:Gridulator.ColumnDefinition.Tag
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Tag
+  name: Tag
+  nameWithType: ColumnDefinition.Tag
+  fullName: Gridulator.ColumnDefinition.Tag
+- uid: Gridulator.ColumnDefinition.HeaderSort*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderSort
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderSort
+  name: HeaderSort
+  nameWithType: ColumnDefinition.HeaderSort
+  fullName: Gridulator.ColumnDefinition.HeaderSort
+- uid: Gridulator.ColumnDefinition.Sorter*
+  commentId: Overload:Gridulator.ColumnDefinition.Sorter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Sorter
+  name: Sorter
+  nameWithType: ColumnDefinition.Sorter
+  fullName: Gridulator.ColumnDefinition.Sorter
+- uid: Gridulator.ColumnDefinition.Sorter
+  commentId: P:Gridulator.ColumnDefinition.Sorter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Sorter
+  name: Sorter
+  nameWithType: ColumnDefinition.Sorter
+  fullName: Gridulator.ColumnDefinition.Sorter
+- uid: Gridulator.ColumnDefinition.SorterFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.SorterFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_SorterFunction
+  name: SorterFunction
+  nameWithType: ColumnDefinition.SorterFunction
+  fullName: Gridulator.ColumnDefinition.SorterFunction
+- uid: Gridulator.SorterFunc
+  commentId: T:Gridulator.SorterFunc
+  parent: Gridulator
+  href: Gridulator.SorterFunc.html
+  name: SorterFunc
+  nameWithType: SorterFunc
+  fullName: Gridulator.SorterFunc
+- uid: Gridulator.ColumnDefinition.SorterParams*
+  commentId: Overload:Gridulator.ColumnDefinition.SorterParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_SorterParams
+  name: SorterParams
+  nameWithType: ColumnDefinition.SorterParams
+  fullName: Gridulator.ColumnDefinition.SorterParams
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+- uid: Gridulator.ColumnDefinition.HeaderSortStartingDir*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderSortStartingDir
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderSortStartingDir
+  name: HeaderSortStartingDir
+  nameWithType: ColumnDefinition.HeaderSortStartingDir
+  fullName: Gridulator.ColumnDefinition.HeaderSortStartingDir
+- uid: Gridulator.SortDirection
+  commentId: T:Gridulator.SortDirection
+  parent: Gridulator
+  href: Gridulator.SortDirection.html
+  name: SortDirection
+  nameWithType: SortDirection
+  fullName: Gridulator.SortDirection
+- uid: Gridulator.ColumnDefinition.HeaderSortTristate*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderSortTristate
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderSortTristate
+  name: HeaderSortTristate
+  nameWithType: ColumnDefinition.HeaderSortTristate
+  fullName: Gridulator.ColumnDefinition.HeaderSortTristate
+- uid: Gridulator.ColumnDefinition.HeaderFilter*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilter
+  name: HeaderFilter
+  nameWithType: ColumnDefinition.HeaderFilter
+  fullName: Gridulator.ColumnDefinition.HeaderFilter
+- uid: Gridulator.ColumnDefinition.HeaderFilterPlaceholder*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilterPlaceholder
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterPlaceholder
+  name: HeaderFilterPlaceholder
+  nameWithType: ColumnDefinition.HeaderFilterPlaceholder
+  fullName: Gridulator.ColumnDefinition.HeaderFilterPlaceholder
+- uid: Gridulator.ColumnDefinition.HeaderFilterParams*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilterParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterParams
+  name: HeaderFilterParams
+  nameWithType: ColumnDefinition.HeaderFilterParams
+  fullName: Gridulator.ColumnDefinition.HeaderFilterParams
+- uid: Gridulator.ColumnDefinition.HeaderFilterFunc*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilterFunc
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterFunc
+  name: HeaderFilterFunc
+  nameWithType: ColumnDefinition.HeaderFilterFunc
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFunc
+- uid: Gridulator.ColumnDefinition.HeaderFilterFunc
+  commentId: P:Gridulator.ColumnDefinition.HeaderFilterFunc
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterFunc
+  name: HeaderFilterFunc
+  nameWithType: ColumnDefinition.HeaderFilterFunc
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFunc
+- uid: Gridulator.ColumnDefinition.HeaderFilterFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilterFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterFunction
+  name: HeaderFilterFunction
+  nameWithType: ColumnDefinition.HeaderFilterFunction
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFunction
+- uid: Gridulator.FilterFunc
+  commentId: T:Gridulator.FilterFunc
+  parent: Gridulator
+  href: Gridulator.FilterFunc.html
+  name: FilterFunc
+  nameWithType: FilterFunc
+  fullName: Gridulator.FilterFunc
+- uid: Gridulator.ColumnDefinition.HeaderFilterFuncParams*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilterFuncParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterFuncParams
+  name: HeaderFilterFuncParams
+  nameWithType: ColumnDefinition.HeaderFilterFuncParams
+  fullName: Gridulator.ColumnDefinition.HeaderFilterFuncParams
+- uid: Gridulator.ColumnDefinition.HeaderFilterEmptyCheck*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderFilterEmptyCheck
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderFilterEmptyCheck
+  name: HeaderFilterEmptyCheck
+  nameWithType: ColumnDefinition.HeaderFilterEmptyCheck
+  fullName: Gridulator.ColumnDefinition.HeaderFilterEmptyCheck
+- uid: System.Func{System.Object,System.Boolean}
+  commentId: T:System.Func{System.Object,System.Boolean}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<object, bool>
+  nameWithType: Func<object, bool>
+  fullName: System.Func<object, bool>
+  nameWithType.vb: Func(Of Object, Boolean)
+  fullName.vb: System.Func(Of Object, Boolean)
+  name.vb: Func(Of Object, Boolean)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Gridulator.ColumnDefinition.Formatter*
+  commentId: Overload:Gridulator.ColumnDefinition.Formatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Formatter
+  name: Formatter
+  nameWithType: ColumnDefinition.Formatter
+  fullName: Gridulator.ColumnDefinition.Formatter
+- uid: Gridulator.ColumnDefinition.Formatter
+  commentId: P:Gridulator.ColumnDefinition.Formatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Formatter
+  name: Formatter
+  nameWithType: ColumnDefinition.Formatter
+  fullName: Gridulator.ColumnDefinition.Formatter
+- uid: Gridulator.ColumnDefinition.FormatterFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.FormatterFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_FormatterFunction
+  name: FormatterFunction
+  nameWithType: ColumnDefinition.FormatterFunction
+  fullName: Gridulator.ColumnDefinition.FormatterFunction
+- uid: Gridulator.FormatterFunc
+  commentId: T:Gridulator.FormatterFunc
+  parent: Gridulator
+  href: Gridulator.FormatterFunc.html
+  name: FormatterFunc
+  nameWithType: FormatterFunc
+  fullName: Gridulator.FormatterFunc
+- uid: Gridulator.ColumnDefinition.FormatterParams*
+  commentId: Overload:Gridulator.ColumnDefinition.FormatterParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_FormatterParams
+  name: FormatterParams
+  nameWithType: ColumnDefinition.FormatterParams
+  fullName: Gridulator.ColumnDefinition.FormatterParams
+- uid: Gridulator.ColumnDefinition.Editor*
+  commentId: Overload:Gridulator.ColumnDefinition.Editor
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Editor
+  name: Editor
+  nameWithType: ColumnDefinition.Editor
+  fullName: Gridulator.ColumnDefinition.Editor
+- uid: Gridulator.ColumnDefinition.EditorParams*
+  commentId: Overload:Gridulator.ColumnDefinition.EditorParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_EditorParams
+  name: EditorParams
+  nameWithType: ColumnDefinition.EditorParams
+  fullName: Gridulator.ColumnDefinition.EditorParams
+- uid: Gridulator.ColumnDefinition.Editable*
+  commentId: Overload:Gridulator.ColumnDefinition.Editable
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Editable
+  name: Editable
+  nameWithType: ColumnDefinition.Editable
+  fullName: Gridulator.ColumnDefinition.Editable
+- uid: Gridulator.ColumnDefinition.Editable
+  commentId: P:Gridulator.ColumnDefinition.Editable
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Editable
+  name: Editable
+  nameWithType: ColumnDefinition.Editable
+  fullName: Gridulator.ColumnDefinition.Editable
+- uid: Gridulator.ColumnDefinition.EditableFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.EditableFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_EditableFunction
+  name: EditableFunction
+  nameWithType: ColumnDefinition.EditableFunction
+  fullName: Gridulator.ColumnDefinition.EditableFunction
+- uid: Gridulator.EditableFunc
+  commentId: T:Gridulator.EditableFunc
+  parent: Gridulator
+  href: Gridulator.EditableFunc.html
+  name: EditableFunc
+  nameWithType: EditableFunc
+  fullName: Gridulator.EditableFunc
+- uid: Gridulator.ColumnDefinition.Validators*
+  commentId: Overload:Gridulator.ColumnDefinition.Validators
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Validators
+  name: Validators
+  nameWithType: ColumnDefinition.Validators
+  fullName: Gridulator.ColumnDefinition.Validators
+- uid: System.Collections.Generic.IList{System.String}
+  commentId: T:System.Collections.Generic.IList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<string>
+  nameWithType: IList<string>
+  fullName: System.Collections.Generic.IList<string>
+  nameWithType.vb: IList(Of String)
+  fullName.vb: System.Collections.Generic.IList(Of String)
+  name.vb: IList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: Gridulator.ColumnDefinition.Validators
+  commentId: P:Gridulator.ColumnDefinition.Validators
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Validators
+  name: Validators
+  nameWithType: ColumnDefinition.Validators
+  fullName: Gridulator.ColumnDefinition.Validators
+- uid: Gridulator.ColumnDefinition.ValidatorFunctions*
+  commentId: Overload:Gridulator.ColumnDefinition.ValidatorFunctions
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ValidatorFunctions
+  name: ValidatorFunctions
+  nameWithType: ColumnDefinition.ValidatorFunctions
+  fullName: Gridulator.ColumnDefinition.ValidatorFunctions
+- uid: System.Collections.Generic.IList{Gridulator.ValidatorFunc}
+  commentId: T:System.Collections.Generic.IList{Gridulator.ValidatorFunc}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<ValidatorFunc>
+  nameWithType: IList<ValidatorFunc>
+  fullName: System.Collections.Generic.IList<Gridulator.ValidatorFunc>
+  nameWithType.vb: IList(Of ValidatorFunc)
+  fullName.vb: System.Collections.Generic.IList(Of Gridulator.ValidatorFunc)
+  name.vb: IList(Of ValidatorFunc)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - uid: Gridulator.ValidatorFunc
+    name: ValidatorFunc
+    href: Gridulator.ValidatorFunc.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.ValidatorFunc
+    name: ValidatorFunc
+    href: Gridulator.ValidatorFunc.html
+  - name: )
+- uid: Gridulator.ColumnDefinition.TopCalc*
+  commentId: Overload:Gridulator.ColumnDefinition.TopCalc
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalc
+  name: TopCalc
+  nameWithType: ColumnDefinition.TopCalc
+  fullName: Gridulator.ColumnDefinition.TopCalc
+- uid: Gridulator.ColumnDefinition.TopCalcFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.TopCalcFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcFunction
+  name: TopCalcFunction
+  nameWithType: ColumnDefinition.TopCalcFunction
+  fullName: Gridulator.ColumnDefinition.TopCalcFunction
+- uid: Gridulator.CalcFunc
+  commentId: T:Gridulator.CalcFunc
+  parent: Gridulator
+  href: Gridulator.CalcFunc.html
+  name: CalcFunc
+  nameWithType: CalcFunc
+  fullName: Gridulator.CalcFunc
+- uid: Gridulator.ColumnDefinition.TopCalcParams*
+  commentId: Overload:Gridulator.ColumnDefinition.TopCalcParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcParams
+  name: TopCalcParams
+  nameWithType: ColumnDefinition.TopCalcParams
+  fullName: Gridulator.ColumnDefinition.TopCalcParams
+- uid: Gridulator.ColumnDefinition.BottomCalc*
+  commentId: Overload:Gridulator.ColumnDefinition.BottomCalc
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalc
+  name: BottomCalc
+  nameWithType: ColumnDefinition.BottomCalc
+  fullName: Gridulator.ColumnDefinition.BottomCalc
+- uid: Gridulator.ColumnDefinition.BottomCalcFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.BottomCalcFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcFunction
+  name: BottomCalcFunction
+  nameWithType: ColumnDefinition.BottomCalcFunction
+  fullName: Gridulator.ColumnDefinition.BottomCalcFunction
+- uid: Gridulator.ColumnDefinition.BottomCalcParams*
+  commentId: Overload:Gridulator.ColumnDefinition.BottomCalcParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcParams
+  name: BottomCalcParams
+  nameWithType: ColumnDefinition.BottomCalcParams
+  fullName: Gridulator.ColumnDefinition.BottomCalcParams
+- uid: Gridulator.ColumnDefinition.TopCalcFormatter*
+  commentId: Overload:Gridulator.ColumnDefinition.TopCalcFormatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcFormatter
+  name: TopCalcFormatter
+  nameWithType: ColumnDefinition.TopCalcFormatter
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatter
+- uid: Gridulator.ColumnDefinition.TopCalcFormatter
+  commentId: P:Gridulator.ColumnDefinition.TopCalcFormatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcFormatter
+  name: TopCalcFormatter
+  nameWithType: ColumnDefinition.TopCalcFormatter
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatter
+- uid: Gridulator.ColumnDefinition.TopCalcFormatterFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.TopCalcFormatterFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcFormatterFunction
+  name: TopCalcFormatterFunction
+  nameWithType: ColumnDefinition.TopCalcFormatterFunction
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatterFunction
+- uid: Gridulator.ColumnDefinition.TopCalcFormatterParams*
+  commentId: Overload:Gridulator.ColumnDefinition.TopCalcFormatterParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcFormatterParams
+  name: TopCalcFormatterParams
+  nameWithType: ColumnDefinition.TopCalcFormatterParams
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatterParams
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatter*
+  commentId: Overload:Gridulator.ColumnDefinition.BottomCalcFormatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcFormatter
+  name: BottomCalcFormatter
+  nameWithType: ColumnDefinition.BottomCalcFormatter
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatter
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatter
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcFormatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcFormatter
+  name: BottomCalcFormatter
+  nameWithType: ColumnDefinition.BottomCalcFormatter
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatter
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatterFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.BottomCalcFormatterFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcFormatterFunction
+  name: BottomCalcFormatterFunction
+  nameWithType: ColumnDefinition.BottomCalcFormatterFunction
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatterFunction
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatterParams*
+  commentId: Overload:Gridulator.ColumnDefinition.BottomCalcFormatterParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcFormatterParams
+  name: BottomCalcFormatterParams
+  nameWithType: ColumnDefinition.BottomCalcFormatterParams
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatterParams
+- uid: Gridulator.ColumnDefinition.Mutator*
+  commentId: Overload:Gridulator.ColumnDefinition.Mutator
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Mutator
+  name: Mutator
+  nameWithType: ColumnDefinition.Mutator
+  fullName: Gridulator.ColumnDefinition.Mutator
+- uid: Gridulator.MutatorFunc
+  commentId: T:Gridulator.MutatorFunc
+  parent: Gridulator
+  href: Gridulator.MutatorFunc.html
+  name: MutatorFunc
+  nameWithType: MutatorFunc
+  fullName: Gridulator.MutatorFunc
+- uid: Gridulator.ColumnDefinition.MutatorParams*
+  commentId: Overload:Gridulator.ColumnDefinition.MutatorParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_MutatorParams
+  name: MutatorParams
+  nameWithType: ColumnDefinition.MutatorParams
+  fullName: Gridulator.ColumnDefinition.MutatorParams
+- uid: Gridulator.ColumnDefinition.Accessor*
+  commentId: Overload:Gridulator.ColumnDefinition.Accessor
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Accessor
+  name: Accessor
+  nameWithType: ColumnDefinition.Accessor
+  fullName: Gridulator.ColumnDefinition.Accessor
+- uid: Gridulator.ColumnDefinition.AccessorParams*
+  commentId: Overload:Gridulator.ColumnDefinition.AccessorParams
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_AccessorParams
+  name: AccessorParams
+  nameWithType: ColumnDefinition.AccessorParams
+  fullName: Gridulator.ColumnDefinition.AccessorParams
+- uid: Gridulator.ColumnDefinition.Movable*
+  commentId: Overload:Gridulator.ColumnDefinition.Movable
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Movable
+  name: Movable
+  nameWithType: ColumnDefinition.Movable
+  fullName: Gridulator.ColumnDefinition.Movable
+- uid: Gridulator.GridComponentKind.Column
+  commentId: F:Gridulator.GridComponentKind.Column
+  href: Gridulator.GridComponentKind.html#Gridulator_GridComponentKind_Column
+  name: Column
+  nameWithType: GridComponentKind.Column
+  fullName: Gridulator.GridComponentKind.Column
+- uid: Gridulator.ColumnDefinition.HeaderMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderMenu
+  name: HeaderMenu
+  nameWithType: ColumnDefinition.HeaderMenu
+  fullName: Gridulator.ColumnDefinition.HeaderMenu
+- uid: System.Collections.Generic.IList{Gridulator.GridMenuItem}
+  commentId: T:System.Collections.Generic.IList{Gridulator.GridMenuItem}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  name: IList<GridMenuItem>
+  nameWithType: IList<GridMenuItem>
+  fullName: System.Collections.Generic.IList<Gridulator.GridMenuItem>
+  nameWithType.vb: IList(Of GridMenuItem)
+  fullName.vb: System.Collections.Generic.IList(Of Gridulator.GridMenuItem)
+  name.vb: IList(Of GridMenuItem)
+  spec.csharp:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - uid: Gridulator.GridMenuItem
+    name: GridMenuItem
+    href: Gridulator.GridMenuItem.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.GridMenuItem
+    name: GridMenuItem
+    href: Gridulator.GridMenuItem.html
+  - name: )
+- uid: Gridulator.ColumnDefinition.HeaderMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderMenu
+  name: HeaderMenu
+  nameWithType: ColumnDefinition.HeaderMenu
+  fullName: Gridulator.ColumnDefinition.HeaderMenu
+- uid: Gridulator.ColumnDefinition.HeaderMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderMenuFunction
+  name: HeaderMenuFunction
+  nameWithType: ColumnDefinition.HeaderMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderMenuFunction
+- uid: System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+  commentId: T:System.Func{Gridulator.GridComponent,System.Collections.Generic.IList{Gridulator.GridMenuItem}}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<GridComponent, IList<GridMenuItem>>
+  nameWithType: Func<GridComponent, IList<GridMenuItem>>
+  fullName: System.Func<Gridulator.GridComponent, System.Collections.Generic.IList<Gridulator.GridMenuItem>>
+  nameWithType.vb: Func(Of GridComponent, IList(Of GridMenuItem))
+  fullName.vb: System.Func(Of Gridulator.GridComponent, System.Collections.Generic.IList(Of Gridulator.GridMenuItem))
+  name.vb: Func(Of GridComponent, IList(Of GridMenuItem))
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: Gridulator.GridComponent
+    name: GridComponent
+    href: Gridulator.GridComponent.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: <
+  - uid: Gridulator.GridMenuItem
+    name: GridMenuItem
+    href: Gridulator.GridMenuItem.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.GridComponent
+    name: GridComponent
+    href: Gridulator.GridComponent.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IList`1
+    name: IList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.GridMenuItem
+    name: GridMenuItem
+    href: Gridulator.GridMenuItem.html
+  - name: )
+  - name: )
+- uid: Gridulator.ColumnDefinition.HeaderContextMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderContextMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderContextMenu
+  name: HeaderContextMenu
+  nameWithType: ColumnDefinition.HeaderContextMenu
+  fullName: Gridulator.ColumnDefinition.HeaderContextMenu
+- uid: Gridulator.ColumnDefinition.HeaderContextMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderContextMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderContextMenu
+  name: HeaderContextMenu
+  nameWithType: ColumnDefinition.HeaderContextMenu
+  fullName: Gridulator.ColumnDefinition.HeaderContextMenu
+- uid: Gridulator.ColumnDefinition.HeaderContextMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderContextMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderContextMenuFunction
+  name: HeaderContextMenuFunction
+  nameWithType: ColumnDefinition.HeaderContextMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderContextMenuFunction
+- uid: Gridulator.ColumnDefinition.HeaderClickMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderClickMenu
+  name: HeaderClickMenu
+  nameWithType: ColumnDefinition.HeaderClickMenu
+  fullName: Gridulator.ColumnDefinition.HeaderClickMenu
+- uid: Gridulator.ColumnDefinition.HeaderClickMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderClickMenu
+  name: HeaderClickMenu
+  nameWithType: ColumnDefinition.HeaderClickMenu
+  fullName: Gridulator.ColumnDefinition.HeaderClickMenu
+- uid: Gridulator.ColumnDefinition.HeaderClickMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderClickMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderClickMenuFunction
+  name: HeaderClickMenuFunction
+  nameWithType: ColumnDefinition.HeaderClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderClickMenuFunction
+- uid: Gridulator.ColumnDefinition.HeaderDblClickMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderDblClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderDblClickMenu
+  name: HeaderDblClickMenu
+  nameWithType: ColumnDefinition.HeaderDblClickMenu
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickMenu
+- uid: Gridulator.ColumnDefinition.HeaderDblClickMenu
+  commentId: P:Gridulator.ColumnDefinition.HeaderDblClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderDblClickMenu
+  name: HeaderDblClickMenu
+  nameWithType: ColumnDefinition.HeaderDblClickMenu
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickMenu
+- uid: Gridulator.ColumnDefinition.HeaderDblClickMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderDblClickMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderDblClickMenuFunction
+  name: HeaderDblClickMenuFunction
+  nameWithType: ColumnDefinition.HeaderDblClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickMenuFunction
+- uid: Gridulator.GridComponentKind.Cell
+  commentId: F:Gridulator.GridComponentKind.Cell
+  href: Gridulator.GridComponentKind.html#Gridulator_GridComponentKind_Cell
+  name: Cell
+  nameWithType: GridComponentKind.Cell
+  fullName: Gridulator.GridComponentKind.Cell
+- uid: Gridulator.ColumnDefinition.ContextMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.ContextMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ContextMenu
+  name: ContextMenu
+  nameWithType: ColumnDefinition.ContextMenu
+  fullName: Gridulator.ColumnDefinition.ContextMenu
+- uid: Gridulator.ColumnDefinition.ContextMenu
+  commentId: P:Gridulator.ColumnDefinition.ContextMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ContextMenu
+  name: ContextMenu
+  nameWithType: ColumnDefinition.ContextMenu
+  fullName: Gridulator.ColumnDefinition.ContextMenu
+- uid: Gridulator.ColumnDefinition.ContextMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.ContextMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ContextMenuFunction
+  name: ContextMenuFunction
+  nameWithType: ColumnDefinition.ContextMenuFunction
+  fullName: Gridulator.ColumnDefinition.ContextMenuFunction
+- uid: Gridulator.ColumnDefinition.ClickMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.ClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ClickMenu
+  name: ClickMenu
+  nameWithType: ColumnDefinition.ClickMenu
+  fullName: Gridulator.ColumnDefinition.ClickMenu
+- uid: Gridulator.ColumnDefinition.ClickMenu
+  commentId: P:Gridulator.ColumnDefinition.ClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ClickMenu
+  name: ClickMenu
+  nameWithType: ColumnDefinition.ClickMenu
+  fullName: Gridulator.ColumnDefinition.ClickMenu
+- uid: Gridulator.ColumnDefinition.ClickMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.ClickMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ClickMenuFunction
+  name: ClickMenuFunction
+  nameWithType: ColumnDefinition.ClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.ClickMenuFunction
+- uid: Gridulator.ColumnDefinition.DblClickMenu*
+  commentId: Overload:Gridulator.ColumnDefinition.DblClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_DblClickMenu
+  name: DblClickMenu
+  nameWithType: ColumnDefinition.DblClickMenu
+  fullName: Gridulator.ColumnDefinition.DblClickMenu
+- uid: Gridulator.ColumnDefinition.DblClickMenu
+  commentId: P:Gridulator.ColumnDefinition.DblClickMenu
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_DblClickMenu
+  name: DblClickMenu
+  nameWithType: ColumnDefinition.DblClickMenu
+  fullName: Gridulator.ColumnDefinition.DblClickMenu
+- uid: Gridulator.ColumnDefinition.DblClickMenuFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.DblClickMenuFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_DblClickMenuFunction
+  name: DblClickMenuFunction
+  nameWithType: ColumnDefinition.DblClickMenuFunction
+  fullName: Gridulator.ColumnDefinition.DblClickMenuFunction
+- uid: Gridulator.ColumnDefinition.HeaderPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderPopup
+  name: HeaderPopup
+  nameWithType: ColumnDefinition.HeaderPopup
+  fullName: Gridulator.ColumnDefinition.HeaderPopup
+- uid: Gridulator.ColumnDefinition.HeaderMenuIcon*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderMenuIcon
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderMenuIcon
+  name: HeaderMenuIcon
+  nameWithType: ColumnDefinition.HeaderMenuIcon
+  fullName: Gridulator.ColumnDefinition.HeaderMenuIcon
+- uid: Gridulator.ColumnDefinition.HeaderPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderPopup
+  name: HeaderPopup
+  nameWithType: ColumnDefinition.HeaderPopup
+  fullName: Gridulator.ColumnDefinition.HeaderPopup
+- uid: Gridulator.ColumnDefinition.HeaderPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderPopupFunction
+  name: HeaderPopupFunction
+  nameWithType: ColumnDefinition.HeaderPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderPopupFunction
+- uid: System.Func{Gridulator.GridComponent,System.Object}
+  commentId: T:System.Func{Gridulator.GridComponent,System.Object}
+  parent: System
+  definition: System.Func`2
+  href: https://learn.microsoft.com/dotnet/api/system.func-2
+  name: Func<GridComponent, object>
+  nameWithType: Func<GridComponent, object>
+  fullName: System.Func<Gridulator.GridComponent, object>
+  nameWithType.vb: Func(Of GridComponent, Object)
+  fullName.vb: System.Func(Of Gridulator.GridComponent, Object)
+  name.vb: Func(Of GridComponent, Object)
+  spec.csharp:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: <
+  - uid: Gridulator.GridComponent
+    name: GridComponent
+    href: Gridulator.GridComponent.html
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Func`2
+    name: Func
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.func-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.GridComponent
+    name: GridComponent
+    href: Gridulator.GridComponent.html
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Gridulator.ColumnDefinition.HeaderContextPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderContextPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderContextPopup
+  name: HeaderContextPopup
+  nameWithType: ColumnDefinition.HeaderContextPopup
+  fullName: Gridulator.ColumnDefinition.HeaderContextPopup
+- uid: Gridulator.ColumnDefinition.HeaderContextPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderContextPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderContextPopup
+  name: HeaderContextPopup
+  nameWithType: ColumnDefinition.HeaderContextPopup
+  fullName: Gridulator.ColumnDefinition.HeaderContextPopup
+- uid: Gridulator.ColumnDefinition.HeaderContextPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderContextPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderContextPopupFunction
+  name: HeaderContextPopupFunction
+  nameWithType: ColumnDefinition.HeaderContextPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderContextPopupFunction
+- uid: Gridulator.ColumnDefinition.HeaderClickPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderClickPopup
+  name: HeaderClickPopup
+  nameWithType: ColumnDefinition.HeaderClickPopup
+  fullName: Gridulator.ColumnDefinition.HeaderClickPopup
+- uid: Gridulator.ColumnDefinition.HeaderClickPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderClickPopup
+  name: HeaderClickPopup
+  nameWithType: ColumnDefinition.HeaderClickPopup
+  fullName: Gridulator.ColumnDefinition.HeaderClickPopup
+- uid: Gridulator.ColumnDefinition.HeaderClickPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderClickPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderClickPopupFunction
+  name: HeaderClickPopupFunction
+  nameWithType: ColumnDefinition.HeaderClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderClickPopupFunction
+- uid: Gridulator.ColumnDefinition.HeaderDblClickPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderDblClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderDblClickPopup
+  name: HeaderDblClickPopup
+  nameWithType: ColumnDefinition.HeaderDblClickPopup
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickPopup
+- uid: Gridulator.ColumnDefinition.HeaderDblClickPopup
+  commentId: P:Gridulator.ColumnDefinition.HeaderDblClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderDblClickPopup
+  name: HeaderDblClickPopup
+  nameWithType: ColumnDefinition.HeaderDblClickPopup
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickPopup
+- uid: Gridulator.ColumnDefinition.HeaderDblClickPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderDblClickPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderDblClickPopupFunction
+  name: HeaderDblClickPopupFunction
+  nameWithType: ColumnDefinition.HeaderDblClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.HeaderDblClickPopupFunction
+- uid: Gridulator.ColumnDefinition.ContextPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.ContextPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ContextPopup
+  name: ContextPopup
+  nameWithType: ColumnDefinition.ContextPopup
+  fullName: Gridulator.ColumnDefinition.ContextPopup
+- uid: Gridulator.ColumnDefinition.ContextPopup
+  commentId: P:Gridulator.ColumnDefinition.ContextPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ContextPopup
+  name: ContextPopup
+  nameWithType: ColumnDefinition.ContextPopup
+  fullName: Gridulator.ColumnDefinition.ContextPopup
+- uid: Gridulator.ColumnDefinition.ContextPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.ContextPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ContextPopupFunction
+  name: ContextPopupFunction
+  nameWithType: ColumnDefinition.ContextPopupFunction
+  fullName: Gridulator.ColumnDefinition.ContextPopupFunction
+- uid: Gridulator.ColumnDefinition.ClickPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.ClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ClickPopup
+  name: ClickPopup
+  nameWithType: ColumnDefinition.ClickPopup
+  fullName: Gridulator.ColumnDefinition.ClickPopup
+- uid: Gridulator.ColumnDefinition.ClickPopup
+  commentId: P:Gridulator.ColumnDefinition.ClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ClickPopup
+  name: ClickPopup
+  nameWithType: ColumnDefinition.ClickPopup
+  fullName: Gridulator.ColumnDefinition.ClickPopup
+- uid: Gridulator.ColumnDefinition.ClickPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.ClickPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_ClickPopupFunction
+  name: ClickPopupFunction
+  nameWithType: ColumnDefinition.ClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.ClickPopupFunction
+- uid: Gridulator.ColumnDefinition.DblClickPopup*
+  commentId: Overload:Gridulator.ColumnDefinition.DblClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_DblClickPopup
+  name: DblClickPopup
+  nameWithType: ColumnDefinition.DblClickPopup
+  fullName: Gridulator.ColumnDefinition.DblClickPopup
+- uid: Gridulator.ColumnDefinition.DblClickPopup
+  commentId: P:Gridulator.ColumnDefinition.DblClickPopup
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_DblClickPopup
+  name: DblClickPopup
+  nameWithType: ColumnDefinition.DblClickPopup
+  fullName: Gridulator.ColumnDefinition.DblClickPopup
+- uid: Gridulator.ColumnDefinition.DblClickPopupFunction*
+  commentId: Overload:Gridulator.ColumnDefinition.DblClickPopupFunction
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_DblClickPopupFunction
+  name: DblClickPopupFunction
+  nameWithType: ColumnDefinition.DblClickPopupFunction
+  fullName: Gridulator.ColumnDefinition.DblClickPopupFunction
+- uid: Gridulator.ColumnDefinition.HeaderPopupIcon*
+  commentId: Overload:Gridulator.ColumnDefinition.HeaderPopupIcon
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_HeaderPopupIcon
+  name: HeaderPopupIcon
+  nameWithType: ColumnDefinition.HeaderPopupIcon
+  fullName: Gridulator.ColumnDefinition.HeaderPopupIcon
+- uid: Gridulator.ColumnDefinition.Clone*
+  commentId: Overload:Gridulator.ColumnDefinition.Clone
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_Clone
+  name: Clone
+  nameWithType: ColumnDefinition.Clone
+  fullName: Gridulator.ColumnDefinition.Clone
+- uid: Gridulator.ColumnDefinition
+  commentId: T:Gridulator.ColumnDefinition
+  parent: Gridulator
+  href: Gridulator.ColumnDefinition.html
+  name: ColumnDefinition
+  nameWithType: ColumnDefinition
+  fullName: Gridulator.ColumnDefinition

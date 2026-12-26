@@ -54,10 +54,7 @@ Most examples only create the table settings (`TableOptions`).
 You pass the settings to the control's `Load` to create the table.
 `Load` returns the table itself (`GridTable`). You sort, filter and do other operations on this `GridTable`.
 
-```csharp
-// Same for WinForms / WPF / Avalonia
-GridTable table = grid.Load(options);
-```
+[!code-csharp[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Features/RowsFeatureWindow.cs#load)]
 
 Put the data to show in `TableOptions.Data`.
 If you use `ItemsSource` in WPF and Avalonia, or `DataSource` in WinForms, you can leave `Data` empty.

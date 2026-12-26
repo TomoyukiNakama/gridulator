@@ -1,0 +1,101 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.EditTrigger
+  commentId: T:Gridulator.EditTrigger
+  id: EditTrigger
+  parent: Gridulator
+  children:
+  - Gridulator.EditTrigger.Click
+  - Gridulator.EditTrigger.DoubleClick
+  - Gridulator.EditTrigger.Focus
+  langs:
+  - csharp
+  - vb
+  name: EditTrigger
+  nameWithType: EditTrigger
+  fullName: Gridulator.EditTrigger
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: What starts editing a cell (Tabulator <code>editTriggerEvent</code>).
+  example: []
+  syntax:
+    content: public enum EditTrigger
+    content.vb: Public Enum EditTrigger
+- uid: Gridulator.EditTrigger.Focus
+  commentId: F:Gridulator.EditTrigger.Focus
+  id: Focus
+  parent: Gridulator.EditTrigger
+  langs:
+  - csharp
+  - vb
+  name: Focus
+  nameWithType: EditTrigger.Focus
+  fullName: Gridulator.EditTrigger.Focus
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Editing starts when the cell gets focus: a click, Tab / Shift+Tab, or setting the control's <code>FocusedCell</code>
+
+    (upstream <code>"focus"</code>, the default). The arrow keys, Page Up/Down and Home/End move the focus without editing.
+  example: []
+  syntax:
+    content: Focus = 0
+    return:
+      type: Gridulator.EditTrigger
+- uid: Gridulator.EditTrigger.Click
+  commentId: F:Gridulator.EditTrigger.Click
+  id: Click
+  parent: Gridulator.EditTrigger
+  langs:
+  - csharp
+  - vb
+  name: Click
+  nameWithType: EditTrigger.Click
+  fullName: Gridulator.EditTrigger.Click
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Editing starts on a click only (upstream <code>"click"</code>). Moving the focus by keys or code does not edit.
+  example: []
+  syntax:
+    content: Click = 1
+    return:
+      type: Gridulator.EditTrigger
+- uid: Gridulator.EditTrigger.DoubleClick
+  commentId: F:Gridulator.EditTrigger.DoubleClick
+  id: DoubleClick
+  parent: Gridulator.EditTrigger
+  langs:
+  - csharp
+  - vb
+  name: DoubleClick
+  nameWithType: EditTrigger.DoubleClick
+  fullName: Gridulator.EditTrigger.DoubleClick
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Editing starts on a double click (upstream <code>"dblclick"</code>).
+  example: []
+  syntax:
+    content: DoubleClick = 2
+    return:
+      type: Gridulator.EditTrigger
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.EditTrigger
+  commentId: T:Gridulator.EditTrigger
+  parent: Gridulator
+  href: Gridulator.EditTrigger.html
+  name: EditTrigger
+  nameWithType: EditTrigger
+  fullName: Gridulator.EditTrigger

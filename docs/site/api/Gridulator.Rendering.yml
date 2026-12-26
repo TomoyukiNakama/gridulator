@@ -1,0 +1,145 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  id: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.CellContent
+  - Gridulator.Rendering.CheckboxContent
+  - Gridulator.Rendering.GlyphContent
+  - Gridulator.Rendering.GlyphKind
+  - Gridulator.Rendering.GridColor
+  - Gridulator.Rendering.GridFont
+  - Gridulator.Rendering.GridTheme
+  - Gridulator.Rendering.ImageContent
+  - Gridulator.Rendering.ProgressContent
+  - Gridulator.Rendering.ScrollPosition
+  - Gridulator.Rendering.StarContent
+  - Gridulator.Rendering.TextContent
+  - Gridulator.Rendering.TickCrossContent
+  - Gridulator.Rendering.ToggleContent
+  - Gridulator.Rendering.TrafficLightContent
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  type: Namespace
+  assemblies:
+  - Gridulator.Core
+references:
+- uid: Gridulator.Rendering.CellContent
+  commentId: T:Gridulator.Rendering.CellContent
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.CellContent.html
+  name: CellContent
+  nameWithType: CellContent
+  fullName: Gridulator.Rendering.CellContent
+- uid: Gridulator.Rendering.TextContent
+  commentId: T:Gridulator.Rendering.TextContent
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.TextContent.html
+  name: TextContent
+  nameWithType: TextContent
+  fullName: Gridulator.Rendering.TextContent
+- uid: Gridulator.Rendering.TickCrossContent
+  commentId: T:Gridulator.Rendering.TickCrossContent
+  href: Gridulator.Rendering.TickCrossContent.html
+  name: TickCrossContent
+  nameWithType: TickCrossContent
+  fullName: Gridulator.Rendering.TickCrossContent
+- uid: Gridulator.Rendering.ProgressContent
+  commentId: T:Gridulator.Rendering.ProgressContent
+  href: Gridulator.Rendering.ProgressContent.html
+  name: ProgressContent
+  nameWithType: ProgressContent
+  fullName: Gridulator.Rendering.ProgressContent
+- uid: Gridulator.Rendering.StarContent
+  commentId: T:Gridulator.Rendering.StarContent
+  href: Gridulator.Rendering.StarContent.html
+  name: StarContent
+  nameWithType: StarContent
+  fullName: Gridulator.Rendering.StarContent
+- uid: Gridulator.Rendering.TrafficLightContent
+  commentId: T:Gridulator.Rendering.TrafficLightContent
+  href: Gridulator.Rendering.TrafficLightContent.html
+  name: TrafficLightContent
+  nameWithType: TrafficLightContent
+  fullName: Gridulator.Rendering.TrafficLightContent
+- uid: Gridulator.Rendering.ToggleContent
+  commentId: T:Gridulator.Rendering.ToggleContent
+  href: Gridulator.Rendering.ToggleContent.html
+  name: ToggleContent
+  nameWithType: ToggleContent
+  fullName: Gridulator.Rendering.ToggleContent
+- uid: Gridulator.Rendering.GlyphContent
+  commentId: T:Gridulator.Rendering.GlyphContent
+  href: Gridulator.Rendering.GlyphContent.html
+  name: GlyphContent
+  nameWithType: GlyphContent
+  fullName: Gridulator.Rendering.GlyphContent
+- uid: Gridulator.Rendering.GlyphKind
+  commentId: T:Gridulator.Rendering.GlyphKind
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GlyphKind.html
+  name: GlyphKind
+  nameWithType: GlyphKind
+  fullName: Gridulator.Rendering.GlyphKind
+- uid: Gridulator.Rendering.ImageContent
+  commentId: T:Gridulator.Rendering.ImageContent
+  href: Gridulator.Rendering.ImageContent.html
+  name: ImageContent
+  nameWithType: ImageContent
+  fullName: Gridulator.Rendering.ImageContent
+- uid: Gridulator.Rendering.CheckboxContent
+  commentId: T:Gridulator.Rendering.CheckboxContent
+  href: Gridulator.Rendering.CheckboxContent.html
+  name: CheckboxContent
+  nameWithType: CheckboxContent
+  fullName: Gridulator.Rendering.CheckboxContent
+- uid: Gridulator.Rendering.GridColor
+  commentId: T:Gridulator.Rendering.GridColor
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridColor.html
+  name: GridColor
+  nameWithType: GridColor
+  fullName: Gridulator.Rendering.GridColor
+- uid: Gridulator.Rendering.GridTheme
+  commentId: T:Gridulator.Rendering.GridTheme
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridTheme.html
+  name: GridTheme
+  nameWithType: GridTheme
+  fullName: Gridulator.Rendering.GridTheme
+- uid: Gridulator.Rendering.ScrollPosition
+  commentId: T:Gridulator.Rendering.ScrollPosition
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.ScrollPosition.html
+  name: ScrollPosition
+  nameWithType: ScrollPosition
+  fullName: Gridulator.Rendering.ScrollPosition
+- uid: Gridulator.Rendering.GridFont
+  commentId: T:Gridulator.Rendering.GridFont
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridFont.html
+  name: GridFont
+  nameWithType: GridFont
+  fullName: Gridulator.Rendering.GridFont
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering

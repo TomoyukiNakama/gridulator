@@ -1,0 +1,4827 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.GridTable
+  commentId: T:Gridulator.GridTable
+  id: GridTable
+  parent: Gridulator
+  children:
+  - Gridulator.GridTable.#ctor(Gridulator.TableOptions)
+  - Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+  - Gridulator.GridTable.AddData(System.Collections.IEnumerable,System.Nullable{System.Boolean})
+  - Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+  - Gridulator.GridTable.BlockRedraw
+  - Gridulator.GridTable.Calcs
+  - Gridulator.GridTable.CellClick
+  - Gridulator.GridTable.CellContextMenu
+  - Gridulator.GridTable.CellDoubleClick
+  - Gridulator.GridTable.CellEdited
+  - Gridulator.GridTable.CellMouseEnter
+  - Gridulator.GridTable.CellMouseLeave
+  - Gridulator.GridTable.CellValueChanged
+  - Gridulator.GridTable.ClearData
+  - Gridulator.GridTable.Clipboard
+  - Gridulator.GridTable.ColumnAdded
+  - Gridulator.GridTable.ColumnDeleted
+  - Gridulator.GridTable.ColumnMoved
+  - Gridulator.GridTable.ColumnResized
+  - Gridulator.GridTable.ColumnVisibilityChanged
+  - Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+  - Gridulator.GridTable.DataChanged
+  - Gridulator.GridTable.DataFiltered
+  - Gridulator.GridTable.DataLoaded
+  - Gridulator.GridTable.DataSorted
+  - Gridulator.GridTable.DataTree
+  - Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  - Gridulator.GridTable.DeleteRow(Gridulator.Row)
+  - Gridulator.GridTable.Edit
+  - Gridulator.GridTable.Export
+  - Gridulator.GridTable.Filter
+  - Gridulator.GridTable.FocusedCellChanged
+  - Gridulator.GridTable.Format
+  - Gridulator.GridTable.FrozenRows
+  - Gridulator.GridTable.GetColumn(System.String)
+  - Gridulator.GridTable.GetColumns(System.Boolean)
+  - Gridulator.GridTable.GetData(System.Boolean)
+  - Gridulator.GridTable.GetDataCount(System.Boolean)
+  - Gridulator.GridTable.GetRow(System.Object)
+  - Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  - Gridulator.GridTable.GroupClick
+  - Gridulator.GridTable.GroupContextMenu
+  - Gridulator.GridTable.GroupDoubleClick
+  - Gridulator.GridTable.GroupMouseEnter
+  - Gridulator.GridTable.GroupMouseLeave
+  - Gridulator.GridTable.Groups
+  - Gridulator.GridTable.GroupVisibilityChanged
+  - Gridulator.GridTable.HeaderClick
+  - Gridulator.GridTable.HeaderContextMenu
+  - Gridulator.GridTable.HeaderDoubleClick
+  - Gridulator.GridTable.HeaderMouseEnter
+  - Gridulator.GridTable.HeaderMouseLeave
+  - Gridulator.GridTable.History
+  - Gridulator.GridTable.Import
+  - Gridulator.GridTable.Localize
+  - Gridulator.GridTable.MenuClosed
+  - Gridulator.GridTable.MenuOpened
+  - Gridulator.GridTable.MoveColumn(Gridulator.Column,Gridulator.Column,System.Boolean)
+  - Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  - Gridulator.GridTable.Mutator
+  - Gridulator.GridTable.Options
+  - Gridulator.GridTable.PageLoaded
+  - Gridulator.GridTable.Pages
+  - Gridulator.GridTable.Persistence
+  - Gridulator.GridTable.PopupClosed
+  - Gridulator.GridTable.PopupOpened
+  - Gridulator.GridTable.Redraw(System.Boolean)
+  - Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  - Gridulator.GridTable.RestoreRedraw
+  - Gridulator.GridTable.RowAdded
+  - Gridulator.GridTable.RowClick
+  - Gridulator.GridTable.RowContextMenu
+  - Gridulator.GridTable.RowDeleted
+  - Gridulator.GridTable.RowDoubleClick
+  - Gridulator.GridTable.RowMouseEnter
+  - Gridulator.GridTable.RowMouseLeave
+  - Gridulator.GridTable.RowMoveCancelled
+  - Gridulator.GridTable.RowMoved
+  - Gridulator.GridTable.RowMoving
+  - Gridulator.GridTable.RowResized
+  - Gridulator.GridTable.RowResizing
+  - Gridulator.GridTable.RowSelectionChanged
+  - Gridulator.GridTable.RowUpdated
+  - Gridulator.GridTable.Selection
+  - Gridulator.GridTable.SelectRange
+  - Gridulator.GridTable.SetCellValue(Gridulator.Cell,System.Object,Gridulator.CellChangeSource)
+  - Gridulator.GridTable.SetColumns(System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition})
+  - Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  - Gridulator.GridTable.Sort
+  - Gridulator.GridTable.Theme
+  - Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  - Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  - Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+  - Gridulator.GridTable.Validate
+  - Gridulator.GridTable.ValidationFailed
+  langs:
+  - csharp
+  - vb
+  name: GridTable
+  nameWithType: GridTable
+  fullName: Gridulator.GridTable
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    The platform-independent table (Tabulator's <code>Tabulator</code> object). Platform controls
+
+    own one instance and draw it; all logic lives here and in its modules.
+  example: []
+  syntax:
+    content: public sealed class GridTable
+    content.vb: Public NotInheritable Class GridTable
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.GridTable.#ctor(Gridulator.TableOptions)
+  commentId: M:Gridulator.GridTable.#ctor(Gridulator.TableOptions)
+  id: '#ctor(Gridulator.TableOptions)'
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GridTable(TableOptions?)
+  nameWithType: GridTable.GridTable(TableOptions?)
+  fullName: Gridulator.GridTable.GridTable(Gridulator.TableOptions?)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates a table and loads <xref href="Gridulator.TableOptions.Columns" data-throw-if-not-resolved="false"></xref> and <xref href="Gridulator.TableOptions.Data" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public GridTable(TableOptions? options = null)
+    parameters:
+    - id: options
+      type: Gridulator.TableOptions
+    content.vb: Public Sub New(options As TableOptions = Nothing)
+  overload: Gridulator.GridTable.#ctor*
+  nameWithType.vb: GridTable.New(TableOptions)
+  fullName.vb: Gridulator.GridTable.New(Gridulator.TableOptions)
+  name.vb: New(TableOptions)
+- uid: Gridulator.GridTable.Options
+  commentId: P:Gridulator.GridTable.Options
+  id: Options
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Options
+  nameWithType: GridTable.Options
+  fullName: Gridulator.GridTable.Options
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The options the table was created with.
+  example: []
+  syntax:
+    content: public TableOptions Options { get; }
+    parameters: []
+    return:
+      type: Gridulator.TableOptions
+    content.vb: Public ReadOnly Property Options As TableOptions
+  overload: Gridulator.GridTable.Options*
+- uid: Gridulator.GridTable.Theme
+  commentId: P:Gridulator.GridTable.Theme
+  id: Theme
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Theme
+  nameWithType: GridTable.Theme
+  fullName: Gridulator.GridTable.Theme
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Visual theme shared by every platform.
+  example: []
+  syntax:
+    content: public GridTheme Theme { get; set; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridTheme
+    content.vb: Public Property Theme As GridTheme
+  overload: Gridulator.GridTable.Theme*
+- uid: Gridulator.GridTable.Localize
+  commentId: P:Gridulator.GridTable.Localize
+  id: Localize
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Localize
+  nameWithType: GridTable.Localize
+  fullName: Gridulator.GridTable.Localize
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Localization.
+  example: []
+  syntax:
+    content: public LocalizeModule Localize { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.LocalizeModule
+    content.vb: Public ReadOnly Property Localize As LocalizeModule
+  overload: Gridulator.GridTable.Localize*
+- uid: Gridulator.GridTable.Mutator
+  commentId: P:Gridulator.GridTable.Mutator
+  id: Mutator
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Mutator
+  nameWithType: GridTable.Mutator
+  fullName: Gridulator.GridTable.Mutator
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Mutators and accessors.
+  example: []
+  syntax:
+    content: public MutatorModule Mutator { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.MutatorModule
+    content.vb: Public ReadOnly Property Mutator As MutatorModule
+  overload: Gridulator.GridTable.Mutator*
+- uid: Gridulator.GridTable.Filter
+  commentId: P:Gridulator.GridTable.Filter
+  id: Filter
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Filter
+  nameWithType: GridTable.Filter
+  fullName: Gridulator.GridTable.Filter
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Filtering.
+  example: []
+  syntax:
+    content: public FilterModule Filter { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.FilterModule
+    content.vb: Public ReadOnly Property Filter As FilterModule
+  overload: Gridulator.GridTable.Filter*
+- uid: Gridulator.GridTable.Sort
+  commentId: P:Gridulator.GridTable.Sort
+  id: Sort
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Sort
+  nameWithType: GridTable.Sort
+  fullName: Gridulator.GridTable.Sort
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sorting.
+  example: []
+  syntax:
+    content: public SortModule Sort { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.SortModule
+    content.vb: Public ReadOnly Property Sort As SortModule
+  overload: Gridulator.GridTable.Sort*
+- uid: Gridulator.GridTable.Groups
+  commentId: P:Gridulator.GridTable.Groups
+  id: Groups
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Groups
+  nameWithType: GridTable.Groups
+  fullName: Gridulator.GridTable.Groups
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Row grouping.
+  example: []
+  syntax:
+    content: public GroupRowsModule Groups { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.GroupRowsModule
+    content.vb: Public ReadOnly Property Groups As GroupRowsModule
+  overload: Gridulator.GridTable.Groups*
+- uid: Gridulator.GridTable.Persistence
+  commentId: P:Gridulator.GridTable.Persistence
+  id: Persistence
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Persistence
+  nameWithType: GridTable.Persistence
+  fullName: Gridulator.GridTable.Persistence
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Saving and restoring the table layout.
+  example: []
+  syntax:
+    content: public PersistenceModule Persistence { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.PersistenceModule
+    content.vb: Public ReadOnly Property Persistence As PersistenceModule
+  overload: Gridulator.GridTable.Persistence*
+- uid: Gridulator.GridTable.DataTree
+  commentId: P:Gridulator.GridTable.DataTree
+  id: DataTree
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DataTree
+  nameWithType: GridTable.DataTree
+  fullName: Gridulator.GridTable.DataTree
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Nested child rows.
+  example: []
+  syntax:
+    content: public DataTreeModule DataTree { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.DataTreeModule
+    content.vb: Public ReadOnly Property DataTree As DataTreeModule
+  overload: Gridulator.GridTable.DataTree*
+- uid: Gridulator.GridTable.FrozenRows
+  commentId: P:Gridulator.GridTable.FrozenRows
+  id: FrozenRows
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: FrozenRows
+  nameWithType: GridTable.FrozenRows
+  fullName: Gridulator.GridTable.FrozenRows
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Rows frozen at the top of the table.
+  example: []
+  syntax:
+    content: public FrozenRowsModule FrozenRows { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.FrozenRowsModule
+    content.vb: Public ReadOnly Property FrozenRows As FrozenRowsModule
+  overload: Gridulator.GridTable.FrozenRows*
+- uid: Gridulator.GridTable.Pages
+  commentId: P:Gridulator.GridTable.Pages
+  id: Pages
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Pages
+  nameWithType: GridTable.Pages
+  fullName: Gridulator.GridTable.Pages
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Pagination.
+  example: []
+  syntax:
+    content: public PageModule Pages { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.PageModule
+    content.vb: Public ReadOnly Property Pages As PageModule
+  overload: Gridulator.GridTable.Pages*
+- uid: Gridulator.GridTable.Format
+  commentId: P:Gridulator.GridTable.Format
+  id: Format
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Format
+  nameWithType: GridTable.Format
+  fullName: Gridulator.GridTable.Format
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Cell formatting.
+  example: []
+  syntax:
+    content: public FormatModule Format { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.FormatModule
+    content.vb: Public ReadOnly Property Format As FormatModule
+  overload: Gridulator.GridTable.Format*
+- uid: Gridulator.GridTable.Selection
+  commentId: P:Gridulator.GridTable.Selection
+  id: Selection
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Selection
+  nameWithType: GridTable.Selection
+  fullName: Gridulator.GridTable.Selection
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Row selection.
+  example: []
+  syntax:
+    content: public SelectRowModule Selection { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.SelectRowModule
+    content.vb: Public ReadOnly Property Selection As SelectRowModule
+  overload: Gridulator.GridTable.Selection*
+- uid: Gridulator.GridTable.Validate
+  commentId: P:Gridulator.GridTable.Validate
+  id: Validate
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Validate
+  nameWithType: GridTable.Validate
+  fullName: Gridulator.GridTable.Validate
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Validation.
+  example: []
+  syntax:
+    content: public ValidateModule Validate { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.ValidateModule
+    content.vb: Public ReadOnly Property Validate As ValidateModule
+  overload: Gridulator.GridTable.Validate*
+- uid: Gridulator.GridTable.Edit
+  commentId: P:Gridulator.GridTable.Edit
+  id: Edit
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Edit
+  nameWithType: GridTable.Edit
+  fullName: Gridulator.GridTable.Edit
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Editing.
+  example: []
+  syntax:
+    content: public EditModule Edit { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.EditModule
+    content.vb: Public ReadOnly Property Edit As EditModule
+  overload: Gridulator.GridTable.Edit*
+- uid: Gridulator.GridTable.History
+  commentId: P:Gridulator.GridTable.History
+  id: History
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: History
+  nameWithType: GridTable.History
+  fullName: Gridulator.GridTable.History
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Undo/redo.
+  example: []
+  syntax:
+    content: public HistoryModule History { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.HistoryModule
+    content.vb: Public ReadOnly Property History As HistoryModule
+  overload: Gridulator.GridTable.History*
+- uid: Gridulator.GridTable.Calcs
+  commentId: P:Gridulator.GridTable.Calcs
+  id: Calcs
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Calcs
+  nameWithType: GridTable.Calcs
+  fullName: Gridulator.GridTable.Calcs
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Column calculations.
+  example: []
+  syntax:
+    content: public ColumnCalcsModule Calcs { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.ColumnCalcsModule
+    content.vb: Public ReadOnly Property Calcs As ColumnCalcsModule
+  overload: Gridulator.GridTable.Calcs*
+- uid: Gridulator.GridTable.Clipboard
+  commentId: P:Gridulator.GridTable.Clipboard
+  id: Clipboard
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Clipboard
+  nameWithType: GridTable.Clipboard
+  fullName: Gridulator.GridTable.Clipboard
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Clipboard text conversion.
+  example: []
+  syntax:
+    content: public ClipboardModule Clipboard { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.ClipboardModule
+    content.vb: Public ReadOnly Property Clipboard As ClipboardModule
+  overload: Gridulator.GridTable.Clipboard*
+- uid: Gridulator.GridTable.Export
+  commentId: P:Gridulator.GridTable.Export
+  id: Export
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Export
+  nameWithType: GridTable.Export
+  fullName: Gridulator.GridTable.Export
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: CSV/JSON export.
+  example: []
+  syntax:
+    content: public ExportModule Export { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.ExportModule
+    content.vb: Public ReadOnly Property Export As ExportModule
+  overload: Gridulator.GridTable.Export*
+- uid: Gridulator.GridTable.Import
+  commentId: P:Gridulator.GridTable.Import
+  id: Import
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Import
+  nameWithType: GridTable.Import
+  fullName: Gridulator.GridTable.Import
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: "Import: makes CSV or JSON text the table's data."
+  example: []
+  syntax:
+    content: public ImportModule Import { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.ImportModule
+    content.vb: Public ReadOnly Property Import As ImportModule
+  overload: Gridulator.GridTable.Import*
+- uid: Gridulator.GridTable.SelectRange
+  commentId: P:Gridulator.GridTable.SelectRange
+  id: SelectRange
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: SelectRange
+  nameWithType: GridTable.SelectRange
+  fullName: Gridulator.GridTable.SelectRange
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Selection of rectangular cell ranges (<xref href="Gridulator.TableOptions.SelectableRange" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public SelectRangeModule SelectRange { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.SelectRangeModule
+    content.vb: Public ReadOnly Property SelectRange As SelectRangeModule
+  overload: Gridulator.GridTable.SelectRange*
+- uid: Gridulator.GridTable.DataLoaded
+  commentId: E:Gridulator.GridTable.DataLoaded
+  id: DataLoaded
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DataLoaded
+  nameWithType: GridTable.DataLoaded
+  fullName: Gridulator.GridTable.DataLoaded
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Data was loaded with <xref href="Gridulator.GridTable.SetData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public event EventHandler? DataLoaded
+    return:
+      type: System.EventHandler
+    content.vb: Public Event DataLoaded As EventHandler
+- uid: Gridulator.GridTable.DataChanged
+  commentId: E:Gridulator.GridTable.DataChanged
+  id: DataChanged
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DataChanged
+  nameWithType: GridTable.DataChanged
+  fullName: Gridulator.GridTable.DataChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Any data change (load, add, update, delete, edit).
+  example: []
+  syntax:
+    content: public event EventHandler? DataChanged
+    return:
+      type: System.EventHandler
+    content.vb: Public Event DataChanged As EventHandler
+- uid: Gridulator.GridTable.DataSorted
+  commentId: E:Gridulator.GridTable.DataSorted
+  id: DataSorted
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DataSorted
+  nameWithType: GridTable.DataSorted
+  fullName: Gridulator.GridTable.DataSorted
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Data was sorted.
+  example: []
+  syntax:
+    content: public event EventHandler<DataSortedEventArgs>? DataSorted
+    return:
+      type: System.EventHandler{Gridulator.DataSortedEventArgs}
+    content.vb: Public Event DataSorted As EventHandler(Of DataSortedEventArgs)
+- uid: Gridulator.GridTable.DataFiltered
+  commentId: E:Gridulator.GridTable.DataFiltered
+  id: DataFiltered
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DataFiltered
+  nameWithType: GridTable.DataFiltered
+  fullName: Gridulator.GridTable.DataFiltered
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Data was filtered.
+  example: []
+  syntax:
+    content: public event EventHandler<DataFilteredEventArgs>? DataFiltered
+    return:
+      type: System.EventHandler{Gridulator.DataFilteredEventArgs}
+    content.vb: Public Event DataFiltered As EventHandler(Of DataFilteredEventArgs)
+- uid: Gridulator.GridTable.RowAdded
+  commentId: E:Gridulator.GridTable.RowAdded
+  id: RowAdded
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowAdded
+  nameWithType: GridTable.RowAdded
+  fullName: Gridulator.GridTable.RowAdded
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A row was added.
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowAdded
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowAdded As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowDeleted
+  commentId: E:Gridulator.GridTable.RowDeleted
+  id: RowDeleted
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowDeleted
+  nameWithType: GridTable.RowDeleted
+  fullName: Gridulator.GridTable.RowDeleted
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A row was deleted.
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowDeleted
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowDeleted As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowUpdated
+  commentId: E:Gridulator.GridTable.RowUpdated
+  id: RowUpdated
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowUpdated
+  nameWithType: GridTable.RowUpdated
+  fullName: Gridulator.GridTable.RowUpdated
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A row was updated via <xref href="Gridulator.GridTable.UpdateRow(Gridulator.Row%2cSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowUpdated
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowUpdated As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.CellValueChanged
+  commentId: E:Gridulator.GridTable.CellValueChanged
+  id: CellValueChanged
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellValueChanged
+  nameWithType: GridTable.CellValueChanged
+  fullName: Gridulator.GridTable.CellValueChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A cell value changed (any source).
+  example: []
+  syntax:
+    content: public event EventHandler<CellValueChangedEventArgs>? CellValueChanged
+    return:
+      type: System.EventHandler{Gridulator.CellValueChangedEventArgs}
+    content.vb: Public Event CellValueChanged As EventHandler(Of CellValueChangedEventArgs)
+- uid: Gridulator.GridTable.CellEdited
+  commentId: E:Gridulator.GridTable.CellEdited
+  id: CellEdited
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellEdited
+  nameWithType: GridTable.CellEdited
+  fullName: Gridulator.GridTable.CellEdited
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A user edit was committed (Tabulator <code>cellEdited</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<CellValueChangedEventArgs>? CellEdited
+    return:
+      type: System.EventHandler{Gridulator.CellValueChangedEventArgs}
+    content.vb: Public Event CellEdited As EventHandler(Of CellValueChangedEventArgs)
+- uid: Gridulator.GridTable.ValidationFailed
+  commentId: E:Gridulator.GridTable.ValidationFailed
+  id: ValidationFailed
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ValidationFailed
+  nameWithType: GridTable.ValidationFailed
+  fullName: Gridulator.GridTable.ValidationFailed
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Validation failed for an edit.
+  example: []
+  syntax:
+    content: public event EventHandler<ValidationFailedEventArgs>? ValidationFailed
+    return:
+      type: System.EventHandler{Gridulator.ValidationFailedEventArgs}
+    content.vb: Public Event ValidationFailed As EventHandler(Of ValidationFailedEventArgs)
+- uid: Gridulator.GridTable.RowSelectionChanged
+  commentId: E:Gridulator.GridTable.RowSelectionChanged
+  id: RowSelectionChanged
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowSelectionChanged
+  nameWithType: GridTable.RowSelectionChanged
+  fullName: Gridulator.GridTable.RowSelectionChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Row selection changed.
+  example: []
+  syntax:
+    content: public event EventHandler<RowSelectionChangedEventArgs>? RowSelectionChanged
+    return:
+      type: System.EventHandler{Gridulator.RowSelectionChangedEventArgs}
+    content.vb: Public Event RowSelectionChanged As EventHandler(Of RowSelectionChangedEventArgs)
+- uid: Gridulator.GridTable.ColumnResized
+  commentId: E:Gridulator.GridTable.ColumnResized
+  id: ColumnResized
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ColumnResized
+  nameWithType: GridTable.ColumnResized
+  fullName: Gridulator.GridTable.ColumnResized
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column was resized.
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? ColumnResized
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event ColumnResized As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.ColumnMoved
+  commentId: E:Gridulator.GridTable.ColumnMoved
+  id: ColumnMoved
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ColumnMoved
+  nameWithType: GridTable.ColumnMoved
+  fullName: Gridulator.GridTable.ColumnMoved
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column was moved.
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? ColumnMoved
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event ColumnMoved As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.ColumnVisibilityChanged
+  commentId: E:Gridulator.GridTable.ColumnVisibilityChanged
+  id: ColumnVisibilityChanged
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ColumnVisibilityChanged
+  nameWithType: GridTable.ColumnVisibilityChanged
+  fullName: Gridulator.GridTable.ColumnVisibilityChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column was shown or hidden.
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? ColumnVisibilityChanged
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event ColumnVisibilityChanged As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.GroupVisibilityChanged
+  commentId: E:Gridulator.GridTable.GroupVisibilityChanged
+  id: GroupVisibilityChanged
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GroupVisibilityChanged
+  nameWithType: GridTable.GroupVisibilityChanged
+  fullName: Gridulator.GridTable.GroupVisibilityChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A group was expanded or collapsed.
+  example: []
+  syntax:
+    content: public event EventHandler<GroupEventArgs>? GroupVisibilityChanged
+    return:
+      type: System.EventHandler{Gridulator.GroupEventArgs}
+    content.vb: Public Event GroupVisibilityChanged As EventHandler(Of GroupEventArgs)
+- uid: Gridulator.GridTable.PageLoaded
+  commentId: E:Gridulator.GridTable.PageLoaded
+  id: PageLoaded
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: PageLoaded
+  nameWithType: GridTable.PageLoaded
+  fullName: Gridulator.GridTable.PageLoaded
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The page changed.
+  example: []
+  syntax:
+    content: public event EventHandler? PageLoaded
+    return:
+      type: System.EventHandler
+    content.vb: Public Event PageLoaded As EventHandler
+- uid: Gridulator.GridTable.CellClick
+  commentId: E:Gridulator.GridTable.CellClick
+  id: CellClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellClick
+  nameWithType: GridTable.CellClick
+  fullName: Gridulator.GridTable.CellClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A cell was clicked (Tabulator <code>cellClick</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<CellClickEventArgs>? CellClick
+    return:
+      type: System.EventHandler{Gridulator.Input.CellClickEventArgs}
+    content.vb: Public Event CellClick As EventHandler(Of CellClickEventArgs)
+- uid: Gridulator.GridTable.CellDoubleClick
+  commentId: E:Gridulator.GridTable.CellDoubleClick
+  id: CellDoubleClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellDoubleClick
+  nameWithType: GridTable.CellDoubleClick
+  fullName: Gridulator.GridTable.CellDoubleClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A cell was double-clicked (Tabulator <code>cellDblClick</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<CellClickEventArgs>? CellDoubleClick
+    return:
+      type: System.EventHandler{Gridulator.Input.CellClickEventArgs}
+    content.vb: Public Event CellDoubleClick As EventHandler(Of CellClickEventArgs)
+- uid: Gridulator.GridTable.HeaderClick
+  commentId: E:Gridulator.GridTable.HeaderClick
+  id: HeaderClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: HeaderClick
+  nameWithType: GridTable.HeaderClick
+  fullName: Gridulator.GridTable.HeaderClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column header was clicked (Tabulator <code>headerClick</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<HeaderClickEventArgs>? HeaderClick
+    return:
+      type: System.EventHandler{Gridulator.Input.HeaderClickEventArgs}
+    content.vb: Public Event HeaderClick As EventHandler(Of HeaderClickEventArgs)
+- uid: Gridulator.GridTable.CellContextMenu
+  commentId: E:Gridulator.GridTable.CellContextMenu
+  id: CellContextMenu
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellContextMenu
+  nameWithType: GridTable.CellContextMenu
+  fullName: Gridulator.GridTable.CellContextMenu
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A cell was right-clicked (Tabulator <code>cellContext</code>). Raised when the right button is released.
+  example: []
+  syntax:
+    content: public event EventHandler<CellClickEventArgs>? CellContextMenu
+    return:
+      type: System.EventHandler{Gridulator.Input.CellClickEventArgs}
+    content.vb: Public Event CellContextMenu As EventHandler(Of CellClickEventArgs)
+- uid: Gridulator.GridTable.RowClick
+  commentId: E:Gridulator.GridTable.RowClick
+  id: RowClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowClick
+  nameWithType: GridTable.RowClick
+  fullName: Gridulator.GridTable.RowClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A data row was clicked (Tabulator <code>rowClick</code>). Raised right after <xref href="Gridulator.GridTable.CellClick" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public event EventHandler<RowClickEventArgs>? RowClick
+    return:
+      type: System.EventHandler{Gridulator.Input.RowClickEventArgs}
+    content.vb: Public Event RowClick As EventHandler(Of RowClickEventArgs)
+- uid: Gridulator.GridTable.RowDoubleClick
+  commentId: E:Gridulator.GridTable.RowDoubleClick
+  id: RowDoubleClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowDoubleClick
+  nameWithType: GridTable.RowDoubleClick
+  fullName: Gridulator.GridTable.RowDoubleClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A data row was double-clicked (Tabulator <code>rowDblClick</code>). Raised right after <xref href="Gridulator.GridTable.CellDoubleClick" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public event EventHandler<RowClickEventArgs>? RowDoubleClick
+    return:
+      type: System.EventHandler{Gridulator.Input.RowClickEventArgs}
+    content.vb: Public Event RowDoubleClick As EventHandler(Of RowClickEventArgs)
+- uid: Gridulator.GridTable.RowContextMenu
+  commentId: E:Gridulator.GridTable.RowContextMenu
+  id: RowContextMenu
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowContextMenu
+  nameWithType: GridTable.RowContextMenu
+  fullName: Gridulator.GridTable.RowContextMenu
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    A data row was right-clicked (Tabulator <code>rowContext</code>). Raised right after <xref href="Gridulator.GridTable.CellContextMenu" data-throw-if-not-resolved="false"></xref>,
+
+    when the right button is released.
+  example: []
+  syntax:
+    content: public event EventHandler<RowClickEventArgs>? RowContextMenu
+    return:
+      type: System.EventHandler{Gridulator.Input.RowClickEventArgs}
+    content.vb: Public Event RowContextMenu As EventHandler(Of RowClickEventArgs)
+- uid: Gridulator.GridTable.RowMouseEnter
+  commentId: E:Gridulator.GridTable.RowMouseEnter
+  id: RowMouseEnter
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowMouseEnter
+  nameWithType: GridTable.RowMouseEnter
+  fullName: Gridulator.GridTable.RowMouseEnter
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer moved onto a data row (Tabulator <code>rowMouseEnter</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowMouseEnter
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowMouseEnter As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowMouseLeave
+  commentId: E:Gridulator.GridTable.RowMouseLeave
+  id: RowMouseLeave
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowMouseLeave
+  nameWithType: GridTable.RowMouseLeave
+  fullName: Gridulator.GridTable.RowMouseLeave
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer left a data row (Tabulator <code>rowMouseLeave</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowMouseLeave
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowMouseLeave As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.FocusedCellChanged
+  commentId: E:Gridulator.GridTable.FocusedCellChanged
+  id: FocusedCellChanged
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: FocusedCellChanged
+  nameWithType: GridTable.FocusedCellChanged
+  fullName: Gridulator.GridTable.FocusedCellChanged
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    The focused cell (the keyboard navigation target drawn with a focus outline) changed: by a click, the arrow keys,
+
+    editing, the control's <code>FocusedCell</code> property, or because the focused row was deleted or its column hidden.
+  example: []
+  syntax:
+    content: public event EventHandler<FocusedCellChangedEventArgs>? FocusedCellChanged
+    return:
+      type: System.EventHandler{Gridulator.Input.FocusedCellChangedEventArgs}
+    content.vb: Public Event FocusedCellChanged As EventHandler(Of FocusedCellChangedEventArgs)
+- uid: Gridulator.GridTable.HeaderDoubleClick
+  commentId: E:Gridulator.GridTable.HeaderDoubleClick
+  id: HeaderDoubleClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: HeaderDoubleClick
+  nameWithType: GridTable.HeaderDoubleClick
+  fullName: Gridulator.GridTable.HeaderDoubleClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    A column header was double-clicked (Tabulator <code>headerDblClick</code>). Raised on the second click, right after
+
+    <xref href="Gridulator.GridTable.HeaderClick" data-throw-if-not-resolved="false"></xref> (which is raised for each click).
+  example: []
+  syntax:
+    content: public event EventHandler<HeaderClickEventArgs>? HeaderDoubleClick
+    return:
+      type: System.EventHandler{Gridulator.Input.HeaderClickEventArgs}
+    content.vb: Public Event HeaderDoubleClick As EventHandler(Of HeaderClickEventArgs)
+- uid: Gridulator.GridTable.HeaderContextMenu
+  commentId: E:Gridulator.GridTable.HeaderContextMenu
+  id: HeaderContextMenu
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: HeaderContextMenu
+  nameWithType: GridTable.HeaderContextMenu
+  fullName: Gridulator.GridTable.HeaderContextMenu
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column header was right-clicked (Tabulator <code>headerContext</code>), when the right button is released.
+  example: []
+  syntax:
+    content: public event EventHandler<HeaderClickEventArgs>? HeaderContextMenu
+    return:
+      type: System.EventHandler{Gridulator.Input.HeaderClickEventArgs}
+    content.vb: Public Event HeaderContextMenu As EventHandler(Of HeaderClickEventArgs)
+- uid: Gridulator.GridTable.HeaderMouseEnter
+  commentId: E:Gridulator.GridTable.HeaderMouseEnter
+  id: HeaderMouseEnter
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: HeaderMouseEnter
+  nameWithType: GridTable.HeaderMouseEnter
+  fullName: Gridulator.GridTable.HeaderMouseEnter
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer moved onto a column header, its filter or its menu button (Tabulator <code>headerMouseEnter</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? HeaderMouseEnter
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event HeaderMouseEnter As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.HeaderMouseLeave
+  commentId: E:Gridulator.GridTable.HeaderMouseLeave
+  id: HeaderMouseLeave
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: HeaderMouseLeave
+  nameWithType: GridTable.HeaderMouseLeave
+  fullName: Gridulator.GridTable.HeaderMouseLeave
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer left a column header (Tabulator <code>headerMouseLeave</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? HeaderMouseLeave
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event HeaderMouseLeave As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.CellMouseEnter
+  commentId: E:Gridulator.GridTable.CellMouseEnter
+  id: CellMouseEnter
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellMouseEnter
+  nameWithType: GridTable.CellMouseEnter
+  fullName: Gridulator.GridTable.CellMouseEnter
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer moved onto a cell (Tabulator <code>cellMouseEnter</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<CellEventArgs>? CellMouseEnter
+    return:
+      type: System.EventHandler{Gridulator.CellEventArgs}
+    content.vb: Public Event CellMouseEnter As EventHandler(Of CellEventArgs)
+- uid: Gridulator.GridTable.CellMouseLeave
+  commentId: E:Gridulator.GridTable.CellMouseLeave
+  id: CellMouseLeave
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CellMouseLeave
+  nameWithType: GridTable.CellMouseLeave
+  fullName: Gridulator.GridTable.CellMouseLeave
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer left a cell (Tabulator <code>cellMouseLeave</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<CellEventArgs>? CellMouseLeave
+    return:
+      type: System.EventHandler{Gridulator.CellEventArgs}
+    content.vb: Public Event CellMouseLeave As EventHandler(Of CellEventArgs)
+- uid: Gridulator.GridTable.GroupClick
+  commentId: E:Gridulator.GridTable.GroupClick
+  id: GroupClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GroupClick
+  nameWithType: GridTable.GroupClick
+  fullName: Gridulator.GridTable.GroupClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A group header row was clicked (Tabulator <code>groupClick</code>). Raised for each click.
+  example: []
+  syntax:
+    content: public event EventHandler<GroupEventArgs>? GroupClick
+    return:
+      type: System.EventHandler{Gridulator.GroupEventArgs}
+    content.vb: Public Event GroupClick As EventHandler(Of GroupEventArgs)
+- uid: Gridulator.GridTable.GroupDoubleClick
+  commentId: E:Gridulator.GridTable.GroupDoubleClick
+  id: GroupDoubleClick
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GroupDoubleClick
+  nameWithType: GridTable.GroupDoubleClick
+  fullName: Gridulator.GridTable.GroupDoubleClick
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A group header row was double-clicked (Tabulator <code>groupDblClick</code>), right after the second <xref href="Gridulator.GridTable.GroupClick" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public event EventHandler<GroupEventArgs>? GroupDoubleClick
+    return:
+      type: System.EventHandler{Gridulator.GroupEventArgs}
+    content.vb: Public Event GroupDoubleClick As EventHandler(Of GroupEventArgs)
+- uid: Gridulator.GridTable.GroupContextMenu
+  commentId: E:Gridulator.GridTable.GroupContextMenu
+  id: GroupContextMenu
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GroupContextMenu
+  nameWithType: GridTable.GroupContextMenu
+  fullName: Gridulator.GridTable.GroupContextMenu
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A group header row was right-clicked (Tabulator <code>groupContext</code>), when the right button is released.
+  example: []
+  syntax:
+    content: public event EventHandler<GroupEventArgs>? GroupContextMenu
+    return:
+      type: System.EventHandler{Gridulator.GroupEventArgs}
+    content.vb: Public Event GroupContextMenu As EventHandler(Of GroupEventArgs)
+- uid: Gridulator.GridTable.GroupMouseEnter
+  commentId: E:Gridulator.GridTable.GroupMouseEnter
+  id: GroupMouseEnter
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GroupMouseEnter
+  nameWithType: GridTable.GroupMouseEnter
+  fullName: Gridulator.GridTable.GroupMouseEnter
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer moved onto a group header row (Tabulator <code>groupMouseEnter</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<GroupEventArgs>? GroupMouseEnter
+    return:
+      type: System.EventHandler{Gridulator.GroupEventArgs}
+    content.vb: Public Event GroupMouseEnter As EventHandler(Of GroupEventArgs)
+- uid: Gridulator.GridTable.GroupMouseLeave
+  commentId: E:Gridulator.GridTable.GroupMouseLeave
+  id: GroupMouseLeave
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GroupMouseLeave
+  nameWithType: GridTable.GroupMouseLeave
+  fullName: Gridulator.GridTable.GroupMouseLeave
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The mouse pointer left a group header row (Tabulator <code>groupMouseLeave</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<GroupEventArgs>? GroupMouseLeave
+    return:
+      type: System.EventHandler{Gridulator.GroupEventArgs}
+    content.vb: Public Event GroupMouseLeave As EventHandler(Of GroupEventArgs)
+- uid: Gridulator.GridTable.MenuOpened
+  commentId: E:Gridulator.GridTable.MenuOpened
+  id: MenuOpened
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: MenuOpened
+  nameWithType: GridTable.MenuOpened
+  fullName: Gridulator.GridTable.MenuOpened
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A menu from the menu options (such as <xref href="Gridulator.TableOptions.RowContextMenu" data-throw-if-not-resolved="false"></xref>) was opened (Tabulator <code>menuOpened</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<GridComponentEventArgs>? MenuOpened
+    return:
+      type: System.EventHandler{Gridulator.GridComponentEventArgs}
+    content.vb: Public Event MenuOpened As EventHandler(Of GridComponentEventArgs)
+- uid: Gridulator.GridTable.MenuClosed
+  commentId: E:Gridulator.GridTable.MenuClosed
+  id: MenuClosed
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: MenuClosed
+  nameWithType: GridTable.MenuClosed
+  fullName: Gridulator.GridTable.MenuClosed
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A menu opened by the grid was closed, with or without choosing an item (Tabulator <code>menuClosed</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<GridComponentEventArgs>? MenuClosed
+    return:
+      type: System.EventHandler{Gridulator.GridComponentEventArgs}
+    content.vb: Public Event MenuClosed As EventHandler(Of GridComponentEventArgs)
+- uid: Gridulator.GridTable.PopupOpened
+  commentId: E:Gridulator.GridTable.PopupOpened
+  id: PopupOpened
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: PopupOpened
+  nameWithType: GridTable.PopupOpened
+  fullName: Gridulator.GridTable.PopupOpened
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A popup from the popup options (such as <xref href="Gridulator.TableOptions.RowContextPopup" data-throw-if-not-resolved="false"></xref>) was opened (Tabulator <code>popupOpened</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<GridComponentEventArgs>? PopupOpened
+    return:
+      type: System.EventHandler{Gridulator.GridComponentEventArgs}
+    content.vb: Public Event PopupOpened As EventHandler(Of GridComponentEventArgs)
+- uid: Gridulator.GridTable.PopupClosed
+  commentId: E:Gridulator.GridTable.PopupClosed
+  id: PopupClosed
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: PopupClosed
+  nameWithType: GridTable.PopupClosed
+  fullName: Gridulator.GridTable.PopupClosed
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A popup opened by the grid was closed (Tabulator <code>popupClosed</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<GridComponentEventArgs>? PopupClosed
+    return:
+      type: System.EventHandler{Gridulator.GridComponentEventArgs}
+    content.vb: Public Event PopupClosed As EventHandler(Of GridComponentEventArgs)
+- uid: Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  commentId: M:Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  id: SetData(System.Collections.IEnumerable)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: SetData(IEnumerable?)
+  nameWithType: GridTable.SetData(IEnumerable?)
+  fullName: Gridulator.GridTable.SetData(System.Collections.IEnumerable?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Replaces all data (Tabulator <code>setData</code>). The table scrolls back to the top left and pagination returns to
+
+    the first page; the current sort, filters and grouping are applied to the new rows. To keep the scroll
+
+    position and the current page, use <xref href="Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    The previous collection is not changed. A control showing this table through its <code>ItemsSource</code>
+
+    (WPF, Avalonia) or <code>DataSource</code> (WinForms) switches that property to <code class="paramref">data</code> too, so it
+
+    always names the collection the grid shows; a WPF or Avalonia binding on it stays in place. To keep a bound
+
+    collection, change the collection itself, or call <xref href="Gridulator.GridTable.ClearData" data-throw-if-not-resolved="false"></xref>, which empties it.
+  example: []
+  syntax:
+    content: public void SetData(IEnumerable? data)
+    parameters:
+    - id: data
+      type: System.Collections.IEnumerable
+      description: >-
+        The new rows (dictionaries or objects); null clears the table. With
+
+        <xref href="Gridulator.TableOptions.ReactiveData" data-throw-if-not-resolved="false"></xref>, the table watches this collection from now on instead of the previous one.
+    content.vb: Public Sub SetData(data As IEnumerable)
+  overload: Gridulator.GridTable.SetData*
+  nameWithType.vb: GridTable.SetData(IEnumerable)
+  fullName.vb: Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  name.vb: SetData(IEnumerable)
+- uid: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  commentId: M:Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  id: ReplaceData(System.Collections.IEnumerable)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ReplaceData(IEnumerable?)
+  nameWithType: GridTable.ReplaceData(IEnumerable?)
+  fullName: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Replaces all data without moving the view (Tabulator <code>replaceData</code>): unlike <xref href="Gridulator.GridTable.SetData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>, the
+
+    scroll position and the current page are kept, and <xref href="Gridulator.TableOptions.AutoColumns" data-throw-if-not-resolved="false"></xref> does not create
+
+    columns. The current sort, filters and grouping are applied to the new rows, as with <xref href="Gridulator.GridTable.SetData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>.
+  remarks: >-
+    Rows are not matched by <xref href="Gridulator.TableOptions.Index" data-throw-if-not-resolved="false"></xref>: every row is created again, so the selection and the
+
+    undo history are cleared, as with <xref href="Gridulator.GridTable.SetData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>. To change some rows and keep the others, use
+
+    <xref href="Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable%7bSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d%7d)" data-throw-if-not-resolved="false"></xref> or <xref href="Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable%7bSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d%7d)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public void ReplaceData(IEnumerable? data)
+    parameters:
+    - id: data
+      type: System.Collections.IEnumerable
+      description: >-
+        The new rows (dictionaries or objects); null clears the table. With
+
+        <xref href="Gridulator.TableOptions.ReactiveData" data-throw-if-not-resolved="false"></xref>, the table watches this collection from now on instead of the previous
+
+        one, as with <xref href="Gridulator.GridTable.SetData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>; the previous collection is not changed, and a control's <code>ItemsSource</code>
+
+        or <code>DataSource</code> switches to <code class="paramref">data</code>.
+    content.vb: Public Sub ReplaceData(data As IEnumerable)
+  overload: Gridulator.GridTable.ReplaceData*
+  nameWithType.vb: GridTable.ReplaceData(IEnumerable)
+  fullName.vb: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  name.vb: ReplaceData(IEnumerable)
+- uid: Gridulator.GridTable.ClearData
+  commentId: M:Gridulator.GridTable.ClearData
+  id: ClearData
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ClearData()
+  nameWithType: GridTable.ClearData()
+  fullName: Gridulator.GridTable.ClearData()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Removes all rows (Tabulator <code>clearData</code>). As with <xref href="Gridulator.GridTable.SetData(System.Collections.IEnumerable)" data-throw-if-not-resolved="false"></xref>, the table scrolls back to the top
+
+    left and returns to the first page.
+  remarks: >-
+    When the table watches a collection it can change (<xref href="Gridulator.TableOptions.ReactiveData" data-throw-if-not-resolved="false"></xref> with an
+
+    <code>ObservableCollection</code>, <code>BindingList</code>, <code>BindingSource</code> or <code>DataView</code> that is not read-only),
+
+    the collection is emptied and stays watched, so a bound <code>ItemsSource</code> or <code>DataSource</code> keeps working.
+
+    Otherwise the table lets go of the collection without changing it, as <code>SetData(null)</code> does, and a
+
+    control's <code>ItemsSource</code> or <code>DataSource</code> becomes null. (Upstream always switches to a new empty array.)
+  example: []
+  syntax:
+    content: public void ClearData()
+    content.vb: Public Sub ClearData()
+  overload: Gridulator.GridTable.ClearData*
+- uid: Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+  commentId: M:Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+  id: AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: AddRow(object, bool?, Row?)
+  nameWithType: GridTable.AddRow(object, bool?, Row?)
+  fullName: Gridulator.GridTable.AddRow(object, bool?, Gridulator.Row?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Adds a row (Tabulator <code>addRow</code>).
+  example: []
+  syntax:
+    content: public Row AddRow(object data, bool? top = null, Row? relativeTo = null)
+    parameters:
+    - id: data
+      type: System.Object
+      description: The row data.
+    - id: top
+      type: System.Nullable{System.Boolean}
+      description: Insert at the top; null uses <xref href="Gridulator.TableOptions.AddRowPos" data-throw-if-not-resolved="false"></xref>.
+    - id: relativeTo
+      type: Gridulator.Row
+      description: Insert next to this row instead of at an end.
+    return:
+      type: Gridulator.Row
+    content.vb: Public Function AddRow(data As Object, top As Boolean? = Nothing, relativeTo As Row = Nothing) As Row
+  overload: Gridulator.GridTable.AddRow*
+  nameWithType.vb: GridTable.AddRow(Object, Boolean?, Row)
+  fullName.vb: Gridulator.GridTable.AddRow(Object, Boolean?, Gridulator.Row)
+  name.vb: AddRow(Object, Boolean?, Row)
+- uid: Gridulator.GridTable.AddData(System.Collections.IEnumerable,System.Nullable{System.Boolean})
+  commentId: M:Gridulator.GridTable.AddData(System.Collections.IEnumerable,System.Nullable{System.Boolean})
+  id: AddData(System.Collections.IEnumerable,System.Nullable{System.Boolean})
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: AddData(IEnumerable, bool?)
+  nameWithType: GridTable.AddData(IEnumerable, bool?)
+  fullName: Gridulator.GridTable.AddData(System.Collections.IEnumerable, bool?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Adds several rows (Tabulator <code>addData</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> AddData(IEnumerable data, bool? top = null)
+    parameters:
+    - id: data
+      type: System.Collections.IEnumerable
+    - id: top
+      type: System.Nullable{System.Boolean}
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function AddData(data As IEnumerable, top As Boolean? = Nothing) As IReadOnlyList(Of Row)
+  overload: Gridulator.GridTable.AddData*
+  nameWithType.vb: GridTable.AddData(IEnumerable, Boolean?)
+  fullName.vb: Gridulator.GridTable.AddData(System.Collections.IEnumerable, Boolean?)
+  name.vb: AddData(IEnumerable, Boolean?)
+- uid: Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+  commentId: M:Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+  id: UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: UpdateRow(Row, IDictionary<string, object?>)
+  nameWithType: GridTable.UpdateRow(Row, IDictionary<string, object?>)
+  fullName: Gridulator.GridTable.UpdateRow(Gridulator.Row, System.Collections.Generic.IDictionary<string, object?>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Updates fields of a row (Tabulator <code>row.update</code>). Does not re-sort or re-filter.
+  example: []
+  syntax:
+    content: public void UpdateRow(Row row, IDictionary<string, object?> changes)
+    parameters:
+    - id: row
+      type: Gridulator.Row
+    - id: changes
+      type: System.Collections.Generic.IDictionary{System.String,System.Object}
+    content.vb: Public Sub UpdateRow(row As Row, changes As IDictionary(Of String, Object))
+  overload: Gridulator.GridTable.UpdateRow*
+  nameWithType.vb: GridTable.UpdateRow(Row, IDictionary(Of String, Object))
+  fullName.vb: Gridulator.GridTable.UpdateRow(Gridulator.Row, System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: UpdateRow(Row, IDictionary(Of String, Object))
+- uid: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  commentId: M:Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  id: UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: UpdateData(IEnumerable<IDictionary<string, object?>>)
+  nameWithType: GridTable.UpdateData(IEnumerable<IDictionary<string, object?>>)
+  fullName: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string, object?>>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Updates rows matched by index field (Tabulator <code>updateData</code>). Returns rows updated.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> UpdateData(IEnumerable<IDictionary<string, object?>> items)
+    parameters:
+    - id: items
+      type: System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}}
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function UpdateData(items As IEnumerable(Of IDictionary(Of String, Object))) As IReadOnlyList(Of Row)
+  overload: Gridulator.GridTable.UpdateData*
+  nameWithType.vb: GridTable.UpdateData(IEnumerable(Of IDictionary(Of String, Object)))
+  fullName.vb: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable(Of System.Collections.Generic.IDictionary(Of String, Object)))
+  name.vb: UpdateData(IEnumerable(Of IDictionary(Of String, Object)))
+- uid: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  commentId: M:Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  id: UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: UpdateOrAddData(IEnumerable<IDictionary<string, object?>>)
+  nameWithType: GridTable.UpdateOrAddData(IEnumerable<IDictionary<string, object?>>)
+  fullName: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string, object?>>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Updates the rows matched by <xref href="Gridulator.TableOptions.Index" data-throw-if-not-resolved="false"></xref> and adds the items that match no row
+
+    (Tabulator <code>updateOrAddData</code>). Returns the updated and added rows in the order of <code class="paramref">items</code>.
+  remarks: >-
+    <p>As upstream, each new row is added on its own, so with <xref href="Gridulator.AddRowPosition.Top" data-throw-if-not-resolved="false"></xref> the added items end
+
+    up in reverse order at the top. Neither updated nor added rows are re-sorted or re-filtered until the next
+
+    refresh, as with <xref href="Gridulator.GridTable.UpdateRow(Gridulator.Row%2cSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref> and <xref href="Gridulator.GridTable.AddRow(System.Object%2cSystem.Nullable%7bSystem.Boolean%7d%2cGridulator.Row)" data-throw-if-not-resolved="false"></xref>.</p>
+
+    <p>For an updated row, a value that cannot be converted to the field's type throws
+
+    <xref href="System.FormatException" data-throw-if-not-resolved="false"></xref>, as with <xref href="Gridulator.GridTable.UpdateRow(Gridulator.Row%2cSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref>; for a new row, such a value is left
+
+    at its default, as with <xref href="Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref>.</p>
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> UpdateOrAddData(IEnumerable<IDictionary<string, object?>> items)
+    parameters:
+    - id: items
+      type: System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}}
+      description: >-
+        Field values by field name. An item whose index value matches a row updates that row like
+
+        <xref href="Gridulator.GridTable.UpdateRow(Gridulator.Row%2cSystem.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref>; an item without a match (or without the index field) becomes a new row, created with
+
+        <xref href="Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref> and placed by <xref href="Gridulator.TableOptions.AddRowPos" data-throw-if-not-resolved="false"></xref>.
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function UpdateOrAddData(items As IEnumerable(Of IDictionary(Of String, Object))) As IReadOnlyList(Of Row)
+  overload: Gridulator.GridTable.UpdateOrAddData*
+  nameWithType.vb: GridTable.UpdateOrAddData(IEnumerable(Of IDictionary(Of String, Object)))
+  fullName.vb: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable(Of System.Collections.Generic.IDictionary(Of String, Object)))
+  name.vb: UpdateOrAddData(IEnumerable(Of IDictionary(Of String, Object)))
+- uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  commentId: M:Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  id: MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: MoveRow(Row, Row, bool)
+  nameWithType: GridTable.MoveRow(Row, Row, bool)
+  fullName: Gridulator.GridTable.MoveRow(Gridulator.Row, Gridulator.Row, bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Moves a row above or below another row (Tabulator <code>moveRow</code> / <code>row.move</code>). Moved into another group,
+
+    the row takes that group's values of the grouped fields. Works without <xref href="Gridulator.TableOptions.MovableRows" data-throw-if-not-resolved="false"></xref>.
+
+    Like upstream, this is not recorded in the history and raises no <xref href="Gridulator.GridTable.RowMoved" data-throw-if-not-resolved="false"></xref>; sorting and filtering
+
+    are not run again (the next sort puts the row back in sorted order).
+  example: []
+  syntax:
+    content: public void MoveRow(Row row, Row to, bool before = false)
+    parameters:
+    - id: row
+      type: Gridulator.Row
+      description: The row to move.
+    - id: to
+      type: Gridulator.Row
+      description: The row to move it next to.
+    - id: before
+      type: System.Boolean
+      description: True to put it above <code class="paramref">to</code>, false (the default) below.
+    content.vb: Public Sub MoveRow(row As Row, [to] As Row, before As Boolean = False)
+  overload: Gridulator.GridTable.MoveRow*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: A row is not a data row of this table (child rows of a data tree cannot be moved).
+  nameWithType.vb: GridTable.MoveRow(Row, Row, Boolean)
+  fullName.vb: Gridulator.GridTable.MoveRow(Gridulator.Row, Gridulator.Row, Boolean)
+  name.vb: MoveRow(Row, Row, Boolean)
+- uid: Gridulator.GridTable.RowResizing
+  commentId: E:Gridulator.GridTable.RowResizing
+  id: RowResizing
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowResizing
+  nameWithType: GridTable.RowResizing
+  fullName: Gridulator.GridTable.RowResizing
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The user started dragging the edge of a row to change its height (Tabulator <code>rowResizing</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowResizing
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowResizing As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowResized
+  commentId: E:Gridulator.GridTable.RowResized
+  id: RowResized
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowResized
+  nameWithType: GridTable.RowResized
+  fullName: Gridulator.GridTable.RowResized
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The user released the edge of a row after changing its height (Tabulator <code>rowResized</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowResized
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowResized As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowMoving
+  commentId: E:Gridulator.GridTable.RowMoving
+  id: RowMoving
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowMoving
+  nameWithType: GridTable.RowMoving
+  fullName: Gridulator.GridTable.RowMoving
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The user started dragging a row (Tabulator <code>rowMoving</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowMoving
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowMoving As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowMoved
+  commentId: E:Gridulator.GridTable.RowMoved
+  id: RowMoved
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowMoved
+  nameWithType: GridTable.RowMoved
+  fullName: Gridulator.GridTable.RowMoved
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The user dropped a dragged row and it was moved (Tabulator <code>rowMoved</code>). Not raised by <xref href="Gridulator.GridTable.MoveRow(Gridulator.Row%2cGridulator.Row%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowMoved
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowMoved As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.RowMoveCancelled
+  commentId: E:Gridulator.GridTable.RowMoveCancelled
+  id: RowMoveCancelled
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RowMoveCancelled
+  nameWithType: GridTable.RowMoveCancelled
+  fullName: Gridulator.GridTable.RowMoveCancelled
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The user dropped a dragged row where it does not move (Tabulator <code>rowMoveCancelled</code>).
+  example: []
+  syntax:
+    content: public event EventHandler<RowEventArgs>? RowMoveCancelled
+    return:
+      type: System.EventHandler{Gridulator.RowEventArgs}
+    content.vb: Public Event RowMoveCancelled As EventHandler(Of RowEventArgs)
+- uid: Gridulator.GridTable.DeleteRow(Gridulator.Row)
+  commentId: M:Gridulator.GridTable.DeleteRow(Gridulator.Row)
+  id: DeleteRow(Gridulator.Row)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DeleteRow(Row)
+  nameWithType: GridTable.DeleteRow(Row)
+  fullName: Gridulator.GridTable.DeleteRow(Gridulator.Row)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Deletes a row (Tabulator <code>row.delete</code>).
+  example: []
+  syntax:
+    content: public void DeleteRow(Row row)
+    parameters:
+    - id: row
+      type: Gridulator.Row
+    content.vb: Public Sub DeleteRow(row As Row)
+  overload: Gridulator.GridTable.DeleteRow*
+- uid: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+  commentId: M:Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+  id: CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: CreateDataObject(IDictionary<string, object?>)
+  nameWithType: GridTable.CreateDataObject(IDictionary<string, object?>)
+  fullName: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary<string, object?>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Creates a data object for this table from field values (see <xref href="Gridulator.TableOptions.RowFactory" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public object CreateDataObject(IDictionary<string, object?> values)
+    parameters:
+    - id: values
+      type: System.Collections.Generic.IDictionary{System.String,System.Object}
+    return:
+      type: System.Object
+    content.vb: Public Function CreateDataObject(values As IDictionary(Of String, Object)) As Object
+  overload: Gridulator.GridTable.CreateDataObject*
+  nameWithType.vb: GridTable.CreateDataObject(IDictionary(Of String, Object))
+  fullName.vb: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: CreateDataObject(IDictionary(Of String, Object))
+- uid: Gridulator.GridTable.GetRow(System.Object)
+  commentId: M:Gridulator.GridTable.GetRow(System.Object)
+  id: GetRow(System.Object)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GetRow(object?)
+  nameWithType: GridTable.GetRow(object?)
+  fullName: Gridulator.GridTable.GetRow(object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Finds a row by its index field value, using loose equality as upstream. Returns <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> when
+
+    <code class="paramref">index</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> or no row matches (upstream <code>findRow</code> returns
+
+    <code>false</code> for <code>null</code>/<code>undefined</code>), so rows without an index value are never found.
+  example: []
+  syntax:
+    content: public Row? GetRow(object? index)
+    parameters:
+    - id: index
+      type: System.Object
+    return:
+      type: Gridulator.Row
+    content.vb: Public Function GetRow(index As Object) As Row
+  overload: Gridulator.GridTable.GetRow*
+  nameWithType.vb: GridTable.GetRow(Object)
+  fullName.vb: Gridulator.GridTable.GetRow(Object)
+  name.vb: GetRow(Object)
+- uid: Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  commentId: M:Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  id: GetRows(Gridulator.RowRange)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GetRows(RowRange)
+  nameWithType: GridTable.GetRows(RowRange)
+  fullName: Gridulator.GridTable.GetRows(Gridulator.RowRange)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Data rows (Tabulator <code>getRows</code>): all rows in load order, the filtered and sorted rows, or the rows in
+
+    display order (current page, expanded groups and tree children). Group and calculation rows are not included.
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> GetRows(RowRange range = RowRange.All)
+    parameters:
+    - id: range
+      type: Gridulator.RowRange
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function GetRows(range As RowRange = RowRange.All) As IReadOnlyList(Of Row)
+  overload: Gridulator.GridTable.GetRows*
+- uid: Gridulator.GridTable.GetData(System.Boolean)
+  commentId: M:Gridulator.GridTable.GetData(System.Boolean)
+  id: GetData(System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GetData(bool)
+  nameWithType: GridTable.GetData(bool)
+  fullName: Gridulator.GridTable.GetData(bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Data objects (Tabulator <code>getData</code>). <code class="paramref">activeOnly</code> returns filtered/sorted data.
+  example: []
+  syntax:
+    content: public IReadOnlyList<object> GetData(bool activeOnly = false)
+    parameters:
+    - id: activeOnly
+      type: System.Boolean
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.Object}
+    content.vb: Public Function GetData(activeOnly As Boolean = False) As IReadOnlyList(Of Object)
+  overload: Gridulator.GridTable.GetData*
+  nameWithType.vb: GridTable.GetData(Boolean)
+  fullName.vb: Gridulator.GridTable.GetData(Boolean)
+  name.vb: GetData(Boolean)
+- uid: Gridulator.GridTable.GetDataCount(System.Boolean)
+  commentId: M:Gridulator.GridTable.GetDataCount(System.Boolean)
+  id: GetDataCount(System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GetDataCount(bool)
+  nameWithType: GridTable.GetDataCount(bool)
+  fullName: Gridulator.GridTable.GetDataCount(bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Row count (all, or after filtering).
+  example: []
+  syntax:
+    content: public int GetDataCount(bool activeOnly = false)
+    parameters:
+    - id: activeOnly
+      type: System.Boolean
+    return:
+      type: System.Int32
+    content.vb: Public Function GetDataCount(activeOnly As Boolean = False) As Integer
+  overload: Gridulator.GridTable.GetDataCount*
+  nameWithType.vb: GridTable.GetDataCount(Boolean)
+  fullName.vb: Gridulator.GridTable.GetDataCount(Boolean)
+  name.vb: GetDataCount(Boolean)
+- uid: Gridulator.GridTable.SetColumns(System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition})
+  commentId: M:Gridulator.GridTable.SetColumns(System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition})
+  id: SetColumns(System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition})
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: SetColumns(IEnumerable<ColumnDefinition>)
+  nameWithType: GridTable.SetColumns(IEnumerable<ColumnDefinition>)
+  fullName: Gridulator.GridTable.SetColumns(System.Collections.Generic.IEnumerable<Gridulator.ColumnDefinition>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Replaces the column definitions (Tabulator <code>setColumns</code>).
+  example: []
+  syntax:
+    content: public void SetColumns(IEnumerable<ColumnDefinition> definitions)
+    parameters:
+    - id: definitions
+      type: System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition}
+    content.vb: Public Sub SetColumns(definitions As IEnumerable(Of ColumnDefinition))
+  overload: Gridulator.GridTable.SetColumns*
+  nameWithType.vb: GridTable.SetColumns(IEnumerable(Of ColumnDefinition))
+  fullName.vb: Gridulator.GridTable.SetColumns(System.Collections.Generic.IEnumerable(Of Gridulator.ColumnDefinition))
+  name.vb: SetColumns(IEnumerable(Of ColumnDefinition))
+- uid: Gridulator.GridTable.GetColumn(System.String)
+  commentId: M:Gridulator.GridTable.GetColumn(System.String)
+  id: GetColumn(System.String)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GetColumn(string)
+  nameWithType: GridTable.GetColumn(string)
+  fullName: Gridulator.GridTable.GetColumn(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Gets a column by field.
+  example: []
+  syntax:
+    content: public Column? GetColumn(string field)
+    parameters:
+    - id: field
+      type: System.String
+    return:
+      type: Gridulator.Column
+    content.vb: Public Function GetColumn(field As String) As Column
+  overload: Gridulator.GridTable.GetColumn*
+  nameWithType.vb: GridTable.GetColumn(String)
+  fullName.vb: Gridulator.GridTable.GetColumn(String)
+  name.vb: GetColumn(String)
+- uid: Gridulator.GridTable.GetColumns(System.Boolean)
+  commentId: M:Gridulator.GridTable.GetColumns(System.Boolean)
+  id: GetColumns(System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: GetColumns(bool)
+  nameWithType: GridTable.GetColumns(bool)
+  fullName: Gridulator.GridTable.GetColumns(bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Columns (Tabulator <code>getColumns</code>): leaf columns in display order, or with <code class="paramref">structured</code>
+
+    the top-level columns and column groups (children through <xref href="Gridulator.Column.Children" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Column> GetColumns(bool structured = false)
+    parameters:
+    - id: structured
+      type: System.Boolean
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Column}
+    content.vb: Public Function GetColumns(structured As Boolean = False) As IReadOnlyList(Of Column)
+  overload: Gridulator.GridTable.GetColumns*
+  nameWithType.vb: GridTable.GetColumns(Boolean)
+  fullName.vb: Gridulator.GridTable.GetColumns(Boolean)
+  name.vb: GetColumns(Boolean)
+- uid: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+  commentId: M:Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+  id: AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: AddColumn(ColumnDefinition, Column?, bool)
+  nameWithType: GridTable.AddColumn(ColumnDefinition, Column?, bool)
+  fullName: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition, Gridulator.Column?, bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Adds a column (Tabulator <code>addColumn</code>), at the end or next to <code class="paramref">relativeTo</code>.
+  remarks: Raises <xref href="Gridulator.GridTable.ColumnAdded" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public Column AddColumn(ColumnDefinition definition, Column? relativeTo = null, bool before = false)
+    parameters:
+    - id: definition
+      type: Gridulator.ColumnDefinition
+    - id: relativeTo
+      type: Gridulator.Column
+    - id: before
+      type: System.Boolean
+    return:
+      type: Gridulator.Column
+    content.vb: Public Function AddColumn(definition As ColumnDefinition, relativeTo As Column = Nothing, before As Boolean = False) As Column
+  overload: Gridulator.GridTable.AddColumn*
+  nameWithType.vb: GridTable.AddColumn(ColumnDefinition, Column, Boolean)
+  fullName.vb: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition, Gridulator.Column, Boolean)
+  name.vb: AddColumn(ColumnDefinition, Column, Boolean)
+- uid: Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  commentId: M:Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  id: DeleteColumn(Gridulator.Column)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: DeleteColumn(Column)
+  nameWithType: GridTable.DeleteColumn(Column)
+  fullName: Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Removes a column (Tabulator <code>deleteColumn</code>).
+  remarks: Raises <xref href="Gridulator.GridTable.ColumnDeleted" data-throw-if-not-resolved="false"></xref> when the column was in the table.
+  example: []
+  syntax:
+    content: public void DeleteColumn(Column column)
+    parameters:
+    - id: column
+      type: Gridulator.Column
+    content.vb: Public Sub DeleteColumn(column As Column)
+  overload: Gridulator.GridTable.DeleteColumn*
+- uid: Gridulator.GridTable.ColumnAdded
+  commentId: E:Gridulator.GridTable.ColumnAdded
+  id: ColumnAdded
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ColumnAdded
+  nameWithType: GridTable.ColumnAdded
+  fullName: Gridulator.GridTable.ColumnAdded
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column was added with <xref href="Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition%2cGridulator.Column%2cSystem.Boolean)" data-throw-if-not-resolved="false"></xref>. Tabulator has no matching event.
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? ColumnAdded
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event ColumnAdded As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.ColumnDeleted
+  commentId: E:Gridulator.GridTable.ColumnDeleted
+  id: ColumnDeleted
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: ColumnDeleted
+  nameWithType: GridTable.ColumnDeleted
+  fullName: Gridulator.GridTable.ColumnDeleted
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: A column was removed with <xref href="Gridulator.GridTable.DeleteColumn(Gridulator.Column)" data-throw-if-not-resolved="false"></xref>. Tabulator has no matching event.
+  example: []
+  syntax:
+    content: public event EventHandler<ColumnEventArgs>? ColumnDeleted
+    return:
+      type: System.EventHandler{Gridulator.ColumnEventArgs}
+    content.vb: Public Event ColumnDeleted As EventHandler(Of ColumnEventArgs)
+- uid: Gridulator.GridTable.MoveColumn(Gridulator.Column,Gridulator.Column,System.Boolean)
+  commentId: M:Gridulator.GridTable.MoveColumn(Gridulator.Column,Gridulator.Column,System.Boolean)
+  id: MoveColumn(Gridulator.Column,Gridulator.Column,System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: MoveColumn(Column, Column, bool)
+  nameWithType: GridTable.MoveColumn(Column, Column, bool)
+  fullName: Gridulator.GridTable.MoveColumn(Gridulator.Column, Gridulator.Column, bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Moves a column next to another (Tabulator <code>moveColumn</code>).
+  example: []
+  syntax:
+    content: public void MoveColumn(Column from, Column to, bool after)
+    parameters:
+    - id: from
+      type: Gridulator.Column
+    - id: to
+      type: Gridulator.Column
+    - id: after
+      type: System.Boolean
+    content.vb: Public Sub MoveColumn(from As Column, [to] As Column, after As Boolean)
+  overload: Gridulator.GridTable.MoveColumn*
+  nameWithType.vb: GridTable.MoveColumn(Column, Column, Boolean)
+  fullName.vb: Gridulator.GridTable.MoveColumn(Gridulator.Column, Gridulator.Column, Boolean)
+  name.vb: MoveColumn(Column, Column, Boolean)
+- uid: Gridulator.GridTable.SetCellValue(Gridulator.Cell,System.Object,Gridulator.CellChangeSource)
+  commentId: M:Gridulator.GridTable.SetCellValue(Gridulator.Cell,System.Object,Gridulator.CellChangeSource)
+  id: SetCellValue(Gridulator.Cell,System.Object,Gridulator.CellChangeSource)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: SetCellValue(Cell, object?, CellChangeSource)
+  nameWithType: GridTable.SetCellValue(Cell, object?, CellChangeSource)
+  fullName: Gridulator.GridTable.SetCellValue(Gridulator.Cell, object?, Gridulator.CellChangeSource)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sets a cell value, recording history and raising events.
+  example: []
+  syntax:
+    content: public void SetCellValue(Cell cell, object? value, CellChangeSource source)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    - id: value
+      type: System.Object
+    - id: source
+      type: Gridulator.CellChangeSource
+    content.vb: Public Sub SetCellValue(cell As Cell, value As Object, source As CellChangeSource)
+  overload: Gridulator.GridTable.SetCellValue*
+  nameWithType.vb: GridTable.SetCellValue(Cell, Object, CellChangeSource)
+  fullName.vb: Gridulator.GridTable.SetCellValue(Gridulator.Cell, Object, Gridulator.CellChangeSource)
+  name.vb: SetCellValue(Cell, Object, CellChangeSource)
+- uid: Gridulator.GridTable.BlockRedraw
+  commentId: M:Gridulator.GridTable.BlockRedraw
+  id: BlockRedraw
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: BlockRedraw()
+  nameWithType: GridTable.BlockRedraw()
+  fullName: Gridulator.GridTable.BlockRedraw()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Batches changes: pipelines and redraws run once at <xref href="Gridulator.GridTable.RestoreRedraw" data-throw-if-not-resolved="false"></xref>.'
+  example: []
+  syntax:
+    content: public void BlockRedraw()
+    content.vb: Public Sub BlockRedraw()
+  overload: Gridulator.GridTable.BlockRedraw*
+- uid: Gridulator.GridTable.RestoreRedraw
+  commentId: M:Gridulator.GridTable.RestoreRedraw
+  id: RestoreRedraw
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: RestoreRedraw()
+  nameWithType: GridTable.RestoreRedraw()
+  fullName: Gridulator.GridTable.RestoreRedraw()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Ends a <xref href="Gridulator.GridTable.BlockRedraw" data-throw-if-not-resolved="false"></xref> batch.
+  example: []
+  syntax:
+    content: public void RestoreRedraw()
+    content.vb: Public Sub RestoreRedraw()
+  overload: Gridulator.GridTable.RestoreRedraw*
+- uid: Gridulator.GridTable.Redraw(System.Boolean)
+  commentId: M:Gridulator.GridTable.Redraw(System.Boolean)
+  id: Redraw(System.Boolean)
+  parent: Gridulator.GridTable
+  langs:
+  - csharp
+  - vb
+  name: Redraw(bool)
+  nameWithType: GridTable.Redraw(bool)
+  fullName: Gridulator.GridTable.Redraw(bool)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Forces a full redraw, optionally recalculating column widths (Tabulator <code>redraw(force)</code>).
+  example: []
+  syntax:
+    content: public void Redraw(bool force = false)
+    parameters:
+    - id: force
+      type: System.Boolean
+    content.vb: Public Sub Redraw(force As Boolean = False)
+  overload: Gridulator.GridTable.Redraw*
+  nameWithType.vb: GridTable.Redraw(Boolean)
+  fullName.vb: Gridulator.GridTable.Redraw(Boolean)
+  name.vb: Redraw(Boolean)
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.TableOptions.Columns
+  commentId: P:Gridulator.TableOptions.Columns
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_Columns
+  name: Columns
+  nameWithType: TableOptions.Columns
+  fullName: Gridulator.TableOptions.Columns
+- uid: Gridulator.TableOptions.Data
+  commentId: P:Gridulator.TableOptions.Data
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_Data
+  name: Data
+  nameWithType: TableOptions.Data
+  fullName: Gridulator.TableOptions.Data
+- uid: Gridulator.GridTable.#ctor*
+  commentId: Overload:Gridulator.GridTable.#ctor
+  href: Gridulator.GridTable.html#Gridulator_GridTable__ctor_Gridulator_TableOptions_
+  name: GridTable
+  nameWithType: GridTable.GridTable
+  fullName: Gridulator.GridTable.GridTable
+  nameWithType.vb: GridTable.New
+  fullName.vb: Gridulator.GridTable.New
+  name.vb: New
+- uid: Gridulator.TableOptions
+  commentId: T:Gridulator.TableOptions
+  parent: Gridulator
+  href: Gridulator.TableOptions.html
+  name: TableOptions
+  nameWithType: TableOptions
+  fullName: Gridulator.TableOptions
+- uid: Gridulator.GridTable.Options*
+  commentId: Overload:Gridulator.GridTable.Options
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Options
+  name: Options
+  nameWithType: GridTable.Options
+  fullName: Gridulator.GridTable.Options
+- uid: Gridulator.GridTable.Theme*
+  commentId: Overload:Gridulator.GridTable.Theme
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Theme
+  name: Theme
+  nameWithType: GridTable.Theme
+  fullName: Gridulator.GridTable.Theme
+- uid: Gridulator.Rendering.GridTheme
+  commentId: T:Gridulator.Rendering.GridTheme
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridTheme.html
+  name: GridTheme
+  nameWithType: GridTheme
+  fullName: Gridulator.Rendering.GridTheme
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: Gridulator.GridTable.Localize*
+  commentId: Overload:Gridulator.GridTable.Localize
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Localize
+  name: Localize
+  nameWithType: GridTable.Localize
+  fullName: Gridulator.GridTable.Localize
+- uid: Gridulator.Modules.LocalizeModule
+  commentId: T:Gridulator.Modules.LocalizeModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.LocalizeModule.html
+  name: LocalizeModule
+  nameWithType: LocalizeModule
+  fullName: Gridulator.Modules.LocalizeModule
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: Gridulator.GridTable.Mutator*
+  commentId: Overload:Gridulator.GridTable.Mutator
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Mutator
+  name: Mutator
+  nameWithType: GridTable.Mutator
+  fullName: Gridulator.GridTable.Mutator
+- uid: Gridulator.Modules.MutatorModule
+  commentId: T:Gridulator.Modules.MutatorModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.MutatorModule.html
+  name: MutatorModule
+  nameWithType: MutatorModule
+  fullName: Gridulator.Modules.MutatorModule
+- uid: Gridulator.GridTable.Filter*
+  commentId: Overload:Gridulator.GridTable.Filter
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Filter
+  name: Filter
+  nameWithType: GridTable.Filter
+  fullName: Gridulator.GridTable.Filter
+- uid: Gridulator.Modules.FilterModule
+  commentId: T:Gridulator.Modules.FilterModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.FilterModule.html
+  name: FilterModule
+  nameWithType: FilterModule
+  fullName: Gridulator.Modules.FilterModule
+- uid: Gridulator.GridTable.Sort*
+  commentId: Overload:Gridulator.GridTable.Sort
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Sort
+  name: Sort
+  nameWithType: GridTable.Sort
+  fullName: Gridulator.GridTable.Sort
+- uid: Gridulator.Modules.SortModule
+  commentId: T:Gridulator.Modules.SortModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.SortModule.html
+  name: SortModule
+  nameWithType: SortModule
+  fullName: Gridulator.Modules.SortModule
+- uid: Gridulator.GridTable.Groups*
+  commentId: Overload:Gridulator.GridTable.Groups
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Groups
+  name: Groups
+  nameWithType: GridTable.Groups
+  fullName: Gridulator.GridTable.Groups
+- uid: Gridulator.Modules.GroupRowsModule
+  commentId: T:Gridulator.Modules.GroupRowsModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.GroupRowsModule.html
+  name: GroupRowsModule
+  nameWithType: GroupRowsModule
+  fullName: Gridulator.Modules.GroupRowsModule
+- uid: Gridulator.GridTable.Persistence*
+  commentId: Overload:Gridulator.GridTable.Persistence
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Persistence
+  name: Persistence
+  nameWithType: GridTable.Persistence
+  fullName: Gridulator.GridTable.Persistence
+- uid: Gridulator.Modules.PersistenceModule
+  commentId: T:Gridulator.Modules.PersistenceModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.PersistenceModule.html
+  name: PersistenceModule
+  nameWithType: PersistenceModule
+  fullName: Gridulator.Modules.PersistenceModule
+- uid: Gridulator.GridTable.DataTree*
+  commentId: Overload:Gridulator.GridTable.DataTree
+  href: Gridulator.GridTable.html#Gridulator_GridTable_DataTree
+  name: DataTree
+  nameWithType: GridTable.DataTree
+  fullName: Gridulator.GridTable.DataTree
+- uid: Gridulator.Modules.DataTreeModule
+  commentId: T:Gridulator.Modules.DataTreeModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.DataTreeModule.html
+  name: DataTreeModule
+  nameWithType: DataTreeModule
+  fullName: Gridulator.Modules.DataTreeModule
+- uid: Gridulator.GridTable.FrozenRows*
+  commentId: Overload:Gridulator.GridTable.FrozenRows
+  href: Gridulator.GridTable.html#Gridulator_GridTable_FrozenRows
+  name: FrozenRows
+  nameWithType: GridTable.FrozenRows
+  fullName: Gridulator.GridTable.FrozenRows
+- uid: Gridulator.Modules.FrozenRowsModule
+  commentId: T:Gridulator.Modules.FrozenRowsModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.FrozenRowsModule.html
+  name: FrozenRowsModule
+  nameWithType: FrozenRowsModule
+  fullName: Gridulator.Modules.FrozenRowsModule
+- uid: Gridulator.GridTable.Pages*
+  commentId: Overload:Gridulator.GridTable.Pages
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Pages
+  name: Pages
+  nameWithType: GridTable.Pages
+  fullName: Gridulator.GridTable.Pages
+- uid: Gridulator.Modules.PageModule
+  commentId: T:Gridulator.Modules.PageModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.PageModule.html
+  name: PageModule
+  nameWithType: PageModule
+  fullName: Gridulator.Modules.PageModule
+- uid: Gridulator.GridTable.Format*
+  commentId: Overload:Gridulator.GridTable.Format
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Format
+  name: Format
+  nameWithType: GridTable.Format
+  fullName: Gridulator.GridTable.Format
+- uid: Gridulator.Modules.FormatModule
+  commentId: T:Gridulator.Modules.FormatModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.FormatModule.html
+  name: FormatModule
+  nameWithType: FormatModule
+  fullName: Gridulator.Modules.FormatModule
+- uid: Gridulator.GridTable.Selection*
+  commentId: Overload:Gridulator.GridTable.Selection
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Selection
+  name: Selection
+  nameWithType: GridTable.Selection
+  fullName: Gridulator.GridTable.Selection
+- uid: Gridulator.Modules.SelectRowModule
+  commentId: T:Gridulator.Modules.SelectRowModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.SelectRowModule.html
+  name: SelectRowModule
+  nameWithType: SelectRowModule
+  fullName: Gridulator.Modules.SelectRowModule
+- uid: Gridulator.GridTable.Validate*
+  commentId: Overload:Gridulator.GridTable.Validate
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Validate
+  name: Validate
+  nameWithType: GridTable.Validate
+  fullName: Gridulator.GridTable.Validate
+- uid: Gridulator.Modules.ValidateModule
+  commentId: T:Gridulator.Modules.ValidateModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ValidateModule.html
+  name: ValidateModule
+  nameWithType: ValidateModule
+  fullName: Gridulator.Modules.ValidateModule
+- uid: Gridulator.GridTable.Edit*
+  commentId: Overload:Gridulator.GridTable.Edit
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Edit
+  name: Edit
+  nameWithType: GridTable.Edit
+  fullName: Gridulator.GridTable.Edit
+- uid: Gridulator.Modules.EditModule
+  commentId: T:Gridulator.Modules.EditModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.EditModule.html
+  name: EditModule
+  nameWithType: EditModule
+  fullName: Gridulator.Modules.EditModule
+- uid: Gridulator.GridTable.History*
+  commentId: Overload:Gridulator.GridTable.History
+  href: Gridulator.GridTable.html#Gridulator_GridTable_History
+  name: History
+  nameWithType: GridTable.History
+  fullName: Gridulator.GridTable.History
+- uid: Gridulator.Modules.HistoryModule
+  commentId: T:Gridulator.Modules.HistoryModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.HistoryModule.html
+  name: HistoryModule
+  nameWithType: HistoryModule
+  fullName: Gridulator.Modules.HistoryModule
+- uid: Gridulator.GridTable.Calcs*
+  commentId: Overload:Gridulator.GridTable.Calcs
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Calcs
+  name: Calcs
+  nameWithType: GridTable.Calcs
+  fullName: Gridulator.GridTable.Calcs
+- uid: Gridulator.Modules.ColumnCalcsModule
+  commentId: T:Gridulator.Modules.ColumnCalcsModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ColumnCalcsModule.html
+  name: ColumnCalcsModule
+  nameWithType: ColumnCalcsModule
+  fullName: Gridulator.Modules.ColumnCalcsModule
+- uid: Gridulator.GridTable.Clipboard*
+  commentId: Overload:Gridulator.GridTable.Clipboard
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Clipboard
+  name: Clipboard
+  nameWithType: GridTable.Clipboard
+  fullName: Gridulator.GridTable.Clipboard
+- uid: Gridulator.Modules.ClipboardModule
+  commentId: T:Gridulator.Modules.ClipboardModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ClipboardModule.html
+  name: ClipboardModule
+  nameWithType: ClipboardModule
+  fullName: Gridulator.Modules.ClipboardModule
+- uid: Gridulator.GridTable.Export*
+  commentId: Overload:Gridulator.GridTable.Export
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Export
+  name: Export
+  nameWithType: GridTable.Export
+  fullName: Gridulator.GridTable.Export
+- uid: Gridulator.Modules.ExportModule
+  commentId: T:Gridulator.Modules.ExportModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ExportModule.html
+  name: ExportModule
+  nameWithType: ExportModule
+  fullName: Gridulator.Modules.ExportModule
+- uid: Gridulator.GridTable.Import*
+  commentId: Overload:Gridulator.GridTable.Import
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Import
+  name: Import
+  nameWithType: GridTable.Import
+  fullName: Gridulator.GridTable.Import
+- uid: Gridulator.Modules.ImportModule
+  commentId: T:Gridulator.Modules.ImportModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ImportModule.html
+  name: ImportModule
+  nameWithType: ImportModule
+  fullName: Gridulator.Modules.ImportModule
+- uid: Gridulator.TableOptions.SelectableRange
+  commentId: P:Gridulator.TableOptions.SelectableRange
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_SelectableRange
+  name: SelectableRange
+  nameWithType: TableOptions.SelectableRange
+  fullName: Gridulator.TableOptions.SelectableRange
+- uid: Gridulator.GridTable.SelectRange*
+  commentId: Overload:Gridulator.GridTable.SelectRange
+  href: Gridulator.GridTable.html#Gridulator_GridTable_SelectRange
+  name: SelectRange
+  nameWithType: GridTable.SelectRange
+  fullName: Gridulator.GridTable.SelectRange
+- uid: Gridulator.Modules.SelectRangeModule
+  commentId: T:Gridulator.Modules.SelectRangeModule
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.SelectRangeModule.html
+  name: SelectRangeModule
+  nameWithType: SelectRangeModule
+  fullName: Gridulator.Modules.SelectRangeModule
+- uid: Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  commentId: M:Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_SetData_System_Collections_IEnumerable_
+  name: SetData(IEnumerable)
+  nameWithType: GridTable.SetData(IEnumerable)
+  fullName: Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+  spec.csharp:
+  - uid: Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+    name: SetData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_SetData_System_Collections_IEnumerable_
+  - name: (
+  - uid: System.Collections.IEnumerable
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.ienumerable
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.SetData(System.Collections.IEnumerable)
+    name: SetData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_SetData_System_Collections_IEnumerable_
+  - name: (
+  - uid: System.Collections.IEnumerable
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.ienumerable
+  - name: )
+- uid: System.EventHandler
+  commentId: T:System.EventHandler
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler
+  name: EventHandler
+  nameWithType: EventHandler
+  fullName: System.EventHandler
+- uid: System.EventHandler{Gridulator.DataSortedEventArgs}
+  commentId: T:System.EventHandler{Gridulator.DataSortedEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<DataSortedEventArgs>
+  nameWithType: EventHandler<DataSortedEventArgs>
+  fullName: System.EventHandler<Gridulator.DataSortedEventArgs>
+  nameWithType.vb: EventHandler(Of DataSortedEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.DataSortedEventArgs)
+  name.vb: EventHandler(Of DataSortedEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.DataSortedEventArgs
+    name: DataSortedEventArgs
+    href: Gridulator.DataSortedEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.DataSortedEventArgs
+    name: DataSortedEventArgs
+    href: Gridulator.DataSortedEventArgs.html
+  - name: )
+- uid: System.EventHandler`1
+  commentId: T:System.EventHandler`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<TEventArgs>
+  nameWithType: EventHandler<TEventArgs>
+  fullName: System.EventHandler<TEventArgs>
+  nameWithType.vb: EventHandler(Of TEventArgs)
+  fullName.vb: System.EventHandler(Of TEventArgs)
+  name.vb: EventHandler(Of TEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - name: TEventArgs
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TEventArgs
+  - name: )
+- uid: System.EventHandler{Gridulator.DataFilteredEventArgs}
+  commentId: T:System.EventHandler{Gridulator.DataFilteredEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<DataFilteredEventArgs>
+  nameWithType: EventHandler<DataFilteredEventArgs>
+  fullName: System.EventHandler<Gridulator.DataFilteredEventArgs>
+  nameWithType.vb: EventHandler(Of DataFilteredEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.DataFilteredEventArgs)
+  name.vb: EventHandler(Of DataFilteredEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.DataFilteredEventArgs
+    name: DataFilteredEventArgs
+    href: Gridulator.DataFilteredEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.DataFilteredEventArgs
+    name: DataFilteredEventArgs
+    href: Gridulator.DataFilteredEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.RowEventArgs}
+  commentId: T:System.EventHandler{Gridulator.RowEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<RowEventArgs>
+  nameWithType: EventHandler<RowEventArgs>
+  fullName: System.EventHandler<Gridulator.RowEventArgs>
+  nameWithType.vb: EventHandler(Of RowEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.RowEventArgs)
+  name.vb: EventHandler(Of RowEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.RowEventArgs
+    name: RowEventArgs
+    href: Gridulator.RowEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.RowEventArgs
+    name: RowEventArgs
+    href: Gridulator.RowEventArgs.html
+  - name: )
+- uid: Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+  commentId: M:Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateRow_Gridulator_Row_System_Collections_Generic_IDictionary_System_String_System_Object__
+  name: UpdateRow(Row, IDictionary<string, object>)
+  nameWithType: GridTable.UpdateRow(Row, IDictionary<string, object>)
+  fullName: Gridulator.GridTable.UpdateRow(Gridulator.Row, System.Collections.Generic.IDictionary<string, object>)
+  nameWithType.vb: GridTable.UpdateRow(Row, IDictionary(Of String, Object))
+  fullName.vb: Gridulator.GridTable.UpdateRow(Gridulator.Row, System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: UpdateRow(Row, IDictionary(Of String, Object))
+  spec.csharp:
+  - uid: Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+    name: UpdateRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateRow_Gridulator_Row_System_Collections_Generic_IDictionary_System_String_System_Object__
+  - name: (
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.UpdateRow(Gridulator.Row,System.Collections.Generic.IDictionary{System.String,System.Object})
+    name: UpdateRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateRow_Gridulator_Row_System_Collections_Generic_IDictionary_System_String_System_Object__
+  - name: (
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+- uid: System.EventHandler{Gridulator.CellValueChangedEventArgs}
+  commentId: T:System.EventHandler{Gridulator.CellValueChangedEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<CellValueChangedEventArgs>
+  nameWithType: EventHandler<CellValueChangedEventArgs>
+  fullName: System.EventHandler<Gridulator.CellValueChangedEventArgs>
+  nameWithType.vb: EventHandler(Of CellValueChangedEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.CellValueChangedEventArgs)
+  name.vb: EventHandler(Of CellValueChangedEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.CellValueChangedEventArgs
+    name: CellValueChangedEventArgs
+    href: Gridulator.CellValueChangedEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.CellValueChangedEventArgs
+    name: CellValueChangedEventArgs
+    href: Gridulator.CellValueChangedEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.ValidationFailedEventArgs}
+  commentId: T:System.EventHandler{Gridulator.ValidationFailedEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<ValidationFailedEventArgs>
+  nameWithType: EventHandler<ValidationFailedEventArgs>
+  fullName: System.EventHandler<Gridulator.ValidationFailedEventArgs>
+  nameWithType.vb: EventHandler(Of ValidationFailedEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.ValidationFailedEventArgs)
+  name.vb: EventHandler(Of ValidationFailedEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.ValidationFailedEventArgs
+    name: ValidationFailedEventArgs
+    href: Gridulator.ValidationFailedEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.ValidationFailedEventArgs
+    name: ValidationFailedEventArgs
+    href: Gridulator.ValidationFailedEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.RowSelectionChangedEventArgs}
+  commentId: T:System.EventHandler{Gridulator.RowSelectionChangedEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<RowSelectionChangedEventArgs>
+  nameWithType: EventHandler<RowSelectionChangedEventArgs>
+  fullName: System.EventHandler<Gridulator.RowSelectionChangedEventArgs>
+  nameWithType.vb: EventHandler(Of RowSelectionChangedEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.RowSelectionChangedEventArgs)
+  name.vb: EventHandler(Of RowSelectionChangedEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.RowSelectionChangedEventArgs
+    name: RowSelectionChangedEventArgs
+    href: Gridulator.RowSelectionChangedEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.RowSelectionChangedEventArgs
+    name: RowSelectionChangedEventArgs
+    href: Gridulator.RowSelectionChangedEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.ColumnEventArgs}
+  commentId: T:System.EventHandler{Gridulator.ColumnEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<ColumnEventArgs>
+  nameWithType: EventHandler<ColumnEventArgs>
+  fullName: System.EventHandler<Gridulator.ColumnEventArgs>
+  nameWithType.vb: EventHandler(Of ColumnEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.ColumnEventArgs)
+  name.vb: EventHandler(Of ColumnEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.ColumnEventArgs
+    name: ColumnEventArgs
+    href: Gridulator.ColumnEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.ColumnEventArgs
+    name: ColumnEventArgs
+    href: Gridulator.ColumnEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.GroupEventArgs}
+  commentId: T:System.EventHandler{Gridulator.GroupEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<GroupEventArgs>
+  nameWithType: EventHandler<GroupEventArgs>
+  fullName: System.EventHandler<Gridulator.GroupEventArgs>
+  nameWithType.vb: EventHandler(Of GroupEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.GroupEventArgs)
+  name.vb: EventHandler(Of GroupEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.GroupEventArgs
+    name: GroupEventArgs
+    href: Gridulator.GroupEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.GroupEventArgs
+    name: GroupEventArgs
+    href: Gridulator.GroupEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.Input.CellClickEventArgs}
+  commentId: T:System.EventHandler{Gridulator.Input.CellClickEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<CellClickEventArgs>
+  nameWithType: EventHandler<CellClickEventArgs>
+  fullName: System.EventHandler<Gridulator.Input.CellClickEventArgs>
+  nameWithType.vb: EventHandler(Of CellClickEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.Input.CellClickEventArgs)
+  name.vb: EventHandler(Of CellClickEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.Input.CellClickEventArgs
+    name: CellClickEventArgs
+    href: Gridulator.Input.CellClickEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Input.CellClickEventArgs
+    name: CellClickEventArgs
+    href: Gridulator.Input.CellClickEventArgs.html
+  - name: )
+- uid: System.EventHandler{Gridulator.Input.HeaderClickEventArgs}
+  commentId: T:System.EventHandler{Gridulator.Input.HeaderClickEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<HeaderClickEventArgs>
+  nameWithType: EventHandler<HeaderClickEventArgs>
+  fullName: System.EventHandler<Gridulator.Input.HeaderClickEventArgs>
+  nameWithType.vb: EventHandler(Of HeaderClickEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.Input.HeaderClickEventArgs)
+  name.vb: EventHandler(Of HeaderClickEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.Input.HeaderClickEventArgs
+    name: HeaderClickEventArgs
+    href: Gridulator.Input.HeaderClickEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Input.HeaderClickEventArgs
+    name: HeaderClickEventArgs
+    href: Gridulator.Input.HeaderClickEventArgs.html
+  - name: )
+- uid: Gridulator.GridTable.CellClick
+  commentId: E:Gridulator.GridTable.CellClick
+  href: Gridulator.GridTable.html#Gridulator_GridTable_CellClick
+  name: CellClick
+  nameWithType: GridTable.CellClick
+  fullName: Gridulator.GridTable.CellClick
+- uid: System.EventHandler{Gridulator.Input.RowClickEventArgs}
+  commentId: T:System.EventHandler{Gridulator.Input.RowClickEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<RowClickEventArgs>
+  nameWithType: EventHandler<RowClickEventArgs>
+  fullName: System.EventHandler<Gridulator.Input.RowClickEventArgs>
+  nameWithType.vb: EventHandler(Of RowClickEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.Input.RowClickEventArgs)
+  name.vb: EventHandler(Of RowClickEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.Input.RowClickEventArgs
+    name: RowClickEventArgs
+    href: Gridulator.Input.RowClickEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Input.RowClickEventArgs
+    name: RowClickEventArgs
+    href: Gridulator.Input.RowClickEventArgs.html
+  - name: )
+- uid: Gridulator.GridTable.CellDoubleClick
+  commentId: E:Gridulator.GridTable.CellDoubleClick
+  href: Gridulator.GridTable.html#Gridulator_GridTable_CellDoubleClick
+  name: CellDoubleClick
+  nameWithType: GridTable.CellDoubleClick
+  fullName: Gridulator.GridTable.CellDoubleClick
+- uid: Gridulator.GridTable.CellContextMenu
+  commentId: E:Gridulator.GridTable.CellContextMenu
+  href: Gridulator.GridTable.html#Gridulator_GridTable_CellContextMenu
+  name: CellContextMenu
+  nameWithType: GridTable.CellContextMenu
+  fullName: Gridulator.GridTable.CellContextMenu
+- uid: System.EventHandler{Gridulator.Input.FocusedCellChangedEventArgs}
+  commentId: T:System.EventHandler{Gridulator.Input.FocusedCellChangedEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<FocusedCellChangedEventArgs>
+  nameWithType: EventHandler<FocusedCellChangedEventArgs>
+  fullName: System.EventHandler<Gridulator.Input.FocusedCellChangedEventArgs>
+  nameWithType.vb: EventHandler(Of FocusedCellChangedEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.Input.FocusedCellChangedEventArgs)
+  name.vb: EventHandler(Of FocusedCellChangedEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.Input.FocusedCellChangedEventArgs
+    name: FocusedCellChangedEventArgs
+    href: Gridulator.Input.FocusedCellChangedEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Input.FocusedCellChangedEventArgs
+    name: FocusedCellChangedEventArgs
+    href: Gridulator.Input.FocusedCellChangedEventArgs.html
+  - name: )
+- uid: Gridulator.GridTable.HeaderClick
+  commentId: E:Gridulator.GridTable.HeaderClick
+  href: Gridulator.GridTable.html#Gridulator_GridTable_HeaderClick
+  name: HeaderClick
+  nameWithType: GridTable.HeaderClick
+  fullName: Gridulator.GridTable.HeaderClick
+- uid: System.EventHandler{Gridulator.CellEventArgs}
+  commentId: T:System.EventHandler{Gridulator.CellEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<CellEventArgs>
+  nameWithType: EventHandler<CellEventArgs>
+  fullName: System.EventHandler<Gridulator.CellEventArgs>
+  nameWithType.vb: EventHandler(Of CellEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.CellEventArgs)
+  name.vb: EventHandler(Of CellEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.CellEventArgs
+    name: CellEventArgs
+    href: Gridulator.CellEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.CellEventArgs
+    name: CellEventArgs
+    href: Gridulator.CellEventArgs.html
+  - name: )
+- uid: Gridulator.GridTable.GroupClick
+  commentId: E:Gridulator.GridTable.GroupClick
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GroupClick
+  name: GroupClick
+  nameWithType: GridTable.GroupClick
+  fullName: Gridulator.GridTable.GroupClick
+- uid: Gridulator.TableOptions.RowContextMenu
+  commentId: P:Gridulator.TableOptions.RowContextMenu
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_RowContextMenu
+  name: RowContextMenu
+  nameWithType: TableOptions.RowContextMenu
+  fullName: Gridulator.TableOptions.RowContextMenu
+- uid: System.EventHandler{Gridulator.GridComponentEventArgs}
+  commentId: T:System.EventHandler{Gridulator.GridComponentEventArgs}
+  parent: System
+  definition: System.EventHandler`1
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  name: EventHandler<GridComponentEventArgs>
+  nameWithType: EventHandler<GridComponentEventArgs>
+  fullName: System.EventHandler<Gridulator.GridComponentEventArgs>
+  nameWithType.vb: EventHandler(Of GridComponentEventArgs)
+  fullName.vb: System.EventHandler(Of Gridulator.GridComponentEventArgs)
+  name.vb: EventHandler(Of GridComponentEventArgs)
+  spec.csharp:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: <
+  - uid: Gridulator.GridComponentEventArgs
+    name: GridComponentEventArgs
+    href: Gridulator.GridComponentEventArgs.html
+  - name: '>'
+  spec.vb:
+  - uid: System.EventHandler`1
+    name: EventHandler
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.eventhandler-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.GridComponentEventArgs
+    name: GridComponentEventArgs
+    href: Gridulator.GridComponentEventArgs.html
+  - name: )
+- uid: Gridulator.TableOptions.RowContextPopup
+  commentId: P:Gridulator.TableOptions.RowContextPopup
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_RowContextPopup
+  name: RowContextPopup
+  nameWithType: TableOptions.RowContextPopup
+  fullName: Gridulator.TableOptions.RowContextPopup
+- uid: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  commentId: M:Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ReplaceData_System_Collections_IEnumerable_
+  name: ReplaceData(IEnumerable)
+  nameWithType: GridTable.ReplaceData(IEnumerable)
+  fullName: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+  spec.csharp:
+  - uid: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+    name: ReplaceData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_ReplaceData_System_Collections_IEnumerable_
+  - name: (
+  - uid: System.Collections.IEnumerable
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.ienumerable
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.ReplaceData(System.Collections.IEnumerable)
+    name: ReplaceData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_ReplaceData_System_Collections_IEnumerable_
+  - name: (
+  - uid: System.Collections.IEnumerable
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.ienumerable
+  - name: )
+- uid: Gridulator.TableOptions.ReactiveData
+  commentId: P:Gridulator.TableOptions.ReactiveData
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_ReactiveData
+  name: ReactiveData
+  nameWithType: TableOptions.ReactiveData
+  fullName: Gridulator.TableOptions.ReactiveData
+- uid: Gridulator.GridTable.ClearData
+  commentId: M:Gridulator.GridTable.ClearData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ClearData
+  name: ClearData()
+  nameWithType: GridTable.ClearData()
+  fullName: Gridulator.GridTable.ClearData()
+  spec.csharp:
+  - uid: Gridulator.GridTable.ClearData
+    name: ClearData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_ClearData
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.ClearData
+    name: ClearData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_ClearData
+  - name: (
+  - name: )
+- uid: Gridulator.GridTable.SetData*
+  commentId: Overload:Gridulator.GridTable.SetData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_SetData_System_Collections_IEnumerable_
+  name: SetData
+  nameWithType: GridTable.SetData
+  fullName: Gridulator.GridTable.SetData
+- uid: System.Collections.IEnumerable
+  commentId: T:System.Collections.IEnumerable
+  parent: System.Collections
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.ienumerable
+  name: IEnumerable
+  nameWithType: IEnumerable
+  fullName: System.Collections.IEnumerable
+- uid: System.Collections
+  commentId: N:System.Collections
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections
+  nameWithType: System.Collections
+  fullName: System.Collections
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+- uid: Gridulator.TableOptions.AutoColumns
+  commentId: P:Gridulator.TableOptions.AutoColumns
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_AutoColumns
+  name: AutoColumns
+  nameWithType: TableOptions.AutoColumns
+  fullName: Gridulator.TableOptions.AutoColumns
+- uid: Gridulator.TableOptions.Index
+  commentId: P:Gridulator.TableOptions.Index
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_Index
+  name: Index
+  nameWithType: TableOptions.Index
+  fullName: Gridulator.TableOptions.Index
+- uid: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  commentId: M:Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  name: UpdateData(IEnumerable<IDictionary<string, object>>)
+  nameWithType: GridTable.UpdateData(IEnumerable<IDictionary<string, object>>)
+  fullName: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string, object>>)
+  nameWithType.vb: GridTable.UpdateData(IEnumerable(Of IDictionary(Of String, Object)))
+  fullName.vb: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable(Of System.Collections.Generic.IDictionary(Of String, Object)))
+  name.vb: UpdateData(IEnumerable(Of IDictionary(Of String, Object)))
+  spec.csharp:
+  - uid: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+    name: UpdateData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.UpdateData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+    name: UpdateData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+  - name: )
+- uid: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  commentId: M:Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateOrAddData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  name: UpdateOrAddData(IEnumerable<IDictionary<string, object>>)
+  nameWithType: GridTable.UpdateOrAddData(IEnumerable<IDictionary<string, object>>)
+  fullName: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string, object>>)
+  nameWithType.vb: GridTable.UpdateOrAddData(IEnumerable(Of IDictionary(Of String, Object)))
+  fullName.vb: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable(Of System.Collections.Generic.IDictionary(Of String, Object)))
+  name.vb: UpdateOrAddData(IEnumerable(Of IDictionary(Of String, Object)))
+  spec.csharp:
+  - uid: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+    name: UpdateOrAddData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateOrAddData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.UpdateOrAddData(System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}})
+    name: UpdateOrAddData
+    href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateOrAddData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+  - name: )
+- uid: Gridulator.GridTable.ReplaceData*
+  commentId: Overload:Gridulator.GridTable.ReplaceData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ReplaceData_System_Collections_IEnumerable_
+  name: ReplaceData
+  nameWithType: GridTable.ReplaceData
+  fullName: Gridulator.GridTable.ReplaceData
+- uid: Gridulator.GridTable.ClearData*
+  commentId: Overload:Gridulator.GridTable.ClearData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ClearData
+  name: ClearData
+  nameWithType: GridTable.ClearData
+  fullName: Gridulator.GridTable.ClearData
+- uid: Gridulator.TableOptions.AddRowPos
+  commentId: P:Gridulator.TableOptions.AddRowPos
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_AddRowPos
+  name: AddRowPos
+  nameWithType: TableOptions.AddRowPos
+  fullName: Gridulator.TableOptions.AddRowPos
+- uid: Gridulator.GridTable.AddRow*
+  commentId: Overload:Gridulator.GridTable.AddRow
+  href: Gridulator.GridTable.html#Gridulator_GridTable_AddRow_System_Object_System_Nullable_System_Boolean__Gridulator_Row_
+  name: AddRow
+  nameWithType: GridTable.AddRow
+  fullName: Gridulator.GridTable.AddRow
+- uid: System.Nullable{System.Boolean}
+  commentId: T:System.Nullable{System.Boolean}
+  parent: System
+  definition: System.Nullable`1
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool?
+  nameWithType: bool?
+  fullName: bool?
+  nameWithType.vb: Boolean?
+  fullName.vb: Boolean?
+  name.vb: Boolean?
+  spec.csharp:
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  spec.vb:
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: System.Nullable`1
+  commentId: T:System.Nullable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  name: Nullable<T>
+  nameWithType: Nullable<T>
+  fullName: System.Nullable<T>
+  nameWithType.vb: Nullable(Of T)
+  fullName.vb: System.Nullable(Of T)
+  name.vb: Nullable(Of T)
+  spec.csharp:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Nullable`1
+    name: Nullable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.nullable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.GridTable.AddData*
+  commentId: Overload:Gridulator.GridTable.AddData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_AddData_System_Collections_IEnumerable_System_Nullable_System_Boolean__
+  name: AddData
+  nameWithType: GridTable.AddData
+  fullName: Gridulator.GridTable.AddData
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Row>
+  nameWithType: IReadOnlyList<Row>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Row>
+  nameWithType.vb: IReadOnlyList(Of Row)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Row)
+  name.vb: IReadOnlyList(Of Row)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.GridTable.UpdateRow*
+  commentId: Overload:Gridulator.GridTable.UpdateRow
+  href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateRow_Gridulator_Row_System_Collections_Generic_IDictionary_System_String_System_Object__
+  name: UpdateRow
+  nameWithType: GridTable.UpdateRow
+  fullName: Gridulator.GridTable.UpdateRow
+- uid: System.Collections.Generic.IDictionary{System.String,System.Object}
+  commentId: T:System.Collections.Generic.IDictionary{System.String,System.Object}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IDictionary`2
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<string, object>
+  nameWithType: IDictionary<string, object>
+  fullName: System.Collections.Generic.IDictionary<string, object>
+  nameWithType.vb: IDictionary(Of String, Object)
+  fullName.vb: System.Collections.Generic.IDictionary(Of String, Object)
+  name.vb: IDictionary(Of String, Object)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Collections.Generic.IDictionary`2
+  commentId: T:System.Collections.Generic.IDictionary`2
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  name: IDictionary<TKey, TValue>
+  nameWithType: IDictionary<TKey, TValue>
+  fullName: System.Collections.Generic.IDictionary<TKey, TValue>
+  nameWithType.vb: IDictionary(Of TKey, TValue)
+  fullName.vb: System.Collections.Generic.IDictionary(Of TKey, TValue)
+  name.vb: IDictionary(Of TKey, TValue)
+  spec.csharp:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - name: TKey
+  - name: ','
+  - name: " "
+  - name: TValue
+  - name: )
+- uid: Gridulator.GridTable.UpdateData*
+  commentId: Overload:Gridulator.GridTable.UpdateData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  name: UpdateData
+  nameWithType: GridTable.UpdateData
+  fullName: Gridulator.GridTable.UpdateData
+- uid: System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}}
+  commentId: T:System.Collections.Generic.IEnumerable{System.Collections.Generic.IDictionary{System.String,System.Object}}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<IDictionary<string, object>>
+  nameWithType: IEnumerable<IDictionary<string, object>>
+  fullName: System.Collections.Generic.IEnumerable<System.Collections.Generic.IDictionary<string, object>>
+  nameWithType.vb: IEnumerable(Of IDictionary(Of String, Object))
+  fullName.vb: System.Collections.Generic.IEnumerable(Of System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: IEnumerable(Of IDictionary(Of String, Object))
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+- uid: System.Collections.Generic.IEnumerable`1
+  commentId: T:System.Collections.Generic.IEnumerable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<T>
+  nameWithType: IEnumerable<T>
+  fullName: System.Collections.Generic.IEnumerable<T>
+  nameWithType.vb: IEnumerable(Of T)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of T)
+  name.vb: IEnumerable(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+  commentId: M:Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_CreateDataObject_System_Collections_Generic_IDictionary_System_String_System_Object__
+  name: CreateDataObject(IDictionary<string, object>)
+  nameWithType: GridTable.CreateDataObject(IDictionary<string, object>)
+  fullName: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary<string, object>)
+  nameWithType.vb: GridTable.CreateDataObject(IDictionary(Of String, Object))
+  fullName.vb: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: CreateDataObject(IDictionary(Of String, Object))
+  spec.csharp:
+  - uid: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+    name: CreateDataObject
+    href: Gridulator.GridTable.html#Gridulator_GridTable_CreateDataObject_System_Collections_Generic_IDictionary_System_String_System_Object__
+  - name: (
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.CreateDataObject(System.Collections.Generic.IDictionary{System.String,System.Object})
+    name: CreateDataObject
+    href: Gridulator.GridTable.html#Gridulator_GridTable_CreateDataObject_System_Collections_Generic_IDictionary_System_String_System_Object__
+  - name: (
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+- uid: Gridulator.AddRowPosition.Top
+  commentId: F:Gridulator.AddRowPosition.Top
+  href: Gridulator.AddRowPosition.html#Gridulator_AddRowPosition_Top
+  name: Top
+  nameWithType: AddRowPosition.Top
+  fullName: Gridulator.AddRowPosition.Top
+- uid: Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+  commentId: M:Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_AddRow_System_Object_System_Nullable_System_Boolean__Gridulator_Row_
+  name: AddRow(object, bool?, Row)
+  nameWithType: GridTable.AddRow(object, bool?, Row)
+  fullName: Gridulator.GridTable.AddRow(object, bool?, Gridulator.Row)
+  nameWithType.vb: GridTable.AddRow(Object, Boolean?, Row)
+  fullName.vb: Gridulator.GridTable.AddRow(Object, Boolean?, Gridulator.Row)
+  name.vb: AddRow(Object, Boolean?, Row)
+  spec.csharp:
+  - uid: Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+    name: AddRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_AddRow_System_Object_System_Nullable_System_Boolean__Gridulator_Row_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.AddRow(System.Object,System.Nullable{System.Boolean},Gridulator.Row)
+    name: AddRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_AddRow_System_Object_System_Nullable_System_Boolean__Gridulator_Row_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: '?'
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+- uid: System.FormatException
+  commentId: T:System.FormatException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.formatexception
+  name: FormatException
+  nameWithType: FormatException
+  fullName: System.FormatException
+- uid: Gridulator.GridTable.UpdateOrAddData*
+  commentId: Overload:Gridulator.GridTable.UpdateOrAddData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_UpdateOrAddData_System_Collections_Generic_IEnumerable_System_Collections_Generic_IDictionary_System_String_System_Object___
+  name: UpdateOrAddData
+  nameWithType: GridTable.UpdateOrAddData
+  fullName: Gridulator.GridTable.UpdateOrAddData
+- uid: Gridulator.TableOptions.MovableRows
+  commentId: P:Gridulator.TableOptions.MovableRows
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_MovableRows
+  name: MovableRows
+  nameWithType: TableOptions.MovableRows
+  fullName: Gridulator.TableOptions.MovableRows
+- uid: Gridulator.GridTable.RowMoved
+  commentId: E:Gridulator.GridTable.RowMoved
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RowMoved
+  name: RowMoved
+  nameWithType: GridTable.RowMoved
+  fullName: Gridulator.GridTable.RowMoved
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: Gridulator.GridTable.MoveRow*
+  commentId: Overload:Gridulator.GridTable.MoveRow
+  href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  name: MoveRow
+  nameWithType: GridTable.MoveRow
+  fullName: Gridulator.GridTable.MoveRow
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  commentId: M:Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  name: MoveRow(Row, Row, bool)
+  nameWithType: GridTable.MoveRow(Row, Row, bool)
+  fullName: Gridulator.GridTable.MoveRow(Gridulator.Row, Gridulator.Row, bool)
+  nameWithType.vb: GridTable.MoveRow(Row, Row, Boolean)
+  fullName.vb: Gridulator.GridTable.MoveRow(Gridulator.Row, Gridulator.Row, Boolean)
+  name.vb: MoveRow(Row, Row, Boolean)
+  spec.csharp:
+  - uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+    name: MoveRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  - name: (
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.MoveRow(Gridulator.Row,Gridulator.Row,System.Boolean)
+    name: MoveRow
+    href: Gridulator.GridTable.html#Gridulator_GridTable_MoveRow_Gridulator_Row_Gridulator_Row_System_Boolean_
+  - name: (
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Gridulator.GridTable.DeleteRow*
+  commentId: Overload:Gridulator.GridTable.DeleteRow
+  href: Gridulator.GridTable.html#Gridulator_GridTable_DeleteRow_Gridulator_Row_
+  name: DeleteRow
+  nameWithType: GridTable.DeleteRow
+  fullName: Gridulator.GridTable.DeleteRow
+- uid: Gridulator.TableOptions.RowFactory
+  commentId: P:Gridulator.TableOptions.RowFactory
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_RowFactory
+  name: RowFactory
+  nameWithType: TableOptions.RowFactory
+  fullName: Gridulator.TableOptions.RowFactory
+- uid: Gridulator.GridTable.CreateDataObject*
+  commentId: Overload:Gridulator.GridTable.CreateDataObject
+  href: Gridulator.GridTable.html#Gridulator_GridTable_CreateDataObject_System_Collections_Generic_IDictionary_System_String_System_Object__
+  name: CreateDataObject
+  nameWithType: GridTable.CreateDataObject
+  fullName: Gridulator.GridTable.CreateDataObject
+- uid: Gridulator.GridTable.GetRow*
+  commentId: Overload:Gridulator.GridTable.GetRow
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetRow_System_Object_
+  name: GetRow
+  nameWithType: GridTable.GetRow
+  fullName: Gridulator.GridTable.GetRow
+- uid: Gridulator.GridTable.GetRows*
+  commentId: Overload:Gridulator.GridTable.GetRows
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetRows_Gridulator_RowRange_
+  name: GetRows
+  nameWithType: GridTable.GetRows
+  fullName: Gridulator.GridTable.GetRows
+- uid: Gridulator.RowRange
+  commentId: T:Gridulator.RowRange
+  parent: Gridulator
+  href: Gridulator.RowRange.html
+  name: RowRange
+  nameWithType: RowRange
+  fullName: Gridulator.RowRange
+- uid: Gridulator.GridTable.GetData*
+  commentId: Overload:Gridulator.GridTable.GetData
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetData_System_Boolean_
+  name: GetData
+  nameWithType: GridTable.GetData
+  fullName: Gridulator.GridTable.GetData
+- uid: System.Collections.Generic.IReadOnlyList{System.Object}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Object}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<object>
+  nameWithType: IReadOnlyList<object>
+  fullName: System.Collections.Generic.IReadOnlyList<object>
+  nameWithType.vb: IReadOnlyList(Of Object)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Object)
+  name.vb: IReadOnlyList(Of Object)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Gridulator.GridTable.GetDataCount*
+  commentId: Overload:Gridulator.GridTable.GetDataCount
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetDataCount_System_Boolean_
+  name: GetDataCount
+  nameWithType: GridTable.GetDataCount
+  fullName: Gridulator.GridTable.GetDataCount
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.GridTable.SetColumns*
+  commentId: Overload:Gridulator.GridTable.SetColumns
+  href: Gridulator.GridTable.html#Gridulator_GridTable_SetColumns_System_Collections_Generic_IEnumerable_Gridulator_ColumnDefinition__
+  name: SetColumns
+  nameWithType: GridTable.SetColumns
+  fullName: Gridulator.GridTable.SetColumns
+- uid: System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition}
+  commentId: T:System.Collections.Generic.IEnumerable{Gridulator.ColumnDefinition}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IEnumerable`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  name: IEnumerable<ColumnDefinition>
+  nameWithType: IEnumerable<ColumnDefinition>
+  fullName: System.Collections.Generic.IEnumerable<Gridulator.ColumnDefinition>
+  nameWithType.vb: IEnumerable(Of ColumnDefinition)
+  fullName.vb: System.Collections.Generic.IEnumerable(Of Gridulator.ColumnDefinition)
+  name.vb: IEnumerable(Of ColumnDefinition)
+  spec.csharp:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    href: Gridulator.ColumnDefinition.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    href: Gridulator.ColumnDefinition.html
+  - name: )
+- uid: Gridulator.GridTable.GetColumn*
+  commentId: Overload:Gridulator.GridTable.GetColumn
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetColumn_System_String_
+  name: GetColumn
+  nameWithType: GridTable.GetColumn
+  fullName: Gridulator.GridTable.GetColumn
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator.Column.Children
+  commentId: P:Gridulator.Column.Children
+  href: Gridulator.Column.html#Gridulator_Column_Children
+  name: Children
+  nameWithType: Column.Children
+  fullName: Gridulator.Column.Children
+- uid: Gridulator.GridTable.GetColumns*
+  commentId: Overload:Gridulator.GridTable.GetColumns
+  href: Gridulator.GridTable.html#Gridulator_GridTable_GetColumns_System_Boolean_
+  name: GetColumns
+  nameWithType: GridTable.GetColumns
+  fullName: Gridulator.GridTable.GetColumns
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Column}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Column}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Column>
+  nameWithType: IReadOnlyList<Column>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Column>
+  nameWithType.vb: IReadOnlyList(Of Column)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Column)
+  name.vb: IReadOnlyList(Of Column)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: )
+- uid: Gridulator.GridTable.ColumnAdded
+  commentId: E:Gridulator.GridTable.ColumnAdded
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ColumnAdded
+  name: ColumnAdded
+  nameWithType: GridTable.ColumnAdded
+  fullName: Gridulator.GridTable.ColumnAdded
+- uid: Gridulator.GridTable.AddColumn*
+  commentId: Overload:Gridulator.GridTable.AddColumn
+  href: Gridulator.GridTable.html#Gridulator_GridTable_AddColumn_Gridulator_ColumnDefinition_Gridulator_Column_System_Boolean_
+  name: AddColumn
+  nameWithType: GridTable.AddColumn
+  fullName: Gridulator.GridTable.AddColumn
+- uid: Gridulator.ColumnDefinition
+  commentId: T:Gridulator.ColumnDefinition
+  parent: Gridulator
+  href: Gridulator.ColumnDefinition.html
+  name: ColumnDefinition
+  nameWithType: ColumnDefinition
+  fullName: Gridulator.ColumnDefinition
+- uid: Gridulator.GridTable.ColumnDeleted
+  commentId: E:Gridulator.GridTable.ColumnDeleted
+  href: Gridulator.GridTable.html#Gridulator_GridTable_ColumnDeleted
+  name: ColumnDeleted
+  nameWithType: GridTable.ColumnDeleted
+  fullName: Gridulator.GridTable.ColumnDeleted
+- uid: Gridulator.GridTable.DeleteColumn*
+  commentId: Overload:Gridulator.GridTable.DeleteColumn
+  href: Gridulator.GridTable.html#Gridulator_GridTable_DeleteColumn_Gridulator_Column_
+  name: DeleteColumn
+  nameWithType: GridTable.DeleteColumn
+  fullName: Gridulator.GridTable.DeleteColumn
+- uid: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+  commentId: M:Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+  isExternal: true
+  href: Gridulator.GridTable.html#Gridulator_GridTable_AddColumn_Gridulator_ColumnDefinition_Gridulator_Column_System_Boolean_
+  name: AddColumn(ColumnDefinition, Column, bool)
+  nameWithType: GridTable.AddColumn(ColumnDefinition, Column, bool)
+  fullName: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition, Gridulator.Column, bool)
+  nameWithType.vb: GridTable.AddColumn(ColumnDefinition, Column, Boolean)
+  fullName.vb: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition, Gridulator.Column, Boolean)
+  name.vb: AddColumn(ColumnDefinition, Column, Boolean)
+  spec.csharp:
+  - uid: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+    name: AddColumn
+    href: Gridulator.GridTable.html#Gridulator_GridTable_AddColumn_Gridulator_ColumnDefinition_Gridulator_Column_System_Boolean_
+  - name: (
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    href: Gridulator.ColumnDefinition.html
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: bool
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.AddColumn(Gridulator.ColumnDefinition,Gridulator.Column,System.Boolean)
+    name: AddColumn
+    href: Gridulator.GridTable.html#Gridulator_GridTable_AddColumn_Gridulator_ColumnDefinition_Gridulator_Column_System_Boolean_
+  - name: (
+  - uid: Gridulator.ColumnDefinition
+    name: ColumnDefinition
+    href: Gridulator.ColumnDefinition.html
+  - name: ','
+  - name: " "
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: ','
+  - name: " "
+  - uid: System.Boolean
+    name: Boolean
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.boolean
+  - name: )
+- uid: Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  commentId: M:Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  href: Gridulator.GridTable.html#Gridulator_GridTable_DeleteColumn_Gridulator_Column_
+  name: DeleteColumn(Column)
+  nameWithType: GridTable.DeleteColumn(Column)
+  fullName: Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+  spec.csharp:
+  - uid: Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+    name: DeleteColumn
+    href: Gridulator.GridTable.html#Gridulator_GridTable_DeleteColumn_Gridulator_Column_
+  - name: (
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.DeleteColumn(Gridulator.Column)
+    name: DeleteColumn
+    href: Gridulator.GridTable.html#Gridulator_GridTable_DeleteColumn_Gridulator_Column_
+  - name: (
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: )
+- uid: Gridulator.GridTable.MoveColumn*
+  commentId: Overload:Gridulator.GridTable.MoveColumn
+  href: Gridulator.GridTable.html#Gridulator_GridTable_MoveColumn_Gridulator_Column_Gridulator_Column_System_Boolean_
+  name: MoveColumn
+  nameWithType: GridTable.MoveColumn
+  fullName: Gridulator.GridTable.MoveColumn
+- uid: Gridulator.GridTable.SetCellValue*
+  commentId: Overload:Gridulator.GridTable.SetCellValue
+  href: Gridulator.GridTable.html#Gridulator_GridTable_SetCellValue_Gridulator_Cell_System_Object_Gridulator_CellChangeSource_
+  name: SetCellValue
+  nameWithType: GridTable.SetCellValue
+  fullName: Gridulator.GridTable.SetCellValue
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: Gridulator.CellChangeSource
+  commentId: T:Gridulator.CellChangeSource
+  parent: Gridulator
+  href: Gridulator.CellChangeSource.html
+  name: CellChangeSource
+  nameWithType: CellChangeSource
+  fullName: Gridulator.CellChangeSource
+- uid: Gridulator.GridTable.RestoreRedraw
+  commentId: M:Gridulator.GridTable.RestoreRedraw
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RestoreRedraw
+  name: RestoreRedraw()
+  nameWithType: GridTable.RestoreRedraw()
+  fullName: Gridulator.GridTable.RestoreRedraw()
+  spec.csharp:
+  - uid: Gridulator.GridTable.RestoreRedraw
+    name: RestoreRedraw
+    href: Gridulator.GridTable.html#Gridulator_GridTable_RestoreRedraw
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.RestoreRedraw
+    name: RestoreRedraw
+    href: Gridulator.GridTable.html#Gridulator_GridTable_RestoreRedraw
+  - name: (
+  - name: )
+- uid: Gridulator.GridTable.BlockRedraw*
+  commentId: Overload:Gridulator.GridTable.BlockRedraw
+  href: Gridulator.GridTable.html#Gridulator_GridTable_BlockRedraw
+  name: BlockRedraw
+  nameWithType: GridTable.BlockRedraw
+  fullName: Gridulator.GridTable.BlockRedraw
+- uid: Gridulator.GridTable.BlockRedraw
+  commentId: M:Gridulator.GridTable.BlockRedraw
+  href: Gridulator.GridTable.html#Gridulator_GridTable_BlockRedraw
+  name: BlockRedraw()
+  nameWithType: GridTable.BlockRedraw()
+  fullName: Gridulator.GridTable.BlockRedraw()
+  spec.csharp:
+  - uid: Gridulator.GridTable.BlockRedraw
+    name: BlockRedraw
+    href: Gridulator.GridTable.html#Gridulator_GridTable_BlockRedraw
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.GridTable.BlockRedraw
+    name: BlockRedraw
+    href: Gridulator.GridTable.html#Gridulator_GridTable_BlockRedraw
+  - name: (
+  - name: )
+- uid: Gridulator.GridTable.RestoreRedraw*
+  commentId: Overload:Gridulator.GridTable.RestoreRedraw
+  href: Gridulator.GridTable.html#Gridulator_GridTable_RestoreRedraw
+  name: RestoreRedraw
+  nameWithType: GridTable.RestoreRedraw
+  fullName: Gridulator.GridTable.RestoreRedraw
+- uid: Gridulator.GridTable.Redraw*
+  commentId: Overload:Gridulator.GridTable.Redraw
+  href: Gridulator.GridTable.html#Gridulator_GridTable_Redraw_System_Boolean_
+  name: Redraw
+  nameWithType: GridTable.Redraw
+  fullName: Gridulator.GridTable.Redraw

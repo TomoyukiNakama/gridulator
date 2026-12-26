@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Wpf
+  commentId: N:Gridulator.Wpf
+  id: Gridulator.Wpf
+  children:
+  - Gridulator.Wpf.GridControl
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Wpf
+  nameWithType: Gridulator.Wpf
+  fullName: Gridulator.Wpf
+  type: Namespace
+  assemblies:
+  - Gridulator.Wpf
+references:
+- uid: Gridulator.Wpf.GridControl
+  commentId: T:Gridulator.Wpf.GridControl
+  href: Gridulator.Wpf.GridControl.html
+  name: GridControl
+  nameWithType: GridControl
+  fullName: Gridulator.Wpf.GridControl

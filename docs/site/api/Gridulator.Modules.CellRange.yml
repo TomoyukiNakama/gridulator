@@ -1,0 +1,1709 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.CellRange
+  commentId: T:Gridulator.Modules.CellRange
+  id: CellRange
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.CellRange.Bottom
+  - Gridulator.Modules.CellRange.BottomRight
+  - Gridulator.Modules.CellRange.ClearValues
+  - Gridulator.Modules.CellRange.EndCell
+  - Gridulator.Modules.CellRange.EndColumn
+  - Gridulator.Modules.CellRange.EndRow
+  - Gridulator.Modules.CellRange.Fill(System.Object)
+  - Gridulator.Modules.CellRange.GetCells
+  - Gridulator.Modules.CellRange.GetColumns
+  - Gridulator.Modules.CellRange.GetData
+  - Gridulator.Modules.CellRange.GetModifiedCells
+  - Gridulator.Modules.CellRange.GetRows
+  - Gridulator.Modules.CellRange.GetStructuredCells
+  - Gridulator.Modules.CellRange.IsRemoved
+  - Gridulator.Modules.CellRange.Left
+  - Gridulator.Modules.CellRange.Occupies(Gridulator.Cell)
+  - Gridulator.Modules.CellRange.OccupiesColumn(Gridulator.Column)
+  - Gridulator.Modules.CellRange.OccupiesRow(Gridulator.Row)
+  - Gridulator.Modules.CellRange.Remove
+  - Gridulator.Modules.CellRange.Right
+  - Gridulator.Modules.CellRange.SetBounds(Gridulator.Cell,Gridulator.Cell)
+  - Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+  - Gridulator.Modules.CellRange.SetEndBound(Gridulator.Cell)
+  - Gridulator.Modules.CellRange.SetStartBound(Gridulator.Cell)
+  - Gridulator.Modules.CellRange.StartCell
+  - Gridulator.Modules.CellRange.StartColumn
+  - Gridulator.Modules.CellRange.StartRow
+  - Gridulator.Modules.CellRange.Top
+  - Gridulator.Modules.CellRange.TopLeft
+  - Gridulator.Modules.CellRange.ToString
+  langs:
+  - csharp
+  - vb
+  name: CellRange
+  nameWithType: CellRange
+  fullName: Gridulator.Modules.CellRange
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    A rectangular range of cells selected with <xref href="Gridulator.TableOptions.SelectableRange" data-throw-if-not-resolved="false"></xref> (Tabulator <code>Range</code> /
+
+    <code>RangeComponent</code>). Positions count the rows in keyboard order (frozen rows first, then the rows of the current
+
+    page, without group and calculation rows) and the visible columns from the left, both from 0.
+  remarks: >-
+    A range keeps its positions when the rows are sorted or filtered: it then covers the rows now at those positions,
+
+    as upstream does. Loading new data replaces the ranges with the default range.
+  example: []
+  syntax:
+    content: public sealed class CellRange
+    content.vb: Public NotInheritable Class CellRange
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: Gridulator.Modules.CellRange.StartRow
+  commentId: P:Gridulator.Modules.CellRange.StartRow
+  id: StartRow
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: StartRow
+  nameWithType: CellRange.StartRow
+  fullName: Gridulator.Modules.CellRange.StartRow
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The row position where the range was started (the active cell's row).
+  example: []
+  syntax:
+    content: public int StartRow { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property StartRow As Integer
+  overload: Gridulator.Modules.CellRange.StartRow*
+- uid: Gridulator.Modules.CellRange.StartColumn
+  commentId: P:Gridulator.Modules.CellRange.StartColumn
+  id: StartColumn
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: StartColumn
+  nameWithType: CellRange.StartColumn
+  fullName: Gridulator.Modules.CellRange.StartColumn
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The column position where the range was started (the active cell's column).
+  example: []
+  syntax:
+    content: public int StartColumn { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property StartColumn As Integer
+  overload: Gridulator.Modules.CellRange.StartColumn*
+- uid: Gridulator.Modules.CellRange.EndRow
+  commentId: P:Gridulator.Modules.CellRange.EndRow
+  id: EndRow
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: EndRow
+  nameWithType: CellRange.EndRow
+  fullName: Gridulator.Modules.CellRange.EndRow
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The row position of the corner opposite the start (moved by Shift+click, Shift+arrow and dragging).
+  example: []
+  syntax:
+    content: public int EndRow { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property EndRow As Integer
+  overload: Gridulator.Modules.CellRange.EndRow*
+- uid: Gridulator.Modules.CellRange.EndColumn
+  commentId: P:Gridulator.Modules.CellRange.EndColumn
+  id: EndColumn
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: EndColumn
+  nameWithType: CellRange.EndColumn
+  fullName: Gridulator.Modules.CellRange.EndColumn
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The column position of the corner opposite the start.
+  example: []
+  syntax:
+    content: public int EndColumn { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public Property EndColumn As Integer
+  overload: Gridulator.Modules.CellRange.EndColumn*
+- uid: Gridulator.Modules.CellRange.Top
+  commentId: P:Gridulator.Modules.CellRange.Top
+  id: Top
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Top
+  nameWithType: CellRange.Top
+  fullName: Gridulator.Modules.CellRange.Top
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The first row position covered (Tabulator <code>getTopEdge</code>).
+  example: []
+  syntax:
+    content: public int Top { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Top As Integer
+  overload: Gridulator.Modules.CellRange.Top*
+- uid: Gridulator.Modules.CellRange.Bottom
+  commentId: P:Gridulator.Modules.CellRange.Bottom
+  id: Bottom
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Bottom
+  nameWithType: CellRange.Bottom
+  fullName: Gridulator.Modules.CellRange.Bottom
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The last row position covered (Tabulator <code>getBottomEdge</code>).
+  example: []
+  syntax:
+    content: public int Bottom { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Bottom As Integer
+  overload: Gridulator.Modules.CellRange.Bottom*
+- uid: Gridulator.Modules.CellRange.Left
+  commentId: P:Gridulator.Modules.CellRange.Left
+  id: Left
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Left
+  nameWithType: CellRange.Left
+  fullName: Gridulator.Modules.CellRange.Left
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The first column position covered (Tabulator <code>getLeftEdge</code>).
+  example: []
+  syntax:
+    content: public int Left { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Left As Integer
+  overload: Gridulator.Modules.CellRange.Left*
+- uid: Gridulator.Modules.CellRange.Right
+  commentId: P:Gridulator.Modules.CellRange.Right
+  id: Right
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Right
+  nameWithType: CellRange.Right
+  fullName: Gridulator.Modules.CellRange.Right
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The last column position covered (Tabulator <code>getRightEdge</code>).
+  example: []
+  syntax:
+    content: public int Right { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Right As Integer
+  overload: Gridulator.Modules.CellRange.Right*
+- uid: Gridulator.Modules.CellRange.StartCell
+  commentId: P:Gridulator.Modules.CellRange.StartCell
+  id: StartCell
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: StartCell
+  nameWithType: CellRange.StartCell
+  fullName: Gridulator.Modules.CellRange.StartCell
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The cell where the range was started; it is the active cell when this is the active range. Null when no cell is at that position.
+  example: []
+  syntax:
+    content: public Cell? StartCell { get; }
+    parameters: []
+    return:
+      type: Gridulator.Cell
+    content.vb: Public ReadOnly Property StartCell As Cell
+  overload: Gridulator.Modules.CellRange.StartCell*
+- uid: Gridulator.Modules.CellRange.EndCell
+  commentId: P:Gridulator.Modules.CellRange.EndCell
+  id: EndCell
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: EndCell
+  nameWithType: CellRange.EndCell
+  fullName: Gridulator.Modules.CellRange.EndCell
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The cell at the corner opposite the start, or null.
+  example: []
+  syntax:
+    content: public Cell? EndCell { get; }
+    parameters: []
+    return:
+      type: Gridulator.Cell
+    content.vb: Public ReadOnly Property EndCell As Cell
+  overload: Gridulator.Modules.CellRange.EndCell*
+- uid: Gridulator.Modules.CellRange.TopLeft
+  commentId: P:Gridulator.Modules.CellRange.TopLeft
+  id: TopLeft
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: TopLeft
+  nameWithType: CellRange.TopLeft
+  fullName: Gridulator.Modules.CellRange.TopLeft
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The top left cell (Tabulator <code>getBounds().start</code>), or null when the range covers no cell.
+  example: []
+  syntax:
+    content: public Cell? TopLeft { get; }
+    parameters: []
+    return:
+      type: Gridulator.Cell
+    content.vb: Public ReadOnly Property TopLeft As Cell
+  overload: Gridulator.Modules.CellRange.TopLeft*
+- uid: Gridulator.Modules.CellRange.BottomRight
+  commentId: P:Gridulator.Modules.CellRange.BottomRight
+  id: BottomRight
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: BottomRight
+  nameWithType: CellRange.BottomRight
+  fullName: Gridulator.Modules.CellRange.BottomRight
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The bottom right cell (Tabulator <code>getBounds().end</code>), or null when the range covers no cell.
+  example: []
+  syntax:
+    content: public Cell? BottomRight { get; }
+    parameters: []
+    return:
+      type: Gridulator.Cell
+    content.vb: Public ReadOnly Property BottomRight As Cell
+  overload: Gridulator.Modules.CellRange.BottomRight*
+- uid: Gridulator.Modules.CellRange.IsRemoved
+  commentId: P:Gridulator.Modules.CellRange.IsRemoved
+  id: IsRemoved
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: IsRemoved
+  nameWithType: CellRange.IsRemoved
+  fullName: Gridulator.Modules.CellRange.IsRemoved
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: True after the range was removed (by <xref href="Gridulator.Modules.CellRange.Remove" data-throw-if-not-resolved="false"></xref>, a new selection, or new data).
+  example: []
+  syntax:
+    content: public bool IsRemoved { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsRemoved As Boolean
+  overload: Gridulator.Modules.CellRange.IsRemoved*
+- uid: Gridulator.Modules.CellRange.GetRows
+  commentId: M:Gridulator.Modules.CellRange.GetRows
+  id: GetRows
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: GetRows()
+  nameWithType: CellRange.GetRows()
+  fullName: Gridulator.Modules.CellRange.GetRows()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The rows covered, top to bottom (Tabulator <code>getRows</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Row> GetRows()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+    content.vb: Public Function GetRows() As IReadOnlyList(Of Row)
+  overload: Gridulator.Modules.CellRange.GetRows*
+- uid: Gridulator.Modules.CellRange.GetColumns
+  commentId: M:Gridulator.Modules.CellRange.GetColumns
+  id: GetColumns
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: GetColumns()
+  nameWithType: CellRange.GetColumns()
+  fullName: Gridulator.Modules.CellRange.GetColumns()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The columns covered, left to right (Tabulator <code>getColumns</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Column> GetColumns()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Column}
+    content.vb: Public Function GetColumns() As IReadOnlyList(Of Column)
+  overload: Gridulator.Modules.CellRange.GetColumns*
+- uid: Gridulator.Modules.CellRange.GetCells
+  commentId: M:Gridulator.Modules.CellRange.GetCells
+  id: GetCells
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: GetCells()
+  nameWithType: CellRange.GetCells()
+  fullName: Gridulator.Modules.CellRange.GetCells()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The cells covered, row by row (Tabulator <code>getCells</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Cell> GetCells()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Cell}
+    content.vb: Public Function GetCells() As IReadOnlyList(Of Cell)
+  overload: Gridulator.Modules.CellRange.GetCells*
+- uid: Gridulator.Modules.CellRange.GetStructuredCells
+  commentId: M:Gridulator.Modules.CellRange.GetStructuredCells
+  id: GetStructuredCells
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: GetStructuredCells()
+  nameWithType: CellRange.GetStructuredCells()
+  fullName: Gridulator.Modules.CellRange.GetStructuredCells()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The cells covered, one list per row (Tabulator <code>getStructuredCells</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<IReadOnlyList<Cell>> GetStructuredCells()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{Gridulator.Cell}}
+    content.vb: Public Function GetStructuredCells() As IReadOnlyList(Of IReadOnlyList(Of Cell))
+  overload: Gridulator.Modules.CellRange.GetStructuredCells*
+- uid: Gridulator.Modules.CellRange.GetData
+  commentId: M:Gridulator.Modules.CellRange.GetData
+  id: GetData
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: GetData()
+  nameWithType: CellRange.GetData()
+  fullName: Gridulator.Modules.CellRange.GetData()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: 'The values covered: one dictionary of field and value per row (Tabulator <code>getData</code>). Columns without a field are left out.'
+  example: []
+  syntax:
+    content: public IReadOnlyList<IDictionary<string, object?>> GetData()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IDictionary{System.String,System.Object}}
+    content.vb: Public Function GetData() As IReadOnlyList(Of IDictionary(Of String, Object))
+  overload: Gridulator.Modules.CellRange.GetData*
+- uid: Gridulator.Modules.CellRange.GetModifiedCells
+  commentId: M:Gridulator.Modules.CellRange.GetModifiedCells
+  id: GetModifiedCells
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: GetModifiedCells()
+  nameWithType: CellRange.GetModifiedCells()
+  fullName: Gridulator.Modules.CellRange.GetModifiedCells()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The cells whose value the last <xref href="Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList%7bSystem.Collections.Generic.IReadOnlyList%7bSystem.Object%7d%7d)" data-throw-if-not-resolved="false"></xref> or <xref href="Gridulator.Modules.CellRange.Fill(System.Object)" data-throw-if-not-resolved="false"></xref> changed (Tabulator <code>getModifiedCells</code>).
+  example: []
+  syntax:
+    content: public IReadOnlyList<Cell> GetModifiedCells()
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Cell}
+    content.vb: Public Function GetModifiedCells() As IReadOnlyList(Of Cell)
+  overload: Gridulator.Modules.CellRange.GetModifiedCells*
+- uid: Gridulator.Modules.CellRange.Occupies(Gridulator.Cell)
+  commentId: M:Gridulator.Modules.CellRange.Occupies(Gridulator.Cell)
+  id: Occupies(Gridulator.Cell)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Occupies(Cell)
+  nameWithType: CellRange.Occupies(Cell)
+  fullName: Gridulator.Modules.CellRange.Occupies(Gridulator.Cell)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Whether the range covers a cell.
+  example: []
+  syntax:
+    content: public bool Occupies(Cell cell)
+    parameters:
+    - id: cell
+      type: Gridulator.Cell
+    return:
+      type: System.Boolean
+    content.vb: Public Function Occupies(cell As Cell) As Boolean
+  overload: Gridulator.Modules.CellRange.Occupies*
+- uid: Gridulator.Modules.CellRange.OccupiesRow(Gridulator.Row)
+  commentId: M:Gridulator.Modules.CellRange.OccupiesRow(Gridulator.Row)
+  id: OccupiesRow(Gridulator.Row)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: OccupiesRow(Row)
+  nameWithType: CellRange.OccupiesRow(Row)
+  fullName: Gridulator.Modules.CellRange.OccupiesRow(Gridulator.Row)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Whether the range covers some cells of a row.
+  example: []
+  syntax:
+    content: public bool OccupiesRow(Row row)
+    parameters:
+    - id: row
+      type: Gridulator.Row
+    return:
+      type: System.Boolean
+    content.vb: Public Function OccupiesRow(row As Row) As Boolean
+  overload: Gridulator.Modules.CellRange.OccupiesRow*
+- uid: Gridulator.Modules.CellRange.OccupiesColumn(Gridulator.Column)
+  commentId: M:Gridulator.Modules.CellRange.OccupiesColumn(Gridulator.Column)
+  id: OccupiesColumn(Gridulator.Column)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: OccupiesColumn(Column)
+  nameWithType: CellRange.OccupiesColumn(Column)
+  fullName: Gridulator.Modules.CellRange.OccupiesColumn(Gridulator.Column)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Whether the range covers some cells of a column.
+  example: []
+  syntax:
+    content: public bool OccupiesColumn(Column column)
+    parameters:
+    - id: column
+      type: Gridulator.Column
+    return:
+      type: System.Boolean
+    content.vb: Public Function OccupiesColumn(column As Column) As Boolean
+  overload: Gridulator.Modules.CellRange.OccupiesColumn*
+- uid: Gridulator.Modules.CellRange.SetBounds(Gridulator.Cell,Gridulator.Cell)
+  commentId: M:Gridulator.Modules.CellRange.SetBounds(Gridulator.Cell,Gridulator.Cell)
+  id: SetBounds(Gridulator.Cell,Gridulator.Cell)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: SetBounds(Cell, Cell?)
+  nameWithType: CellRange.SetBounds(Cell, Cell?)
+  fullName: Gridulator.Modules.CellRange.SetBounds(Gridulator.Cell, Gridulator.Cell?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: 'Moves both corners (Tabulator <code>setBounds</code>): the range starts at <code class="paramref">start</code> and ends at <code class="paramref">end</code> (or the same cell).'
+  example: []
+  syntax:
+    content: public void SetBounds(Cell start, Cell? end = null)
+    parameters:
+    - id: start
+      type: Gridulator.Cell
+    - id: end
+      type: Gridulator.Cell
+    content.vb: Public Sub SetBounds(start As Cell, [end] As Cell = Nothing)
+  overload: Gridulator.Modules.CellRange.SetBounds*
+  exceptions:
+  - type: System.ArgumentException
+    commentId: T:System.ArgumentException
+    description: A cell is not shown by the table (another table, a filtered out row, a hidden column).
+  - type: System.InvalidOperationException
+    commentId: T:System.InvalidOperationException
+    description: The range was removed.
+  nameWithType.vb: CellRange.SetBounds(Cell, Cell)
+  fullName.vb: Gridulator.Modules.CellRange.SetBounds(Gridulator.Cell, Gridulator.Cell)
+  name.vb: SetBounds(Cell, Cell)
+- uid: Gridulator.Modules.CellRange.SetStartBound(Gridulator.Cell)
+  commentId: M:Gridulator.Modules.CellRange.SetStartBound(Gridulator.Cell)
+  id: SetStartBound(Gridulator.Cell)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: SetStartBound(Cell)
+  nameWithType: CellRange.SetStartBound(Cell)
+  fullName: Gridulator.Modules.CellRange.SetStartBound(Gridulator.Cell)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Moves the start corner (Tabulator <code>setStartBound</code>).
+  example: []
+  syntax:
+    content: public void SetStartBound(Cell start)
+    parameters:
+    - id: start
+      type: Gridulator.Cell
+    content.vb: Public Sub SetStartBound(start As Cell)
+  overload: Gridulator.Modules.CellRange.SetStartBound*
+- uid: Gridulator.Modules.CellRange.SetEndBound(Gridulator.Cell)
+  commentId: M:Gridulator.Modules.CellRange.SetEndBound(Gridulator.Cell)
+  id: SetEndBound(Gridulator.Cell)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: SetEndBound(Cell)
+  nameWithType: CellRange.SetEndBound(Cell)
+  fullName: Gridulator.Modules.CellRange.SetEndBound(Gridulator.Cell)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Moves the end corner (Tabulator <code>setEndBound</code>).
+  example: []
+  syntax:
+    content: public void SetEndBound(Cell end)
+    parameters:
+    - id: end
+      type: Gridulator.Cell
+    content.vb: Public Sub SetEndBound([end] As Cell)
+  overload: Gridulator.Modules.CellRange.SetEndBound*
+- uid: Gridulator.Modules.CellRange.ClearValues
+  commentId: M:Gridulator.Modules.CellRange.ClearValues
+  id: ClearValues
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: ClearValues()
+  nameWithType: CellRange.ClearValues()
+  fullName: Gridulator.Modules.CellRange.ClearValues()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Writes <xref href="Gridulator.TableOptions.SelectableRangeClearCellsValue" data-throw-if-not-resolved="false"></xref> into every cell (Tabulator <code>clearValues</code>).
+
+    Cells that cannot be edited are cleared too, as upstream does. Undo restores all of them in one step.
+  example: []
+  syntax:
+    content: public void ClearValues()
+    content.vb: Public Sub ClearValues()
+  overload: Gridulator.Modules.CellRange.ClearValues*
+- uid: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+  commentId: M:Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+  id: SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: SetData(IReadOnlyList<IReadOnlyList<object?>>)
+  nameWithType: CellRange.SetData(IReadOnlyList<IReadOnlyList<object?>>)
+  fullName: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object?>>)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Writes values into the range (Tabulator <code>setData</code>): <code>data[i][j]</code> goes to the cell in the range's row
+
+    <code>i</code> and column <code>j</code>. Cells that cannot be edited, columns without a field and cells with no value in
+
+    <code class="paramref">data</code> are left unchanged. Undo restores the range in one step. Raises
+
+    <xref href="Gridulator.Modules.SelectRangeModule.RangeEdited" data-throw-if-not-resolved="false"></xref> when a value changed.
+  example: []
+  syntax:
+    content: public void SetData(IReadOnlyList<IReadOnlyList<object?>> data)
+    parameters:
+    - id: data
+      type: System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}}
+    content.vb: Public Sub SetData(data As IReadOnlyList(Of IReadOnlyList(Of Object)))
+  overload: Gridulator.Modules.CellRange.SetData*
+  nameWithType.vb: CellRange.SetData(IReadOnlyList(Of IReadOnlyList(Of Object)))
+  fullName.vb: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList(Of System.Collections.Generic.IReadOnlyList(Of Object)))
+  name.vb: SetData(IReadOnlyList(Of IReadOnlyList(Of Object)))
+- uid: Gridulator.Modules.CellRange.Fill(System.Object)
+  commentId: M:Gridulator.Modules.CellRange.Fill(System.Object)
+  id: Fill(System.Object)
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Fill(object?)
+  nameWithType: CellRange.Fill(object?)
+  fullName: Gridulator.Modules.CellRange.Fill(object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Writes one value into every cell of the range, as <xref href="Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList%7bSystem.Collections.Generic.IReadOnlyList%7bSystem.Object%7d%7d)" data-throw-if-not-resolved="false"></xref> does (Tabulator <code>fill</code>).
+  example: []
+  syntax:
+    content: public void Fill(object? value)
+    parameters:
+    - id: value
+      type: System.Object
+    content.vb: Public Sub Fill(value As Object)
+  overload: Gridulator.Modules.CellRange.Fill*
+  nameWithType.vb: CellRange.Fill(Object)
+  fullName.vb: Gridulator.Modules.CellRange.Fill(Object)
+  name.vb: Fill(Object)
+- uid: Gridulator.Modules.CellRange.Remove
+  commentId: M:Gridulator.Modules.CellRange.Remove
+  id: Remove
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: Remove()
+  nameWithType: CellRange.Remove()
+  fullName: Gridulator.Modules.CellRange.Remove()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Removes the range (Tabulator <code>remove</code>). When it was the active range, the last other range becomes active, or a default range is made.
+  example: []
+  syntax:
+    content: public void Remove()
+    content.vb: Public Sub Remove()
+  overload: Gridulator.Modules.CellRange.Remove*
+- uid: Gridulator.Modules.CellRange.ToString
+  commentId: M:Gridulator.Modules.CellRange.ToString
+  id: ToString
+  parent: Gridulator.Modules.CellRange
+  langs:
+  - csharp
+  - vb
+  name: ToString()
+  nameWithType: CellRange.ToString()
+  fullName: Gridulator.Modules.CellRange.ToString()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  example: []
+  syntax:
+    content: public override string ToString()
+    return:
+      type: System.String
+    content.vb: Public Overrides Function ToString() As String
+  overridden: System.Object.ToString
+  overload: Gridulator.Modules.CellRange.ToString*
+references:
+- uid: Gridulator.TableOptions.SelectableRange
+  commentId: P:Gridulator.TableOptions.SelectableRange
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_SelectableRange
+  name: SelectableRange
+  nameWithType: TableOptions.SelectableRange
+  fullName: Gridulator.TableOptions.SelectableRange
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Modules.CellRange.StartRow*
+  commentId: Overload:Gridulator.Modules.CellRange.StartRow
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_StartRow
+  name: StartRow
+  nameWithType: CellRange.StartRow
+  fullName: Gridulator.Modules.CellRange.StartRow
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.Modules.CellRange.StartColumn*
+  commentId: Overload:Gridulator.Modules.CellRange.StartColumn
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_StartColumn
+  name: StartColumn
+  nameWithType: CellRange.StartColumn
+  fullName: Gridulator.Modules.CellRange.StartColumn
+- uid: Gridulator.Modules.CellRange.EndRow*
+  commentId: Overload:Gridulator.Modules.CellRange.EndRow
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_EndRow
+  name: EndRow
+  nameWithType: CellRange.EndRow
+  fullName: Gridulator.Modules.CellRange.EndRow
+- uid: Gridulator.Modules.CellRange.EndColumn*
+  commentId: Overload:Gridulator.Modules.CellRange.EndColumn
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_EndColumn
+  name: EndColumn
+  nameWithType: CellRange.EndColumn
+  fullName: Gridulator.Modules.CellRange.EndColumn
+- uid: Gridulator.Modules.CellRange.Top*
+  commentId: Overload:Gridulator.Modules.CellRange.Top
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Top
+  name: Top
+  nameWithType: CellRange.Top
+  fullName: Gridulator.Modules.CellRange.Top
+- uid: Gridulator.Modules.CellRange.Bottom*
+  commentId: Overload:Gridulator.Modules.CellRange.Bottom
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Bottom
+  name: Bottom
+  nameWithType: CellRange.Bottom
+  fullName: Gridulator.Modules.CellRange.Bottom
+- uid: Gridulator.Modules.CellRange.Left*
+  commentId: Overload:Gridulator.Modules.CellRange.Left
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Left
+  name: Left
+  nameWithType: CellRange.Left
+  fullName: Gridulator.Modules.CellRange.Left
+- uid: Gridulator.Modules.CellRange.Right*
+  commentId: Overload:Gridulator.Modules.CellRange.Right
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Right
+  name: Right
+  nameWithType: CellRange.Right
+  fullName: Gridulator.Modules.CellRange.Right
+- uid: Gridulator.Modules.CellRange.StartCell*
+  commentId: Overload:Gridulator.Modules.CellRange.StartCell
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_StartCell
+  name: StartCell
+  nameWithType: CellRange.StartCell
+  fullName: Gridulator.Modules.CellRange.StartCell
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  parent: Gridulator
+  href: Gridulator.Cell.html
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Modules.CellRange.EndCell*
+  commentId: Overload:Gridulator.Modules.CellRange.EndCell
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_EndCell
+  name: EndCell
+  nameWithType: CellRange.EndCell
+  fullName: Gridulator.Modules.CellRange.EndCell
+- uid: Gridulator.Modules.CellRange.TopLeft*
+  commentId: Overload:Gridulator.Modules.CellRange.TopLeft
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_TopLeft
+  name: TopLeft
+  nameWithType: CellRange.TopLeft
+  fullName: Gridulator.Modules.CellRange.TopLeft
+- uid: Gridulator.Modules.CellRange.BottomRight*
+  commentId: Overload:Gridulator.Modules.CellRange.BottomRight
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_BottomRight
+  name: BottomRight
+  nameWithType: CellRange.BottomRight
+  fullName: Gridulator.Modules.CellRange.BottomRight
+- uid: Gridulator.Modules.CellRange.Remove
+  commentId: M:Gridulator.Modules.CellRange.Remove
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Remove
+  name: Remove()
+  nameWithType: CellRange.Remove()
+  fullName: Gridulator.Modules.CellRange.Remove()
+  spec.csharp:
+  - uid: Gridulator.Modules.CellRange.Remove
+    name: Remove
+    href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Remove
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.CellRange.Remove
+    name: Remove
+    href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Remove
+  - name: (
+  - name: )
+- uid: Gridulator.Modules.CellRange.IsRemoved*
+  commentId: Overload:Gridulator.Modules.CellRange.IsRemoved
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_IsRemoved
+  name: IsRemoved
+  nameWithType: CellRange.IsRemoved
+  fullName: Gridulator.Modules.CellRange.IsRemoved
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Modules.CellRange.GetRows*
+  commentId: Overload:Gridulator.Modules.CellRange.GetRows
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_GetRows
+  name: GetRows
+  nameWithType: CellRange.GetRows
+  fullName: Gridulator.Modules.CellRange.GetRows
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Row}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Row>
+  nameWithType: IReadOnlyList<Row>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Row>
+  nameWithType.vb: IReadOnlyList(Of Row)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Row)
+  name.vb: IReadOnlyList(Of Row)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Row
+    name: Row
+    href: Gridulator.Row.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.Modules.CellRange.GetColumns*
+  commentId: Overload:Gridulator.Modules.CellRange.GetColumns
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_GetColumns
+  name: GetColumns
+  nameWithType: CellRange.GetColumns
+  fullName: Gridulator.Modules.CellRange.GetColumns
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Column}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Column}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Column>
+  nameWithType: IReadOnlyList<Column>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Column>
+  nameWithType.vb: IReadOnlyList(Of Column)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Column)
+  name.vb: IReadOnlyList(Of Column)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Column
+    name: Column
+    href: Gridulator.Column.html
+  - name: )
+- uid: Gridulator.Modules.CellRange.GetCells*
+  commentId: Overload:Gridulator.Modules.CellRange.GetCells
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_GetCells
+  name: GetCells
+  nameWithType: CellRange.GetCells
+  fullName: Gridulator.Modules.CellRange.GetCells
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Cell}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Cell}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<Cell>
+  nameWithType: IReadOnlyList<Cell>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Cell>
+  nameWithType.vb: IReadOnlyList(Of Cell)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Cell)
+  name.vb: IReadOnlyList(Of Cell)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: )
+- uid: Gridulator.Modules.CellRange.GetStructuredCells*
+  commentId: Overload:Gridulator.Modules.CellRange.GetStructuredCells
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_GetStructuredCells
+  name: GetStructuredCells
+  nameWithType: CellRange.GetStructuredCells
+  fullName: Gridulator.Modules.CellRange.GetStructuredCells
+- uid: System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{Gridulator.Cell}}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{Gridulator.Cell}}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<IReadOnlyList<Cell>>
+  nameWithType: IReadOnlyList<IReadOnlyList<Cell>>
+  fullName: System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<Gridulator.Cell>>
+  nameWithType.vb: IReadOnlyList(Of IReadOnlyList(Of Cell))
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of System.Collections.Generic.IReadOnlyList(Of Gridulator.Cell))
+  name.vb: IReadOnlyList(Of IReadOnlyList(Of Cell))
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: )
+  - name: )
+- uid: Gridulator.Modules.CellRange.GetData*
+  commentId: Overload:Gridulator.Modules.CellRange.GetData
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_GetData
+  name: GetData
+  nameWithType: CellRange.GetData
+  fullName: Gridulator.Modules.CellRange.GetData
+- uid: System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IDictionary{System.String,System.Object}}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IDictionary{System.String,System.Object}}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<IDictionary<string, object>>
+  nameWithType: IReadOnlyList<IDictionary<string, object>>
+  fullName: System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IDictionary<string, object>>
+  nameWithType.vb: IReadOnlyList(Of IDictionary(Of String, Object))
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: IReadOnlyList(Of IDictionary(Of String, Object))
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+- uid: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+  commentId: M:Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+  isExternal: true
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetData_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_IReadOnlyList_System_Object___
+  name: SetData(IReadOnlyList<IReadOnlyList<object>>)
+  nameWithType: CellRange.SetData(IReadOnlyList<IReadOnlyList<object>>)
+  fullName: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object>>)
+  nameWithType.vb: CellRange.SetData(IReadOnlyList(Of IReadOnlyList(Of Object)))
+  fullName.vb: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList(Of System.Collections.Generic.IReadOnlyList(Of Object)))
+  name.vb: SetData(IReadOnlyList(Of IReadOnlyList(Of Object)))
+  spec.csharp:
+  - uid: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+    name: SetData
+    href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetData_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_IReadOnlyList_System_Object___
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.CellRange.SetData(System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}})
+    name: SetData
+    href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetData_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_IReadOnlyList_System_Object___
+  - name: (
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+  - name: )
+- uid: Gridulator.Modules.CellRange.Fill(System.Object)
+  commentId: M:Gridulator.Modules.CellRange.Fill(System.Object)
+  isExternal: true
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Fill_System_Object_
+  name: Fill(object)
+  nameWithType: CellRange.Fill(object)
+  fullName: Gridulator.Modules.CellRange.Fill(object)
+  nameWithType.vb: CellRange.Fill(Object)
+  fullName.vb: Gridulator.Modules.CellRange.Fill(Object)
+  name.vb: Fill(Object)
+  spec.csharp:
+  - uid: Gridulator.Modules.CellRange.Fill(System.Object)
+    name: Fill
+    href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Fill_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.CellRange.Fill(System.Object)
+    name: Fill
+    href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Fill_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Gridulator.Modules.CellRange.GetModifiedCells*
+  commentId: Overload:Gridulator.Modules.CellRange.GetModifiedCells
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_GetModifiedCells
+  name: GetModifiedCells
+  nameWithType: CellRange.GetModifiedCells
+  fullName: Gridulator.Modules.CellRange.GetModifiedCells
+- uid: Gridulator.Modules.CellRange.Occupies*
+  commentId: Overload:Gridulator.Modules.CellRange.Occupies
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Occupies_Gridulator_Cell_
+  name: Occupies
+  nameWithType: CellRange.Occupies
+  fullName: Gridulator.Modules.CellRange.Occupies
+- uid: Gridulator.Modules.CellRange.OccupiesRow*
+  commentId: Overload:Gridulator.Modules.CellRange.OccupiesRow
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_OccupiesRow_Gridulator_Row_
+  name: OccupiesRow
+  nameWithType: CellRange.OccupiesRow
+  fullName: Gridulator.Modules.CellRange.OccupiesRow
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: Gridulator.Modules.CellRange.OccupiesColumn*
+  commentId: Overload:Gridulator.Modules.CellRange.OccupiesColumn
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_OccupiesColumn_Gridulator_Column_
+  name: OccupiesColumn
+  nameWithType: CellRange.OccupiesColumn
+  fullName: Gridulator.Modules.CellRange.OccupiesColumn
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: System.ArgumentException
+  commentId: T:System.ArgumentException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.argumentexception
+  name: ArgumentException
+  nameWithType: ArgumentException
+  fullName: System.ArgumentException
+- uid: System.InvalidOperationException
+  commentId: T:System.InvalidOperationException
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.invalidoperationexception
+  name: InvalidOperationException
+  nameWithType: InvalidOperationException
+  fullName: System.InvalidOperationException
+- uid: Gridulator.Modules.CellRange.SetBounds*
+  commentId: Overload:Gridulator.Modules.CellRange.SetBounds
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetBounds_Gridulator_Cell_Gridulator_Cell_
+  name: SetBounds
+  nameWithType: CellRange.SetBounds
+  fullName: Gridulator.Modules.CellRange.SetBounds
+- uid: Gridulator.Modules.CellRange.SetStartBound*
+  commentId: Overload:Gridulator.Modules.CellRange.SetStartBound
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetStartBound_Gridulator_Cell_
+  name: SetStartBound
+  nameWithType: CellRange.SetStartBound
+  fullName: Gridulator.Modules.CellRange.SetStartBound
+- uid: Gridulator.Modules.CellRange.SetEndBound*
+  commentId: Overload:Gridulator.Modules.CellRange.SetEndBound
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetEndBound_Gridulator_Cell_
+  name: SetEndBound
+  nameWithType: CellRange.SetEndBound
+  fullName: Gridulator.Modules.CellRange.SetEndBound
+- uid: Gridulator.TableOptions.SelectableRangeClearCellsValue
+  commentId: P:Gridulator.TableOptions.SelectableRangeClearCellsValue
+  href: Gridulator.TableOptions.html#Gridulator_TableOptions_SelectableRangeClearCellsValue
+  name: SelectableRangeClearCellsValue
+  nameWithType: TableOptions.SelectableRangeClearCellsValue
+  fullName: Gridulator.TableOptions.SelectableRangeClearCellsValue
+- uid: Gridulator.Modules.CellRange.ClearValues*
+  commentId: Overload:Gridulator.Modules.CellRange.ClearValues
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_ClearValues
+  name: ClearValues
+  nameWithType: CellRange.ClearValues
+  fullName: Gridulator.Modules.CellRange.ClearValues
+- uid: Gridulator.Modules.SelectRangeModule.RangeEdited
+  commentId: E:Gridulator.Modules.SelectRangeModule.RangeEdited
+  href: Gridulator.Modules.SelectRangeModule.html#Gridulator_Modules_SelectRangeModule_RangeEdited
+  name: RangeEdited
+  nameWithType: SelectRangeModule.RangeEdited
+  fullName: Gridulator.Modules.SelectRangeModule.RangeEdited
+- uid: Gridulator.Modules.CellRange.SetData*
+  commentId: Overload:Gridulator.Modules.CellRange.SetData
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_SetData_System_Collections_Generic_IReadOnlyList_System_Collections_Generic_IReadOnlyList_System_Object___
+  name: SetData
+  nameWithType: CellRange.SetData
+  fullName: Gridulator.Modules.CellRange.SetData
+- uid: System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.Collections.Generic.IReadOnlyList{System.Object}}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<IReadOnlyList<object>>
+  nameWithType: IReadOnlyList<IReadOnlyList<object>>
+  fullName: System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object>>
+  nameWithType.vb: IReadOnlyList(Of IReadOnlyList(Of Object))
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of System.Collections.Generic.IReadOnlyList(Of Object))
+  name.vb: IReadOnlyList(Of IReadOnlyList(Of Object))
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+- uid: Gridulator.Modules.CellRange.Fill*
+  commentId: Overload:Gridulator.Modules.CellRange.Fill
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Fill_System_Object_
+  name: Fill
+  nameWithType: CellRange.Fill
+  fullName: Gridulator.Modules.CellRange.Fill
+- uid: Gridulator.Modules.CellRange.Remove*
+  commentId: Overload:Gridulator.Modules.CellRange.Remove
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_Remove
+  name: Remove
+  nameWithType: CellRange.Remove
+  fullName: Gridulator.Modules.CellRange.Remove
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: Gridulator.Modules.CellRange.ToString*
+  commentId: Overload:Gridulator.Modules.CellRange.ToString
+  href: Gridulator.Modules.CellRange.html#Gridulator_Modules_CellRange_ToString
+  name: ToString
+  nameWithType: CellRange.ToString
+  fullName: Gridulator.Modules.CellRange.ToString
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String

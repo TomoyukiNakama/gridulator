@@ -1,0 +1,144 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.ColumnCalcsMode
+  commentId: T:Gridulator.ColumnCalcsMode
+  id: ColumnCalcsMode
+  parent: Gridulator
+  children:
+  - Gridulator.ColumnCalcsMode.Both
+  - Gridulator.ColumnCalcsMode.Group
+  - Gridulator.ColumnCalcsMode.None
+  - Gridulator.ColumnCalcsMode.Table
+  langs:
+  - csharp
+  - vb
+  name: ColumnCalcsMode
+  nameWithType: ColumnCalcsMode
+  fullName: Gridulator.ColumnCalcsMode
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Where column calculations are shown (Tabulator <code>columnCalcs</code>).
+  example: []
+  syntax:
+    content: public enum ColumnCalcsMode
+    content.vb: Public Enum ColumnCalcsMode
+- uid: Gridulator.ColumnCalcsMode.Both
+  commentId: F:Gridulator.ColumnCalcsMode.Both
+  id: Both
+  parent: Gridulator.ColumnCalcsMode
+  langs:
+  - csharp
+  - vb
+  name: Both
+  nameWithType: ColumnCalcsMode.Both
+  fullName: Gridulator.ColumnCalcsMode.Both
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Table and group level, also while grouped (<code>"both"</code>).
+  example: []
+  syntax:
+    content: Both = 0
+    return:
+      type: Gridulator.ColumnCalcsMode
+- uid: Gridulator.ColumnCalcsMode.Table
+  commentId: F:Gridulator.ColumnCalcsMode.Table
+  id: Table
+  parent: Gridulator.ColumnCalcsMode
+  langs:
+  - csharp
+  - vb
+  name: Table
+  nameWithType: ColumnCalcsMode.Table
+  fullName: Gridulator.ColumnCalcsMode.Table
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Only at table level (<code>"table"</code>).
+  example: []
+  syntax:
+    content: Table = 1
+    return:
+      type: Gridulator.ColumnCalcsMode
+- uid: Gridulator.ColumnCalcsMode.Group
+  commentId: F:Gridulator.ColumnCalcsMode.Group
+  id: Group
+  parent: Gridulator.ColumnCalcsMode
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: ColumnCalcsMode.Group
+  fullName: Gridulator.ColumnCalcsMode.Group
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    The default. In groups while the table is grouped, at table level while it is not (upstream
+
+    <code>columnCalcs: true</code>, the upstream default):
+
+    turning grouping off with <xref href="Gridulator.Modules.GroupRowsModule.SetGroupBy" data-throw-if-not-resolved="false"></xref> brings the table-level rows back
+
+    (upstream <code>reinitializeCalcs</code>).
+  example: []
+  syntax:
+    content: Group = 2
+    return:
+      type: Gridulator.ColumnCalcsMode
+- uid: Gridulator.ColumnCalcsMode.None
+  commentId: F:Gridulator.ColumnCalcsMode.None
+  id: None
+  parent: Gridulator.ColumnCalcsMode
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: ColumnCalcsMode.None
+  fullName: Gridulator.ColumnCalcsMode.None
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Disabled.
+  example: []
+  syntax:
+    content: None = 3
+    return:
+      type: Gridulator.ColumnCalcsMode
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.ColumnCalcsMode
+  commentId: T:Gridulator.ColumnCalcsMode
+  parent: Gridulator
+  href: Gridulator.ColumnCalcsMode.html
+  name: ColumnCalcsMode
+  nameWithType: ColumnCalcsMode
+  fullName: Gridulator.ColumnCalcsMode
+- uid: Gridulator.Modules.GroupRowsModule.SetGroupBy
+  commentId: M:Gridulator.Modules.GroupRowsModule.SetGroupBy
+  href: Gridulator.Modules.GroupRowsModule.html#Gridulator_Modules_GroupRowsModule_SetGroupBy
+  name: SetGroupBy()
+  nameWithType: GroupRowsModule.SetGroupBy()
+  fullName: Gridulator.Modules.GroupRowsModule.SetGroupBy()
+  spec.csharp:
+  - uid: Gridulator.Modules.GroupRowsModule.SetGroupBy
+    name: SetGroupBy
+    href: Gridulator.Modules.GroupRowsModule.html#Gridulator_Modules_GroupRowsModule_SetGroupBy
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.GroupRowsModule.SetGroupBy
+    name: SetGroupBy
+    href: Gridulator.Modules.GroupRowsModule.html#Gridulator_Modules_GroupRowsModule_SetGroupBy
+  - name: (
+  - name: )

@@ -1,0 +1,205 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.CellChangeSource
+  commentId: T:Gridulator.CellChangeSource
+  id: CellChangeSource
+  parent: Gridulator
+  children:
+  - Gridulator.CellChangeSource.Api
+  - Gridulator.CellChangeSource.Edit
+  - Gridulator.CellChangeSource.History
+  - Gridulator.CellChangeSource.Paste
+  langs:
+  - csharp
+  - vb
+  name: CellChangeSource
+  nameWithType: CellChangeSource
+  fullName: Gridulator.CellChangeSource
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Why a cell value changed.
+  example: []
+  syntax:
+    content: public enum CellChangeSource
+    content.vb: Public Enum CellChangeSource
+- uid: Gridulator.CellChangeSource.Api
+  commentId: F:Gridulator.CellChangeSource.Api
+  id: Api
+  parent: Gridulator.CellChangeSource
+  langs:
+  - csharp
+  - vb
+  name: Api
+  nameWithType: CellChangeSource.Api
+  fullName: Gridulator.CellChangeSource.Api
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Code called <xref href="Gridulator.Cell.SetValue(System.Object)" data-throw-if-not-resolved="false"></xref> or <xref href="Gridulator.Row.Update(System.Collections.Generic.IDictionary%7bSystem.String%2cSystem.Object%7d)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: Api = 0
+    return:
+      type: Gridulator.CellChangeSource
+- uid: Gridulator.CellChangeSource.Edit
+  commentId: F:Gridulator.CellChangeSource.Edit
+  id: Edit
+  parent: Gridulator.CellChangeSource
+  langs:
+  - csharp
+  - vb
+  name: Edit
+  nameWithType: CellChangeSource.Edit
+  fullName: Gridulator.CellChangeSource.Edit
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The user edited the cell.
+  example: []
+  syntax:
+    content: Edit = 1
+    return:
+      type: Gridulator.CellChangeSource
+- uid: Gridulator.CellChangeSource.History
+  commentId: F:Gridulator.CellChangeSource.History
+  id: History
+  parent: Gridulator.CellChangeSource
+  langs:
+  - csharp
+  - vb
+  name: History
+  nameWithType: CellChangeSource.History
+  fullName: Gridulator.CellChangeSource.History
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Undo or redo.
+  example: []
+  syntax:
+    content: History = 2
+    return:
+      type: Gridulator.CellChangeSource
+- uid: Gridulator.CellChangeSource.Paste
+  commentId: F:Gridulator.CellChangeSource.Paste
+  id: Paste
+  parent: Gridulator.CellChangeSource
+  langs:
+  - csharp
+  - vb
+  name: Paste
+  nameWithType: CellChangeSource.Paste
+  fullName: Gridulator.CellChangeSource.Paste
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Clipboard paste.
+  example: []
+  syntax:
+    content: Paste = 3
+    return:
+      type: Gridulator.CellChangeSource
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Cell.SetValue(System.Object)
+  commentId: M:Gridulator.Cell.SetValue(System.Object)
+  isExternal: true
+  href: Gridulator.Cell.html#Gridulator_Cell_SetValue_System_Object_
+  name: SetValue(object)
+  nameWithType: Cell.SetValue(object)
+  fullName: Gridulator.Cell.SetValue(object)
+  nameWithType.vb: Cell.SetValue(Object)
+  fullName.vb: Gridulator.Cell.SetValue(Object)
+  name.vb: SetValue(Object)
+  spec.csharp:
+  - uid: Gridulator.Cell.SetValue(System.Object)
+    name: SetValue
+    href: Gridulator.Cell.html#Gridulator_Cell_SetValue_System_Object_
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Cell.SetValue(System.Object)
+    name: SetValue
+    href: Gridulator.Cell.html#Gridulator_Cell_SetValue_System_Object_
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+  commentId: M:Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+  isExternal: true
+  href: Gridulator.Row.html#Gridulator_Row_Update_System_Collections_Generic_IDictionary_System_String_System_Object__
+  name: Update(IDictionary<string, object>)
+  nameWithType: Row.Update(IDictionary<string, object>)
+  fullName: Gridulator.Row.Update(System.Collections.Generic.IDictionary<string, object>)
+  nameWithType.vb: Row.Update(IDictionary(Of String, Object))
+  fullName.vb: Gridulator.Row.Update(System.Collections.Generic.IDictionary(Of String, Object))
+  name.vb: Update(IDictionary(Of String, Object))
+  spec.csharp:
+  - uid: Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+    name: Update
+    href: Gridulator.Row.html#Gridulator_Row_Update_System_Collections_Generic_IDictionary_System_String_System_Object__
+  - name: (
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Row.Update(System.Collections.Generic.IDictionary{System.String,System.Object})
+    name: Update
+    href: Gridulator.Row.html#Gridulator_Row_Update_System_Collections_Generic_IDictionary_System_String_System_Object__
+  - name: (
+  - uid: System.Collections.Generic.IDictionary`2
+    name: IDictionary
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.idictionary-2
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  - name: )
+- uid: Gridulator.CellChangeSource
+  commentId: T:Gridulator.CellChangeSource
+  parent: Gridulator
+  href: Gridulator.CellChangeSource.html
+  name: CellChangeSource
+  nameWithType: CellChangeSource
+  fullName: Gridulator.CellChangeSource

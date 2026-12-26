@@ -1,0 +1,41 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  id: Gridulator.Data
+  children:
+  - Gridulator.Data.ParamBag
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  type: Namespace
+  assemblies:
+  - Gridulator.Core
+references:
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data

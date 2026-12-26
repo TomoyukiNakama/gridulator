@@ -1,0 +1,152 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering.GlyphKind
+  commentId: T:Gridulator.Rendering.GlyphKind
+  id: GlyphKind
+  parent: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.GlyphKind.Collapse
+  - Gridulator.Rendering.GlyphKind.Cross
+  - Gridulator.Rendering.GlyphKind.Expand
+  - Gridulator.Rendering.GlyphKind.Handle
+  - Gridulator.Rendering.GlyphKind.Tick
+  langs:
+  - csharp
+  - vb
+  name: GlyphKind
+  nameWithType: GlyphKind
+  fullName: Gridulator.Rendering.GlyphKind
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Glyphs a platform must be able to draw.
+  example: []
+  syntax:
+    content: public enum GlyphKind
+    content.vb: Public Enum GlyphKind
+- uid: Gridulator.Rendering.GlyphKind.Tick
+  commentId: F:Gridulator.Rendering.GlyphKind.Tick
+  id: Tick
+  parent: Gridulator.Rendering.GlyphKind
+  langs:
+  - csharp
+  - vb
+  name: Tick
+  nameWithType: GlyphKind.Tick
+  fullName: Gridulator.Rendering.GlyphKind.Tick
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Tick mark.
+  example: []
+  syntax:
+    content: Tick = 0
+    return:
+      type: Gridulator.Rendering.GlyphKind
+- uid: Gridulator.Rendering.GlyphKind.Cross
+  commentId: F:Gridulator.Rendering.GlyphKind.Cross
+  id: Cross
+  parent: Gridulator.Rendering.GlyphKind
+  langs:
+  - csharp
+  - vb
+  name: Cross
+  nameWithType: GlyphKind.Cross
+  fullName: Gridulator.Rendering.GlyphKind.Cross
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Cross mark.
+  example: []
+  syntax:
+    content: Cross = 1
+    return:
+      type: Gridulator.Rendering.GlyphKind
+- uid: Gridulator.Rendering.GlyphKind.Handle
+  commentId: F:Gridulator.Rendering.GlyphKind.Handle
+  id: Handle
+  parent: Gridulator.Rendering.GlyphKind
+  langs:
+  - csharp
+  - vb
+  name: Handle
+  nameWithType: GlyphKind.Handle
+  fullName: Gridulator.Rendering.GlyphKind.Handle
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Drag handle (three bars).
+  example: []
+  syntax:
+    content: Handle = 2
+    return:
+      type: Gridulator.Rendering.GlyphKind
+- uid: Gridulator.Rendering.GlyphKind.Expand
+  commentId: F:Gridulator.Rendering.GlyphKind.Expand
+  id: Expand
+  parent: Gridulator.Rendering.GlyphKind
+  langs:
+  - csharp
+  - vb
+  name: Expand
+  nameWithType: GlyphKind.Expand
+  fullName: Gridulator.Rendering.GlyphKind.Expand
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: 'A round button with a plus: opens a list (the closed <code>responsiveCollapse</code> toggle).'
+  example: []
+  syntax:
+    content: Expand = 3
+    return:
+      type: Gridulator.Rendering.GlyphKind
+- uid: Gridulator.Rendering.GlyphKind.Collapse
+  commentId: F:Gridulator.Rendering.GlyphKind.Collapse
+  id: Collapse
+  parent: Gridulator.Rendering.GlyphKind
+  langs:
+  - csharp
+  - vb
+  name: Collapse
+  nameWithType: GlyphKind.Collapse
+  fullName: Gridulator.Rendering.GlyphKind.Collapse
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: 'A round button with a minus: closes a list (the open <code>responsiveCollapse</code> toggle).'
+  example: []
+  syntax:
+    content: Collapse = 4
+    return:
+      type: Gridulator.Rendering.GlyphKind
+references:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: Gridulator.Rendering.GlyphKind
+  commentId: T:Gridulator.Rendering.GlyphKind
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GlyphKind.html
+  name: GlyphKind
+  nameWithType: GlyphKind
+  fullName: Gridulator.Rendering.GlyphKind

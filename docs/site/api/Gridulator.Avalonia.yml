@@ -1,0 +1,23 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Avalonia
+  commentId: N:Gridulator.Avalonia
+  id: Gridulator.Avalonia
+  children:
+  - Gridulator.Avalonia.GridControl
+  langs:
+  - csharp
+  - vb
+  name: Gridulator.Avalonia
+  nameWithType: Gridulator.Avalonia
+  fullName: Gridulator.Avalonia
+  type: Namespace
+  assemblies:
+  - Gridulator.Avalonia
+references:
+- uid: Gridulator.Avalonia.GridControl
+  commentId: T:Gridulator.Avalonia.GridControl
+  href: Gridulator.Avalonia.GridControl.html
+  name: GridControl
+  nameWithType: GridControl
+  fullName: Gridulator.Avalonia.GridControl

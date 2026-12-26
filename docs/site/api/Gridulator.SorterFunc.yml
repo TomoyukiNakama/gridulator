@@ -1,0 +1,119 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.SorterFunc
+  commentId: T:Gridulator.SorterFunc
+  id: SorterFunc
+  parent: Gridulator
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: SorterFunc
+  nameWithType: SorterFunc
+  fullName: Gridulator.SorterFunc
+  type: Delegate
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Custom sorter (Tabulator <code>sorter: function(a, b, aRow, bRow, column, dir, params)</code>).'
+  example: []
+  syntax:
+    content: public delegate int SorterFunc(object? a, object? b, Row aRow, Row bRow, Column column, SortDirection dir, ParamBag parameters)
+    parameters:
+    - id: a
+      type: System.Object
+    - id: b
+      type: System.Object
+    - id: aRow
+      type: Gridulator.Row
+    - id: bRow
+      type: Gridulator.Row
+    - id: column
+      type: Gridulator.Column
+    - id: dir
+      type: Gridulator.SortDirection
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    return:
+      type: System.Int32
+    content.vb: Public Delegate Function SorterFunc(a As Object, b As Object, aRow As Row, bRow As Row, column As Column, dir As SortDirection, parameters As ParamBag) As Integer
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator.SortDirection
+  commentId: T:Gridulator.SortDirection
+  parent: Gridulator
+  href: Gridulator.SortDirection.html
+  name: SortDirection
+  nameWithType: SortDirection
+  fullName: Gridulator.SortDirection
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data

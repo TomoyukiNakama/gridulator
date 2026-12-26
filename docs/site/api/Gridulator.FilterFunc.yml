@@ -1,0 +1,92 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.FilterFunc
+  commentId: T:Gridulator.FilterFunc
+  id: FilterFunc
+  parent: Gridulator
+  children: []
+  langs:
+  - csharp
+  - vb
+  name: FilterFunc
+  nameWithType: FilterFunc
+  fullName: Gridulator.FilterFunc
+  type: Delegate
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Built-in style comparison filter (Tabulator <code>filters["="]</code> etc.).
+  example: []
+  syntax:
+    content: public delegate bool FilterFunc(object? filterValue, object? rowValue, object rowData, ParamBag parameters)
+    parameters:
+    - id: filterValue
+      type: System.Object
+    - id: rowValue
+      type: System.Object
+    - id: rowData
+      type: System.Object
+    - id: parameters
+      type: Gridulator.Data.ParamBag
+    return:
+      type: System.Boolean
+    content.vb: Public Delegate Function FilterFunc(filterValue As Object, rowValue As Object, rowData As Object, parameters As ParamBag) As Boolean
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.Data.ParamBag
+  commentId: T:Gridulator.Data.ParamBag
+  parent: Gridulator.Data
+  href: Gridulator.Data.ParamBag.html
+  name: ParamBag
+  nameWithType: ParamBag
+  fullName: Gridulator.Data.ParamBag
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Data
+  commentId: N:Gridulator.Data
+  name: Gridulator.Data
+  nameWithType: Gridulator.Data
+  fullName: Gridulator.Data
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Data
+    name: Data

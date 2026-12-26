@@ -1,0 +1,980 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Cell
+  commentId: T:Gridulator.Cell
+  id: Cell
+  parent: Gridulator
+  children:
+  - Gridulator.Cell.CalcRow
+  - Gridulator.Cell.ClearEdited
+  - Gridulator.Cell.ClearValidation
+  - Gridulator.Cell.Column
+  - Gridulator.Cell.Field
+  - Gridulator.Cell.InitialValue
+  - Gridulator.Cell.IsEdited
+  - Gridulator.Cell.IsValid
+  - Gridulator.Cell.OldValue
+  - Gridulator.Cell.RestoreOldValue
+  - Gridulator.Cell.Row
+  - Gridulator.Cell.SetValue(System.Object)
+  - Gridulator.Cell.Table
+  - Gridulator.Cell.ToString
+  - Gridulator.Cell.ValidationErrors
+  - Gridulator.Cell.Value
+  langs:
+  - csharp
+  - vb
+  name: Cell
+  nameWithType: Cell
+  fullName: Gridulator.Cell
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'A cell: the intersection of a data row and a leaf column.'
+  example: []
+  syntax:
+    content: public sealed class Cell
+    content.vb: Public NotInheritable Class Cell
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: Gridulator.Cell.Row
+  commentId: P:Gridulator.Cell.Row
+  id: Row
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: Row
+  nameWithType: Cell.Row
+  fullName: Gridulator.Cell.Row
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The row.
+  example: []
+  syntax:
+    content: public Row Row { get; }
+    parameters: []
+    return:
+      type: Gridulator.Row
+    content.vb: Public ReadOnly Property Row As Row
+  overload: Gridulator.Cell.Row*
+- uid: Gridulator.Cell.Column
+  commentId: P:Gridulator.Cell.Column
+  id: Column
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: Column
+  nameWithType: Cell.Column
+  fullName: Gridulator.Cell.Column
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The column.
+  example: []
+  syntax:
+    content: public Column Column { get; }
+    parameters: []
+    return:
+      type: Gridulator.Column
+    content.vb: Public ReadOnly Property Column As Column
+  overload: Gridulator.Cell.Column*
+- uid: Gridulator.Cell.Table
+  commentId: P:Gridulator.Cell.Table
+  id: Table
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: Table
+  nameWithType: Cell.Table
+  fullName: Gridulator.Cell.Table
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The owning table.
+  example: []
+  syntax:
+    content: public GridTable Table { get; }
+    parameters: []
+    return:
+      type: Gridulator.GridTable
+    content.vb: Public ReadOnly Property Table As GridTable
+  overload: Gridulator.Cell.Table*
+- uid: Gridulator.Cell.Value
+  commentId: P:Gridulator.Cell.Value
+  id: Value
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: Value
+  nameWithType: Cell.Value
+  fullName: Gridulator.Cell.Value
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The current value.
+  example: []
+  syntax:
+    content: public object? Value { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public ReadOnly Property Value As Object
+  overload: Gridulator.Cell.Value*
+- uid: Gridulator.Cell.OldValue
+  commentId: P:Gridulator.Cell.OldValue
+  id: OldValue
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: OldValue
+  nameWithType: Cell.OldValue
+  fullName: Gridulator.Cell.OldValue
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The value before the last change.
+  example: []
+  syntax:
+    content: public object? OldValue { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public Property OldValue As Object
+  overload: Gridulator.Cell.OldValue*
+- uid: Gridulator.Cell.InitialValue
+  commentId: P:Gridulator.Cell.InitialValue
+  id: InitialValue
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: InitialValue
+  nameWithType: Cell.InitialValue
+  fullName: Gridulator.Cell.InitialValue
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: The value when first edited (for <xref href="Gridulator.Cell.IsEdited" data-throw-if-not-resolved="false"></xref>).
+  example: []
+  syntax:
+    content: public object? InitialValue { get; }
+    parameters: []
+    return:
+      type: System.Object
+    content.vb: Public Property InitialValue As Object
+  overload: Gridulator.Cell.InitialValue*
+- uid: Gridulator.Cell.IsEdited
+  commentId: P:Gridulator.Cell.IsEdited
+  id: IsEdited
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: IsEdited
+  nameWithType: Cell.IsEdited
+  fullName: Gridulator.Cell.IsEdited
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if the value was changed by editing since load or the last <xref href="Gridulator.Cell.ClearEdited" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public bool IsEdited { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public Property IsEdited As Boolean
+  overload: Gridulator.Cell.IsEdited*
+- uid: Gridulator.Cell.ValidationErrors
+  commentId: P:Gridulator.Cell.ValidationErrors
+  id: ValidationErrors
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: ValidationErrors
+  nameWithType: Cell.ValidationErrors
+  fullName: Gridulator.Cell.ValidationErrors
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Validation errors from the last validation, empty when valid.
+  example: []
+  syntax:
+    content: public IReadOnlyList<string> ValidationErrors { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{System.String}
+    content.vb: Public Property ValidationErrors As IReadOnlyList(Of String)
+  overload: Gridulator.Cell.ValidationErrors*
+- uid: Gridulator.Cell.IsValid
+  commentId: P:Gridulator.Cell.IsValid
+  id: IsValid
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: IsValid
+  nameWithType: Cell.IsValid
+  fullName: Gridulator.Cell.IsValid
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: True if the last validation passed.
+  example: []
+  syntax:
+    content: public bool IsValid { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsValid As Boolean
+  overload: Gridulator.Cell.IsValid*
+- uid: Gridulator.Cell.Field
+  commentId: P:Gridulator.Cell.Field
+  id: Field
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: Field
+  nameWithType: Cell.Field
+  fullName: Gridulator.Cell.Field
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Field of the column.
+  example: []
+  syntax:
+    content: public string? Field { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public ReadOnly Property Field As String
+  overload: Gridulator.Cell.Field*
+- uid: Gridulator.Cell.CalcRow
+  commentId: P:Gridulator.Cell.CalcRow
+  id: CalcRow
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: CalcRow
+  nameWithType: Cell.CalcRow
+  fullName: Gridulator.Cell.CalcRow
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    The calc row when this cell is a cell of a calculation row, passed to calc formatters
+
+    (<xref href="Gridulator.ColumnDefinition.TopCalcFormatter" data-throw-if-not-resolved="false"></xref>, <xref href="Gridulator.ColumnDefinition.BottomCalcFormatter" data-throw-if-not-resolved="false"></xref>); null for a
+
+    data cell. A calc cell's <xref href="Gridulator.Cell.Row" data-throw-if-not-resolved="false"></xref> is a stand-in row that is not in the table: its
+
+    <xref href="Gridulator.Row.Data" data-throw-if-not-resolved="false"></xref> holds the calc values by field (upstream <code>CalcComponent.getData()</code>).
+  example: []
+  syntax:
+    content: public CalcRow? CalcRow { get; }
+    parameters: []
+    return:
+      type: Gridulator.CalcRow
+    content.vb: Public Property CalcRow As CalcRow
+  overload: Gridulator.Cell.CalcRow*
+- uid: Gridulator.Cell.SetValue(System.Object)
+  commentId: M:Gridulator.Cell.SetValue(System.Object)
+  id: SetValue(System.Object)
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: SetValue(object?)
+  nameWithType: Cell.SetValue(object?)
+  fullName: Gridulator.Cell.SetValue(object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sets the value programmatically (Tabulator <code>cell.setValue</code>).
+  example: []
+  syntax:
+    content: public void SetValue(object? value)
+    parameters:
+    - id: value
+      type: System.Object
+    content.vb: Public Sub SetValue(value As Object)
+  overload: Gridulator.Cell.SetValue*
+  nameWithType.vb: Cell.SetValue(Object)
+  fullName.vb: Gridulator.Cell.SetValue(Object)
+  name.vb: SetValue(Object)
+- uid: Gridulator.Cell.RestoreOldValue
+  commentId: M:Gridulator.Cell.RestoreOldValue
+  id: RestoreOldValue
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: RestoreOldValue()
+  nameWithType: Cell.RestoreOldValue()
+  fullName: Gridulator.Cell.RestoreOldValue()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Restores the previous value.
+  example: []
+  syntax:
+    content: public void RestoreOldValue()
+    content.vb: Public Sub RestoreOldValue()
+  overload: Gridulator.Cell.RestoreOldValue*
+- uid: Gridulator.Cell.ClearEdited
+  commentId: M:Gridulator.Cell.ClearEdited
+  id: ClearEdited
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: ClearEdited()
+  nameWithType: Cell.ClearEdited()
+  fullName: Gridulator.Cell.ClearEdited()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Clears the edited flag.
+  example: []
+  syntax:
+    content: public void ClearEdited()
+    content.vb: Public Sub ClearEdited()
+  overload: Gridulator.Cell.ClearEdited*
+- uid: Gridulator.Cell.ClearValidation
+  commentId: M:Gridulator.Cell.ClearValidation
+  id: ClearValidation
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: ClearValidation()
+  nameWithType: Cell.ClearValidation()
+  fullName: Gridulator.Cell.ClearValidation()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: >-
+    Clears validation errors (Tabulator <code>cell.clearValidation</code>): the cell is removed from
+
+    <xref href="Gridulator.Modules.ValidateModule.InvalidCells" data-throw-if-not-resolved="false"></xref> and the table is redrawn, like
+
+    <xref href="Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable%7bGridulator.Cell%7d)" data-throw-if-not-resolved="false"></xref> for this cell.
+  example: []
+  syntax:
+    content: public void ClearValidation()
+    content.vb: Public Sub ClearValidation()
+  overload: Gridulator.Cell.ClearValidation*
+- uid: Gridulator.Cell.ToString
+  commentId: M:Gridulator.Cell.ToString
+  id: ToString
+  parent: Gridulator.Cell
+  langs:
+  - csharp
+  - vb
+  name: ToString()
+  nameWithType: Cell.ToString()
+  fullName: Gridulator.Cell.ToString()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  example: []
+  syntax:
+    content: public override string ToString()
+    return:
+      type: System.String
+    content.vb: Public Overrides Function ToString() As String
+  overridden: System.Object.ToString
+  overload: Gridulator.Cell.ToString*
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Cell.Row*
+  commentId: Overload:Gridulator.Cell.Row
+  href: Gridulator.Cell.html#Gridulator_Cell_Row
+  name: Row
+  nameWithType: Cell.Row
+  fullName: Gridulator.Cell.Row
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: Gridulator.Cell.Column*
+  commentId: Overload:Gridulator.Cell.Column
+  href: Gridulator.Cell.html#Gridulator_Cell_Column
+  name: Column
+  nameWithType: Cell.Column
+  fullName: Gridulator.Cell.Column
+- uid: Gridulator.Column
+  commentId: T:Gridulator.Column
+  parent: Gridulator
+  href: Gridulator.Column.html
+  name: Column
+  nameWithType: Column
+  fullName: Gridulator.Column
+- uid: Gridulator.Cell.Table*
+  commentId: Overload:Gridulator.Cell.Table
+  href: Gridulator.Cell.html#Gridulator_Cell_Table
+  name: Table
+  nameWithType: Cell.Table
+  fullName: Gridulator.Cell.Table
+- uid: Gridulator.GridTable
+  commentId: T:Gridulator.GridTable
+  parent: Gridulator
+  href: Gridulator.GridTable.html
+  name: GridTable
+  nameWithType: GridTable
+  fullName: Gridulator.GridTable
+- uid: Gridulator.Cell.Value*
+  commentId: Overload:Gridulator.Cell.Value
+  href: Gridulator.Cell.html#Gridulator_Cell_Value
+  name: Value
+  nameWithType: Cell.Value
+  fullName: Gridulator.Cell.Value
+- uid: Gridulator.Cell.OldValue*
+  commentId: Overload:Gridulator.Cell.OldValue
+  href: Gridulator.Cell.html#Gridulator_Cell_OldValue
+  name: OldValue
+  nameWithType: Cell.OldValue
+  fullName: Gridulator.Cell.OldValue
+- uid: Gridulator.Cell.IsEdited
+  commentId: P:Gridulator.Cell.IsEdited
+  href: Gridulator.Cell.html#Gridulator_Cell_IsEdited
+  name: IsEdited
+  nameWithType: Cell.IsEdited
+  fullName: Gridulator.Cell.IsEdited
+- uid: Gridulator.Cell.InitialValue*
+  commentId: Overload:Gridulator.Cell.InitialValue
+  href: Gridulator.Cell.html#Gridulator_Cell_InitialValue
+  name: InitialValue
+  nameWithType: Cell.InitialValue
+  fullName: Gridulator.Cell.InitialValue
+- uid: Gridulator.Cell.ClearEdited
+  commentId: M:Gridulator.Cell.ClearEdited
+  href: Gridulator.Cell.html#Gridulator_Cell_ClearEdited
+  name: ClearEdited()
+  nameWithType: Cell.ClearEdited()
+  fullName: Gridulator.Cell.ClearEdited()
+  spec.csharp:
+  - uid: Gridulator.Cell.ClearEdited
+    name: ClearEdited
+    href: Gridulator.Cell.html#Gridulator_Cell_ClearEdited
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Cell.ClearEdited
+    name: ClearEdited
+    href: Gridulator.Cell.html#Gridulator_Cell_ClearEdited
+  - name: (
+  - name: )
+- uid: Gridulator.Cell.IsEdited*
+  commentId: Overload:Gridulator.Cell.IsEdited
+  href: Gridulator.Cell.html#Gridulator_Cell_IsEdited
+  name: IsEdited
+  nameWithType: Cell.IsEdited
+  fullName: Gridulator.Cell.IsEdited
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Cell.ValidationErrors*
+  commentId: Overload:Gridulator.Cell.ValidationErrors
+  href: Gridulator.Cell.html#Gridulator_Cell_ValidationErrors
+  name: ValidationErrors
+  nameWithType: Cell.ValidationErrors
+  fullName: Gridulator.Cell.ValidationErrors
+- uid: System.Collections.Generic.IReadOnlyList{System.String}
+  commentId: T:System.Collections.Generic.IReadOnlyList{System.String}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<string>
+  nameWithType: IReadOnlyList<string>
+  fullName: System.Collections.Generic.IReadOnlyList<string>
+  nameWithType.vb: IReadOnlyList(Of String)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of String)
+  name.vb: IReadOnlyList(Of String)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.Cell.IsValid*
+  commentId: Overload:Gridulator.Cell.IsValid
+  href: Gridulator.Cell.html#Gridulator_Cell_IsValid
+  name: IsValid
+  nameWithType: Cell.IsValid
+  fullName: Gridulator.Cell.IsValid
+- uid: Gridulator.Cell.Field*
+  commentId: Overload:Gridulator.Cell.Field
+  href: Gridulator.Cell.html#Gridulator_Cell_Field
+  name: Field
+  nameWithType: Cell.Field
+  fullName: Gridulator.Cell.Field
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.ColumnDefinition.TopCalcFormatter
+  commentId: P:Gridulator.ColumnDefinition.TopCalcFormatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_TopCalcFormatter
+  name: TopCalcFormatter
+  nameWithType: ColumnDefinition.TopCalcFormatter
+  fullName: Gridulator.ColumnDefinition.TopCalcFormatter
+- uid: Gridulator.ColumnDefinition.BottomCalcFormatter
+  commentId: P:Gridulator.ColumnDefinition.BottomCalcFormatter
+  href: Gridulator.ColumnDefinition.html#Gridulator_ColumnDefinition_BottomCalcFormatter
+  name: BottomCalcFormatter
+  nameWithType: ColumnDefinition.BottomCalcFormatter
+  fullName: Gridulator.ColumnDefinition.BottomCalcFormatter
+- uid: Gridulator.Cell.Row
+  commentId: P:Gridulator.Cell.Row
+  href: Gridulator.Cell.html#Gridulator_Cell_Row
+  name: Row
+  nameWithType: Cell.Row
+  fullName: Gridulator.Cell.Row
+- uid: Gridulator.Row.Data
+  commentId: P:Gridulator.Row.Data
+  href: Gridulator.Row.html#Gridulator_Row_Data
+  name: Data
+  nameWithType: Row.Data
+  fullName: Gridulator.Row.Data
+- uid: Gridulator.Cell.CalcRow*
+  commentId: Overload:Gridulator.Cell.CalcRow
+  href: Gridulator.Cell.html#Gridulator_Cell_CalcRow
+  name: CalcRow
+  nameWithType: Cell.CalcRow
+  fullName: Gridulator.Cell.CalcRow
+- uid: Gridulator.CalcRow
+  commentId: T:Gridulator.CalcRow
+  parent: Gridulator
+  href: Gridulator.CalcRow.html
+  name: CalcRow
+  nameWithType: CalcRow
+  fullName: Gridulator.CalcRow
+- uid: Gridulator.Cell.SetValue*
+  commentId: Overload:Gridulator.Cell.SetValue
+  href: Gridulator.Cell.html#Gridulator_Cell_SetValue_System_Object_
+  name: SetValue
+  nameWithType: Cell.SetValue
+  fullName: Gridulator.Cell.SetValue
+- uid: Gridulator.Cell.RestoreOldValue*
+  commentId: Overload:Gridulator.Cell.RestoreOldValue
+  href: Gridulator.Cell.html#Gridulator_Cell_RestoreOldValue
+  name: RestoreOldValue
+  nameWithType: Cell.RestoreOldValue
+  fullName: Gridulator.Cell.RestoreOldValue
+- uid: Gridulator.Cell.ClearEdited*
+  commentId: Overload:Gridulator.Cell.ClearEdited
+  href: Gridulator.Cell.html#Gridulator_Cell_ClearEdited
+  name: ClearEdited
+  nameWithType: Cell.ClearEdited
+  fullName: Gridulator.Cell.ClearEdited
+- uid: Gridulator.Modules.ValidateModule.InvalidCells
+  commentId: P:Gridulator.Modules.ValidateModule.InvalidCells
+  href: Gridulator.Modules.ValidateModule.html#Gridulator_Modules_ValidateModule_InvalidCells
+  name: InvalidCells
+  nameWithType: ValidateModule.InvalidCells
+  fullName: Gridulator.Modules.ValidateModule.InvalidCells
+- uid: Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable{Gridulator.Cell})
+  commentId: M:Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable{Gridulator.Cell})
+  isExternal: true
+  href: Gridulator.Modules.ValidateModule.html#Gridulator_Modules_ValidateModule_ClearValidation_System_Collections_Generic_IEnumerable_Gridulator_Cell__
+  name: ClearValidation(IEnumerable<Cell>)
+  nameWithType: ValidateModule.ClearValidation(IEnumerable<Cell>)
+  fullName: Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable<Gridulator.Cell>)
+  nameWithType.vb: ValidateModule.ClearValidation(IEnumerable(Of Cell))
+  fullName.vb: Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable(Of Gridulator.Cell))
+  name.vb: ClearValidation(IEnumerable(Of Cell))
+  spec.csharp:
+  - uid: Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable{Gridulator.Cell})
+    name: ClearValidation
+    href: Gridulator.Modules.ValidateModule.html#Gridulator_Modules_ValidateModule_ClearValidation_System_Collections_Generic_IEnumerable_Gridulator_Cell__
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: <
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: '>'
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.ValidateModule.ClearValidation(System.Collections.Generic.IEnumerable{Gridulator.Cell})
+    name: ClearValidation
+    href: Gridulator.Modules.ValidateModule.html#Gridulator_Modules_ValidateModule_ClearValidation_System_Collections_Generic_IEnumerable_Gridulator_Cell__
+  - name: (
+  - uid: System.Collections.Generic.IEnumerable`1
+    name: IEnumerable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Cell
+    name: Cell
+    href: Gridulator.Cell.html
+  - name: )
+  - name: )
+- uid: Gridulator.Cell.ClearValidation*
+  commentId: Overload:Gridulator.Cell.ClearValidation
+  href: Gridulator.Cell.html#Gridulator_Cell_ClearValidation
+  name: ClearValidation
+  nameWithType: Cell.ClearValidation
+  fullName: Gridulator.Cell.ClearValidation
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: Gridulator.Cell.ToString*
+  commentId: Overload:Gridulator.Cell.ToString
+  href: Gridulator.Cell.html#Gridulator_Cell_ToString
+  name: ToString
+  nameWithType: Cell.ToString
+  fullName: Gridulator.Cell.ToString

@@ -1,0 +1,546 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.ExportRow
+  commentId: T:Gridulator.Modules.ExportRow
+  id: ExportRow
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.ExportRow.Cells
+  - Gridulator.Modules.ExportRow.Indent
+  - Gridulator.Modules.ExportRow.Kind
+  - Gridulator.Modules.ExportRow.Source
+  langs:
+  - csharp
+  - vb
+  name: ExportRow
+  nameWithType: ExportRow
+  fullName: Gridulator.Modules.ExportRow
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: One row of an export (Tabulator <code>ExportRow</code>).
+  example: []
+  syntax:
+    content: public sealed class ExportRow
+    content.vb: Public NotInheritable Class ExportRow
+  inheritance:
+  - System.Object
+  inheritedMembers:
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.ExportRow.Kind
+  commentId: P:Gridulator.Modules.ExportRow.Kind
+  id: Kind
+  parent: Gridulator.Modules.ExportRow
+  langs:
+  - csharp
+  - vb
+  name: Kind
+  nameWithType: ExportRow.Kind
+  fullName: Gridulator.Modules.ExportRow.Kind
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: The kind of row.
+  example: []
+  syntax:
+    content: public ExportRowKind Kind { get; }
+    parameters: []
+    return:
+      type: Gridulator.Modules.ExportRowKind
+    content.vb: Public ReadOnly Property Kind As ExportRowKind
+  overload: Gridulator.Modules.ExportRow.Kind*
+- uid: Gridulator.Modules.ExportRow.Cells
+  commentId: P:Gridulator.Modules.ExportRow.Cells
+  id: Cells
+  parent: Gridulator.Modules.ExportRow
+  langs:
+  - csharp
+  - vb
+  name: Cells
+  nameWithType: ExportRow.Cells
+  fullName: Gridulator.Modules.ExportRow.Cells
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    The cells, one slot per exported column. A slot is null where a cell to the left or above spans over it
+
+    (<xref href="Gridulator.Modules.ExportCell.ColumnSpan" data-throw-if-not-resolved="false"></xref>, <xref href="Gridulator.Modules.ExportCell.RowSpan" data-throw-if-not-resolved="false"></xref>), so slot <code>i</code> is always column <code>i</code>.
+  example: []
+  syntax:
+    content: public IReadOnlyList<ExportCell?> Cells { get; }
+    parameters: []
+    return:
+      type: System.Collections.Generic.IReadOnlyList{Gridulator.Modules.ExportCell}
+    content.vb: Public ReadOnly Property Cells As IReadOnlyList(Of ExportCell)
+  overload: Gridulator.Modules.ExportRow.Cells*
+- uid: Gridulator.Modules.ExportRow.Source
+  commentId: P:Gridulator.Modules.ExportRow.Source
+  id: Source
+  parent: Gridulator.Modules.ExportRow
+  langs:
+  - csharp
+  - vb
+  name: Source
+  nameWithType: ExportRow.Source
+  fullName: Gridulator.Modules.ExportRow.Source
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: 'The table row this row comes from: a <xref href="Gridulator.Row" data-throw-if-not-resolved="false"></xref>, <xref href="Gridulator.GroupRow" data-throw-if-not-resolved="false"></xref> or <xref href="Gridulator.CalcRow" data-throw-if-not-resolved="false"></xref>. Null for header rows.'
+  example: []
+  syntax:
+    content: public DisplayRow? Source { get; }
+    parameters: []
+    return:
+      type: Gridulator.DisplayRow
+    content.vb: Public ReadOnly Property Source As DisplayRow
+  overload: Gridulator.Modules.ExportRow.Source*
+- uid: Gridulator.Modules.ExportRow.Indent
+  commentId: P:Gridulator.Modules.ExportRow.Indent
+  id: Indent
+  parent: Gridulator.Modules.ExportRow
+  langs:
+  - csharp
+  - vb
+  name: Indent
+  nameWithType: ExportRow.Indent
+  fullName: Gridulator.Modules.ExportRow.Indent
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: 'Nesting depth: the group level for group rows, the tree level for data rows, otherwise 0.'
+  example: []
+  syntax:
+    content: public int Indent { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property Indent As Integer
+  overload: Gridulator.Modules.ExportRow.Indent*
+references:
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator.Modules.ExportRow.Kind*
+  commentId: Overload:Gridulator.Modules.ExportRow.Kind
+  href: Gridulator.Modules.ExportRow.html#Gridulator_Modules_ExportRow_Kind
+  name: Kind
+  nameWithType: ExportRow.Kind
+  fullName: Gridulator.Modules.ExportRow.Kind
+- uid: Gridulator.Modules.ExportRowKind
+  commentId: T:Gridulator.Modules.ExportRowKind
+  parent: Gridulator.Modules
+  href: Gridulator.Modules.ExportRowKind.html
+  name: ExportRowKind
+  nameWithType: ExportRowKind
+  fullName: Gridulator.Modules.ExportRowKind
+- uid: Gridulator.Modules.ExportCell.ColumnSpan
+  commentId: P:Gridulator.Modules.ExportCell.ColumnSpan
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_ColumnSpan
+  name: ColumnSpan
+  nameWithType: ExportCell.ColumnSpan
+  fullName: Gridulator.Modules.ExportCell.ColumnSpan
+- uid: Gridulator.Modules.ExportCell.RowSpan
+  commentId: P:Gridulator.Modules.ExportCell.RowSpan
+  href: Gridulator.Modules.ExportCell.html#Gridulator_Modules_ExportCell_RowSpan
+  name: RowSpan
+  nameWithType: ExportCell.RowSpan
+  fullName: Gridulator.Modules.ExportCell.RowSpan
+- uid: Gridulator.Modules.ExportRow.Cells*
+  commentId: Overload:Gridulator.Modules.ExportRow.Cells
+  href: Gridulator.Modules.ExportRow.html#Gridulator_Modules_ExportRow_Cells
+  name: Cells
+  nameWithType: ExportRow.Cells
+  fullName: Gridulator.Modules.ExportRow.Cells
+- uid: System.Collections.Generic.IReadOnlyList{Gridulator.Modules.ExportCell}
+  commentId: T:System.Collections.Generic.IReadOnlyList{Gridulator.Modules.ExportCell}
+  parent: System.Collections.Generic
+  definition: System.Collections.Generic.IReadOnlyList`1
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<ExportCell>
+  nameWithType: IReadOnlyList<ExportCell>
+  fullName: System.Collections.Generic.IReadOnlyList<Gridulator.Modules.ExportCell>
+  nameWithType.vb: IReadOnlyList(Of ExportCell)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of Gridulator.Modules.ExportCell)
+  name.vb: IReadOnlyList(Of ExportCell)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - uid: Gridulator.Modules.ExportCell
+    name: ExportCell
+    href: Gridulator.Modules.ExportCell.html
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Modules.ExportCell
+    name: ExportCell
+    href: Gridulator.Modules.ExportCell.html
+  - name: )
+- uid: System.Collections.Generic.IReadOnlyList`1
+  commentId: T:System.Collections.Generic.IReadOnlyList`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  name: IReadOnlyList<T>
+  nameWithType: IReadOnlyList<T>
+  fullName: System.Collections.Generic.IReadOnlyList<T>
+  nameWithType.vb: IReadOnlyList(Of T)
+  fullName.vb: System.Collections.Generic.IReadOnlyList(Of T)
+  name.vb: IReadOnlyList(Of T)
+  spec.csharp:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.Collections.Generic.IReadOnlyList`1
+    name: IReadOnlyList
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic.ireadonlylist-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System.Collections.Generic
+  commentId: N:System.Collections.Generic
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System.Collections.Generic
+  nameWithType: System.Collections.Generic
+  fullName: System.Collections.Generic
+  spec.csharp:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+  spec.vb:
+  - uid: System
+    name: System
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system
+  - name: .
+  - uid: System.Collections
+    name: Collections
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections
+  - name: .
+  - uid: System.Collections.Generic
+    name: Generic
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.collections.generic
+- uid: Gridulator.Row
+  commentId: T:Gridulator.Row
+  parent: Gridulator
+  href: Gridulator.Row.html
+  name: Row
+  nameWithType: Row
+  fullName: Gridulator.Row
+- uid: Gridulator.GroupRow
+  commentId: T:Gridulator.GroupRow
+  parent: Gridulator
+  href: Gridulator.GroupRow.html
+  name: GroupRow
+  nameWithType: GroupRow
+  fullName: Gridulator.GroupRow
+- uid: Gridulator.CalcRow
+  commentId: T:Gridulator.CalcRow
+  parent: Gridulator
+  href: Gridulator.CalcRow.html
+  name: CalcRow
+  nameWithType: CalcRow
+  fullName: Gridulator.CalcRow
+- uid: Gridulator.Modules.ExportRow.Source*
+  commentId: Overload:Gridulator.Modules.ExportRow.Source
+  href: Gridulator.Modules.ExportRow.html#Gridulator_Modules_ExportRow_Source
+  name: Source
+  nameWithType: ExportRow.Source
+  fullName: Gridulator.Modules.ExportRow.Source
+- uid: Gridulator.DisplayRow
+  commentId: T:Gridulator.DisplayRow
+  parent: Gridulator
+  href: Gridulator.DisplayRow.html
+  name: DisplayRow
+  nameWithType: DisplayRow
+  fullName: Gridulator.DisplayRow
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.Modules.ExportRow.Indent*
+  commentId: Overload:Gridulator.Modules.ExportRow.Indent
+  href: Gridulator.Modules.ExportRow.html#Gridulator_Modules_ExportRow_Indent
+  name: Indent
+  nameWithType: ExportRow.Indent
+  fullName: Gridulator.Modules.ExportRow.Indent
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer

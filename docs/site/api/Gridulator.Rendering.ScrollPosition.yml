@@ -1,0 +1,131 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering.ScrollPosition
+  commentId: T:Gridulator.Rendering.ScrollPosition
+  id: ScrollPosition
+  parent: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.ScrollPosition.Bottom
+  - Gridulator.Rendering.ScrollPosition.Center
+  - Gridulator.Rendering.ScrollPosition.Nearest
+  - Gridulator.Rendering.ScrollPosition.Top
+  langs:
+  - csharp
+  - vb
+  name: ScrollPosition
+  nameWithType: ScrollPosition
+  fullName: Gridulator.Rendering.ScrollPosition
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Where a row should end up when scrolled to (Tabulator <code>scrollToRowPosition</code>).
+  example: []
+  syntax:
+    content: public enum ScrollPosition
+    content.vb: Public Enum ScrollPosition
+- uid: Gridulator.Rendering.ScrollPosition.Nearest
+  commentId: F:Gridulator.Rendering.ScrollPosition.Nearest
+  id: Nearest
+  parent: Gridulator.Rendering.ScrollPosition
+  langs:
+  - csharp
+  - vb
+  name: Nearest
+  nameWithType: ScrollPosition.Nearest
+  fullName: Gridulator.Rendering.ScrollPosition.Nearest
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Only scroll if needed, minimally.
+  example: []
+  syntax:
+    content: Nearest = 0
+    return:
+      type: Gridulator.Rendering.ScrollPosition
+- uid: Gridulator.Rendering.ScrollPosition.Top
+  commentId: F:Gridulator.Rendering.ScrollPosition.Top
+  id: Top
+  parent: Gridulator.Rendering.ScrollPosition
+  langs:
+  - csharp
+  - vb
+  name: Top
+  nameWithType: ScrollPosition.Top
+  fullName: Gridulator.Rendering.ScrollPosition.Top
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Row at the top.
+  example: []
+  syntax:
+    content: Top = 1
+    return:
+      type: Gridulator.Rendering.ScrollPosition
+- uid: Gridulator.Rendering.ScrollPosition.Center
+  commentId: F:Gridulator.Rendering.ScrollPosition.Center
+  id: Center
+  parent: Gridulator.Rendering.ScrollPosition
+  langs:
+  - csharp
+  - vb
+  name: Center
+  nameWithType: ScrollPosition.Center
+  fullName: Gridulator.Rendering.ScrollPosition.Center
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Row in the middle.
+  example: []
+  syntax:
+    content: Center = 2
+    return:
+      type: Gridulator.Rendering.ScrollPosition
+- uid: Gridulator.Rendering.ScrollPosition.Bottom
+  commentId: F:Gridulator.Rendering.ScrollPosition.Bottom
+  id: Bottom
+  parent: Gridulator.Rendering.ScrollPosition
+  langs:
+  - csharp
+  - vb
+  name: Bottom
+  nameWithType: ScrollPosition.Bottom
+  fullName: Gridulator.Rendering.ScrollPosition.Bottom
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Row at the bottom.
+  example: []
+  syntax:
+    content: Bottom = 3
+    return:
+      type: Gridulator.Rendering.ScrollPosition
+references:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: Gridulator.Rendering.ScrollPosition
+  commentId: T:Gridulator.Rendering.ScrollPosition
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.ScrollPosition.html
+  name: ScrollPosition
+  nameWithType: ScrollPosition
+  fullName: Gridulator.Rendering.ScrollPosition

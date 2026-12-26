@@ -1,0 +1,1040 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Rendering.GridColor
+  commentId: T:Gridulator.Rendering.GridColor
+  id: GridColor
+  parent: Gridulator.Rendering
+  children:
+  - Gridulator.Rendering.GridColor.#ctor(System.Byte,System.Byte,System.Byte,System.Byte)
+  - Gridulator.Rendering.GridColor.A
+  - Gridulator.Rendering.GridColor.B
+  - Gridulator.Rendering.GridColor.Equals(Gridulator.Rendering.GridColor)
+  - Gridulator.Rendering.GridColor.Equals(System.Object)
+  - Gridulator.Rendering.GridColor.FromRgb(System.Byte,System.Byte,System.Byte)
+  - Gridulator.Rendering.GridColor.G
+  - Gridulator.Rendering.GridColor.GetHashCode
+  - Gridulator.Rendering.GridColor.IsTransparent
+  - Gridulator.Rendering.GridColor.op_Equality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  - Gridulator.Rendering.GridColor.op_Inequality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  - Gridulator.Rendering.GridColor.Parse(System.String)
+  - Gridulator.Rendering.GridColor.R
+  - Gridulator.Rendering.GridColor.ToString
+  - Gridulator.Rendering.GridColor.Transparent
+  - Gridulator.Rendering.GridColor.TryParse(System.String,Gridulator.Rendering.GridColor@)
+  - Gridulator.Rendering.GridColor.WithAlpha(System.Byte)
+  langs:
+  - csharp
+  - vb
+  name: GridColor
+  nameWithType: GridColor
+  fullName: Gridulator.Rendering.GridColor
+  type: Struct
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: A platform-neutral ARGB color.
+  example: []
+  syntax:
+    content: 'public readonly struct GridColor : IEquatable<GridColor>'
+    content.vb: Public Structure GridColor Implements IEquatable(Of GridColor)
+  implements:
+  - System.IEquatable{Gridulator.Rendering.GridColor}
+  inheritedMembers:
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+- uid: Gridulator.Rendering.GridColor.#ctor(System.Byte,System.Byte,System.Byte,System.Byte)
+  commentId: M:Gridulator.Rendering.GridColor.#ctor(System.Byte,System.Byte,System.Byte,System.Byte)
+  id: '#ctor(System.Byte,System.Byte,System.Byte,System.Byte)'
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: GridColor(byte, byte, byte, byte)
+  nameWithType: GridColor.GridColor(byte, byte, byte, byte)
+  fullName: Gridulator.Rendering.GridColor.GridColor(byte, byte, byte, byte)
+  type: Constructor
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Creates a color.
+  example: []
+  syntax:
+    content: public GridColor(byte a, byte r, byte g, byte b)
+    parameters:
+    - id: a
+      type: System.Byte
+    - id: r
+      type: System.Byte
+    - id: g
+      type: System.Byte
+    - id: b
+      type: System.Byte
+    content.vb: Public Sub New(a As Byte, r As Byte, g As Byte, b As Byte)
+  overload: Gridulator.Rendering.GridColor.#ctor*
+  nameWithType.vb: GridColor.New(Byte, Byte, Byte, Byte)
+  fullName.vb: Gridulator.Rendering.GridColor.New(Byte, Byte, Byte, Byte)
+  name.vb: New(Byte, Byte, Byte, Byte)
+- uid: Gridulator.Rendering.GridColor.A
+  commentId: P:Gridulator.Rendering.GridColor.A
+  id: A
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: A
+  nameWithType: GridColor.A
+  fullName: Gridulator.Rendering.GridColor.A
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Alpha.
+  example: []
+  syntax:
+    content: public byte A { get; }
+    parameters: []
+    return:
+      type: System.Byte
+    content.vb: Public ReadOnly Property A As Byte
+  overload: Gridulator.Rendering.GridColor.A*
+- uid: Gridulator.Rendering.GridColor.R
+  commentId: P:Gridulator.Rendering.GridColor.R
+  id: R
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: R
+  nameWithType: GridColor.R
+  fullName: Gridulator.Rendering.GridColor.R
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Red.
+  example: []
+  syntax:
+    content: public byte R { get; }
+    parameters: []
+    return:
+      type: System.Byte
+    content.vb: Public ReadOnly Property R As Byte
+  overload: Gridulator.Rendering.GridColor.R*
+- uid: Gridulator.Rendering.GridColor.G
+  commentId: P:Gridulator.Rendering.GridColor.G
+  id: G
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: G
+  nameWithType: GridColor.G
+  fullName: Gridulator.Rendering.GridColor.G
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Green.
+  example: []
+  syntax:
+    content: public byte G { get; }
+    parameters: []
+    return:
+      type: System.Byte
+    content.vb: Public ReadOnly Property G As Byte
+  overload: Gridulator.Rendering.GridColor.G*
+- uid: Gridulator.Rendering.GridColor.B
+  commentId: P:Gridulator.Rendering.GridColor.B
+  id: B
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: B
+  nameWithType: GridColor.B
+  fullName: Gridulator.Rendering.GridColor.B
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Blue.
+  example: []
+  syntax:
+    content: public byte B { get; }
+    parameters: []
+    return:
+      type: System.Byte
+    content.vb: Public ReadOnly Property B As Byte
+  overload: Gridulator.Rendering.GridColor.B*
+- uid: Gridulator.Rendering.GridColor.Transparent
+  commentId: P:Gridulator.Rendering.GridColor.Transparent
+  id: Transparent
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: Transparent
+  nameWithType: GridColor.Transparent
+  fullName: Gridulator.Rendering.GridColor.Transparent
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Transparent.
+  example: []
+  syntax:
+    content: public static GridColor Transparent { get; }
+    parameters: []
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Shared ReadOnly Property Transparent As GridColor
+  overload: Gridulator.Rendering.GridColor.Transparent*
+- uid: Gridulator.Rendering.GridColor.IsTransparent
+  commentId: P:Gridulator.Rendering.GridColor.IsTransparent
+  id: IsTransparent
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: IsTransparent
+  nameWithType: GridColor.IsTransparent
+  fullName: Gridulator.Rendering.GridColor.IsTransparent
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: True when fully transparent.
+  example: []
+  syntax:
+    content: public bool IsTransparent { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property IsTransparent As Boolean
+  overload: Gridulator.Rendering.GridColor.IsTransparent*
+- uid: Gridulator.Rendering.GridColor.FromRgb(System.Byte,System.Byte,System.Byte)
+  commentId: M:Gridulator.Rendering.GridColor.FromRgb(System.Byte,System.Byte,System.Byte)
+  id: FromRgb(System.Byte,System.Byte,System.Byte)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: FromRgb(byte, byte, byte)
+  nameWithType: GridColor.FromRgb(byte, byte, byte)
+  fullName: Gridulator.Rendering.GridColor.FromRgb(byte, byte, byte)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Opaque color from RGB.
+  example: []
+  syntax:
+    content: public static GridColor FromRgb(byte r, byte g, byte b)
+    parameters:
+    - id: r
+      type: System.Byte
+    - id: g
+      type: System.Byte
+    - id: b
+      type: System.Byte
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Shared Function FromRgb(r As Byte, g As Byte, b As Byte) As GridColor
+  overload: Gridulator.Rendering.GridColor.FromRgb*
+  nameWithType.vb: GridColor.FromRgb(Byte, Byte, Byte)
+  fullName.vb: Gridulator.Rendering.GridColor.FromRgb(Byte, Byte, Byte)
+  name.vb: FromRgb(Byte, Byte, Byte)
+- uid: Gridulator.Rendering.GridColor.WithAlpha(System.Byte)
+  commentId: M:Gridulator.Rendering.GridColor.WithAlpha(System.Byte)
+  id: WithAlpha(System.Byte)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: WithAlpha(byte)
+  nameWithType: GridColor.WithAlpha(byte)
+  fullName: Gridulator.Rendering.GridColor.WithAlpha(byte)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Same color with a new alpha.
+  example: []
+  syntax:
+    content: public GridColor WithAlpha(byte a)
+    parameters:
+    - id: a
+      type: System.Byte
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Function WithAlpha(a As Byte) As GridColor
+  overload: Gridulator.Rendering.GridColor.WithAlpha*
+  nameWithType.vb: GridColor.WithAlpha(Byte)
+  fullName.vb: Gridulator.Rendering.GridColor.WithAlpha(Byte)
+  name.vb: WithAlpha(Byte)
+- uid: Gridulator.Rendering.GridColor.Parse(System.String)
+  commentId: M:Gridulator.Rendering.GridColor.Parse(System.String)
+  id: Parse(System.String)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: Parse(string)
+  nameWithType: GridColor.Parse(string)
+  fullName: Gridulator.Rendering.GridColor.Parse(string)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Parses "#rgb", "#rrggbb", "#aarrggbb", "rgb(r,g,b)" or a few CSS color names.
+  example: []
+  syntax:
+    content: public static GridColor Parse(string text)
+    parameters:
+    - id: text
+      type: System.String
+    return:
+      type: Gridulator.Rendering.GridColor
+    content.vb: Public Shared Function Parse(text As String) As GridColor
+  overload: Gridulator.Rendering.GridColor.Parse*
+  nameWithType.vb: GridColor.Parse(String)
+  fullName.vb: Gridulator.Rendering.GridColor.Parse(String)
+  name.vb: Parse(String)
+- uid: Gridulator.Rendering.GridColor.TryParse(System.String,Gridulator.Rendering.GridColor@)
+  commentId: M:Gridulator.Rendering.GridColor.TryParse(System.String,Gridulator.Rendering.GridColor@)
+  id: TryParse(System.String,Gridulator.Rendering.GridColor@)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: TryParse(string?, out GridColor)
+  nameWithType: GridColor.TryParse(string?, out GridColor)
+  fullName: Gridulator.Rendering.GridColor.TryParse(string?, out Gridulator.Rendering.GridColor)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Tries to parse a color; see <xref href="Gridulator.Rendering.GridColor.Parse(System.String)" data-throw-if-not-resolved="false"></xref>.
+  example: []
+  syntax:
+    content: public static bool TryParse(string? text, out GridColor color)
+    parameters:
+    - id: text
+      type: System.String
+    - id: color
+      type: Gridulator.Rendering.GridColor
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Function TryParse(text As String, color As GridColor) As Boolean
+  overload: Gridulator.Rendering.GridColor.TryParse*
+  nameWithType.vb: GridColor.TryParse(String, GridColor)
+  fullName.vb: Gridulator.Rendering.GridColor.TryParse(String, Gridulator.Rendering.GridColor)
+  name.vb: TryParse(String, GridColor)
+- uid: Gridulator.Rendering.GridColor.Equals(Gridulator.Rendering.GridColor)
+  commentId: M:Gridulator.Rendering.GridColor.Equals(Gridulator.Rendering.GridColor)
+  id: Equals(Gridulator.Rendering.GridColor)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: Equals(GridColor)
+  nameWithType: GridColor.Equals(GridColor)
+  fullName: Gridulator.Rendering.GridColor.Equals(Gridulator.Rendering.GridColor)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public bool Equals(GridColor other)
+    parameters:
+    - id: other
+      type: Gridulator.Rendering.GridColor
+    return:
+      type: System.Boolean
+    content.vb: Public Function Equals(other As GridColor) As Boolean
+  overload: Gridulator.Rendering.GridColor.Equals*
+  implements:
+  - System.IEquatable{Gridulator.Rendering.GridColor}.Equals(Gridulator.Rendering.GridColor)
+- uid: Gridulator.Rendering.GridColor.Equals(System.Object)
+  commentId: M:Gridulator.Rendering.GridColor.Equals(System.Object)
+  id: Equals(System.Object)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: Equals(object?)
+  nameWithType: GridColor.Equals(object?)
+  fullName: Gridulator.Rendering.GridColor.Equals(object?)
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public override bool Equals(object? obj)
+    parameters:
+    - id: obj
+      type: System.Object
+    return:
+      type: System.Boolean
+    content.vb: Public Overrides Function Equals(obj As Object) As Boolean
+  overridden: System.ValueType.Equals(System.Object)
+  overload: Gridulator.Rendering.GridColor.Equals*
+  nameWithType.vb: GridColor.Equals(Object)
+  fullName.vb: Gridulator.Rendering.GridColor.Equals(Object)
+  name.vb: Equals(Object)
+- uid: Gridulator.Rendering.GridColor.GetHashCode
+  commentId: M:Gridulator.Rendering.GridColor.GetHashCode
+  id: GetHashCode
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: GetHashCode()
+  nameWithType: GridColor.GetHashCode()
+  fullName: Gridulator.Rendering.GridColor.GetHashCode()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public override int GetHashCode()
+    return:
+      type: System.Int32
+    content.vb: Public Overrides Function GetHashCode() As Integer
+  overridden: System.ValueType.GetHashCode
+  overload: Gridulator.Rendering.GridColor.GetHashCode*
+- uid: Gridulator.Rendering.GridColor.ToString
+  commentId: M:Gridulator.Rendering.GridColor.ToString
+  id: ToString
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: ToString()
+  nameWithType: GridColor.ToString()
+  fullName: Gridulator.Rendering.GridColor.ToString()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  example: []
+  syntax:
+    content: public override string ToString()
+    return:
+      type: System.String
+    content.vb: Public Overrides Function ToString() As String
+  overridden: System.ValueType.ToString
+  overload: Gridulator.Rendering.GridColor.ToString*
+- uid: Gridulator.Rendering.GridColor.op_Equality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  commentId: M:Gridulator.Rendering.GridColor.op_Equality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  id: op_Equality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: operator ==(GridColor, GridColor)
+  nameWithType: GridColor.operator ==(GridColor, GridColor)
+  fullName: Gridulator.Rendering.GridColor.operator ==(Gridulator.Rendering.GridColor, Gridulator.Rendering.GridColor)
+  type: Operator
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Equality.
+  example: []
+  syntax:
+    content: public static bool operator ==(GridColor left, GridColor right)
+    parameters:
+    - id: left
+      type: Gridulator.Rendering.GridColor
+    - id: right
+      type: Gridulator.Rendering.GridColor
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Operator =(left As GridColor, right As GridColor) As Boolean
+  overload: Gridulator.Rendering.GridColor.op_Equality*
+  nameWithType.vb: GridColor.=(GridColor, GridColor)
+  fullName.vb: Gridulator.Rendering.GridColor.=(Gridulator.Rendering.GridColor, Gridulator.Rendering.GridColor)
+  name.vb: =(GridColor, GridColor)
+- uid: Gridulator.Rendering.GridColor.op_Inequality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  commentId: M:Gridulator.Rendering.GridColor.op_Inequality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  id: op_Inequality(Gridulator.Rendering.GridColor,Gridulator.Rendering.GridColor)
+  parent: Gridulator.Rendering.GridColor
+  langs:
+  - csharp
+  - vb
+  name: operator !=(GridColor, GridColor)
+  nameWithType: GridColor.operator !=(GridColor, GridColor)
+  fullName: Gridulator.Rendering.GridColor.operator !=(Gridulator.Rendering.GridColor, Gridulator.Rendering.GridColor)
+  type: Operator
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Rendering
+  summary: Inequality.
+  example: []
+  syntax:
+    content: public static bool operator !=(GridColor left, GridColor right)
+    parameters:
+    - id: left
+      type: Gridulator.Rendering.GridColor
+    - id: right
+      type: Gridulator.Rendering.GridColor
+    return:
+      type: System.Boolean
+    content.vb: Public Shared Operator <>(left As GridColor, right As GridColor) As Boolean
+  overload: Gridulator.Rendering.GridColor.op_Inequality*
+  nameWithType.vb: GridColor.<>(GridColor, GridColor)
+  fullName.vb: Gridulator.Rendering.GridColor.<>(Gridulator.Rendering.GridColor, Gridulator.Rendering.GridColor)
+  name.vb: <>(GridColor, GridColor)
+references:
+- uid: Gridulator.Rendering
+  commentId: N:Gridulator.Rendering
+  name: Gridulator.Rendering
+  nameWithType: Gridulator.Rendering
+  fullName: Gridulator.Rendering
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Rendering
+    name: Rendering
+- uid: System.IEquatable{Gridulator.Rendering.GridColor}
+  commentId: T:System.IEquatable{Gridulator.Rendering.GridColor}
+  parent: System
+  definition: System.IEquatable`1
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<GridColor>
+  nameWithType: IEquatable<GridColor>
+  fullName: System.IEquatable<Gridulator.Rendering.GridColor>
+  nameWithType.vb: IEquatable(Of GridColor)
+  fullName.vb: System.IEquatable(Of Gridulator.Rendering.GridColor)
+  name.vb: IEquatable(Of GridColor)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    href: Gridulator.Rendering.GridColor.html
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    href: Gridulator.Rendering.GridColor.html
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.IEquatable`1
+  commentId: T:System.IEquatable`1
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  name: IEquatable<T>
+  nameWithType: IEquatable<T>
+  fullName: System.IEquatable<T>
+  nameWithType.vb: IEquatable(Of T)
+  fullName.vb: System.IEquatable(Of T)
+  name.vb: IEquatable(Of T)
+  spec.csharp:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: <
+  - name: T
+  - name: '>'
+  spec.vb:
+  - uid: System.IEquatable`1
+    name: IEquatable
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1
+  - name: (
+  - name: Of
+  - name: " "
+  - name: T
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.Rendering.GridColor.#ctor*
+  commentId: Overload:Gridulator.Rendering.GridColor.#ctor
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor__ctor_System_Byte_System_Byte_System_Byte_System_Byte_
+  name: GridColor
+  nameWithType: GridColor.GridColor
+  fullName: Gridulator.Rendering.GridColor.GridColor
+  nameWithType.vb: GridColor.New
+  fullName.vb: Gridulator.Rendering.GridColor.New
+  name.vb: New
+- uid: System.Byte
+  commentId: T:System.Byte
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.byte
+  name: byte
+  nameWithType: byte
+  fullName: byte
+  nameWithType.vb: Byte
+  fullName.vb: Byte
+  name.vb: Byte
+- uid: Gridulator.Rendering.GridColor.A*
+  commentId: Overload:Gridulator.Rendering.GridColor.A
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_A
+  name: A
+  nameWithType: GridColor.A
+  fullName: Gridulator.Rendering.GridColor.A
+- uid: Gridulator.Rendering.GridColor.R*
+  commentId: Overload:Gridulator.Rendering.GridColor.R
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_R
+  name: R
+  nameWithType: GridColor.R
+  fullName: Gridulator.Rendering.GridColor.R
+- uid: Gridulator.Rendering.GridColor.G*
+  commentId: Overload:Gridulator.Rendering.GridColor.G
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_G
+  name: G
+  nameWithType: GridColor.G
+  fullName: Gridulator.Rendering.GridColor.G
+- uid: Gridulator.Rendering.GridColor.B*
+  commentId: Overload:Gridulator.Rendering.GridColor.B
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_B
+  name: B
+  nameWithType: GridColor.B
+  fullName: Gridulator.Rendering.GridColor.B
+- uid: Gridulator.Rendering.GridColor.Transparent*
+  commentId: Overload:Gridulator.Rendering.GridColor.Transparent
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_Transparent
+  name: Transparent
+  nameWithType: GridColor.Transparent
+  fullName: Gridulator.Rendering.GridColor.Transparent
+- uid: Gridulator.Rendering.GridColor
+  commentId: T:Gridulator.Rendering.GridColor
+  parent: Gridulator.Rendering
+  href: Gridulator.Rendering.GridColor.html
+  name: GridColor
+  nameWithType: GridColor
+  fullName: Gridulator.Rendering.GridColor
+- uid: Gridulator.Rendering.GridColor.IsTransparent*
+  commentId: Overload:Gridulator.Rendering.GridColor.IsTransparent
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_IsTransparent
+  name: IsTransparent
+  nameWithType: GridColor.IsTransparent
+  fullName: Gridulator.Rendering.GridColor.IsTransparent
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Rendering.GridColor.FromRgb*
+  commentId: Overload:Gridulator.Rendering.GridColor.FromRgb
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_FromRgb_System_Byte_System_Byte_System_Byte_
+  name: FromRgb
+  nameWithType: GridColor.FromRgb
+  fullName: Gridulator.Rendering.GridColor.FromRgb
+- uid: Gridulator.Rendering.GridColor.WithAlpha*
+  commentId: Overload:Gridulator.Rendering.GridColor.WithAlpha
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_WithAlpha_System_Byte_
+  name: WithAlpha
+  nameWithType: GridColor.WithAlpha
+  fullName: Gridulator.Rendering.GridColor.WithAlpha
+- uid: Gridulator.Rendering.GridColor.Parse*
+  commentId: Overload:Gridulator.Rendering.GridColor.Parse
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_Parse_System_String_
+  name: Parse
+  nameWithType: GridColor.Parse
+  fullName: Gridulator.Rendering.GridColor.Parse
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Rendering.GridColor.Parse(System.String)
+  commentId: M:Gridulator.Rendering.GridColor.Parse(System.String)
+  isExternal: true
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_Parse_System_String_
+  name: Parse(string)
+  nameWithType: GridColor.Parse(string)
+  fullName: Gridulator.Rendering.GridColor.Parse(string)
+  nameWithType.vb: GridColor.Parse(String)
+  fullName.vb: Gridulator.Rendering.GridColor.Parse(String)
+  name.vb: Parse(String)
+  spec.csharp:
+  - uid: Gridulator.Rendering.GridColor.Parse(System.String)
+    name: Parse
+    href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_Parse_System_String_
+  - name: (
+  - uid: System.String
+    name: string
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Rendering.GridColor.Parse(System.String)
+    name: Parse
+    href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_Parse_System_String_
+  - name: (
+  - uid: System.String
+    name: String
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.string
+  - name: )
+- uid: Gridulator.Rendering.GridColor.TryParse*
+  commentId: Overload:Gridulator.Rendering.GridColor.TryParse
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_TryParse_System_String_Gridulator_Rendering_GridColor__
+  name: TryParse
+  nameWithType: GridColor.TryParse
+  fullName: Gridulator.Rendering.GridColor.TryParse
+- uid: Gridulator.Rendering.GridColor.Equals*
+  commentId: Overload:Gridulator.Rendering.GridColor.Equals
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_Equals_Gridulator_Rendering_GridColor_
+  name: Equals
+  nameWithType: GridColor.Equals
+  fullName: Gridulator.Rendering.GridColor.Equals
+- uid: System.IEquatable{Gridulator.Rendering.GridColor}.Equals(Gridulator.Rendering.GridColor)
+  commentId: M:System.IEquatable{Gridulator.Rendering.GridColor}.Equals(Gridulator.Rendering.GridColor)
+  parent: System.IEquatable{Gridulator.Rendering.GridColor}
+  definition: System.IEquatable`1.Equals(`0)
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(GridColor)
+  nameWithType: IEquatable<GridColor>.Equals(GridColor)
+  fullName: System.IEquatable<Gridulator.Rendering.GridColor>.Equals(Gridulator.Rendering.GridColor)
+  nameWithType.vb: IEquatable(Of GridColor).Equals(GridColor)
+  fullName.vb: System.IEquatable(Of Gridulator.Rendering.GridColor).Equals(Gridulator.Rendering.GridColor)
+  spec.csharp:
+  - uid: System.IEquatable{Gridulator.Rendering.GridColor}.Equals(Gridulator.Rendering.GridColor)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    href: Gridulator.Rendering.GridColor.html
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable{Gridulator.Rendering.GridColor}.Equals(Gridulator.Rendering.GridColor)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - uid: Gridulator.Rendering.GridColor
+    name: GridColor
+    href: Gridulator.Rendering.GridColor.html
+  - name: )
+- uid: System.IEquatable`1.Equals(`0)
+  commentId: M:System.IEquatable`1.Equals(`0)
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  name: Equals(T)
+  nameWithType: IEquatable<T>.Equals(T)
+  fullName: System.IEquatable<T>.Equals(T)
+  nameWithType.vb: IEquatable(Of T).Equals(T)
+  fullName.vb: System.IEquatable(Of T).Equals(T)
+  spec.csharp:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+  spec.vb:
+  - uid: System.IEquatable`1.Equals(`0)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.iequatable-1.equals
+  - name: (
+  - name: T
+  - name: )
+- uid: System.ValueType.Equals(System.Object)
+  commentId: M:System.ValueType.Equals(System.Object)
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  name: Equals(object)
+  nameWithType: ValueType.Equals(object)
+  fullName: System.ValueType.Equals(object)
+  nameWithType.vb: ValueType.Equals(Object)
+  fullName.vb: System.ValueType.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.equals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.ValueType
+  commentId: T:System.ValueType
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype
+  name: ValueType
+  nameWithType: ValueType
+  fullName: System.ValueType
+- uid: System.ValueType.GetHashCode
+  commentId: M:System.ValueType.GetHashCode
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  name: GetHashCode()
+  nameWithType: ValueType.GetHashCode()
+  fullName: System.ValueType.GetHashCode()
+  spec.csharp:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.gethashcode
+  - name: (
+  - name: )
+- uid: Gridulator.Rendering.GridColor.GetHashCode*
+  commentId: Overload:Gridulator.Rendering.GridColor.GetHashCode
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_GetHashCode
+  name: GetHashCode
+  nameWithType: GridColor.GetHashCode
+  fullName: Gridulator.Rendering.GridColor.GetHashCode
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: System.ValueType.ToString
+  commentId: M:System.ValueType.ToString
+  parent: System.ValueType
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  name: ToString()
+  nameWithType: ValueType.ToString()
+  fullName: System.ValueType.ToString()
+  spec.csharp:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.ValueType.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.valuetype.tostring
+  - name: (
+  - name: )
+- uid: Gridulator.Rendering.GridColor.ToString*
+  commentId: Overload:Gridulator.Rendering.GridColor.ToString
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_ToString
+  name: ToString
+  nameWithType: GridColor.ToString
+  fullName: Gridulator.Rendering.GridColor.ToString
+- uid: Gridulator.Rendering.GridColor.op_Equality*
+  commentId: Overload:Gridulator.Rendering.GridColor.op_Equality
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_op_Equality_Gridulator_Rendering_GridColor_Gridulator_Rendering_GridColor_
+  name: operator ==
+  nameWithType: GridColor.operator ==
+  fullName: Gridulator.Rendering.GridColor.operator ==
+  nameWithType.vb: GridColor.=
+  fullName.vb: Gridulator.Rendering.GridColor.=
+  name.vb: =
+  spec.csharp:
+  - name: operator
+  - name: " "
+  - uid: Gridulator.Rendering.GridColor.op_Equality*
+    name: ==
+    href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_op_Equality_Gridulator_Rendering_GridColor_Gridulator_Rendering_GridColor_
+- uid: Gridulator.Rendering.GridColor.op_Inequality*
+  commentId: Overload:Gridulator.Rendering.GridColor.op_Inequality
+  href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_op_Inequality_Gridulator_Rendering_GridColor_Gridulator_Rendering_GridColor_
+  name: operator !=
+  nameWithType: GridColor.operator !=
+  fullName: Gridulator.Rendering.GridColor.operator !=
+  nameWithType.vb: GridColor.<>
+  fullName.vb: Gridulator.Rendering.GridColor.<>
+  name.vb: <>
+  spec.csharp:
+  - name: operator
+  - name: " "
+  - uid: Gridulator.Rendering.GridColor.op_Inequality*
+    name: '!='
+    href: Gridulator.Rendering.GridColor.html#Gridulator_Rendering_GridColor_op_Inequality_Gridulator_Rendering_GridColor_Gridulator_Rendering_GridColor_

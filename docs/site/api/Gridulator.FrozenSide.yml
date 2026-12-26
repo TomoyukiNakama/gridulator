@@ -1,0 +1,98 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.FrozenSide
+  commentId: T:Gridulator.FrozenSide
+  id: FrozenSide
+  parent: Gridulator
+  children:
+  - Gridulator.FrozenSide.Left
+  - Gridulator.FrozenSide.None
+  - Gridulator.FrozenSide.Right
+  langs:
+  - csharp
+  - vb
+  name: FrozenSide
+  nameWithType: FrozenSide
+  fullName: Gridulator.FrozenSide
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Frozen side of a column.
+  example: []
+  syntax:
+    content: public enum FrozenSide
+    content.vb: Public Enum FrozenSide
+- uid: Gridulator.FrozenSide.None
+  commentId: F:Gridulator.FrozenSide.None
+  id: None
+  parent: Gridulator.FrozenSide
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: FrozenSide.None
+  fullName: Gridulator.FrozenSide.None
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Not frozen.
+  example: []
+  syntax:
+    content: None = 0
+    return:
+      type: Gridulator.FrozenSide
+- uid: Gridulator.FrozenSide.Left
+  commentId: F:Gridulator.FrozenSide.Left
+  id: Left
+  parent: Gridulator.FrozenSide
+  langs:
+  - csharp
+  - vb
+  name: Left
+  nameWithType: FrozenSide.Left
+  fullName: Gridulator.FrozenSide.Left
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Frozen to the left edge.
+  example: []
+  syntax:
+    content: Left = 1
+    return:
+      type: Gridulator.FrozenSide
+- uid: Gridulator.FrozenSide.Right
+  commentId: F:Gridulator.FrozenSide.Right
+  id: Right
+  parent: Gridulator.FrozenSide
+  langs:
+  - csharp
+  - vb
+  name: Right
+  nameWithType: FrozenSide.Right
+  fullName: Gridulator.FrozenSide.Right
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Frozen to the right edge.
+  example: []
+  syntax:
+    content: Right = 2
+    return:
+      type: Gridulator.FrozenSide
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.FrozenSide
+  commentId: T:Gridulator.FrozenSide
+  parent: Gridulator
+  href: Gridulator.FrozenSide.html
+  name: FrozenSide
+  nameWithType: FrozenSide
+  fullName: Gridulator.FrozenSide

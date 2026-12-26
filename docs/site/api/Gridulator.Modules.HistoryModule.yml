@@ -1,0 +1,676 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.Modules.HistoryModule
+  commentId: T:Gridulator.Modules.HistoryModule
+  id: HistoryModule
+  parent: Gridulator.Modules
+  children:
+  - Gridulator.Modules.HistoryModule.CanRedo
+  - Gridulator.Modules.HistoryModule.CanUndo
+  - Gridulator.Modules.HistoryModule.Changed
+  - Gridulator.Modules.HistoryModule.Clear
+  - Gridulator.Modules.HistoryModule.Name
+  - Gridulator.Modules.HistoryModule.Redo
+  - Gridulator.Modules.HistoryModule.RedoSize
+  - Gridulator.Modules.HistoryModule.Undo
+  - Gridulator.Modules.HistoryModule.UndoSize
+  langs:
+  - csharp
+  - vb
+  name: HistoryModule
+  nameWithType: HistoryModule
+  fullName: Gridulator.Modules.HistoryModule
+  type: Class
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Undo/redo (Tabulator "history" module).
+  example: []
+  syntax:
+    content: 'public sealed class HistoryModule : GridModule'
+    content.vb: Public NotInheritable Class HistoryModule Inherits GridModule
+  inheritance:
+  - System.Object
+  - Gridulator.GridModule
+  inheritedMembers:
+  - Gridulator.GridModule.InitOrder
+  - System.Object.Equals(System.Object)
+  - System.Object.Equals(System.Object,System.Object)
+  - System.Object.GetHashCode
+  - System.Object.GetType
+  - System.Object.ReferenceEquals(System.Object,System.Object)
+  - System.Object.ToString
+- uid: Gridulator.Modules.HistoryModule.Name
+  commentId: P:Gridulator.Modules.HistoryModule.Name
+  id: Name
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: Name
+  nameWithType: HistoryModule.Name
+  fullName: Gridulator.Modules.HistoryModule.Name
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Upstream module name, e.g. "sort".
+  example: []
+  syntax:
+    content: public override string Name { get; }
+    parameters: []
+    return:
+      type: System.String
+    content.vb: Public Overrides ReadOnly Property Name As String
+  overridden: Gridulator.GridModule.Name
+  overload: Gridulator.Modules.HistoryModule.Name*
+- uid: Gridulator.Modules.HistoryModule.Changed
+  commentId: E:Gridulator.Modules.HistoryModule.Changed
+  id: Changed
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: Changed
+  nameWithType: HistoryModule.Changed
+  fullName: Gridulator.Modules.HistoryModule.Changed
+  type: Event
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: >-
+    Raised whenever the history changes: after an action is recorded, after <xref href="Gridulator.Modules.HistoryModule.Undo" data-throw-if-not-resolved="false"></xref> and
+
+    <xref href="Gridulator.Modules.HistoryModule.Redo" data-throw-if-not-resolved="false"></xref>, and after <xref href="Gridulator.Modules.HistoryModule.Clear" data-throw-if-not-resolved="false"></xref> removed actions. <xref href="Gridulator.Modules.HistoryModule.UndoSize" data-throw-if-not-resolved="false"></xref>,
+
+    <xref href="Gridulator.Modules.HistoryModule.RedoSize" data-throw-if-not-resolved="false"></xref>, <xref href="Gridulator.Modules.HistoryModule.CanUndo" data-throw-if-not-resolved="false"></xref> and <xref href="Gridulator.Modules.HistoryModule.CanRedo" data-throw-if-not-resolved="false"></xref> already have their new values.
+
+    Upstream raises <code>historyUndo</code> / <code>historyRedo</code> only for undo and redo; Gridulator raises this one
+
+    event for every change so that undo/redo buttons can be kept up to date from one place.
+  example: []
+  syntax:
+    content: public event EventHandler? Changed
+    return:
+      type: System.EventHandler
+    content.vb: Public Event Changed As EventHandler
+- uid: Gridulator.Modules.HistoryModule.UndoSize
+  commentId: P:Gridulator.Modules.HistoryModule.UndoSize
+  id: UndoSize
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: UndoSize
+  nameWithType: HistoryModule.UndoSize
+  fullName: Gridulator.Modules.HistoryModule.UndoSize
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Number of undoable actions (Tabulator <code>getHistoryUndoSize</code>).
+  example: []
+  syntax:
+    content: public int UndoSize { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property UndoSize As Integer
+  overload: Gridulator.Modules.HistoryModule.UndoSize*
+- uid: Gridulator.Modules.HistoryModule.RedoSize
+  commentId: P:Gridulator.Modules.HistoryModule.RedoSize
+  id: RedoSize
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: RedoSize
+  nameWithType: HistoryModule.RedoSize
+  fullName: Gridulator.Modules.HistoryModule.RedoSize
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Number of redoable actions (Tabulator <code>getHistoryRedoSize</code>).
+  example: []
+  syntax:
+    content: public int RedoSize { get; }
+    parameters: []
+    return:
+      type: System.Int32
+    content.vb: Public ReadOnly Property RedoSize As Integer
+  overload: Gridulator.Modules.HistoryModule.RedoSize*
+- uid: Gridulator.Modules.HistoryModule.CanUndo
+  commentId: P:Gridulator.Modules.HistoryModule.CanUndo
+  id: CanUndo
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: CanUndo
+  nameWithType: HistoryModule.CanUndo
+  fullName: Gridulator.Modules.HistoryModule.CanUndo
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: True when undo is possible.
+  example: []
+  syntax:
+    content: public bool CanUndo { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property CanUndo As Boolean
+  overload: Gridulator.Modules.HistoryModule.CanUndo*
+- uid: Gridulator.Modules.HistoryModule.CanRedo
+  commentId: P:Gridulator.Modules.HistoryModule.CanRedo
+  id: CanRedo
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: CanRedo
+  nameWithType: HistoryModule.CanRedo
+  fullName: Gridulator.Modules.HistoryModule.CanRedo
+  type: Property
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: True when redo is possible.
+  example: []
+  syntax:
+    content: public bool CanRedo { get; }
+    parameters: []
+    return:
+      type: System.Boolean
+    content.vb: Public ReadOnly Property CanRedo As Boolean
+  overload: Gridulator.Modules.HistoryModule.CanRedo*
+- uid: Gridulator.Modules.HistoryModule.Clear
+  commentId: M:Gridulator.Modules.HistoryModule.Clear
+  id: Clear
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: Clear()
+  nameWithType: HistoryModule.Clear()
+  fullName: Gridulator.Modules.HistoryModule.Clear()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Clears the history (Tabulator <code>clearHistory</code>).
+  example: []
+  syntax:
+    content: public void Clear()
+    content.vb: Public Sub Clear()
+  overload: Gridulator.Modules.HistoryModule.Clear*
+- uid: Gridulator.Modules.HistoryModule.Undo
+  commentId: M:Gridulator.Modules.HistoryModule.Undo
+  id: Undo
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: Undo()
+  nameWithType: HistoryModule.Undo()
+  fullName: Gridulator.Modules.HistoryModule.Undo()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Undoes the last action (Tabulator <code>undo</code>). Returns false if there is nothing to undo.
+  example: []
+  syntax:
+    content: public bool Undo()
+    return:
+      type: System.Boolean
+    content.vb: Public Function Undo() As Boolean
+  overload: Gridulator.Modules.HistoryModule.Undo*
+- uid: Gridulator.Modules.HistoryModule.Redo
+  commentId: M:Gridulator.Modules.HistoryModule.Redo
+  id: Redo
+  parent: Gridulator.Modules.HistoryModule
+  langs:
+  - csharp
+  - vb
+  name: Redo()
+  nameWithType: HistoryModule.Redo()
+  fullName: Gridulator.Modules.HistoryModule.Redo()
+  type: Method
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator.Modules
+  summary: Redoes the next action (Tabulator <code>redo</code>). Returns false if there is nothing to redo.
+  example: []
+  syntax:
+    content: public bool Redo()
+    return:
+      type: System.Boolean
+    content.vb: Public Function Redo() As Boolean
+  overload: Gridulator.Modules.HistoryModule.Redo*
+references:
+- uid: Gridulator.Modules
+  commentId: N:Gridulator.Modules
+  name: Gridulator.Modules
+  nameWithType: Gridulator.Modules
+  fullName: Gridulator.Modules
+  spec.csharp:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+  spec.vb:
+  - uid: Gridulator
+    name: Gridulator
+  - name: .
+  - uid: Gridulator.Modules
+    name: Modules
+- uid: System.Object
+  commentId: T:System.Object
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object
+  name: object
+  nameWithType: object
+  fullName: object
+  nameWithType.vb: Object
+  fullName.vb: Object
+  name.vb: Object
+- uid: Gridulator.GridModule
+  commentId: T:Gridulator.GridModule
+  parent: Gridulator
+  href: Gridulator.GridModule.html
+  name: GridModule
+  nameWithType: GridModule
+  fullName: Gridulator.GridModule
+- uid: Gridulator.GridModule.InitOrder
+  commentId: P:Gridulator.GridModule.InitOrder
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_InitOrder
+  name: InitOrder
+  nameWithType: GridModule.InitOrder
+  fullName: Gridulator.GridModule.InitOrder
+- uid: System.Object.Equals(System.Object)
+  commentId: M:System.Object.Equals(System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  name: Equals(object)
+  nameWithType: object.Equals(object)
+  fullName: object.Equals(object)
+  nameWithType.vb: Object.Equals(Object)
+  fullName.vb: Object.Equals(Object)
+  name.vb: Equals(Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.Equals(System.Object,System.Object)
+  commentId: M:System.Object.Equals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  name: Equals(object, object)
+  nameWithType: object.Equals(object, object)
+  fullName: object.Equals(object, object)
+  nameWithType.vb: Object.Equals(Object, Object)
+  fullName.vb: Object.Equals(Object, Object)
+  name.vb: Equals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.Equals(System.Object,System.Object)
+    name: Equals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.GetHashCode
+  commentId: M:System.Object.GetHashCode
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  name: GetHashCode()
+  nameWithType: object.GetHashCode()
+  fullName: object.GetHashCode()
+  nameWithType.vb: Object.GetHashCode()
+  fullName.vb: Object.GetHashCode()
+  spec.csharp:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetHashCode
+    name: GetHashCode
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gethashcode
+  - name: (
+  - name: )
+- uid: System.Object.GetType
+  commentId: M:System.Object.GetType
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  name: GetType()
+  nameWithType: object.GetType()
+  fullName: object.GetType()
+  nameWithType.vb: Object.GetType()
+  fullName.vb: Object.GetType()
+  spec.csharp:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.GetType
+    name: GetType
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.gettype
+  - name: (
+  - name: )
+- uid: System.Object.ReferenceEquals(System.Object,System.Object)
+  commentId: M:System.Object.ReferenceEquals(System.Object,System.Object)
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  name: ReferenceEquals(object, object)
+  nameWithType: object.ReferenceEquals(object, object)
+  fullName: object.ReferenceEquals(object, object)
+  nameWithType.vb: Object.ReferenceEquals(Object, Object)
+  fullName.vb: Object.ReferenceEquals(Object, Object)
+  name.vb: ReferenceEquals(Object, Object)
+  spec.csharp:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+  spec.vb:
+  - uid: System.Object.ReferenceEquals(System.Object,System.Object)
+    name: ReferenceEquals
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.referenceequals
+  - name: (
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: ','
+  - name: " "
+  - uid: System.Object
+    name: Object
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object
+  - name: )
+- uid: System.Object.ToString
+  commentId: M:System.Object.ToString
+  parent: System.Object
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  name: ToString()
+  nameWithType: object.ToString()
+  fullName: object.ToString()
+  nameWithType.vb: Object.ToString()
+  fullName.vb: Object.ToString()
+  spec.csharp:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: System.Object.ToString
+    name: ToString
+    isExternal: true
+    href: https://learn.microsoft.com/dotnet/api/system.object.tostring
+  - name: (
+  - name: )
+- uid: System
+  commentId: N:System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system
+  name: System
+  nameWithType: System
+  fullName: System
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.GridModule.Name
+  commentId: P:Gridulator.GridModule.Name
+  parent: Gridulator.GridModule
+  href: Gridulator.GridModule.html#Gridulator_GridModule_Name
+  name: Name
+  nameWithType: GridModule.Name
+  fullName: Gridulator.GridModule.Name
+- uid: Gridulator.Modules.HistoryModule.Name*
+  commentId: Overload:Gridulator.Modules.HistoryModule.Name
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Name
+  name: Name
+  nameWithType: HistoryModule.Name
+  fullName: Gridulator.Modules.HistoryModule.Name
+- uid: System.String
+  commentId: T:System.String
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.string
+  name: string
+  nameWithType: string
+  fullName: string
+  nameWithType.vb: String
+  fullName.vb: String
+  name.vb: String
+- uid: Gridulator.Modules.HistoryModule.Undo
+  commentId: M:Gridulator.Modules.HistoryModule.Undo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Undo
+  name: Undo()
+  nameWithType: HistoryModule.Undo()
+  fullName: Gridulator.Modules.HistoryModule.Undo()
+  spec.csharp:
+  - uid: Gridulator.Modules.HistoryModule.Undo
+    name: Undo
+    href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Undo
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.HistoryModule.Undo
+    name: Undo
+    href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Undo
+  - name: (
+  - name: )
+- uid: Gridulator.Modules.HistoryModule.Redo
+  commentId: M:Gridulator.Modules.HistoryModule.Redo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Redo
+  name: Redo()
+  nameWithType: HistoryModule.Redo()
+  fullName: Gridulator.Modules.HistoryModule.Redo()
+  spec.csharp:
+  - uid: Gridulator.Modules.HistoryModule.Redo
+    name: Redo
+    href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Redo
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.HistoryModule.Redo
+    name: Redo
+    href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Redo
+  - name: (
+  - name: )
+- uid: Gridulator.Modules.HistoryModule.Clear
+  commentId: M:Gridulator.Modules.HistoryModule.Clear
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Clear
+  name: Clear()
+  nameWithType: HistoryModule.Clear()
+  fullName: Gridulator.Modules.HistoryModule.Clear()
+  spec.csharp:
+  - uid: Gridulator.Modules.HistoryModule.Clear
+    name: Clear
+    href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Clear
+  - name: (
+  - name: )
+  spec.vb:
+  - uid: Gridulator.Modules.HistoryModule.Clear
+    name: Clear
+    href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Clear
+  - name: (
+  - name: )
+- uid: Gridulator.Modules.HistoryModule.UndoSize
+  commentId: P:Gridulator.Modules.HistoryModule.UndoSize
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_UndoSize
+  name: UndoSize
+  nameWithType: HistoryModule.UndoSize
+  fullName: Gridulator.Modules.HistoryModule.UndoSize
+- uid: Gridulator.Modules.HistoryModule.RedoSize
+  commentId: P:Gridulator.Modules.HistoryModule.RedoSize
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_RedoSize
+  name: RedoSize
+  nameWithType: HistoryModule.RedoSize
+  fullName: Gridulator.Modules.HistoryModule.RedoSize
+- uid: Gridulator.Modules.HistoryModule.CanUndo
+  commentId: P:Gridulator.Modules.HistoryModule.CanUndo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_CanUndo
+  name: CanUndo
+  nameWithType: HistoryModule.CanUndo
+  fullName: Gridulator.Modules.HistoryModule.CanUndo
+- uid: Gridulator.Modules.HistoryModule.CanRedo
+  commentId: P:Gridulator.Modules.HistoryModule.CanRedo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_CanRedo
+  name: CanRedo
+  nameWithType: HistoryModule.CanRedo
+  fullName: Gridulator.Modules.HistoryModule.CanRedo
+- uid: System.EventHandler
+  commentId: T:System.EventHandler
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.eventhandler
+  name: EventHandler
+  nameWithType: EventHandler
+  fullName: System.EventHandler
+- uid: Gridulator.Modules.HistoryModule.UndoSize*
+  commentId: Overload:Gridulator.Modules.HistoryModule.UndoSize
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_UndoSize
+  name: UndoSize
+  nameWithType: HistoryModule.UndoSize
+  fullName: Gridulator.Modules.HistoryModule.UndoSize
+- uid: System.Int32
+  commentId: T:System.Int32
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.int32
+  name: int
+  nameWithType: int
+  fullName: int
+  nameWithType.vb: Integer
+  fullName.vb: Integer
+  name.vb: Integer
+- uid: Gridulator.Modules.HistoryModule.RedoSize*
+  commentId: Overload:Gridulator.Modules.HistoryModule.RedoSize
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_RedoSize
+  name: RedoSize
+  nameWithType: HistoryModule.RedoSize
+  fullName: Gridulator.Modules.HistoryModule.RedoSize
+- uid: Gridulator.Modules.HistoryModule.CanUndo*
+  commentId: Overload:Gridulator.Modules.HistoryModule.CanUndo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_CanUndo
+  name: CanUndo
+  nameWithType: HistoryModule.CanUndo
+  fullName: Gridulator.Modules.HistoryModule.CanUndo
+- uid: System.Boolean
+  commentId: T:System.Boolean
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.boolean
+  name: bool
+  nameWithType: bool
+  fullName: bool
+  nameWithType.vb: Boolean
+  fullName.vb: Boolean
+  name.vb: Boolean
+- uid: Gridulator.Modules.HistoryModule.CanRedo*
+  commentId: Overload:Gridulator.Modules.HistoryModule.CanRedo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_CanRedo
+  name: CanRedo
+  nameWithType: HistoryModule.CanRedo
+  fullName: Gridulator.Modules.HistoryModule.CanRedo
+- uid: Gridulator.Modules.HistoryModule.Clear*
+  commentId: Overload:Gridulator.Modules.HistoryModule.Clear
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Clear
+  name: Clear
+  nameWithType: HistoryModule.Clear
+  fullName: Gridulator.Modules.HistoryModule.Clear
+- uid: Gridulator.Modules.HistoryModule.Undo*
+  commentId: Overload:Gridulator.Modules.HistoryModule.Undo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Undo
+  name: Undo
+  nameWithType: HistoryModule.Undo
+  fullName: Gridulator.Modules.HistoryModule.Undo
+- uid: Gridulator.Modules.HistoryModule.Redo*
+  commentId: Overload:Gridulator.Modules.HistoryModule.Redo
+  href: Gridulator.Modules.HistoryModule.html#Gridulator_Modules_HistoryModule_Redo
+  name: Redo
+  nameWithType: HistoryModule.Redo
+  fullName: Gridulator.Modules.HistoryModule.Redo

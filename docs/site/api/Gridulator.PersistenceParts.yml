@@ -1,0 +1,214 @@
+### YamlMime:ManagedReference
+items:
+- uid: Gridulator.PersistenceParts
+  commentId: T:Gridulator.PersistenceParts
+  id: PersistenceParts
+  parent: Gridulator
+  children:
+  - Gridulator.PersistenceParts.All
+  - Gridulator.PersistenceParts.Columns
+  - Gridulator.PersistenceParts.Filter
+  - Gridulator.PersistenceParts.Group
+  - Gridulator.PersistenceParts.HeaderFilter
+  - Gridulator.PersistenceParts.None
+  - Gridulator.PersistenceParts.Page
+  - Gridulator.PersistenceParts.Sort
+  langs:
+  - csharp
+  - vb
+  name: PersistenceParts
+  nameWithType: PersistenceParts
+  fullName: Gridulator.PersistenceParts
+  type: Enum
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Which parts of the table layout to save or restore (Tabulator <code>persistence: { sort, filter, ... }</code>).'
+  example: []
+  syntax:
+    content: >-
+      [Flags]
+
+      public enum PersistenceParts
+    content.vb: >-
+      <Flags>
+
+      Public Enum PersistenceParts
+  attributes:
+  - type: System.FlagsAttribute
+    ctor: System.FlagsAttribute.#ctor
+    arguments: []
+- uid: Gridulator.PersistenceParts.None
+  commentId: F:Gridulator.PersistenceParts.None
+  id: None
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: None
+  nameWithType: PersistenceParts.None
+  fullName: Gridulator.PersistenceParts.None
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Nothing.
+  example: []
+  syntax:
+    content: None = 0
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.Sort
+  commentId: F:Gridulator.PersistenceParts.Sort
+  id: Sort
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: Sort
+  nameWithType: PersistenceParts.Sort
+  fullName: Gridulator.PersistenceParts.Sort
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Sorters.
+  example: []
+  syntax:
+    content: Sort = 1
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.Filter
+  commentId: F:Gridulator.PersistenceParts.Filter
+  id: Filter
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: Filter
+  nameWithType: PersistenceParts.Filter
+  fullName: Gridulator.PersistenceParts.Filter
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Programmatic filters (function filters are skipped, as upstream).
+  example: []
+  syntax:
+    content: Filter = 2
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.HeaderFilter
+  commentId: F:Gridulator.PersistenceParts.HeaderFilter
+  id: HeaderFilter
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: HeaderFilter
+  nameWithType: PersistenceParts.HeaderFilter
+  fullName: Gridulator.PersistenceParts.HeaderFilter
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Header filter values.
+  example: []
+  syntax:
+    content: HeaderFilter = 4
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.Group
+  commentId: F:Gridulator.PersistenceParts.Group
+  id: Group
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: Group
+  nameWithType: PersistenceParts.Group
+  fullName: Gridulator.PersistenceParts.Group
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Group-by fields (grouping by functions is skipped).
+  example: []
+  syntax:
+    content: Group = 8
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.Page
+  commentId: F:Gridulator.PersistenceParts.Page
+  id: Page
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: Page
+  nameWithType: PersistenceParts.Page
+  fullName: Gridulator.PersistenceParts.Page
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Page size and current page.
+  example: []
+  syntax:
+    content: Page = 16
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.Columns
+  commentId: F:Gridulator.PersistenceParts.Columns
+  id: Columns
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: Columns
+  nameWithType: PersistenceParts.Columns
+  fullName: Gridulator.PersistenceParts.Columns
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: Column order, widths and visibility.
+  example: []
+  syntax:
+    content: Columns = 32
+    return:
+      type: Gridulator.PersistenceParts
+- uid: Gridulator.PersistenceParts.All
+  commentId: F:Gridulator.PersistenceParts.All
+  id: All
+  parent: Gridulator.PersistenceParts
+  langs:
+  - csharp
+  - vb
+  name: All
+  nameWithType: PersistenceParts.All
+  fullName: Gridulator.PersistenceParts.All
+  type: Field
+  assemblies:
+  - Gridulator.Core
+  namespace: Gridulator
+  summary: 'Everything (upstream <code>persistence: true</code>).'
+  example: []
+  syntax:
+    content: All = Sort | Filter | HeaderFilter | Group | Page | Columns
+    return:
+      type: Gridulator.PersistenceParts
+    content.vb: All = Sort Or Filter Or HeaderFilter Or Group Or Page Or Columns
+references:
+- uid: Gridulator
+  commentId: N:Gridulator
+  name: Gridulator
+  nameWithType: Gridulator
+  fullName: Gridulator
+- uid: Gridulator.PersistenceParts
+  commentId: T:Gridulator.PersistenceParts
+  parent: Gridulator
+  href: Gridulator.PersistenceParts.html
+  name: PersistenceParts
+  nameWithType: PersistenceParts
+  fullName: Gridulator.PersistenceParts
