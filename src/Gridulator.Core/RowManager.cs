@@ -242,11 +242,14 @@ internal sealed class RowManager
         Request(PipelineStage.Display, 0);
     }
 
-    /// <summary>Moves a data row to an index of <see cref="Rows"/> (undo and redo of a row move).</summary>
+    /// <summary>
+    /// Moves a data row to a position among the active (filtered and sorted) rows: undo and redo of a row move
+    /// (upstream getRowFromPosition and moveRowActual: positions count the rows as shown, not in data order).
+    /// </summary>
     internal void MoveRowToIndex(Row row, int index)
     {
-        var others = Rows.Where(r => r != row).ToList();
-        if (others.Count == 0 || !Rows.Contains(row)) return;
+        var others = _activeRows.Where(r => r != row).ToList();
+        if (others.Count == 0 || !_activeRows.Contains(row)) return;
         if (index < others.Count) MoveRow(row, others[Math.Max(0, index)], after: false);
         else MoveRow(row, others[others.Count - 1], after: true);
     }

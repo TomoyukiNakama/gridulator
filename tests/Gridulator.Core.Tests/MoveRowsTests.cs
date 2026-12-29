@@ -115,6 +115,22 @@ public class MoveRowsTests
     }
 
     [Fact]
+    public void Undo_and_redo_use_the_positions_of_the_shown_rows_when_sorted()
+    {
+        // Upstream History rowMoved records getPosition() (the position among the shown rows), and undo moves the row
+        // next to the row now at that position. With a sort, the data order differs from what is shown.
+        var (t, v, c, _) = Setup(o => o.InitialSort = new List<SortSpec> { new("name", SortDirection.Asc) });
+        Assert.Equal(new object?[] { 4, 3, 5, 2, 1 }, t.Ids());
+        Drag(c, 50, RowY(v, 0), RowY(v, 2, 0.75));
+        Assert.Equal(new object?[] { 3, 5, 4, 2, 1 }, t.Ids());
+
+        t.History.Undo();
+        Assert.Equal(new object?[] { 4, 3, 5, 2, 1 }, t.Ids());
+        t.History.Redo();
+        Assert.Equal(new object?[] { 3, 5, 4, 2, 1 }, t.Ids());
+    }
+
+    [Fact]
     public void A_quick_drag_without_a_handle_does_not_move_the_row()
     {
         var (t, v, c, _) = Setup();
@@ -166,6 +182,13 @@ public class MoveRowsTests
         GridPainter.Paint(canvas, v);
         var lineY = v.GetRowViewTop(2) + v.GetRowHeight(t.GetRow(3)!) - 1;
         Assert.Contains(canvas.FillList, f => f.Color == v.Theme.FocusBorder && f.Rect.Y == lineY && f.Rect.Height == 3);
+
+        // Gridulator: the line is drawn after the row that follows the pointer, which would otherwise cover it.
+        var line = canvas.FillList.FindLastIndex(f => f.Color == v.Theme.FocusBorder && f.Rect.Height == 3);
+        var drag = v.RowDrag!;
+        var ghostY = Math.Max(v.BodyRect.Y, Math.Min(v.BodyRect.Bottom - v.RowHeight, drag.PointerY - drag.OffsetY));
+        var ghostBorder = canvas.FillList.FindLastIndex(f => f.Color == v.Theme.Border && f.Rect.Height == 1 && f.Rect.Y == ghostY + v.RowHeight - 1);
+        Assert.True(ghostBorder >= 0 && line > ghostBorder);
     }
 
     [Fact]

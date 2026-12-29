@@ -101,18 +101,19 @@ internal static class GridPainter
         var height = view.GetRowHeight(drag.Row);
         if (index >= 0) canvas.FillRectangle(new GridRect(0, view.GetRowViewTop(index), RowWidth(view), height), theme.Background.WithAlpha(170));
 
+        var ghostY = Math.Max(body.Y, Math.Min(body.Bottom - height, drag.PointerY - drag.OffsetY));
+        var ghost = new GridRect(0, ghostY, RowWidth(view), height);
+        PaintDataRow(canvas, view, drag.Row, Math.Max(0, index), ghost);
+        canvas.FillRectangle(new GridRect(0, ghost.Y, ghost.Width, 1), theme.Border);
+        canvas.FillRectangle(new GridRect(0, ghost.Bottom - 1, ghost.Width, 1), theme.Border);
+
+        // The drop line goes over the ghost: the ghost follows the pointer and would otherwise hide the line.
         if (drag.Target is { } target && view.IndexOf(target) is var t and >= 0)
         {
             var top = view.GetRowViewTop(t);
             var y = drag.After ? top + view.GetRowHeight(target) : top;
             canvas.FillRectangle(new GridRect(0, y - 1, RowWidth(view), 3), theme.FocusBorder);
         }
-
-        var ghostY = Math.Max(body.Y, Math.Min(body.Bottom - height, drag.PointerY - drag.OffsetY));
-        var ghost = new GridRect(0, ghostY, RowWidth(view), height);
-        PaintDataRow(canvas, view, drag.Row, Math.Max(0, index), ghost);
-        canvas.FillRectangle(new GridRect(0, ghost.Y, ghost.Width, 1), theme.Border);
-        canvas.FillRectangle(new GridRect(0, ghost.Bottom - 1, ghost.Width, 1), theme.Border);
     }
 
     // Upstream .tabulator-range-fill-handle: a 6px dot in $rangeHandleColor centred on the bottom right corner of the

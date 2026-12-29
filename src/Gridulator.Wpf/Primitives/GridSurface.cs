@@ -317,6 +317,12 @@ public sealed class GridSurface : FrameworkElement, IGridHost
     /// <summary>Current modifier keys. Tests replace it so the real keyboard state cannot change their result.</summary>
     internal static Func<ModifierKeys> ModifierSource { get; set; } = () => Keyboard.Modifiers;
 
+    // Tests raise mouse events without moving the real pointer: the position comes from the test, not the mouse device.
+    internal static Func<MouseEventArgs, IInputElement, Point> PositionSource { get; set; } = (e, element) => e.GetPosition(element);
+
+    // Likewise the left button state of a move (MouseEventArgs.LeftButton reads the real device).
+    internal static Func<MouseEventArgs, bool> LeftPressedSource { get; set; } = e => e.LeftButton == MouseButtonState.Pressed;
+
     private static KeyModifiers Mods()
     {
         var m = KeyModifiers.None;
@@ -342,7 +348,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         base.OnMouseDown(e);
         if (e is null || _controller is null || IsOnChild(e)) return;
         if (_filterEditor is not null) CloseHeaderFilter(apply: true);
-        var p = e.GetPosition(this);
+        var p = PositionSource(e, this);
         if (e.ChangedButton == MouseButton.Left) CaptureMouse();
         _controller.PointerDown(p.X, p.Y, Button(e.ChangedButton), Mods(), e.ClickCount);
         e.Handled = true;
@@ -354,9 +360,10 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         base.OnMouseMove(e);
         if (e is null || _controller is null) return;
         if (IsOnChild(e) && !IsMouseCaptured) return;
-        var p = e.GetPosition(this);
-        _controller.PointerMove(p.X, p.Y, e.LeftButton == MouseButtonState.Pressed, Mods());
-        var tip = e.LeftButton == MouseButtonState.Released ? _view?.GetTooltip(p.X, p.Y) : null;
+        var p = PositionSource(e, this);
+        var pressed = LeftPressedSource(e);
+        _controller.PointerMove(p.X, p.Y, pressed, Mods());
+        var tip = !pressed ? _view?.GetTooltip(p.X, p.Y) : null;
         if (!Equals(ToolTip as string, tip)) ToolTip = tip;
     }
 
@@ -366,7 +373,7 @@ public sealed class GridSurface : FrameworkElement, IGridHost
         base.OnMouseUp(e);
         if (e is null || _controller is null) return;
         if (IsOnChild(e) && !IsMouseCaptured) return;
-        var p = e.GetPosition(this);
+        var p = PositionSource(e, this);
         if (e.ChangedButton == MouseButton.Left && IsMouseCaptured) ReleaseMouseCapture();
         _controller.PointerUp(p.X, p.Y, Button(e.ChangedButton), Mods());
     }

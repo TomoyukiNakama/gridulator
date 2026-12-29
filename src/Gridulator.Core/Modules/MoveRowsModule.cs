@@ -61,17 +61,28 @@ internal sealed class MoveRowsModule : GridModule
         }
     }
 
+    private static int IndexOf(IReadOnlyList<Row> rows, Row row)
+    {
+        for (var i = 0; i < rows.Count; i++)
+        {
+            if (rows[i] == row) return i;
+        }
+
+        return -1;
+    }
+
     /// <summary>
     /// Moves a row as the user dropped it (upstream RowManager.moveRow): changes its group values when it goes into
     /// another group, records one history action and raises <see cref="GridTable.RowMoved"/>.
     /// </summary>
     public void MoveByUser(Row from, Row to, bool after)
     {
-        var rows = Table.RowManager.Rows;
-        var fromIndex = rows.IndexOf(from);
+        // Upstream rowMoved records getPosition(): the position among the active (filtered and sorted) rows.
+        var rows = Table.RowManager.ActiveRows;
+        var fromIndex = IndexOf(rows, from);
         var edits = Table.History.CaptureEdits(() => ConformToGroup(from, to));
         Table.RowManager.MoveRow(from, to, after);
-        var toIndex = rows.IndexOf(from);
+        var toIndex = IndexOf(Table.RowManager.ActiveRows, from);
 
         // Differs from Tabulator: a drop that leaves the row where it was records no history action.
         if (fromIndex != toIndex || edits is not null) Table.History.RecordRowMove(from, fromIndex, toIndex, edits);
