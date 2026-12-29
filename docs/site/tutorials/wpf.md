@@ -27,20 +27,17 @@ You need:
 - .NET 10 SDK
 - A WPF app project (`net10.0-windows`. `net472`, for .NET Framework 4.7.2 or later, also works)
 
-The Gridulator NuGet package is not published yet.
-Get the source and add a **project reference** to it from your project.
+Add the NuGet package `Gridulator.Wpf` to your project.
+Only preview versions are available for now, so `--prerelease` is needed.
 
 ```powershell
-git clone https://github.com/TomoyukiNakama/gridulator.git
+dotnet add package Gridulator.Wpf --prerelease
 ```
 
-Add the following reference to your app's `.csproj`.
-Change the path to match where you put the source.
+In Visual Studio, turn on "Include prerelease" in the NuGet package manager and search for `Gridulator.Wpf`.
 
-[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Wpf/Gridulator.Docs.En.Wpf.csproj#reference)]
-
-You only need to reference `Gridulator.Wpf`.
-`Gridulator.Core`, which does the grid's calculations, is referenced with it.
+You only need to add `Gridulator.Wpf`.
+`Gridulator.Core`, which does the grid's calculations, is installed with it.
 
 ### 2. Prepare the data to show
 
@@ -235,7 +232,7 @@ When you change data from another thread, these rules apply:
 
 ## Notes
 
-- The NuGet package is not published yet. These steps use a project reference.
+- The NuGet package is a preview version. The public API may change between preview versions.
 - Binding works with collections that report additions and removals (`INotifyCollectionChanged`), such as `ObservableCollection`, and with `BindingList` and `DataView`.
   With `List<T>` or arrays, items added or removed later do not appear in the grid (changes to item properties are shown).
 - Value changes appear in the grid only for classes that implement `INotifyPropertyChanged`.

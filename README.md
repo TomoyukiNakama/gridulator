@@ -19,6 +19,16 @@ All the logic lives in a shared, UI-independent Core: sorting, filtering, groupi
 | `Gridulator.Wpf` | net472, net8.0-windows, net10.0-windows |
 | `Gridulator.Avalonia` | net8.0, net10.0 (Avalonia 12) |
 
+## Install
+
+Preview versions are on NuGet. Add the package for your UI; `Gridulator.Core` comes with it.
+
+```powershell
+dotnet add package Gridulator.WinForms --prerelease
+dotnet add package Gridulator.Wpf --prerelease
+dotnet add package Gridulator.Avalonia --prerelease
+```
+
 ## Build and run
 
 ```powershell

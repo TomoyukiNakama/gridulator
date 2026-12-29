@@ -27,20 +27,17 @@ You need:
 - .NET 10 SDK
 - A WinForms app project (`net10.0-windows`. `net472`, for .NET Framework 4.7.2 or later, also works)
 
-The Gridulator NuGet package is not published yet.
-Get the source and add a **project reference** to it from your project.
+Add the NuGet package `Gridulator.WinForms` to your project.
+Only preview versions are available for now, so `--prerelease` is needed.
 
 ```powershell
-git clone https://github.com/TomoyukiNakama/gridulator.git
+dotnet add package Gridulator.WinForms --prerelease
 ```
 
-Add the following reference to your app's `.csproj`.
-Change the path to match where you put the source.
+In Visual Studio, turn on "Include prerelease" in the NuGet package manager and search for `Gridulator.WinForms`.
 
-[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.WinForms/Gridulator.Docs.En.WinForms.csproj#reference)]
-
-You only need to reference `Gridulator.WinForms`.
-`Gridulator.Core`, which does the grid's calculations, is referenced with it.
+You only need to add `Gridulator.WinForms`.
+`Gridulator.Core`, which does the grid's calculations, is installed with it.
 
 ### 2. Prepare the data to show
 
@@ -232,7 +229,7 @@ When you change data from another thread, these rules apply:
 
 ## Notes
 
-- The NuGet package is not published yet. These steps use a project reference.
+- The NuGet package is a preview version. The public API may change between preview versions.
 - We have not yet checked whether you can place a `GridControl` with the Visual Studio Forms Designer. These steps add it to the form in code.
 - In the examples, the grid with `Dock = DockStyle.Fill` is added with `Controls.Add` before the controls docked at the top or bottom. In this order, the grid fills the space left over by the buttons and labels.
 - Binding works with sources that report changes, such as `BindingList`, `ObservableCollection`, `DataTable` and `BindingSource`.

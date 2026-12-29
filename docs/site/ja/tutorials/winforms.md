@@ -27,20 +27,17 @@
 - .NET 10 SDK
 - WinForms のアプリのプロジェクト（`net10.0-windows`。.NET Framework 4.7.2 以上の `net472` でも動きます）
 
-Gridulator の NuGet パッケージは、まだ公開していません。
-ソースを取得して、自分のプロジェクトから**プロジェクト参照**します。
+自分のプロジェクトに、NuGet パッケージの `Gridulator.WinForms` を追加します。
+今はプレビュー版（正式版の前の試用版）だけなので、`--prerelease` を付けます。
 
 ```powershell
-git clone https://github.com/TomoyukiNakama/gridulator.git
+dotnet add package Gridulator.WinForms --prerelease
 ```
 
-自分のアプリの `.csproj` に、次の参照を足します。
-パスは、ソースを置いた場所に合わせて書き換えてください。
+Visual Studio では、NuGet パッケージマネージャーで「プレリリースを含める」をオンにして、`Gridulator.WinForms` を検索します。
 
-[!code-xml[](../../../../samples/Docs/Gridulator.Docs.WinForms/Gridulator.Docs.WinForms.csproj#reference)]
-
-参照するのは `Gridulator.WinForms` だけで足ります。
-表の計算を受け持つ `Gridulator.Core` は、一緒に参照されます。
+追加するのは `Gridulator.WinForms` だけで足ります。
+表の計算を受け持つ `Gridulator.Core` は、一緒にインストールされます。
 
 ### 2. 表示するデータを用意する
 
@@ -232,7 +229,7 @@ git clone https://github.com/TomoyukiNakama/gridulator.git
 
 ## 注意点
 
-- NuGet パッケージはまだ公開していません。この手順ではプロジェクト参照を使います。
+- NuGet パッケージはプレビュー版です。公開 API は、プレビュー版の間に変わることがあります。
 - Visual Studio のフォームデザイナーで `GridControl` を置けるかは、まだ確かめていません。この手順では、コードでフォームに置いています。
 - 例では、`Dock = DockStyle.Fill` の表を、上や下に置くコントロールより先に `Controls.Add` しています。この順にすると、表はボタンやラベルを除いた残りの場所に収まります。
 - 連動するのは、`BindingList`、`ObservableCollection`、`DataTable`、`BindingSource` のように変更を知らせるものです。

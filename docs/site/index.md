@@ -21,7 +21,7 @@ Start with the tutorial for the UI you use. The [feature guide](features/index.m
 | WinForms, WPF | .NET Framework 4.7.2 and later, .NET 8 and later |
 | Avalonia | .NET 8 and later |
 
-The NuGet packages are not published yet. Use project references (see the [tutorials](tutorials/wpf.md)).
+Preview versions are on NuGet: [`Gridulator.WinForms`](https://www.nuget.org/packages/Gridulator.WinForms), [`Gridulator.Wpf`](https://www.nuget.org/packages/Gridulator.Wpf) and [`Gridulator.Avalonia`](https://www.nuget.org/packages/Gridulator.Avalonia). The [tutorials](tutorials/wpf.md) show how to add them.
 
 ## Three terms
 

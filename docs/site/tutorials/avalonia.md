@@ -30,20 +30,17 @@ You need:
 The Avalonia version works on .NET 8 or later. It does not work on .NET Framework.
 For .NET Framework apps, use the WinForms or WPF version.
 
-The Gridulator NuGet package is not published yet.
-Get the source and add a **project reference** to it from your project.
+Add the NuGet package `Gridulator.Avalonia` to your project.
+Only preview versions are available for now, so `--prerelease` is needed.
 
 ```powershell
-git clone https://github.com/TomoyukiNakama/gridulator.git
+dotnet add package Gridulator.Avalonia --prerelease
 ```
 
-Add the following reference to your app's `.csproj`.
-Change the path to match where you put the source.
+In Visual Studio, turn on "Include prerelease" in the NuGet package manager and search for `Gridulator.Avalonia`.
 
-[!code-xml[](../../../samples/Docs/En/Gridulator.Docs.En.Avalonia/Gridulator.Docs.En.Avalonia.csproj#reference)]
-
-You only need to reference `Gridulator.Avalonia`.
-`Gridulator.Core`, which does the grid's calculations, is referenced with it.
+You only need to add `Gridulator.Avalonia`.
+`Gridulator.Core`, which does the grid's calculations, is installed with it.
 
 ### 2. Prepare the data to show
 
@@ -242,7 +239,7 @@ When you change data from another thread, these rules apply:
 
 ## Notes
 
-- The NuGet package is not published yet. These steps use a project reference.
+- The NuGet package is a preview version. The public API may change between preview versions.
 - The Avalonia version requires .NET 8 or later.
 - Binding works with collections that report additions and removals (`INotifyCollectionChanged`), such as `ObservableCollection`, and with `BindingList`.
   With `List<T>` or arrays, items added or removed later do not appear in the grid (changes to item properties are shown).

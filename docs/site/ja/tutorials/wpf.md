@@ -27,20 +27,17 @@
 - .NET 10 SDK
 - WPF のアプリのプロジェクト（`net10.0-windows`。.NET Framework 4.7.2 以上の `net472` でも動きます）
 
-Gridulator の NuGet パッケージは、まだ公開していません。
-ソースを取得して、自分のプロジェクトから**プロジェクト参照**します。
+自分のプロジェクトに、NuGet パッケージの `Gridulator.Wpf` を追加します。
+今はプレビュー版（正式版の前の試用版）だけなので、`--prerelease` を付けます。
 
 ```powershell
-git clone https://github.com/TomoyukiNakama/gridulator.git
+dotnet add package Gridulator.Wpf --prerelease
 ```
 
-自分のアプリの `.csproj` に、次の参照を足します。
-パスは、ソースを置いた場所に合わせて書き換えてください。
+Visual Studio では、NuGet パッケージマネージャーで「プレリリースを含める」をオンにして、`Gridulator.Wpf` を検索します。
 
-[!code-xml[](../../../../samples/Docs/Gridulator.Docs.Wpf/Gridulator.Docs.Wpf.csproj#reference)]
-
-参照するのは `Gridulator.Wpf` だけで足ります。
-表の計算を受け持つ `Gridulator.Core` は、一緒に参照されます。
+追加するのは `Gridulator.Wpf` だけで足ります。
+表の計算を受け持つ `Gridulator.Core` は、一緒にインストールされます。
 
 ### 2. 表示するデータを用意する
 
@@ -235,7 +232,7 @@ XAML では、コードから呼べるようにコントロールに名前を付
 
 ## 注意点
 
-- NuGet パッケージはまだ公開していません。この手順ではプロジェクト参照を使います。
+- NuGet パッケージはプレビュー版です。公開 API は、プレビュー版の間に変わることがあります。
 - 連動するのは、`ObservableCollection` のように追加と削除を知らせるコレクション（`INotifyCollectionChanged`）と、`BindingList` や `DataView` です。
   `List<T>` や配列は、後から項目を足したり消したりしても表には出ません（項目のプロパティの変更は反映されます）。
 - 値の変更が表に出るのは、`INotifyPropertyChanged` を実装したクラスだけです。

@@ -21,7 +21,7 @@ Gridulator は、WinForms・WPF・Avalonia のアプリで使える表（デー�
 | WinForms、WPF | .NET Framework 4.7.2 以上、.NET 8 以降 |
 | Avalonia | .NET 8 以降 |
 
-NuGet パッケージは、まだ公開していません。プロジェクト参照で使います（[チュートリアル](tutorials/wpf.md)を見てください）。
+NuGet でプレビュー版を公開しています: [`Gridulator.WinForms`](https://www.nuget.org/packages/Gridulator.WinForms)、[`Gridulator.Wpf`](https://www.nuget.org/packages/Gridulator.Wpf)、[`Gridulator.Avalonia`](https://www.nuget.org/packages/Gridulator.Avalonia)。追加のしかたは[チュートリアル](tutorials/wpf.md)を見てください。
 
 ## 3 つの用語
 

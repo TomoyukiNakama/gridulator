@@ -30,20 +30,17 @@
 Avalonia 版は .NET 8 以降で使えます。.NET Framework では使えません。
 .NET Framework のアプリでは、WinForms 版か WPF 版を使ってください。
 
-Gridulator の NuGet パッケージは、まだ公開していません。
-ソースを取得して、自分のプロジェクトから**プロジェクト参照**します。
+自分のプロジェクトに、NuGet パッケージの `Gridulator.Avalonia` を追加します。
+今はプレビュー版（正式版の前の試用版）だけなので、`--prerelease` を付けます。
 
 ```powershell
-git clone https://github.com/TomoyukiNakama/gridulator.git
+dotnet add package Gridulator.Avalonia --prerelease
 ```
 
-自分のアプリの `.csproj` に、次の参照を足します。
-パスは、ソースを置いた場所に合わせて書き換えてください。
+Visual Studio では、NuGet パッケージマネージャーで「プレリリースを含める」をオンにして、`Gridulator.Avalonia` を検索します。
 
-[!code-xml[](../../../../samples/Docs/Gridulator.Docs.Avalonia/Gridulator.Docs.Avalonia.csproj#reference)]
-
-参照するのは `Gridulator.Avalonia` だけで足ります。
-表の計算を受け持つ `Gridulator.Core` は、一緒に参照されます。
+追加するのは `Gridulator.Avalonia` だけで足ります。
+表の計算を受け持つ `Gridulator.Core` は、一緒にインストールされます。
 
 ### 2. 表示するデータを用意する
 
@@ -242,7 +239,7 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 
 ## 注意点
 
-- NuGet パッケージはまだ公開していません。この手順ではプロジェクト参照を使います。
+- NuGet パッケージはプレビュー版です。公開 API は、プレビュー版の間に変わることがあります。
 - Avalonia 版は .NET 8 以降が必要です。
 - 連動するのは、`ObservableCollection` のように追加と削除を知らせるコレクション（`INotifyCollectionChanged`）と、`BindingList` です。
   `List<T>` や配列は、後から項目を足したり消したりしても表には出ません（項目のプロパティの変更は反映されます）。
