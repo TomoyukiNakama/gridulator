@@ -7,6 +7,7 @@ Start with the tutorial for the UI you use. The [feature guide](features/index.m
 - [WinForms tutorial](tutorials/winforms.md)
 - [WPF tutorial](tutorials/wpf.md)
 - [Avalonia tutorial](tutorials/avalonia.md)
+- [Build a task tracker](tutorials/tracker-display.md): read this after one of the above. In three pages, you build a screen that is connected to an SQLite database
 
 ## What it can do
 

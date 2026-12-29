@@ -7,6 +7,7 @@ Gridulator は、WinForms・WPF・Avalonia のアプリで使える表（デー�
 - [WinForms のチュートリアル](tutorials/winforms.md)
 - [WPF のチュートリアル](tutorials/wpf.md)
 - [Avalonia のチュートリアル](tutorials/avalonia.md)
+- [作業管理の画面を作る](tutorials/tracker-display.md): 上のどれかの次に読むもの。SQLite のデータベースとつながった画面を、3 ページで作ります
 
 ## できること
 

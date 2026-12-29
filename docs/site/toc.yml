@@ -8,6 +8,12 @@
       href: tutorials/wpf.md
     - name: Avalonia
       href: tutorials/avalonia.md
+    - name: Task tracker (1) Display
+      href: tutorials/tracker-display.md
+    - name: Task tracker (2) Edit and save
+      href: tutorials/tracker-edit.md
+    - name: Task tracker (3) Organize
+      href: tutorials/tracker-group.md
 - name: Feature guide
   items:
     - name: About the feature guide

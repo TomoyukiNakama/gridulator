@@ -253,6 +253,7 @@ AXAML では、コードから呼べるようにコントロールに名前を�
 
 ## 次に読むもの
 
+- [作業管理の画面を作る](tracker-display.md): SQLite のデータベースとつながった、3 つの表の画面を作ります。
 - [WPF のチュートリアル](wpf.md)
 - [WinForms のチュートリアル](winforms.md)
 - 機能ごとの説明は[機能ガイド](../features/index.md)にあります。

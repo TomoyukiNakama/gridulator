@@ -8,6 +8,12 @@
       href: tutorials/wpf.md
     - name: Avalonia
       href: tutorials/avalonia.md
+    - name: 作業管理の画面 (1) 表示
+      href: tutorials/tracker-display.md
+    - name: 作業管理の画面 (2) 編集と保存
+      href: tutorials/tracker-edit.md
+    - name: 作業管理の画面 (3) 整理
+      href: tutorials/tracker-group.md
 - name: 機能ガイド
   items:
     - name: 機能ガイドについて

@@ -245,6 +245,7 @@ When you change data from another thread, these rules apply:
 
 ## Read next
 
+- [Build a task tracker](tracker-display.md): a screen with three grids, connected to an SQLite database.
 - [WinForms tutorial](winforms.md)
 - [Avalonia tutorial](avalonia.md)
 - The [feature guide](../features/index.md) explains each feature.

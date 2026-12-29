@@ -4,10 +4,20 @@
     <Project Path="samples/Docs/Gridulator.Docs.WinForms/Gridulator.Docs.WinForms.csproj" />
     <Project Path="samples/Docs/Gridulator.Docs.Wpf/Gridulator.Docs.Wpf.csproj" />
   </Folder>
+  <Folder Name="/samples/Docs/Tracker/">
+    <Project Path="samples/Docs/Tracker/Gridulator.Docs.Tracker.Avalonia/Gridulator.Docs.Tracker.Avalonia.csproj" />
+    <Project Path="samples/Docs/Tracker/Gridulator.Docs.Tracker.WinForms/Gridulator.Docs.Tracker.WinForms.csproj" />
+    <Project Path="samples/Docs/Tracker/Gridulator.Docs.Tracker.Wpf/Gridulator.Docs.Tracker.Wpf.csproj" />
+  </Folder>
   <Folder Name="/samples/Docs/En/">
     <Project Path="samples/Docs/En/Gridulator.Docs.En.Avalonia/Gridulator.Docs.En.Avalonia.csproj" />
     <Project Path="samples/Docs/En/Gridulator.Docs.En.WinForms/Gridulator.Docs.En.WinForms.csproj" />
     <Project Path="samples/Docs/En/Gridulator.Docs.En.Wpf/Gridulator.Docs.En.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/samples/Docs/En/Tracker/">
+    <Project Path="samples/Docs/En/Tracker/Gridulator.Docs.En.Tracker.Avalonia/Gridulator.Docs.En.Tracker.Avalonia.csproj" />
+    <Project Path="samples/Docs/En/Tracker/Gridulator.Docs.En.Tracker.WinForms/Gridulator.Docs.En.Tracker.WinForms.csproj" />
+    <Project Path="samples/Docs/En/Tracker/Gridulator.Docs.En.Tracker.Wpf/Gridulator.Docs.En.Tracker.Wpf.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Gridulator.Samples.Avalonia/Gridulator.Samples.Avalonia.csproj" />
