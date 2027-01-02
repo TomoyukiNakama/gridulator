@@ -14,6 +14,10 @@
       href: tutorials/tracker-edit.md
     - name: 作業管理の画面 (3) 整理
       href: tutorials/tracker-group.md
+    - name: プロジェクト管理アプリ 計画
+      href: tutorials/project-manager/tutorial_plan.md
+    - name: プロジェクト管理アプリ 画面の構成
+      href: tutorials/project-manager/screen_layout.md
 - name: 機能ガイド
   items:
     - name: 機能ガイドについて
